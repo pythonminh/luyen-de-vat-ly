@@ -1253,6 +1253,27 @@
       "password_sha256": "f7bad10033af66737301d88cda10273065e55c00a9e4a4833ad701c64b05cd2a",
       "password_enc": "v1:0WycSUHq_IvRbw==",
       "updated_at": "2026-11-22 11:54:26"
+    },
+    {
+      "username": "phatnguyen240583@gmail.com",
+      "name": "Phat Nguyen",
+      "phone": "0762695673",
+      "class": "",
+      "account_type": "FREE",
+      "status": "ON",
+      "requested_package": {
+        "kind": "lop1",
+        "grades": [
+          "12"
+        ],
+        "subjects": [
+          "Toán",
+          "Vật lý"
+        ]
+      },
+      "package_status": "pending",
+      "password_sha256": "1eb3f4c9dcae79c2d4789c7e31fd8f5c02e8f3a2dfc69d70bc51443df3f5d059",
+      "password_enc": "v1:wWuSSRajpNKVbCcRQg=="
     }
   ]
 }
