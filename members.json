@@ -1269,10 +1269,14 @@
       "username": "phatnguyen240583@gmail.com",
       "name": "Phat Nguyen",
       "phone": "0762695673",
-      "class": "",
-      "account_type": "FREE",
+      "class": "12",
+      "account_type": "VIP",
       "status": "ON",
-      "requested_package": {
+      "requested_package": null,
+      "package_status": "approved",
+      "password_sha256": "1eb3f4c9dcae79c2d4789c7e31fd8f5c02e8f3a2dfc69d70bc51443df3f5d059",
+      "password_enc": "v1:wWuSSRajpNKVbCcRQg==",
+      "package": {
         "kind": "lop1",
         "grades": [
           "12"
@@ -1282,9 +1286,18 @@
           "Vật lý"
         ]
       },
-      "package_status": "pending",
-      "password_sha256": "1eb3f4c9dcae79c2d4789c7e31fd8f5c02e8f3a2dfc69d70bc51443df3f5d059",
-      "password_enc": "v1:wWuSSRajpNKVbCcRQg=="
+      "grades": [
+        "12"
+      ],
+      "subjects": [
+        "Toán",
+        "Vật lý"
+      ],
+      "grade": "12",
+      "vip_plan": "1m",
+      "vip_started_at": "2026-11-29 12:31:03",
+      "vip_expires_at": "2026-12-29 12:31:03",
+      "updated_at": "2026-11-29 12:31:03"
     },
     {
       "username": "Minh Nguyên",
