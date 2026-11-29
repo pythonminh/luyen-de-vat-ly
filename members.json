@@ -1195,10 +1195,15 @@
       "username": "Lê Minh Khang",
       "name": "Lê Minh Khang",
       "phone": "0799290409",
-      "class": "",
-      "account_type": "FREE",
+      "class": "12",
+      "account_type": "VIP",
       "status": "ON",
-      "requested_package": {
+      "requested_package": null,
+      "package_status": "approved",
+      "password_sha256": "5197783ed1ec81ead1d95726b3650a18bdcf7352bcca63be32ba2e51bd6841fe",
+      "password_enc": "v1:uz3DE0Pj9Q==",
+      "updated_at": "2026-11-29 12:30:43",
+      "package": {
         "kind": "mon1",
         "grades": [
           "12"
@@ -1207,10 +1212,16 @@
           "Vật lý"
         ]
       },
-      "package_status": "pending",
-      "password_sha256": "5197783ed1ec81ead1d95726b3650a18bdcf7352bcca63be32ba2e51bd6841fe",
-      "password_enc": "v1:uz3DE0Pj9Q==",
-      "updated_at": "2026-11-13 12:16:17"
+      "grades": [
+        "12"
+      ],
+      "subjects": [
+        "Vật lý"
+      ],
+      "grade": "12",
+      "vip_plan": "1m",
+      "vip_started_at": "2026-11-29 12:30:43",
+      "vip_expires_at": "2026-12-29 12:30:43"
     },
     {
       "username": "Đinh Gia Huy",
