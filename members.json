@@ -1247,10 +1247,15 @@
       "username": "xuân hinh",
       "name": "xuân hinh",
       "phone": "0366467283",
-      "class": "",
-      "account_type": "FREE",
+      "class": "12",
+      "account_type": "VIP",
       "status": "ON",
-      "requested_package": {
+      "requested_package": null,
+      "package_status": "approved",
+      "password_sha256": "f7bad10033af66737301d88cda10273065e55c00a9e4a4833ad701c64b05cd2a",
+      "password_enc": "v1:0WycSUHq_IvRbw==",
+      "updated_at": "2026-11-29 12:31:24",
+      "package": {
         "kind": "mon2",
         "grades": [
           "12"
@@ -1260,10 +1265,17 @@
           "Vật lý"
         ]
       },
-      "package_status": "pending",
-      "password_sha256": "f7bad10033af66737301d88cda10273065e55c00a9e4a4833ad701c64b05cd2a",
-      "password_enc": "v1:0WycSUHq_IvRbw==",
-      "updated_at": "2026-11-22 11:54:26"
+      "grades": [
+        "12"
+      ],
+      "subjects": [
+        "Toán",
+        "Vật lý"
+      ],
+      "grade": "12",
+      "vip_plan": "1m",
+      "vip_started_at": "2026-11-29 12:31:24",
+      "vip_expires_at": "2026-12-29 12:31:24"
     },
     {
       "username": "phatnguyen240583@gmail.com",
