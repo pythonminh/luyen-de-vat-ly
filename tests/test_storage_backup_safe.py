@@ -1,4 +1,5 @@
 import importlib.util
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -18,7 +19,7 @@ class BackupTests(unittest.TestCase):
             root.mkdir()
             (root / "members.json").write_text(json.dumps({"members": []}))
             race = root / "race.sqlite3"
-            with sqlite3.connect(race) as conn:
+            with closing(sqlite3.connect(race)) as conn, conn:
                 conn.execute("CREATE TABLE sample (id INTEGER PRIMARY KEY)")
                 conn.execute("INSERT INTO sample VALUES (1)")
             out = Path(tmp) / "backup"
@@ -26,7 +27,7 @@ class BackupTests(unittest.TestCase):
             self.assertIn("members.json", report["files"])
             self.assertIn("attempts_runtime.json", report["missing"])
             self.assertEqual(mod.verify(out), report)
-            with sqlite3.connect(out / "practice-race.sqlite3") as conn:
+            with closing(sqlite3.connect(out / "practice-race.sqlite3")) as conn:
                 self.assertEqual(conn.execute("SELECT id FROM sample").fetchall(), [(1,)])
             with self.assertRaises(ValueError):
                 mod.restore_postgres(out)
