@@ -9,12 +9,13 @@ import threading
 import time
 import urllib.parse
 from pathlib import Path
+import storage
 
 from flask import redirect, request, session
 from app import app, page, members_data, member_current, admin_current, can_manage_bank, gh_api, BRANCH, set_member_password, member_password_plain
 
 _LOCK = threading.Lock()
-_RESULTS_FILE = Path(__file__).resolve().parent / "attempts_runtime.json"
+_RESULTS_FILE = storage.runtime_path("attempts_runtime.json", Path(__file__).resolve().parent / "attempts_runtime.json")
 
 
 def _load_results():
@@ -27,10 +28,13 @@ def _load_results():
 
 def _save_results(rows):
     with _LOCK:
-        _RESULTS_FILE.write_text(json.dumps(rows[-2000:], ensure_ascii=False, indent=2), encoding="utf-8")
+        storage.atomic_write(_RESULTS_FILE, json.dumps(rows[-2000:], ensure_ascii=False, indent=2).encode("utf-8"))
 
 
 def _save_members(data):
+    if storage.PRIVATE:
+        from app import save_json_github, MEMBERS_FILE
+        return save_json_github(MEMBERS_FILE, data, "members.json", "Update members")
     d = gh_api(f"contents/members.json?ref={urllib.parse.quote(BRANCH)}")
     payload = {
         "message": "ADMIN cập nhật quyền thành viên",
