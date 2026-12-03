@@ -2,6 +2,7 @@
 Use a private directory outside Git. PostgreSQL credentials via standard PG* env.
 """
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -35,7 +36,7 @@ def backup(root, out, race_db, postgres=False):
         (out / name).chmod(0o600)
     source = Path(race_db).resolve()
     if source.is_file():
-        with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as src:
+        with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as src:
             dest = sqlite3.connect(out / "practice-race.sqlite3")
             try:
                 src.backup(dest)
