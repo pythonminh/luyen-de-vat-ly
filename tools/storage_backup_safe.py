@@ -47,6 +47,19 @@ def backup(root, out, race_db, postgres=False):
         (out / "practice-race.sqlite3").chmod(0o600)
     else:
         missing.append("practice-race.sqlite3")
+    # Dynamic practice tokens are stored in a separate SQLite database.
+    dynamic = root / "dynamic-practice.sqlite3"
+    if not dynamic.is_file():
+        dynamic = root / "data" / "dynamic-practice.sqlite3"
+    if dynamic.is_file():
+        with closing(sqlite3.connect(dynamic.resolve().as_uri() + "?mode=ro", uri=True)) as src:
+            with closing(sqlite3.connect(out / "dynamic-practice.sqlite3")) as dest:
+                src.backup(dest)
+                if dest.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+                    raise RuntimeError("Dynamic practice SQLite integrity check failed")
+        (out / "dynamic-practice.sqlite3").chmod(0o600)
+    else:
+        missing.append("dynamic-practice.sqlite3")
     if postgres:
         if not os.getenv("PGDATABASE") or not os.getenv("PGHOST"):
             raise ValueError("Set PGHOST and PGDATABASE explicitly")
