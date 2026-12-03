@@ -30,7 +30,12 @@ from pathlib import Path
 from flask import Flask, Response, abort, jsonify, redirect, request, send_file, session
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY") or os.getenv("APP_SECRET") or "dev-change-me"
+# Opt-in production guard until existing session/password keys are inventoried.
+_session_key = os.getenv("SECRET_KEY") or os.getenv("APP_SECRET")
+if os.getenv("REQUIRE_SECURE_SESSION_KEY") == "1":
+    if not _session_key or len(_session_key) < 32 or _session_key in {"dev-change-me", "ldvl"}:
+        raise RuntimeError("Configure a strong SECRET_KEY before enabling strict mode")
+app.secret_key = _session_key or "dev-change-me"
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
