@@ -18,8 +18,9 @@ import segno
 
 from flask import Response, abort, g, has_request_context, jsonify, redirect, request, session
 import app as base
+import storage
 
-DB_PATH = Path(os.environ.get('PRACTICE_RACE_DB', str(base.ROOT / 'data' / 'practice-race.sqlite3')))
+DB_PATH = Path(os.environ.get('PRACTICE_RACE_DB', str(storage.runtime_path('practice-race.sqlite3'))))
 RNG = random.SystemRandom()
 
 
