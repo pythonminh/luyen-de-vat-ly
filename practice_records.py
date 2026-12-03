@@ -9,12 +9,28 @@ import app as base
 _lock = threading.Lock()
 _ready = False
 
+# Short circuit only failed connection attempts; never report a failed write as saved.
+_connect_lock = threading.Lock()
+_retry_after = 0.0
+
 def _connect():
+    import time
+    global _retry_after
     url = str(os.getenv("DATABASE_URL") or "").strip()
     if not url:
         return None
     import psycopg
-    return psycopg.connect(url, connect_timeout=5, autocommit=False)
+    # Avoid simultaneous connection storms when the optional database is offline.
+    with _connect_lock:
+        if time.monotonic() < _retry_after:
+            return None
+        try:
+            conn = psycopg.connect(url, connect_timeout=3, autocommit=False)
+        except psycopg.OperationalError:
+            _retry_after = time.monotonic() + 15
+            return None
+        _retry_after = 0.0
+        return conn
 
 def _ensure(conn):
     global _ready
