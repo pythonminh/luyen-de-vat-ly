@@ -86,7 +86,8 @@ def launcher(qs, path, dang, allowed):
     url = '/member/dynamic-practice?' + urlencode({'path': path, 'dang': dang})
     return '<div class="notice"><a class="btn primary" href="'+html.escape(url, quote=True)+'">🐍 Bài luyện tập Python</a> Đổi số tức thì, không cần gọi AI.</div>'
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'dynamic-practice.sqlite3')
+import storage
+DB_PATH = str(storage.runtime_path('dynamic-practice.sqlite3'))
 
 def save_exercise(owner, path, exercise):
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
