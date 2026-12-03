@@ -28,6 +28,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, redirect, request, send_file, session
+import storage
 
 app = Flask(__name__)
 # Opt-in production guard until existing session/password keys are inventoried.
@@ -39,11 +40,11 @@ app.secret_key = _session_key or "dev-change-me"
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=(os.getenv("RENDER") == "true" or os.getenv("RENDER") == "1"),
+    SESSION_COOKIE_SECURE=(os.getenv("SESSION_COOKIE_SECURE") == "1" or os.getenv("RENDER") in ("true", "1") or bool(os.getenv("RAILWAY_ENVIRONMENT_ID"))),
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
 )
 
-PUBLIC_HOST = (os.getenv("PUBLIC_HOST") or "lophocthayminh.onrender.com").strip().lower()
+PUBLIC_HOST = (os.getenv("PUBLIC_HOST") or os.getenv("RAILWAY_PUBLIC_DOMAIN") or ("" if os.getenv("RAILWAY_ENVIRONMENT_ID") else "lophocthayminh.onrender.com")).strip().lower()
 LEGACY_HOSTS = {"luyen-de-vat-ly.onrender.com"}
 
 
@@ -160,8 +161,9 @@ def github_web_edit_url(path):
 
 ROOT = Path(__file__).resolve().parent
 INDEX_FILE = ROOT / "bank_index.json"
-MEMBERS_FILE = ROOT / "members.json"
-ACCESS_FILE = ROOT / "lesson_access.json"
+MEMBERS_FILE = storage.runtime_path("members.json", ROOT / "members.json")
+ACCESS_FILE = storage.runtime_path("lesson_access.json", ROOT / "lesson_access.json")
+storage.validate_private_storage()
 
 EX_RE = re.compile(r"\\begin\s*\{\s*(?:ex|bt)\s*\}([\s\S]*?)\\end\s*\{\s*(?:ex|bt)\s*\}", re.I)
 DANG_RE = re.compile(r"\\dang(?:bt)?\s*\{([^{}]*)\}", re.I)
@@ -1715,7 +1717,7 @@ def index_remove_lesson(path):
     save_json_github(INDEX_FILE,d,'bank_index.json','ADMIN xóa bài khỏi mục lục')
 
 def _on_render():
-    return os.getenv('RENDER') in ('true', '1') or os.getenv('FORCE_GITHUB_TEX') == '1'
+    return os.getenv('RENDER') in ('true', '1') or bool(os.getenv('RAILWAY_ENVIRONMENT_ID')) or os.getenv('FORCE_GITHUB_TEX') == '1'
 
 def _fetch_tex_remote(path):
     p,_=_safe_repo_file(path)
@@ -2766,7 +2768,7 @@ def _nl_to_br_outside_math(s):
     return "".join(out)
 
 TIKZ_RE=re.compile(r'\\begin\s*\{\s*tikzpicture\s*\}.*?\\end\s*\{\s*tikzpicture\s*\}',re.I|re.S)
-TIKZ_CACHE=ROOT/'data'/'tikz-cache'
+TIKZ_CACHE=storage.DATA/'tikz-cache'
 
 def tikz_hash(src):
     return hashlib.sha1((src or '').encode('utf-8')).hexdigest()
@@ -4387,7 +4389,9 @@ def answer_equal(a,b):
 
 def save_json_github(path,data,repo_path,message):
     raw=(json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode()
-    path.write_bytes(raw)
+    storage.atomic_write(path, raw)
+    if storage.PRIVATE and repo_path in {'members.json', 'lesson_access.json'}:
+        return  # Private member data must never be committed to public GitHub.
     if not TOKEN:
         return
     try:
