@@ -1,0 +1,26 @@
+name: Build classroom Pages preview
+on:
+  push:
+    branches: [github-pages-classroom]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r classroom/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-pictures texlive-lang-other texlive-fonts-recommended dvisvgm
+      - run: node --check classroom/classroom.js
+      - run: python -m compileall -q scripts/build_classroom.py
+      - run: python scripts/build_classroom.py --out _classroom_site
+      - run: python -m unittest discover -s classroom -p 'test_*.py' -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classroom-preview
+          path: _classroom_site/
