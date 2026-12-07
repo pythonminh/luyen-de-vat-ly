@@ -14,14 +14,24 @@ from .scoring import choose,total,student_question
 from .media import prepare
 
 ROOT=Path(__file__).resolve().parents[1]
-def create_app(data):
+def create_app(data, student_only=False):
     data=Path(data);data.mkdir(parents=True,exist_ok=True)
     dbpath=data/"classroom.sqlite3";init(dbpath)
     app=Flask(__name__,static_folder=None)
     app.config["MAX_CONTENT_LENGTH"]=2*1024*1024
     admin_key=secrets.token_urlsafe(32)
     app.config["ADMIN_KEY"]=admin_key
+    @app.before_request
+    def public_boundary():
+        if student_only:
+            allowed = {"home", "figure", "health", "join", "submit"}
+            if request.endpoint == "static" and request.view_args.get("name") in {"style.css","student.js","common.js"}:
+                return None
+            if request.endpoint not in allowed:
+                abort(404)
+        return None
     def admin():
+        if student_only:abort(404)
         if request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(request.headers.get("X-Admin-Key",""),admin_key):abort(403)
     def payload():
         x=request.get_json(silent=True)
