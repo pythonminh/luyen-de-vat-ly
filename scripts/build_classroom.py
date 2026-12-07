@@ -17,9 +17,15 @@ sys.path.insert(0, str(ROOT))
 from build_bank_index import path_meta, get_header
 import bleach
 from bs4 import BeautifulSoup
+os.environ.pop("RENDER", None)
+os.environ.pop("RAILWAY_ENVIRONMENT_ID", None)
+os.environ["FORCE_GITHUB_TEX"] = "0"
+os.environ["GITHUB_TOKEN"] = ""
+os.environ["GH_TOKEN"] = ""
 import app
 
 def export(out, render=True):
+    print("Bắt đầu đọc ngân hàng LaTeX...", flush=True)
     out = Path(out).resolve()
     if out.exists():
         raise ValueError("Output must be a new directory")
@@ -59,7 +65,10 @@ def export(out, render=True):
         return bleach.clean(str(soup), tags={"div","span","p","br","b","strong","i","em","table","thead","tbody","tr","th","td","ul","ol","li","img","sup","sub"}, attributes={"*":["class"],"img":["src","alt"],"td":["colspan","rowspan"],"th":["colspan","rowspan"]}, protocols=['https'], strip=True)
     catalog = []
     total = 0
-    for p in sorted((ROOT / "ngan-hang").rglob("*.tex")):
+    paths = sorted((ROOT / "ngan-hang").rglob("*.tex"))
+    for index, p in enumerate(paths, 1):
+        if index % 10 == 0:
+            print(f"Đọc LaTeX: {index}/{len(paths)}", flush=True)
         if "_lenh" in p.parts or p.name.lower() in {"lt.tex","pp.tex"}:
             continue
         rel = p.relative_to(ROOT).as_posix()
@@ -98,15 +107,23 @@ def export(out, render=True):
             with tempfile.TemporaryDirectory() as temp:
                 d = Path(temp)
                 (d/"figure.tex").write_text(app.tikz_standalone_document(block),encoding="utf-8")
-                subprocess.run(["pdflatex","-no-shell-escape","-interaction=nonstopmode","-halt-on-error","figure.tex"],cwd=d,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=35,check=True)
-                subprocess.run(["dvisvgm","--pdf","--no-fonts","-o",str(assets/(key+".svg")),"figure.pdf"],cwd=d,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=35,check=True)
+                subprocess.run([app.pdflatex_bin() or "pdflatex","-no-shell-escape","-interaction=nonstopmode","-halt-on-error","figure.tex"],cwd=d,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=35,check=True)
+                import fitz
+                with fitz.open(d/"figure.pdf") as pdf:
+                    if len(pdf) != 1:
+                        raise ValueError("Expected one-page figure")
+                    (assets/(key+".svg")).write_text(pdf[0].get_svg_image(text_as_path=True), encoding="utf-8")
                 return None
         except Exception:
             return key
     failed = []
     if render:
         with ThreadPoolExecutor(max_workers=4) as pool:
-            failed = [k for k in pool.map(compile_figure, figures.items()) if k]
+            for index, k in enumerate(pool.map(compile_figure, figures.items()), 1):
+                if k:
+                    failed.append(k)
+                if index % 20 == 0:
+                    print(f"TikZ: {index}/{len(figures)}; lỗi {len(failed)}", flush=True)
     else:
         failed = list(figures)
     for k in failed:
