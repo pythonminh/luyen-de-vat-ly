@@ -56,7 +56,7 @@ def export(out, render=True):
                 tag.replace_with("[Ảnh không hỗ trợ]")
         if soup.select(".tex-img-miss"):
             issues.append({"path":path,"issue":"Missing source image"})
-        return bleach.clean(str(soup), tags={"div","span","p","br","b","strong","i","em","table","thead","tbody","tr","th","td","ul","ol","li","img","sup","sub"}, attributes={"*":["class"],"img":["src","alt"],"td":["colspan","rowspan"],"th":["colspan","rowspan"]}, protocols=[], strip=True)
+        return bleach.clean(str(soup), tags={"div","span","p","br","b","strong","i","em","table","thead","tbody","tr","th","td","ul","ol","li","img","sup","sub"}, attributes={"*":["class"],"img":["src","alt"],"td":["colspan","rowspan"],"th":["colspan","rowspan"]}, protocols=['https'], strip=True)
     catalog = []
     total = 0
     for p in sorted((ROOT / "ngan-hang").rglob("*.tex")):

@@ -1,10 +1,15 @@
-name: Build classroom Pages preview
+name: Build and deploy classroom Pages
 on:
   push:
     branches: [github-pages-classroom]
   workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: classroom-pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +25,17 @@ jobs:
       - run: python -m compileall -q scripts/build_classroom.py
       - run: python scripts/build_classroom.py --out _classroom_site
       - run: python -m unittest discover -s classroom -p 'test_*.py' -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: classroom-preview
-          path: _classroom_site/
+          path: _classroom_site
+  deploy:
+    if: github.ref == 'refs/heads/github-pages-classroom'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified learning content
+        id: deployment
+        uses: actions/deploy-pages@v4
