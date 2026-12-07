@@ -15,7 +15,7 @@ def choose(rows,filters,matrix):
     return selected
 
 def numeric(s):
-    return Decimal(str(s).strip().replace(",","."))
+    return Decimal(str(s).strip().strip("$").replace("{,}",".").replace(",",".").replace(r"\,", "").replace(" ",""))
 def grade(q,a):
     if q["kind"]=="TN":
         return float(type(a) is int and 0<=a<len(q["options"]) and q["options"][a]["correct"])

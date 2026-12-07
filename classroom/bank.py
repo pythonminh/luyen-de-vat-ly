@@ -34,14 +34,16 @@ def arguments(s,start,limit=4):
 
 def parse(text,path,meta):
     rows=[];issues=[];previous=0
-    for i,m in enumerate(BEGIN.finditer(text)):
-        end=END.search(text,m.end())
+    # Mask comments without changing offsets; retain original text for difficulty metadata.
+    active=COMMENT.sub(lambda m: " "*len(m.group()),text)
+    for i,m in enumerate(BEGIN.finditer(active)):
+        end=END.search(active,m.end())
         if not end or end.group(1)!=m.group(1):
             issues.append(f"{path}:{i+1}: unmatched environment");continue
         raw=text[m.end():end.start()]
         pre=text[previous:m.start()];previous=end.end()
         lv=LEVEL.findall(raw) or LEVEL.findall(pre)
-        ds=DANG.findall(text[:m.start()])
+        ds=DANG.findall(active[:m.start()])
         dang=ds[-1] if ds else "Chưa phân dạng"
         clean=COMMENT.sub("",raw)
         marks=list(MARK.finditer(clean))

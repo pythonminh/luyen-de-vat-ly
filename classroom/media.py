@@ -37,7 +37,10 @@ def prepare(rows,cache):
         if not key:failures+=1;return "[Hình TikZ chưa biên dịch]"
         return "[[FIG:"+key+"]]"
     for q in rows:
-        for key in ("stem","solution"):
-            q[key]=TIKZ.sub(replace,q[key])
+        q["stem"]=TIKZ.sub(replace,q["stem"])
         for o in q["options"]:o["text"]=TIKZ.sub(replace,o["text"])
+        # Never auto-grade a question whose necessary figure could not be produced.
+        if any("[Hình TikZ chưa biên dịch]" in t for t in [q["stem"]]+[o["text"] for o in q["options"]]):
+            q["valid"]=False
+        q["solution"]=TIKZ.sub(replace,q["solution"])
     return failures
