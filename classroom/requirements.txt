@@ -1,2 +1,0 @@
-bleach>=6,<7
-beautifulsoup4>=4.12,<5
