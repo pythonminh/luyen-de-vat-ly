@@ -1,8 +1,5 @@
-.env
-service-account.json
+.venv/
 __pycache__/
 *.pyc
-data/tikz-cache/*.tex
-data/tikz-cache/*.svg
-data/fill-jobs/
-data/present-rooms.json
+*.sqlite3*
+.env

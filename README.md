@@ -1,12 +1,5 @@
-# Luyện đề Vật lý Toán học
-
-Hệ thống luyện đề Vật lý - Toán học THPT.
-
-## Mục tiêu
-- Học viên đăng nhập và được phân loại FREE/VIP/SVIP.
-- Chọn đề từ ngân hàng câu hỏi, làm kiểm tra và xem kết quả.
-- AI Phản biện dùng Gemini API key do người dùng nạp trên giao diện.
-- ADMIN quản lý/cấp quyền thành viên.
-- ADMIN mở giao diện GitHub để chỉnh sửa trực tiếp nội dung LaTeX trong ngân hàng.
-
-Authentication must keep the existing member passwords and account records intact during migration.
+# Lớp Học Thầy Minh 2.0 — bản LAN độc lập
+Tải ZIP nhánh classroom-v2-clean, giải nén (tên file đều hợp lệ Windows). Cài Python 3.12 (Tkinter) và TeX Live, chạy START_LOP_HOC.bat. Lần đầu cần Internet để cài thư viện. Bấm Khởi động LAN, trang giáo viên tự mở. Tải ZIP ngân hàng gốc từ main bằng nút trên launcher (không giải nén); dán đường dẫn ZIP vào trang giáo viên, nhập, chọn ma trận và tạo mã đề. Học sinh cùng Wi-Fi quét QR, nhập mã đề, tên, lớp. Giáo viên xem điểm, xuất CSV, sao lưu SQLite. Chỉ mở firewall cho mạng Private, không port-forward Internet.
+Kiến trúc mới không import app.py cũ. Mã nguồn cũ và ngân hàng giữ nguyên ở main; nhánh này chỉ chứa ứng dụng mới. Dữ liệu lưu %LOCALAPPDATA%/LopHocThayMinh/V2, không commit GitHub. Không tự động nhập tài khoản/kết quả cũ. Sao lưu SQLite không bao gồm ZIP nguồn, thư mục figures; giữ riêng toàn bộ V2 và ZIP nếu cần khôi phục. Không deploy Render.
+Parser hỗ trợ ex/bt, choice/choiceTF/shortans/loigiai và danh mục theo bank_index; chưa hỗ trợ mọi macro LaTeX, bảng/ảnh includegraphics/immini chưa chuyển hoàn chỉnh. Hình TikZ chỉ từ ZIP tin cậy, TeX không phải sandbox; cần pdflatex trong PATH. Câu lỗi ghi import-report.json; chưa duyệt toàn bộ ngân hàng. MathJax CDN cần Internet. Gemini chỉ gọi khi GV nhập key, không lưu key; chỉ gửi nội dung đã nhập. Không dùng dữ liệu cá nhân trong prompt. Điểm theo trọng số bằng nhau, không phải thang điểm thi TN chính thức. Chưa có đổi số tự động, tài khoản học sinh, chống gian lận hoặc phục hồi bài đang làm khi tải lại. Chỉ dùng mạng lớp học tin cậy (HTTP).
+Kiểm thử: .venv\Scripts\python.exe -m unittest discover -s tests -v
