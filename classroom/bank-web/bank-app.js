@@ -95,12 +95,12 @@ function show(){
  $("progress").textContent=partName(q.kind)+" · Câu "+nav.partNumber+"/"+(nav.group?.items.length||1)+" · "+labelType(q.kind);
  $("slideCounter").textContent=(nav.rank+1)+" / "+queue.length+(nav.mixed?" · Số gốc "+(pos+1):"");
  $("progress").title="Câu số "+(pos+1)+" trong đề đã lưu";
- document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);$("solution").hidden=!allowReview();$("check").hidden=!allowReview();$("reveal").hidden=!allowReview();$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
+ document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);updateReviewButtons();$("reveal").textContent="Đáp án";
  let box=$("question");box.replaceChildren();box.classList.remove("withFigures");box.dataset.kind=q.kind;
  let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
  let prompt=el("div",undefined,box);prompt.className="questionPrompt";render(q.text,prompt,f);
- function changed(){if(examMode&&deadline&&Date.now()>=deadline){finishExam(true);return}syncSelection();saveExam();updateExamProgress();delete checkedState[key(q)];clearMarks();$("feedback").replaceChildren();revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án"}
+ function changed(){if(examMode&&deadline&&Date.now()>=deadline){finishExam(true);return}syncSelection();saveExam();updateExamProgress();delete checkedState[key(q)];clearMarks();$("feedback").replaceChildren();revealedMode="";updateReviewButtons();$("reveal").textContent="Đáp án"}
  if(q.kind==="TN"){
    let opts=el("div",undefined,box);opts.className="choiceGrid";
    q.options.forEach((o,i)=>{let l=el("label",undefined,opts);l.className="option";l.dataset.index=i;
@@ -118,7 +118,7 @@ function show(){
  }
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
- $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").hidden=!liveAdmin||student;$("editLatex").hidden=!liveAdmin||student;$("raw").disabled=!q.raw;$("editLatex").disabled=!q.fileId;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("submitExam").disabled=liveSubmitRequested;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(allowReview()&&examMode&&submitted);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&(submitted||liveSubmitRequested);
+ $("check").disabled=allowReview()&&!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").hidden=!liveAdmin||student;$("editLatex").hidden=!liveAdmin||student;$("raw").disabled=!q.raw;$("editLatex").disabled=!q.fileId;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("submitExam").disabled=liveSubmitRequested;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(allowReview()&&examMode&&submitted);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&(submitted||liveSubmitRequested);
  layoutFigures(box);$("compileFigure").hidden=student||!liveAdmin||!hasTikz(q);if(!student&&q.figureErrors?.length)el("p",q.figureErrors.join(" · "),box).className="warning";
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
@@ -144,20 +144,22 @@ function mark(q,revealAll){
  if(q.kind==="DS")for(const n of $("question").querySelectorAll(".tf label")){let i=Number(n.dataset.index),v=n.dataset.value==="true",ok=q.options[i]?.correct===v;if((revealAll||a?.[i]===v)&&ok)n.classList.add("correct");else if(a?.[i]===v&&!ok)n.classList.add("incorrect")}
  if(q.kind==="TLN"&&a!==undefined&&a!=="")$("shortAnswer")?.classList.add(C.score(q,a)===1?"correct":"incorrect")
 }
+function reviewLocked(){const f=$("feedback");f.replaceChildren();f.className="noticePanel";const examVip=liveId&&liveRole==="vip"&&reviewMode==="exam"&&!submitted;el("strong",examVip?"🔒 Chế độ kiểm tra":"🔒 Chỉ dành cho học viên VIP",f);el("p",examVip?"Em sẽ được kiểm tra đáp án và xem lời giải sau khi nộp bài.":"Em cần mã VIP do giáo viên cấp khi bắt đầu đề luyện tập. Liên hệ thầy Minh qua Zalo 0946111107.",f);f.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function updateReviewButtons(){const allowed=allowReview();for(const [id,label] of [["check","Kiểm tra đáp án"],["solution","Xem lời giải"]]){let b=$(id);b.hidden=false;b.classList.toggle("reviewLocked",!allowed);b.textContent=(allowed?"":"🔒 ")+label;b.title=allowed?label:"Xem điều kiện mở khóa VIP";b.setAttribute("aria-label",b.textContent)}$("reveal").hidden=!allowed;}
 function allowReview(){if(liveAdmin&&!student&&!liveId)return true;return Boolean(liveId&&liveToken&&liveRole==="vip"&&(submitted||reviewMode==="practice"))}
 async function loadReview(){let q=queue[pos],i=pos;if(!q||!allowReview())return false;if(liveId&&!submitted){try{let r=await liveApi("/api/live/review-question",{token:liveToken,pos:i});if(pos!==i||submitted||!allowReview())return false;queue[i]=r.question}catch(e){error(e.message);return false}}return true}
 async function reveal(withSolution){
  if(!await loadReview())return;let q=queue[pos];let mode=withSolution?"solution":"answer",f=$("feedback");
- if(revealedMode===mode){f.replaceChildren();f.className="";revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";clearMarks();if(checkedState[key(q)]!==undefined)mark(q,false);return}
+ if(revealedMode===mode){f.replaceChildren();f.className="";revealedMode="";$("solution").textContent="Xem lời giải";$("reveal").textContent="Đáp án";clearMarks();if(checkedState[key(q)]!==undefined)mark(q,false);return}
  f.replaceChildren();f.className="solutionPanel";revealedMode=mode;
- $("solution").textContent=withSolution?"Ẩn lời giải":"Lời giải";$("reveal").textContent=withSolution?"Đáp án":"Ẩn đáp án";
+ $("solution").textContent=withSolution?"Ẩn lời giải":"Xem lời giải";$("reveal").textContent=withSolution?"Đáp án":"Ẩn đáp án";
  if(q.gradable){el("strong","Đáp án nguồn: "+C.answer(q),f).className="answerHeading";mark(q,true)}else if(q.kind!=="TL")el("strong","Chưa có đáp án chấm tự động",f);
  if(withSolution){el("h3","LỜI GIẢI CHI TIẾT",f);let d=el("div",undefined,f);render(q.solution||"Chưa có lời giải trong nguồn.",d,files.get(q.fileId));for(const im of d.querySelectorAll("img"))im.onclick=()=>openMedia(im)}
  shown=true;typeset([f]);f.scrollIntoView({block:"nearest",behavior:"smooth"})
 }
-$("check").onclick=async()=>{if(!await loadReview())return;let q=queue[pos];let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
- let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
-$("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>moveQuestion(-1);$("next").onclick=()=>moveQuestion(1);
+$("check").onclick=async()=>{if(!allowReview()){reviewLocked();return}if(!await loadReview())return;let q=queue[pos];let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
+ let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Xem lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>allowReview()?reveal(true):reviewLocked();$("prev").onclick=()=>moveQuestion(-1);$("next").onclick=()=>moveQuestion(1);
 $("raw").onclick=()=>{if(!liveAdmin||student)return;let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
