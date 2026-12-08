@@ -237,7 +237,7 @@ canvas.onpointerup=endInk;canvas.onpointercancel=endInk;window.addEventListener(
 
 
 async function liveApi(path,data){
- const res=await fetch(path,{method:data===undefined?"GET":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},...(data===undefined?{}:{body:JSON.stringify(data)})});
+ const res=await fetch(path,{...(typeof AbortSignal.timeout==="function"?{signal:AbortSignal.timeout(15000)}:{}),method:data===undefined?"GET":"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},...(data===undefined?{}:{body:JSON.stringify(data)})});
  let r;try{r=await res.json()}catch{throw Error("Không kết nối được máy chủ lớp học.")}
  if(!res.ok)throw Error(r.error||"Máy chủ báo lỗi");return r;
 }
@@ -249,7 +249,7 @@ async function syncLive(){
  try{
    let seq=++liveSeq,r=await liveApi("/api/live/progress",{token:liveToken,seq,answers,pos,submit:submitted});
    liveMessage(r.submitted?"✓ Máy chủ đã lưu bài nộp":"✓ Đã đồng bộ với ADMIN");
-   if(r.submitted){if(!submitted){submitted=true;finishedAt=r.finished;answers=r.answers||answers;document.body.classList.add("submitted");for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);show();summary()}if(liveTimer!==null){clearInterval(liveTimer);liveTimer=null}}
+   if(r.submitted){let changed=!submitted||JSON.stringify(answers)!==JSON.stringify(r.answers);submitted=true;finishedAt=r.finished;answers=r.answers||answers;document.body.classList.add("submitted");for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos,startedAt,deadline,finishedAt,studentInfo,liveToken,liveSeq}))}catch{}if(changed){show();summary();if($("reportDialog").open){$("reportDialog").close();openReport()}}if(liveTimer!==null){clearInterval(liveTimer);liveTimer=null}}
    else if(r.deadline)deadline=r.deadline;
  }catch(e){liveMessage("Chưa đồng bộ · "+e.message+" · sẽ thử lại");}
  finally{liveBusy=false;if(livePending)syncLive()}

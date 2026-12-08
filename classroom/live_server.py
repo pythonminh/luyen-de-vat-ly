@@ -77,7 +77,16 @@ def report(qs,answers):
     for i,q in enumerate(qs):
         a=answers.get(qkey(q));done,s=score_one(q,a)
         status="Chưa làm" if not done else "Tự chấm" if s is None else "Đúng" if s==1 else "Sai" if s==0 else "Một phần"
-        rows.append(dict(number=i+1,kind=q["kind"],answer=a,done=done,score=s,status=status))
+        detail=[]
+        if q.get("gradable") and q["kind"]=="DS":
+            for j,o in enumerate(q["options"]):
+                chosen=a.get(str(j)) if isinstance(a,dict) else None
+                detail.append(dict(item="abcd"[j],chosen=chosen,expected=o["correct"],correct=None if chosen is None else chosen is o["correct"]))
+        expected=None
+        if q.get("gradable"):
+            if q["kind"]=="TN":expected=next((i for i,o in enumerate(q["options"]) if o["correct"]),None)
+            elif q["kind"]=="TLN":expected=q.get("answer","")
+        rows.append(dict(number=i+1,kind=q["kind"],answer=a,expected=expected,items=detail,done=done,score=s,status=status))
     auto=[r for r in rows if r["score"] is not None]
     return dict(total=len(rows),done=sum(r["done"] for r in rows),correct=sum(r["done"] and r["score"]==1 for r in auto),wrong=sum(r["done"] and r["score"]==0 for r in auto),partial=sum(0<r["score"]<1 for r in auto),points=round(sum(r["score"] for r in auto)/len(auto)*10,2) if auto else None,rows=rows)
 def finalize(d,a,qs,stamp):
