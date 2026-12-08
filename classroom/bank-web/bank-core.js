@@ -63,5 +63,16 @@ function decodeExam(token){
 }
 function complete(q,a){if(q.kind==="TN")return Number.isInteger(a)&&a>=0&&a<q.options.length;if(q.kind==="DS")return q.options.length===4&&q.options.every((_,i)=>typeof a?.[i]==="boolean");return typeof a==="string"&&!!a.trim()}
 
-return {clean,group,command,take,parse,score,answer,variant,encodeExam,decodeExam,complete};
+
+function examReport(qs,answers,key){
+ let rows=qs.map((q,i)=>{let a=answers[key(q)],done=complete(q,a),score=q.gradable?scoreQuestion(q,a):null;
+ return {number:i+1,kind:q.kind,id:q.sourceId||q.id,done,score,status:!done?"Chưa hoàn thành":score===null?"Tự luận / tự đối chiếu":score===1?"Đúng":score===0?"Sai":"Đúng một phần",given:q.kind==="TN"?(Number.isInteger(a)?"ABCD"[a]||"":""):q.kind==="DS"?q.options.map((_,j)=>typeof a?.[j]==="boolean"?(a[j]?"Đ":"S"):"–").join(" "):String(a??""),expected:q.gradable?answer(q):""};
+ });let auto=rows.filter(r=>r.score!==null),total=auto.reduce((s,r)=>s+r.score,0);
+ return {rows,total:rows.length,done:rows.filter(r=>r.done).length,correct:auto.filter(r=>r.score===1&&r.done).length,wrong:auto.filter(r=>r.score===0&&r.done).length,partial:auto.filter(r=>r.score>0&&r.score<1).length,ungraded:rows.length-auto.length,auto:auto.length,points:auto.length?total/auto.length*10:null};
+}
+function scoreQuestion(q,a){return score(q,a)}
+function remaining(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000))}
+function formatTime(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+return {clean,group,command,take,parse,score,answer,variant,encodeExam,decodeExam,complete,examReport,remaining,formatTime};
 })();
