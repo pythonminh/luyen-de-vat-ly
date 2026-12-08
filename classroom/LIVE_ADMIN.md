@@ -35,3 +35,6 @@ Chọn chế độ khi giao đề. Luyện tập: VIP có thể yêu cầu đáp
 
 ## V18 – Phân quyền chỉnh sửa
 Khởi động START_ADMIN_LIVE.bat, đặt mật khẩu ADMIN tối thiểu 12 ký tự mỗi lần chạy và đăng nhập tại 127.0.0.1:8765/login. Không đưa mật khẩu lên GitHub. ADMIN chỉ chạy loopback, cookie HttpOnly SameSite Strict, khóa đăng nhập sai trong 60 giây. Trang công khai bỏ trình sửa và nút LaTeX; học liệu công khai vẫn có thể đọc từ kho. Lịch sử bản nháp lưu SQLite theo snapshot gốc, có nút khôi phục vào bản nháp mới; không tự commit hoặc ghi đè đề. Các quyền VIP/khách giữ nguyên. GitHub vẫn xác thực quyền ghi độc lập. Không mở tunnel đến port ADMIN 8765.
+
+## V19 – VIP mới xem lời giải
+GitHub Pages chỉ có giao diện khách, không hiện đáp án, lời giải, báo cáo đúng/sai; khi nộp bài chỉ hiện tổng điểm tính tại thiết bị. Đây là khóa giao diện, không phải bảo mật dữ liệu vì nguồn công khai còn chứa đáp án. Máy chủ ADMIN chỉ cấp lời giải cho VIP đã xác thực bằng mã riêng của đề (luyện tập: xem từng câu; kiểm tra: sau nộp); khách chỉ nhận tổng điểm từ API. ADMIN đăng nhập xem bình thường. Link tĩnh không được dùng để truy cập lời giải trên máy chủ riêng. Muốn bảo mật thực sự, chuyển học liệu VIP chưa công bố vào nơi riêng tư; nội dung đã xuất bản có thể vẫn tồn tại trong lịch sử, bản sao hoặc cache. Không đổi quyền repo, không xóa nguồn, không thay đổi dữ liệu cũ.
