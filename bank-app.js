@@ -5,7 +5,6 @@ const cache=new Map(),files=new Map();
 function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n}
 function error(s){$("error").textContent=s||""}
 function typeset(nodes){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(nodes).catch(()=>{});else if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise(nodes)).catch(()=>{})}
-function sourceURL(f){return "https://github.com/pythonminh/luyen-de-vat-ly/blob/"+(f.sourceCommit||manifest.sourceCommit)+"/"+f.path.split("/").map(encodeURIComponent).join("/")}
 function readImage(f,name){if(!f)return null;let p=name.trim().replace(/\\/g,"/");let base=f.path.split("/");base.pop();let resolve=(parts)=>{let a=[];for(let v of parts){if(v==="..")a.pop();else if(v&&v!==".")a.push(v)}return a.join("/")};let candidates=[p,resolve([...base,...p.split("/")])];for(let n of [...candidates])if(!/\.[a-z]+$/i.test(n))candidates.push(n+".png",n+".jpg",n+".jpeg");for(let x of candidates)if(manifest.images[x])return manifest.images[x];return null}
 function render(s,root,f,depth=0){
   if(depth>12){el("pre",s,root);return}
@@ -25,7 +24,7 @@ function render(s,root,f,depth=0){
           let source=s.slice(i,j+stop.length),k=C.clean(source).replace(/\s+/g," ").trim(),url=manifest?.tikzImages?.[k];
           if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){
             let im=el("img",undefined,root);im.className="diagram tikzDiagram";im.alt="Hình TikZ từ đề gốc";im.src=url;im.onerror=()=>im.replaceWith(el("div","Không tải được hình đã xuất bản."));
-          }else{let d=el("div","Hình TikZ chưa được xuất bản. Cần biên dịch hình trước khi giao bài.",root);d.className="warning missingFigure";if(!student){let detail=el("details",undefined,d);el("summary","Xem mã TikZ (giáo viên)",detail);el("pre",source,detail).className="texraw"}}
+          }else{let d=el("div","Hình TikZ chưa được xuất bản. Cần biên dịch hình trước khi giao bài.",root);d.className="warning missingFigure";}
         }
         else if(["tabular","tabularx","array"].includes(env)){let spec=C.group(inner,0);if(spec){let table=el("table",undefined,root);table.className="texTable";let text=inner.slice(spec.end).replace(/\\hline\b/g,"");for(let line of text.split(/\\\\(?:\[[^\]]*\])?/)){if(!line.trim())continue;let tr=el("tr",undefined,table);for(let cell of line.split("&"))render(cell,el("td",undefined,tr),f,depth+1)}}else el("pre",inner,root).className="texraw"}
         else if(["center","flushleft","flushright","itemchoice","itemize","enumerate","multicols"].includes(env)){let b=el("div",undefined,root);render(inner,b,f,depth+1)}
@@ -73,15 +72,15 @@ function bankMode(){stopClock();closeInk();setBankDrawer(false);student=false;do
 function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!rows.length;let d=$("dang");d.replaceChildren(new Option("Mọi dạng bài",""));for(const x of [...new Set(rows.map(q=>q.dang))])d.add(new Option(x,x));$("questionSearch").value="";$("kind").value="";$("level").value="";$("validOnly").checked=false;filter()}
 async function openFile(f){
  let seq=++loadSeq;bankMode();active=f;for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
- $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("sourceLink").href=sourceURL(f);$("editFileLink").href=githubEditURL(f);$("documentSource").hidden=true;setRows([]);
- try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){$("documentSource").hidden=false;$("documentSource").textContent=data.raw||"Tệp trống.";}}
+ $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("documentSource").hidden=true;setRows([]);
+ try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){$("documentSource").hidden=false;$("documentSource").textContent="Tệp này không có câu hỏi tương tác. Nội dung LaTeX gốc được quản lý tại ADMIN."}}
  catch(e){if(seq===loadSeq){$("loadStatus").textContent=e.message;error(e.message)}}
 }
 $("loadLesson").onclick=async()=>{if(!active)return;let seq=++loadSeq;let same=manifest.files.filter(f=>lessonKey(f)===lessonKey(active)&&role(f)==="Bài tập");$("loadStatus").textContent="Đang đọc "+same.length+" tệp…";let data=await Promise.allSettled(same.map(getFile));if(seq!==loadSeq)return;let list=data.filter(x=>x.status==="fulfilled").flatMap(x=>x.value.rows);let seen=new Set();list=list.filter(q=>{let k=q.text+"|"+JSON.stringify(q.options)+"|"+q.answer;if(seen.has(k))return false;seen.add(k);return true});setRows(list);$("documentSource").hidden=true;$("lessonTitle").textContent=displayLesson(active);$("loadStatus").textContent=list.length+" câu sau khi loại trùng nội dung chính xác · "+data.filter(x=>x.status==="rejected").length+" tệp không đọc được."};
 function filter(){
  let term=$("questionSearch").value.toLocaleLowerCase("vi").trim();filtered=rows.filter(q=>(!term||[q.text,q.sourceId,q.dang].join(" ").toLocaleLowerCase("vi").includes(term))&&(!$("kind").value||q.kind===$("kind").value)&&(!$("level").value||q.level===$("level").value)&&(!$("dang").value||q.dang===$("dang").value)&&(!$("validOnly").checked||q.gradable));
  let box=$("questionList");box.replaceChildren();if(!rows.length)return;el("p",filtered.length+" / "+rows.length+" câu phù hợp",box).className="muted";
- let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};el("button","Sửa LaTeX",buttons).onclick=()=>editQuestion(q)}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
+ let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
 function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=orderedQuestions(qs);pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";stopClock();document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
@@ -121,7 +120,7 @@ function show(){
  }
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
- $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").disabled=!q.raw;$("editLatex").disabled=!q.fileId;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
+ $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
  layoutFigures(box);
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
@@ -159,7 +158,7 @@ function reveal(withSolution){
 $("check").onclick=()=>{let q=queue[pos];if(!q||!allowReview())return;let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
  let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
 $("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>moveQuestion(-1);$("next").onclick=()=>moveQuestion(1);
-$("raw").onclick=()=>{let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
+
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
 $("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
@@ -294,42 +293,6 @@ canvas.onpointermove=e=>{if(stroke?.pointer===e.pointerId){stroke.points.push(in
 function endInk(e){if(stroke?.pointer===e.pointerId){strokes.push(stroke);stroke=null;redrawInk()}}
 canvas.onpointerup=endInk;canvas.onpointercancel=endInk;window.addEventListener("resize",sizeInk);
 
-
-let editContext=null;
-function encodedPath(f){return f.path.split("/").map(encodeURIComponent).join("/")}
-function githubEditURL(f){return "https://github.com/pythonminh/luyen-de-vat-ly/edit/main/"+encodedPath(f)}
-function snapshotLink(f,q){return sourceURL(f)+(q?.lineStart?"#L"+q.lineStart+"-L"+q.lineEnd:"")}
-function checkDraft(text,original){
- let parsed=C.parse(text);
- if(parsed.length!==1||parsed[0].raw.trim()!==text.trim())throw Error("Chỉ nhập đúng một khối ex hoặc bt, không thêm câu hoặc nội dung ngoài khối.");
- let q=parsed[0];if(q.kind!==original.kind)throw Error("Loại câu đã thay đổi. Cần sửa và kiểm tra thủ công trên GitHub.");
- if(q.kind!=="TL"&&!q.gradable)throw Error("Cấu trúc đáp án không hợp lệ.");
- if(!q.solution.trim())throw Error("Cần có lời giải trong \\loigiai.");
- if(q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error(q.issues.join(" · "));
- return q;
-}
-async function editQuestion(q){
- if(student||!q)return;let f=files.get(q.fileId);if(!f){error("Câu này không có tệp LaTeX nguồn trong danh mục.");return}
- try{
-  let data=await getFile(f),original=data.rows.find(x=>x.id===q.id);
-  if(!original||!Number.isInteger(original.sourceStart)||data.raw.slice(original.sourceStart,original.sourceEnd)!==original.raw)throw Error("Không xác định được chính xác vị trí câu gốc.");
-  editContext={f,data,original};
-  $("editPath").textContent=f.path;$("editLocation").textContent=(original.sourceId||"Câu "+original.id)+" · Dòng "+original.lineStart+"–"+original.lineEnd+(q.variant!==undefined?" · Đang sửa số liệu gốc, không phải biến thể.":"");
-  $("editSnapshot").href=snapshotLink(f,original);$("editGithub").href=githubEditURL(f);
-  $("editText").value=original.raw;$("editStatus").textContent="Đang mở bản học liệu đã xuất bản. Chưa thay đổi tệp gốc.";$("latexEditor").showModal()
- }catch(e){error(e.message)}
-}
-function validateEditor(){if(!editContext)throw Error("Chưa chọn câu");const text=$("editText").value.trim();return {text,q:checkDraft(text,editContext.original)}}
-$("closeEditor").onclick=()=>$("latexEditor").close();
-$("checkEdit").onclick=()=>{try{let {q}=validateEditor();$("editStatus").textContent="Cấu trúc hợp lệ · "+labelType(q.kind)+(q.gradable?" · Đáp án: "+C.answer(q):"")+" · Chưa kiểm chứng nội dung hoặc biên dịch TeX."+ (q.issues.length?" "+q.issues.join(" · "):"")}catch(e){$("editStatus").textContent=e.message}};
-$("copyEdit").onclick=async()=>{try{let {text}=validateEditor();await navigator.clipboard.writeText(text);$("editStatus").textContent="Đã sao chép câu. Dán thay đúng khối trên GitHub."}catch(e){$("editText").focus();$("editText").select();$("editStatus").textContent=e.message+" · Có thể sao chép thủ công bằng Ctrl+C."}};
-$("downloadEdit").onclick=()=>{try{
- let {text}=validateEditor(),{f,data,original}=editContext,output=data.raw.slice(0,original.sourceStart)+text+data.raw.slice(original.sourceEnd);
- let parsed=C.parse(output);if(parsed.length!==data.rows.length||parsed.some((q,i)=>i!==Number(original.id)-1&&q.raw!==data.rows[i].raw))throw Error("Bản sửa làm thay đổi câu khác; không xuất tệp.");
- let url=URL.createObjectURL(new Blob([output],{type:"text/plain;charset=utf-8"})),a=el("a",undefined,document.body);a.href=url;a.download=f.name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $("editStatus").textContent="Đã tạo bản nháp toàn tệp. Chỉ thay câu đã chọn; chưa ghi lên GitHub."
- }catch(e){$("editStatus").textContent=e.message}};
-$("editLatex").onclick=()=>editQuestion(queue[pos]);
 
 $("treeSearch").oninput=treeRender;
 (async()=>{try{let r=await fetch("bank-manifest.json");if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message}})();

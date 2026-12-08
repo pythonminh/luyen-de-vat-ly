@@ -178,3 +178,6 @@ body.examStudent.practiceReview:not(.submitted) #check:not([hidden]),body.examSt
 .slideIdentity h2{overflow-wrap:anywhere;line-height:1.22} @media(max-width:800px){.slideIdentity h2{font-size:clamp(17px,4.5vw,21px)}.slideCredit span{white-space:normal;text-align:right;overflow-wrap:anywhere}}
 
 #latexEditor{width:min(95vw,1000px);max-width:95vw;max-height:92dvh;overflow:auto;border:1px solid #cbdced;border-radius:12px;padding:18px;color:#17324d}#editPath{overflow-wrap:anywhere}#editText{display:block;width:100%;min-height:220px;resize:vertical;font:14px/1.5 Consolas,monospace;padding:12px;border:1px solid #b6c8d9;border-radius:8px;tab-size:4}#editStatus{color:#155394;white-space:pre-wrap}#editGithub,#editFileLink{font-weight:700}#latexEditor .actions{gap:12px}body.student #editLatex{display:none!important}@media(max-width:800px){#latexEditor{padding:12px}.teacherTools{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}#editText{font-size:16px}}
+
+/* V18 public practice: no editing controls. */
+#rawView{display:none!important}
