@@ -92,7 +92,7 @@ function show(){
  $("progress").textContent="Câu "+(pos+1)+" · "+labelType(q.kind);
  $("slideCounter").textContent=(pos+1)+" / "+queue.length;
  $("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
- let box=$("question");box.replaceChildren();box.dataset.kind=q.kind;
+ let box=$("question");box.replaceChildren();box.classList.remove("withFigures");box.dataset.kind=q.kind;
  let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
  let prompt=el("div",undefined,box);prompt.className="questionPrompt";render(q.text,prompt,f);
@@ -115,11 +115,22 @@ function show(){
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
  $("check").disabled=!q.gradable;$("prev").disabled=pos===0;$("next").disabled=pos===queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").disabled=!q.raw;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
+ layoutFigures(box);
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
  syncSelection();if(checkedState[key(q)]!==undefined)mark(q,examMode&&submitted);
  typeset([box])
 }
+function layoutFigures(box){
+ let prompt=box.querySelector(".questionPrompt");if(!prompt)return;
+ let media=[...prompt.querySelectorAll("img.diagram")];if(!media.length)return;
+ let content=el("div");content.className="slideQuestionText";let aside=el("aside");aside.className="slideFigurePanel";el("div","HÌNH MINH HỌA",aside).className="figureHeading";
+ for(let im of media){let figure=el("figure",undefined,aside);figure.append(im);let z=el("button","Phóng to hình",figure);z.onclick=()=>openMedia(im)}
+ for(const grid of prompt.querySelectorAll(".immini")){if(grid.children.length===2&&!grid.children[1].textContent.trim()&&!grid.children[1].querySelector("img,table"))grid.classList.add("figureMoved")}
+ for(let n of [...box.childNodes])content.append(n);
+ box.append(content,aside);box.classList.add("withFigures");
+}
+
 function syncSelection(){for(const n of $("question").querySelectorAll(".option,.tf label"))n.classList.toggle("chosen",!!n.querySelector("input:checked"))}
 function clearMarks(){for(const n of $("question").querySelectorAll(".correct,.incorrect"))n.classList.remove("correct","incorrect")}
 function mark(q,revealAll){
