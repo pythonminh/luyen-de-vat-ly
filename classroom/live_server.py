@@ -272,6 +272,24 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             if not result["submitted"] or a["role"]=="vip":
                 qs=json.loads(a["questions"]);result["questions"]=[public_question(q,result["submitted"] and a["role"]=="vip") for q in qs];result["files"]=media_files(qs)
             return jsonify(result)
+    @app.post("/api/live/activate-vip")
+    def activate_vip():
+        x=payload();code=str(x.get("vip_code","")).strip().upper()
+        with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE");a=lookup(d,x.get("token"))
+            if a["session"]!=x.get("session"):abort(403)
+            if a["role"]!="vip":
+                if not re.fullmatch(r"[A-F0-9]{24}",code):raise ValueError("Mã VIP không hợp lệ")
+                n=d.execute("UPDATE vip_invites SET used=? WHERE digest=? AND session=? AND used IS NULL",(now(),digest_code(code),a["session"])).rowcount
+                if n!=1:raise ValueError("Mã VIP sai, đã dùng hoặc không thuộc đề này")
+                d.execute("UPDATE attempts SET role='vip' WHERE token=?",(a["token"],))
+                a=lookup(d,a["token"])
+            qs=json.loads(a["questions"])
+            if a["finished"] is None and now()>=a["deadline"]:finalize(d,a,qs,now());a=lookup(d,a["token"])
+            result=state(a)
+            result["questions"]=[public_question(q,result["submitted"]) for q in qs]
+            result["files"]=media_files(qs)
+            return jsonify(result)
     @app.post("/api/live/review-question")
     def review_question():
         x=payload();pos=x.get("pos")

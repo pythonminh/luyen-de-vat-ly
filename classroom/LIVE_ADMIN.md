@@ -38,3 +38,6 @@ Khởi động START_ADMIN_LIVE.bat, đặt mật khẩu ADMIN tối thiểu 12 
 
 ## V19 – VIP mới xem lời giải
 GitHub Pages chỉ có giao diện khách, không hiện đáp án, lời giải, báo cáo đúng/sai; khi nộp bài chỉ hiện tổng điểm tính tại thiết bị. Đây là khóa giao diện, không phải bảo mật dữ liệu vì nguồn công khai còn chứa đáp án. Máy chủ ADMIN chỉ cấp lời giải cho VIP đã xác thực bằng mã riêng của đề (luyện tập: xem từng câu; kiểm tra: sau nộp); khách chỉ nhận tổng điểm từ API. ADMIN đăng nhập xem bình thường. Link tĩnh không được dùng để truy cập lời giải trên máy chủ riêng. Muốn bảo mật thực sự, chuyển học liệu VIP chưa công bố vào nơi riêng tư; nội dung đã xuất bản có thể vẫn tồn tại trong lịch sử, bản sao hoặc cache. Không đổi quyền repo, không xóa nguồn, không thay đổi dữ liệu cũ.
+
+## V23 – Nhập mã VIP trong bài làm
+Mã VIP riêng theo đề có thể nhập lúc bắt đầu, khi bấm nút bị khóa hoặc sau khi nộp với tư cách khách. Máy chủ kiểm tra và tiêu thụ mã trong giao dịch SQLite, nâng quyền lượt hiện tại; không đổi đề, điểm đã nộp hoặc thời hạn. Chế độ kiểm tra vẫn chỉ xem sau nộp. GitHub Pages không có API VIP; học viên phải mở link ADMIN đúng đề.

@@ -143,4 +143,28 @@ class EditorSecurityTests(unittest.TestCase):
             self.assertEqual(student.post("/api/admin/editor/history",json=data).status_code,403)
             self.assertEqual(admin.post("/logout").status_code,302)
             self.assertEqual(admin.get("/api/admin/status").status_code,403)
+
+
+class VipActivationTests(unittest.TestCase):
+    def test_upgrade_attempt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"test.sqlite3"
+            admin=create_app(p,tmp,True,"test-password","http://student.test").test_client()
+            student=create_app(p,tmp).test_client()
+            admin.post("/login",data={"password":"test-password"})
+            q={"id":"1","kind":"TN","text":"Test","gradable":True,"solution":"Secret","options":[{"text":str(i),"correct":i==0} for i in range(4)]}
+            sid=admin.post("/api/admin/create",json={"questions":[q],"minutes":45,"review_mode":"practice"}).json["session"]
+            j=student.post("/api/live/join",json={"session":sid,"name":"HS","cls":"12"}).json
+            code=admin.post("/api/admin/vip/"+sid,json={}).json["code"]
+            body={"session":sid,"token":j["token"],"vip_code":code}
+            self.assertEqual(student.post("/api/live/review-question",json={"token":j["token"],"pos":0}).status_code,403)
+            self.assertEqual(student.post("/api/live/activate-vip",json={**body,"session":"wrong"}).status_code,403)
+            r=student.post("/api/live/activate-vip",json=body)
+            self.assertEqual(r.json["role"],"vip")
+            self.assertEqual(r.json["deadline"],j["deadline"])
+            self.assertEqual(r.json["version_code"],j["version_code"])
+            self.assertNotIn("solution",r.json["questions"][0])
+            self.assertEqual(student.post("/api/live/review-question",json={"token":j["token"],"pos":0}).json["question"]["solution"],"Secret")
+            another=student.post("/api/live/join",json={"session":sid,"name":"HS2","cls":"12"}).json
+            self.assertEqual(student.post("/api/live/activate-vip",json={**body,"token":another["token"]}).status_code,400)
 if __name__=="__main__":unittest.main()
