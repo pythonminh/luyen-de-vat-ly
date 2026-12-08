@@ -108,3 +108,30 @@ body.examStudent .slideBottom .controls button{flex:1;min-height:44px}
 #tocGrid .answered{background:#dceaff;border-color:#1767bb;color:#174e91}
 #shareTitle{margin:0 0 8px;color:#145ba4}
 @media(max-width:800px){body.examStudent .slideBottom .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.examStudent .slideBottom .controls button{font-size:14px}body.examStudent .slideCredit{font-size:10px}}
+
+/* V7: timer, report, touch ink and unambiguous choice state */
+body.student,body.presenting{overflow:hidden;height:100vh;height:100dvh}
+body.student main,body.presenting main{height:100%;width:100%;padding:clamp(6px,1vw,14px);box-sizing:border-box}
+body.student #workspace,body.presenting #workspace{height:100%;min-height:0;max-width:none;display:flex;flex-direction:column;overflow:hidden}
+body.student #presentView,body.presenting #presentView{height:100%;min-height:0;flex:1;max-width:100%;overflow:hidden;padding:clamp(10px,1.4vw,22px)}
+body.student #error:empty,body.presenting #error:empty{display:none}
+.slideBottom{flex-shrink:0}.slideScroll{flex:1 1 0;min-height:0}.slideCredit{flex-shrink:0}
+#clockBox{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:112px;border-radius:12px;background:#eaf2ff;color:#154b86;padding:7px 15px}
+#clockLabel{font:600 12px/1.2 Arial,sans-serif}#examClock{font:800 clamp(24px,2.4vw,38px)/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}#clockBox.urgent{background:#ffe5e7;color:#a72135}
+.tfTable{gap:10px}.tfHead{display:none}.tfRow{border:1px solid #d8e1ec;border-radius:12px;background:#f8fafc;padding:14px 16px;gap:18px}.tfText{display:block;font-size:.91em;line-height:1.45}.tfText strong{display:inline;color:#155394}
+#question .tf{gap:8px}#question .tf label{border:2px solid #b7c7d8;border-radius:9px;background:#fff;color:#30475e;min-width:110px;font-size:.74em;padding:11px 12px;display:flex;gap:7px;justify-content:center;align-items:center;min-height:48px;transition:background .12s,border-color .12s}
+.tfIcon{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;width:1.25em;height:1.25em;border-radius:50%;font-size:.8em}
+#question .tf label.chosen,#question .tf label:has(input:checked),#question .option.chosen{background:#155fb7!important;border-color:#155fb7!important;color:#fff!important}
+#question .tf label.chosen .tfIcon{background:#fff;color:#155fb7}
+#question .tf label.correct,#question .option.correct{background:#dff4e5!important;border-color:#248348!important;color:#135b2b!important}
+#question .tf label.incorrect,#question .option.incorrect{background:#ffe5e7!important;border-color:#c03b49!important;color:#9d2836!important}
+#question .tf label:focus-within{outline:2px solid #8aafd9;outline-offset:2px}
+#studentPen{background:#e7effa;color:#174e87}#reportBtn{background:#19788f;color:white}
+#examSettings,#startDialog,#reportDialog{border:1px solid #d4e0eb;border-radius:14px;padding:22px;max-height:90dvh;width:min(94vw,540px);overflow:auto;box-shadow:0 12px 42px #182c4944;color:#17324d}
+#reportDialog{width:min(95vw,1000px)}
+#examSettings label,#startDialog label{display:block;font-size:15px;font-weight:700;margin:14px 0}
+#examSettings .primary,#startDialog .primary{background:#1767bb;color:white;min-height:46px;width:100%}
+.reportStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.reportStats div{background:#eef4fc;border-radius:10px;padding:12px}.reportStats small{display:block;color:#526d86}.reportStats strong{display:block;font-size:25px;color:#174f88;overflow-wrap:anywhere}
+.reportTable{width:100%;border-collapse:collapse;font-size:14px}.reportTable th,.reportTable td{border-bottom:1px solid #dce5ed;padding:8px;text-align:left;overflow-wrap:anywhere}.reportTable th{background:#e7effa;color:#174f88}
+@media(max-width:800px){body.student main,body.presenting main{padding:0}body.student #workspace,body.presenting #workspace{border-radius:0}body.student #presentView,body.presenting #presentView{padding:10px 10px max(8px,env(safe-area-inset-bottom));height:100%}.slideHead{gap:6px;align-items:center}.slideIdentity{flex:1;min-width:0}body.student .slideIdentity{flex:1}.slideIdentity h2{font-size:21px}#clockBox{min-width:74px;padding:5px 8px}#examClock{font-size:24px}#clockLabel{font-size:10px}body.student .slideTools{width:100%;justify-content:flex-end;gap:6px}.slideTools button{min-height:42px}#question .tf label{min-width:0;font-size:15px;min-height:46px;padding:8px}.tfRow{padding:12px;gap:10px}.tfText{font-size:1em}.reportStats{grid-template-columns:repeat(2,minmax(0,1fr))}.reportStats strong{font-size:21px}.reportTable{font-size:12px}.reportTable th,.reportTable td{padding:5px}.slideBottom .controls button{min-height:44px}.slideCredit{display:flex}#inkTools{bottom:max(8px,env(safe-area-inset-bottom));gap:4px}#inkTools button{min-height:42px}}
+@media(max-height:480px) and (orientation:landscape){.slideCredit{display:none}.slideHead{margin-bottom:5px}.slideTools button{min-height:34px}.slideBottom button{min-height:36px}}
