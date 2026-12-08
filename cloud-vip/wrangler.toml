@@ -1,0 +1,8 @@
+name = "lop-hocthayminh-vip"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+# Create a D1 database in Cloudflare, then add the actual binding:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "lop-hocthayminh-vip"
+# database_id = "YOUR_ACTUAL_DATABASE_ID"
