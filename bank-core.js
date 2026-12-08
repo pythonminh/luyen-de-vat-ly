@@ -6,12 +6,12 @@ const BankCore=(function makeCore(){
   function command(s,name,from=0){let re=new RegExp("\\\\"+name+"(?![A-Za-z])","g");re.lastIndex=from;let m=re.exec(s);if(!m)return null;let end=skip(s,re.lastIndex),opt=group(s,end,"[","]");if(opt)end=skip(s,opt.end);return {start:m.index,end,name}}
   function take(s,c,n){let out=[],end=c.end;for(let i=0;i<n;i++){let a=group(s,end);if(!a)break;out.push(a.value);end=a.end}return {args:out,end}}
   function parse(raw){
-    let rows=[],lastEnd=0,dang="Chưa phân dạng";const re=/\\begin\s*\{(ex|bt)\}([\s\S]*?)\\end\s*\{\1\}/g;let m;
-    while((m=re.exec(raw))){
-      const prefix=raw.slice(lastEnd,m.index),before=clean(prefix);lastEnd=re.lastIndex;
+    let rows=[],lastEnd=0,dang="Chưa phân dạng";const masked=raw.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))+" ".repeat(m.length-m.indexOf("%")));const re=/\\begin\s*\{(ex|bt)\}([\s\S]*?)\\end\s*\{\1\}/g;let m;
+    while((m=re.exec(masked))){
+      const prefix=raw.slice(lastEnd,m.index),before=clean(prefix);const original=raw.slice(m.index,re.lastIndex);const rawBody=original.replace(/^\\begin\s*\{(?:ex|bt)\}/,"").replace(/\\end\s*\{(?:ex|bt)\}$/,"");lastEnd=re.lastIndex;
       let c,off=0;while((c=command(before,"dangbt",off))){let a=take(before,c,1);if(a.args.length)dang=a.args[0].trim();off=Math.max(c.end,a.end,c.start+1)}
-      let body=clean(m[2]).trim();let id=(m[2].match(/%\s*ID:\s*([^\r\n]+)/i)||prefix.match(/%\s*ID:\s*([^\r\n]+)[\s\S]*$/i)||[])[1]?.trim()||"";
-      let level=(m[2].match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||prefix.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||[])[1]?.toUpperCase()||"";
+      let body=clean(rawBody).trim();let id=(rawBody.match(/%\s*ID:\s*([^\r\n]+)/i)||prefix.match(/%\s*ID:\s*([^\r\n]+)[\s\S]*$/i)||[])[1]?.trim()||"";
+      let level=(rawBody.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||prefix.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||[])[1]?.toUpperCase()||"";
       const lead=group(body,0,"[","]");if(lead)body=body.slice(lead.end).trim();
       let sol="",issue=[];const sc=command(body,"loigiai");
       if(sc){let a=take(body,sc,1);if(a.args.length){sol=a.args[0];body=body.slice(0,sc.start)+body.slice(a.end)}else issue.push("Lời giải thiếu dấu ngoặc")}
@@ -26,7 +26,7 @@ const BankCore=(function makeCore(){
       if(/\\begin\s*\{(?:tikzpicture|axis|pspicture)\}/.test(body+sol))issue.push("TikZ cần biên dịch SVG");
       if(/\\(?:tkzTabInit|tkzTabVar|begin\s*\{tabular|begin\s*\{tabularx)/.test(body+sol))issue.push("Bảng LaTeX cần kiểm tra hiển thị");
       if(!sol.trim())issue.push("Chưa có lời giải nguồn");
-      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:m[0]});
+      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:original});
     }
     return rows;
   }
