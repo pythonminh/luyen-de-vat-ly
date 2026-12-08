@@ -15,7 +15,7 @@ def hash_path(s):
     for c in s:
         h=((h^ord(c))*16777619)&0xffffffff
     return f"{h:08x}"
-def build(dest,ref,old=None):
+def build(dest,ref,old=None,tikz=False):
     commit=git("rev-parse",ref).decode().strip()
     entries=git("ls-tree","-r","-z",commit,"--","ngan-hang/").split(b"\0")
     files=[];images={};blobs={}
@@ -42,18 +42,23 @@ def build(dest,ref,old=None):
     for target,sha in blobs.items():
         out=dest/target;out.parent.mkdir(parents=True,exist_ok=True)
         if not out.exists():out.write_bytes(git("cat-file","blob",sha))
+    # Preserve the PUBLIC frontend; never copy the private ADMIN frontend into Pages.
     for name in ("index.html","bank-core.js","bank-app.js","bank.css"):
-        shutil.copy2(WEB/name,dest/name)
+        if not (dest/name).exists():(dest/name).write_bytes(git("show","origin/gh-pages:"+name))
+    index=dict((old or {}).get("tikzImages",{}))
+    if tikz:
+        from export_bank_tikz import export
+        export(dest,index)
     (dest/".nojekyll").touch()
-    (dest/"bank-manifest.json").write_text(json.dumps(dict(version=1,sourceCommit=commit,files=files,archive=list(archive.values()),images=images),ensure_ascii=False),encoding="utf-8")
+    (dest/"bank-manifest.json").write_text(json.dumps(dict(version=1,sourceCommit=commit,files=files,archive=list(archive.values()),images=images,tikzImages=index),ensure_ascii=False),encoding="utf-8")
     print(f"Indexed {len(files)} TeX files and {len(blobs)} distinct blobs; {len(archive)} archived entries")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");p.add_argument("--out",default="bank-preview");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");p.add_argument("--tikz",action="store_true");p.add_argument("--out",default="bank-preview");a=p.parse_args()
     subprocess.run(["git","fetch","origin","main","gh-pages"],cwd=ROOT,check=True)
     if not a.publish:
         out=ROOT/a.out
         if out.exists():raise RuntimeError("Choose a new output directory with --out")
-        build(out,"origin/main");print("Preview: python -m http.server 8000 --directory",out);return
+        build(out,"origin/main",tikz=a.tikz);print("Preview: python -m http.server 8000 --directory",out);return
     if input("Type PUBLISH to update public gh-pages learning content: ").strip()!="PUBLISH":return
     with tempfile.TemporaryDirectory() as tmp:
         checkout=pathlib.Path(tmp)/"pages"
@@ -61,8 +66,9 @@ def main():
         try:
             path=checkout/"bank-manifest.json"
             old=json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            build(checkout,"origin/main",old)
+            build(checkout,"origin/main",old,tikz=a.tikz)
             subprocess.run(["git","add","--","index.html","bank-core.js","bank-app.js","bank.css","bank-manifest.json",".nojekyll","bank-src","bank-img"],cwd=checkout,check=True)
+            if (checkout/"bank-tikz").exists():subprocess.run(["git","add","--","bank-tikz"],cwd=checkout,check=True)
             if subprocess.run(["git","diff","--cached","--quiet"],cwd=checkout).returncode==0:print("No changes");return
             subprocess.run(["git","commit","-m","Sync public bank snapshot"],cwd=checkout,check=True)
             subprocess.run(["git","push","origin","HEAD:refs/heads/gh-pages"],cwd=checkout,check=True)

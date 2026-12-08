@@ -12,3 +12,6 @@ Cài TeX Live (xelatex/pdflatex trong PATH). Chọn câu rồi bấm Biên dịc
 
 ## V12 – Xáo trộn riêng từng lượt
 Khi giao đề ADMIN có ba tùy chọn: đảo câu trong từng khối liên tiếp cùng loại, đảo đáp án TN, đảo ý DS (mặc định tắt). Nội dung, số liệu, số lượng và trọng số không thay đổi. Máy chủ lưu snapshot cùng mã đề cá nhân trong SQLite, dùng đúng snapshot khi chấm và khôi phục. Đề cũ không có snapshot tiếp tục dùng đề gốc. ADMIN/CSV có mã đề và thứ tự gốc. Lời giải có bảng đối chiếu ký hiệu nếu phương án đã đảo. Bộ nhận diện tham chiếu và hình chỉ là heuristic, giáo viên cần kiểm tra, tắt đảo với câu phụ thuộc. Mã đề riêng không bảo đảm mọi hoán vị khác nhau; chưa ngăn việc tạo lượt mới bằng tên tự nhập. GitHub Pages tĩnh không có tính năng này.
+
+## V13 – TikZ trên GitHub Pages
+Đã công bố hình của câu L12C2B13-79-TN. Các hình chưa xuất bản được báo rõ. Để xuất hàng loạt, dùng bản clone Git (không phải ZIP), cài XeLaTeX và PyMuPDF, chạy `python scripts/sync_bank_web.py --tikz --publish` rồi nhập PUBLISH. Công cụ giữ giao diện công khai, không đưa mã giao diện ADMIN riêng lên Pages; lưu ảnh thành bank-tikz và chỉ mục tikzImages. Không chạy với TeX không tin cậy. Các lỗi macro được báo, không tự thay hình. Chưa xuất hàng loạt toàn bộ ngân hàng.
