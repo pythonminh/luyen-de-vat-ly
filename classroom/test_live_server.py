@@ -108,4 +108,39 @@ class PracticeReviewTests(unittest.TestCase):
                     if r.status_code==200:self.assertEqual(r.json["question"]["solution"],"Secret")
                     student.post("/api/live/progress",json={"token":j["token"],"seq":1,"pos":0,"answers":{"pilot:1":0},"submit":True})
                     self.assertEqual(student.post("/api/live/review-question",json={"token":j["token"],"pos":0}).status_code,200 if role=="vip" else 403)
+
+
+class EditorSecurityTests(unittest.TestCase):
+    def test_editor_access_and_history(self):
+        import json, hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);db=root/"test.sqlite3"
+            original=r"\begin{ex}Test \choice{\True A}{B}{C}{D}\loigiai{A}\end{ex}"
+            raw=original+"\n";sha=hashlib.sha1(("blob "+str(len(raw.encode()))+"\0").encode()+raw.encode()).hexdigest()
+            fid=sha[:16]+"-12345678"
+            (root/"bank-src").mkdir();(root/"bank-src"/(sha+".tex")).write_bytes(raw.encode())
+            (root/"bank-manifest.json").write_text(json.dumps({"files":[{"id":fid,"sha":sha,"path":"ngan-hang/test.tex"}]}),encoding="utf-8")
+            admin_app=create_app(db,root,True,"test-password","http://student.test")
+            admin=admin_app.test_client();student=create_app(db,root).test_client()
+            data={"file_id":fid,"question_id":"1","original":original,"draft":original.replace("Test","New")}
+            for endpoint in ("history","save","restore"):
+                for client in (admin,student):
+                    self.assertEqual(client.post("/api/admin/editor/"+endpoint,json=data).status_code,403)
+            self.assertEqual(admin.get("/login",headers={"Host":"evil.example"}).status_code,403)
+            self.assertEqual(admin.post("/login",data={"password":"bad"}).status_code,200)
+            self.assertEqual(admin.get("/api/admin/status").status_code,403)
+            self.assertEqual(admin.post("/login",data={"password":"test-password"}).status_code,302)
+            self.assertEqual(admin.post("/api/admin/editor/save",json=data,headers={"Origin":"https://evil.example"}).status_code,403)
+            self.assertEqual(admin.post("/api/admin/editor/save",json={**data,"original":"wrong"}).status_code,400)
+            first=admin.post("/api/admin/editor/save",json=data)
+            self.assertEqual(first.status_code,200)
+            second=admin.post("/api/admin/editor/save",json={**data,"draft":original.replace("Test","Second")})
+            self.assertEqual(second.status_code,200)
+            restored=admin.post("/api/admin/editor/restore",json={**data,"version":first.json["id"]})
+            self.assertEqual(restored.json["draft"],data["draft"])
+            self.assertEqual(len(admin.post("/api/admin/editor/history",json=data).json["versions"]),3)
+            self.assertEqual((root/"bank-src"/(sha+".tex")).read_bytes(),raw.encode())
+            self.assertEqual(student.post("/api/admin/editor/history",json=data).status_code,403)
+            self.assertEqual(admin.post("/logout").status_code,302)
+            self.assertEqual(admin.get("/api/admin/status").status_code,403)
 if __name__=="__main__":unittest.main()

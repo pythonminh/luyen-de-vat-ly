@@ -126,6 +126,7 @@ def state(a):
 def digest_code(code):return hashlib.sha256(code.encode("utf-8")).hexdigest()
 def create_app(path,site,admin=False,admin_key="",public_base=""):
     init(path);figure_dir=Path(path).parent/"figures";app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
+    if admin and not admin_key:raise ValueError("Cần mật khẩu ADMIN")
     admin_session=secrets.token_urlsafe(32);salt=secrets.token_bytes(16)
     password_hash=hashlib.scrypt(admin_key.encode(),salt=salt,n=16384,r=8,p=1) if admin else b""
     login_lock=threading.Lock();failures=[]
@@ -166,7 +167,8 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         return Response("""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADMIN đăng nhập</title><style>body{font:16px system-ui;background:#eef3fa;color:#17324d;display:grid;place-items:center;min-height:90vh}form{background:white;border-radius:14px;padding:25px;width:min(85vw,400px);box-shadow:0 4px 20px #19364d22}input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;font:inherit}button{background:#175aa2;color:white;border:0;border-radius:8px}</style><form method="post"><h2>Lớp Học Thầy Minh · ADMIN</h2><p>Nhập mật khẩu đã đặt khi khởi động máy chủ.</p><label>Mật khẩu<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label><button>Đăng nhập</button><p>"""+message+"</p></form></html>",mimetype="text/html")
     @app.post("/logout")
     def logout():
-        guard();r=app.redirect("/login");r.delete_cookie("lhm_admin",path="/");return r
+        nonlocal admin_session
+        guard();admin_session=secrets.token_urlsafe(32);r=app.redirect("/login");r.delete_cookie("lhm_admin",path="/");return r
     @app.get("/")
     def home():
         if admin:
