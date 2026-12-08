@@ -26,7 +26,7 @@ const BankCore=(function makeCore(){
       if(/\\begin\s*\{(?:tikzpicture|axis|pspicture)\}/.test(body+sol))issue.push("TikZ cần biên dịch SVG");
       if(/\\(?:tkzTabInit|tkzTabVar|begin\s*\{tabular|begin\s*\{tabularx)/.test(body+sol))issue.push("Bảng LaTeX cần kiểm tra hiển thị");
       if(!sol.trim())issue.push("Chưa có lời giải nguồn");
-      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:original});
+      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:original,sourceStart:m.index,sourceEnd:re.lastIndex,lineStart:raw.slice(0,m.index).split('\n').length,lineEnd:raw.slice(0,re.lastIndex).split('\n').length});
     }
     return rows;
   }
