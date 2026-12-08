@@ -27,7 +27,7 @@ def build(dest,ref,old=None,tikz=False):
         p=p.decode("utf-8");parts=p.split("/");suffix=pathlib.PurePosixPath(p).suffix.lower()
         if suffix==".tex":
             target=f"bank-src/{sha}.tex"
-            files.append(dict(id=sha[:16]+"-"+hash_path(p),sha=sha,path=p,subject="Khác" if parts[1].startswith("_") else parts[1],grade=parts[2] if len(parts)>2 and parts[2].startswith("Lớp") else "Chưa phân loại",chapter=parts[3] if len(parts)>=6 else "Khác",lesson=parts[4] if len(parts)>=6 else "Tệp nguồn",name=parts[-1],size=int(git("cat-file","-s",sha))))
+            files.append(dict(id=sha[:16]+"-"+hash_path(p),sha=sha,path=p,sourceCommit=commit,subject="Khác" if parts[1].startswith("_") else parts[1],grade=parts[2] if len(parts)>2 and parts[2].startswith("Lớp") else "Chưa phân loại",chapter=parts[3] if len(parts)>=6 else "Khác",lesson=parts[4] if len(parts)>=6 else "Tệp nguồn",name=parts[-1],size=int(git("cat-file","-s",sha))))
         elif suffix in (".png",".jpg",".jpeg"):
             target=f"bank-img/{sha}{suffix}";images[p]=target
         else:continue
@@ -35,7 +35,8 @@ def build(dest,ref,old=None,tikz=False):
     if not files or len({f["id"] for f in files})!=len(files):raise RuntimeError("Empty or duplicate index")
     if old:
         ids={f["id"] for f in files}
-        archive={f["id"]:f for f in [*old.get("archive",[]),*old.get("files",[])] if f["id"] not in ids}
+        archive={f["id"]:dict(f) for f in old.get("archive",[]) if f["id"] not in ids}
+        archive.update({f["id"]:{**f,"sourceCommit":f.get("sourceCommit",old.get("sourceCommit"))} for f in old.get("files",[]) if f["id"] not in ids})
         images={**old.get("images",{}),**images}
     else:archive={}
     dest.mkdir(parents=True,exist_ok=True)
@@ -54,7 +55,7 @@ def build(dest,ref,old=None,tikz=False):
     print(f"Indexed {len(files)} TeX files and {len(blobs)} distinct blobs; {len(archive)} archived entries")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--publish",action="store_true");p.add_argument("--tikz",action="store_true");p.add_argument("--out",default="bank-preview");a=p.parse_args()
-    subprocess.run(["git","fetch","origin","main","gh-pages"],cwd=ROOT,check=True)
+    subprocess.run(["git","fetch","origin","refs/heads/main:refs/remotes/origin/main","refs/heads/gh-pages:refs/remotes/origin/gh-pages"],cwd=ROOT,check=True)
     if not a.publish:
         out=ROOT/a.out
         if out.exists():raise RuntimeError("Choose a new output directory with --out")

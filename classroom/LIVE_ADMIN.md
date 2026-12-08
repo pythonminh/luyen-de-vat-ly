@@ -18,3 +18,17 @@ Khi giao đề ADMIN có ba tùy chọn: đảo câu trong từng khối liên t
 
 ## V15 – Luyện tập và kiểm tra
 Chọn chế độ khi giao đề. Luyện tập: VIP có thể yêu cầu đáp án/lời giải từng câu khi đang làm; kiểm tra: chỉ sau nộp. Khách không có quyền gọi API lời giải. Điểm luyện tập có thể có trợ giúp, không dùng như điểm kiểm tra độc lập. Các đề cũ vẫn theo chế độ kiểm tra. GitHub Pages là học liệu công khai, không có xác thực VIP.
+
+
+## V17 – Sửa từng câu LaTeX và đồng bộ GitHub
+
+- Trong ngân hàng hoặc khi trình chiếu, chọn **Sửa LaTeX**. Bản nháp lấy đúng khối ex/bt từ tệp học liệu đã xuất bản; không phải số liệu của biến thể.
+- **Xem đúng dòng bản gốc** mở snapshot và phạm vi dòng của câu. **Sửa tệp trên GitHub** mở trình sửa tệp trên main (dòng trong main có thể đã đổi). Dùng ID câu hoặc nội dung để tìm, so sánh với bản mới nhất trước khi thay thế. Cần đăng nhập GitHub có quyền ghi.
+- Sửa nháp, kiểm tra cấu trúc, sao chép một câu hoặc tải tệp tex. Đây không phải kiểm tra tính đúng của vật lí/toán hoặc biên dịch LaTeX. Không tự động ghi, không dùng token GitHub trên website công khai.
+- Trên GitHub chọn Commit changes, ưu tiên nhánh mới và pull request; chỉ sau khi thay đổi được đưa vào main thì công cụ đồng bộ mới đọc được.
+- Để cập nhật GitHub Pages: cài Git và Python, mở Terminal rồi clone lần đầu:
+  git clone -b github-pages-classroom https://github.com/pythonminh/luyen-de-vat-ly.git
+  cd luyen-de-vat-ly
+  Chạy SYNC_BANK_WEB.bat và gõ PUBLISH. Nếu muốn đồng bộ cả TikZ, cài XeLaTeX, PyMuPDF rồi chạy python scripts/sync_bank_web.py --tikz --publish.
+- Công cụ chỉ xuất học liệu công khai từ main, giữ giao diện công khai và các tệp nguồn phiên bản cũ trên gh-pages. Sau khi Pages triển khai xong, tải lại website. Khởi động lại START_ADMIN_LIVE.bat để tải ngân hàng mới về máy chủ riêng; không thay đổi đề đã giao hoặc SQLite.
+- Không chạy đồng bộ bản ZIP vì thiếu .git. Không đưa học liệu VIP riêng tư vào ngân hàng công khai.
