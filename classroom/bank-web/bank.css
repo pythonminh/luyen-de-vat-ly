@@ -149,3 +149,30 @@ body.student #error:empty,body.presenting #error:empty{display:none}
 #question.withFigures .choiceGrid{grid-template-columns:1fr}
 body.student .slideFigurePanel{display:block!important}
 @media(max-width:800px){#question.withFigures{display:flex;flex-direction:column;gap:12px}.slideFigurePanel{width:100%;order:-1;max-height:none}.slideFigurePanel img{max-height:38vh}.slideQuestionText{width:100%}.slideFigurePanel button{min-height:44px}}
+
+/* V14: grouped question navigation; global numbering is retained. */
+#tocDialog{width:min(94vw,950px);max-width:94vw;max-height:90vh;max-height:90dvh;padding:0;overflow:auto}
+#tocDialog .dialogHead{position:sticky;top:0;z-index:2;padding:15px 18px 10px;margin:0;background:white;border-bottom:1px solid #e0e8f0}
+#tocDialog .dialogHead h2{font-size:clamp(18px,2.1vw,24px)}
+#tocDialog #closeToc{min-width:44px;min-height:44px}
+#tocSummary{padding:12px 18px 2px;margin:0;color:#526d86;font-size:14px}
+#tocLegend{display:flex;flex-wrap:wrap;gap:7px 14px;padding:8px 18px 12px;color:#526d86;font-size:12px}
+#tocLegend span{display:flex;align-items:center;gap:5px}
+#tocLegend i{display:inline-block;width:13px;height:13px;background:#f4f8fe;border:1px solid #b7cbe2;border-radius:3px}
+#tocLegend i.answered{background:#dceaff;border-color:#1767bb}
+#tocLegend i.current{border:2px solid #1767bb;background:white}
+#tocLegend i.correct{background:#dff4e5;border-color:#248348}
+#tocLegend i.incorrect{background:#ffe5e7;border-color:#c03b49}
+#tocLegend i.partial{background:#fff3d1;border-color:#c39a2b}
+#tocGrid{display:flex;flex-direction:column;width:100%;gap:12px;padding:0 18px 18px}
+#tocGrid .tocSection{background:#fff;border:1px solid #d7e2ed;border-radius:10px;padding:0;overflow:hidden;min-width:0}
+.tocSectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#e8f1ff;color:#174f88}
+.tocSection[data-kind="DS"] .tocSectionHead{background:#e1f3ee;color:#176752}
+.tocSection[data-kind="TLN"] .tocSectionHead{background:#fff2db;color:#875c19}
+.tocSection[data-kind="TL"] .tocSectionHead{background:#f1eafa;color:#69478c}
+.tocSectionHead h3{font-size:13px;line-height:1.35;margin:0;flex:1;min-width:120px}
+.tocCount{font-size:12px;font-weight:600;white-space:nowrap}
+.tocQuestionGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(55px,1fr));gap:8px;padding:12px}
+#tocGrid .tocQuestion{font-size:18px;min-height:46px;padding:6px;font-variant-numeric:tabular-nums}
+#tocGrid .tocQuestion.current{outline:2px solid #1767bb;outline-offset:1px}
+@media(max-width:600px){#tocDialog{width:96vw;max-width:96vw;max-height:92dvh}#tocDialog .dialogHead{padding:10px 12px}#tocSummary,#tocLegend{padding-left:12px;padding-right:12px}#tocGrid{padding:0 12px 12px;gap:9px}.tocQuestionGrid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;padding:10px}#tocGrid .tocQuestion{min-height:44px;font-size:16px}.tocSectionHead{padding:9px 10px}.tocSectionHead h3{font-size:12px}}

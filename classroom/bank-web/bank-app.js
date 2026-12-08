@@ -86,7 +86,7 @@ $("practice").onclick=()=>begin(filtered);$("selected").onclick=()=>begin(rows.f
 const kinds=["TN","DS","TLN"],levels=["NB","TH","VD","VDC"];
 for(const level of levels)for(const kind of kinds){let label=el("label",kind+" "+level,$("matrix"));label.className="matrixcell";let n=el("input",undefined,label);n.type="number";n.min=0;n.value=0;n.id="m"+kind+level}
 $("matrixToggle").onclick=()=>$("matrixPanel").hidden=!$("matrixPanel").hidden;
-$("matrixStart").onclick=()=>{let out=[];for(const l of levels)for(const k of kinds){let n=Number($("m"+k+l).value),pool=filtered.filter(q=>q.gradable&&q.kind===k&&q.level===l);if(!Number.isInteger(n)||n<0||n>pool.length){error(k+" "+l+": chỉ có "+pool.length+" câu hợp lệ, yêu cầu "+n);return}for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}out.push(...pool.slice(0,n))}begin(out)};
+$("matrixStart").onclick=()=>{let out=[];for(const l of levels)for(const k of kinds){let n=Number($("m"+k+l).value),pool=filtered.filter(q=>q.gradable&&q.kind===k&&q.level===l);if(!Number.isInteger(n)||n<0||n>pool.length){error(k+" "+l+": chỉ có "+pool.length+" câu hợp lệ, yêu cầu "+n);return}for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}out.push(...pool.slice(0,n))}begin(out.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)))};
 
 function labelType(k){return {TN:"Trắc nghiệm",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"}[k]||k}
 function show(){
@@ -228,7 +228,39 @@ async function shared(p){
 $("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=async e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(liveId){try{let btn=$("startForm").querySelector("button[type=submit]");if(btn.disabled)return;btn.disabled=true;let r;try{r=await liveApi("/api/live/join",{session:liveId,name,cls,vip_code:$("vipCode").value.trim()})}finally{btn.disabled=false}liveToken=r.token;liveRole=r.role;liveVersion=r.version_code||"";queue=r.questions;addLiveFiles(r);startedAt=r.started;deadline=r.deadline;liveSeq=0;startLiveHeartbeat()}catch(e){alert(e.message);return}}else{startedAt=Date.now();deadline=startedAt+duration*60000}saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
 function zoomText(delta){fontScale=Math.max(.75,Math.min(1.65,Math.round((fontScale+delta)*100)/100));$("presentView").style.setProperty("--font-scale",fontScale)}
 $("fontUp").onclick=()=>zoomText(.1);$("fontDown").onclick=()=>zoomText(-.1);
-$("toc").onclick=()=>{let g=$("tocGrid");g.replaceChildren();queue.forEach((q,i)=>{let b=el("button",String(i+1),g),s=checkedState[key(q)];if(i===pos)b.classList.add("current");if(examMode&&!submitted&&C.complete(q,answers[key(q)]))b.classList.add("answered");if(s===1)b.classList.add("correct");else if(s===0)b.classList.add("incorrect");else if(s!==undefined&&s!==null)b.classList.add("partial");b.onclick=()=>{pos=i;saveExam();$("tocDialog").close();show()}});$("tocDialog").showModal()};
+function tocGroups(qs){
+ const groups=[{kind:"TN",title:"PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN",items:[]},{kind:"DS",title:"PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI",items:[]},{kind:"TLN",title:"PHẦN III. TRẢ LỜI NGẮN",items:[]},{kind:"TL",title:"PHẦN IV. TỰ LUẬN",items:[]}];
+ qs.forEach((q,i)=>{let group=groups.find(g=>g.kind===q.kind);if(!group){group=groups.find(g=>g.kind==="OTHER");if(!group){group={kind:"OTHER",title:"CÂU HỎI KHÁC",items:[]};groups.push(group)}}group.items.push({q,i})});
+ return groups.filter(g=>g.items.length);
+}
+$("toc").onclick=()=>{
+ if(!queue.length)return;
+ let g=$("tocGrid");g.replaceChildren();let canReview=!examMode||submitted;
+ let count=queue.filter(q=>C.complete(q,answers[key(q)])).length;
+ $("tocSummary").textContent=queue.length+" câu · Đã làm "+count+"/"+queue.length;
+ let legend=$("tocLegend");legend.replaceChildren();
+ for(let [cls,label] of [["answered","Đã làm"],["empty","Chưa làm"],["current","Đang xem"],...(canReview?[["correct","Đúng"],["incorrect","Sai"],["partial","Một phần"]]:[])]){
+  let item=el("span",undefined,legend);let dot=el("i",undefined,item);dot.className=cls;item.append(label);
+ }
+ for(let group of tocGroups(queue)){
+  let section=el("section",undefined,g);section.className="tocSection";section.dataset.kind=group.kind;
+  let head=el("div",undefined,section);head.className="tocSectionHead";
+  el("h3",group.title,head);let done=group.items.filter(({q})=>C.complete(q,answers[key(q)])).length;
+  el("span",done+"/"+group.items.length+" đã làm",head).className="tocCount";
+  let grid=el("div",undefined,section);grid.className="tocQuestionGrid";
+  for(let {q,i} of group.items){
+   let b=el("button",String(i+1),grid),s=checkedState[key(q)],complete=C.complete(q,answers[key(q)]);
+   b.type="button";b.classList.add("tocQuestion");if(complete)b.classList.add("answered");
+   if(canReview){if(s===1)b.classList.add("correct");else if(s===0)b.classList.add("incorrect");else if(s!==undefined&&s!==null)b.classList.add("partial")}
+   if(i===pos){b.classList.add("current");b.setAttribute("aria-current","true")}
+   let status=canReview&&s===1?"Đúng":canReview&&s===0?"Sai":canReview&&s!==undefined&&s!==null?"Một phần":complete?"Đã làm":"Chưa làm";
+   b.setAttribute("aria-label","Câu "+(i+1)+" · "+labelType(q.kind)+" · "+status);
+   b.title=b.getAttribute("aria-label");
+   b.onclick=()=>{pos=i;saveExam();$("tocDialog").close();show()};
+  }
+ }
+ $("tocDialog").showModal();g.querySelector(".current")?.scrollIntoView({block:"nearest"});
+};
 $("closeToc").onclick=()=>$("tocDialog").close();
 function openMedia(im){let b=$("mediaContent");b.replaceChildren();let img=el("img",undefined,b);img.src=im.src;img.alt=im.alt||"Hình minh họa";$("mediaDialog").showModal()}
 $("mediaClose").onclick=()=>$("mediaDialog").close();
