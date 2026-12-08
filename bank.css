@@ -183,3 +183,5 @@ body.examStudent.practiceReview:not(.submitted) #check:not([hidden]),body.examSt
 #rawView{display:none!important}
 
 #guestScore{max-width:620px;margin:clamp(18px,8vh,80px) auto;text-align:center;padding:25px;border:1px solid #c7d8e8;border-radius:16px;background:#f5f9ff}#guestScore strong{display:block;font-size:clamp(40px,8vw,78px);color:#155b9e}.publicFinished .slideBottom,.publicFinished .slideTools,.publicFinished #question,.publicFinished .slideCredit{display:none!important}#check,#reveal,#solution,#reportBtn{display:none!important}
+
+body.loadingShared .slideBottom,body.sharedFailed .slideBottom{display:none!important}body.loadingShared #question,body.sharedFailed #question{padding:24px;font-size:clamp(16px,2vw,22px)}body.sharedFailed #question button{min-height:44px;background:#1767bb;color:white;margin:12px 0}
