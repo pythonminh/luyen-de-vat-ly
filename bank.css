@@ -96,3 +96,15 @@ body.student .slideBottom{justify-content:flex-end}body.student .slideIdentity h
 }
 @media(max-width:360px){.slideTools button{font-size:12px;padding:8px}.slideBottom .controls button{font-size:11px}.teacherTools button{font-size:11px}}
 @media(max-height:480px) and (orientation:landscape){#presentView{min-height:0;height:100dvh;padding:7px 12px}.slideHead{margin-bottom:5px;padding-bottom:5px}.slideCredit{display:none}.slideBottom{padding-top:5px}.slideTools button,.slideBottom button{min-height:38px;padding:6px 9px}.slideIdentity h2{font-size:20px}.slideIdentity #slideLesson{font-size:11px}.slideBrand{display:none}}
+
+.slideTools #shareExam{background:#176b4a;color:#fff}
+body.student #shareExam{display:none}
+body.examStudent #prev,body.examStudent #next,body.examStudent #studentToc{display:inline-flex;align-items:center;justify-content:center}
+body.examStudent:not(.submitted) #check,body.examStudent:not(.submitted) #solution{display:none}
+#submitExam{background:#24823f;color:white}
+#studentToc{background:#e7effa;color:#174e87}
+body.examStudent .slideBottom .controls{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+body.examStudent .slideBottom .controls button{flex:1;min-height:44px}
+#tocGrid .answered{background:#dceaff;border-color:#1767bb;color:#174e91}
+#shareTitle{margin:0 0 8px;color:#145ba4}
+@media(max-width:800px){body.examStudent .slideBottom .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.examStudent .slideBottom .controls button{font-size:14px}body.examStudent .slideCredit{font-size:10px}}
