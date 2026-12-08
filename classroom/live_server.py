@@ -49,7 +49,7 @@ def init(path):
             d.execute("ALTER TABLE sessions ADD COLUMN review_mode TEXT NOT NULL DEFAULT 'exam'")
 def qkey(q):return (q.get("fileId") or "pilot")+":"+str(q["id"])+(":"+str(q["variant"]) if "variant" in q else "")
 def validate_questions(qs):
-    if not isinstance(qs,list) or not 1<=len(qs)<=60:raise ValueError("Chọn từ 1 đến 60 câu.")
+    if not isinstance(qs,list) or not 1<=len(qs)<=500:raise ValueError("Chọn từ 1 đến 500 câu.")
     seen=set()
     for q in qs:
         if not isinstance(q,dict) or q.get("kind") not in ("TN","DS","TLN","TL") or not isinstance(q.get("text"),str) or not isinstance(q.get("id"),str):raise ValueError("Câu hỏi không hợp lệ")
@@ -125,7 +125,7 @@ def state(a):
     return result
 def digest_code(code):return hashlib.sha256(code.encode("utf-8")).hexdigest()
 def create_app(path,site,admin=False,admin_key="",public_base=""):
-    init(path);figure_dir=Path(path).parent/"figures";app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
+    init(path);figure_dir=Path(path).parent/"figures";app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=(32 if admin else 4)*1024*1024
     if admin and not admin_key:raise ValueError("Cần mật khẩu ADMIN")
     admin_session=secrets.token_urlsafe(32);salt=secrets.token_bytes(16)
     password_hash=hashlib.scrypt(admin_key.encode(),salt=salt,n=16384,r=8,p=1) if admin else b""

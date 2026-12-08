@@ -40,26 +40,46 @@ const BankCore=(function makeCore(){
     return {...q,variant:n,text:`Một quả bóng có thể tích khi căng là $${V}\\,\\ell$. Mỗi lần bơm đưa vào bóng $${fmt(d)}\\,\\ell$ không khí ở áp suất $1\\,\\text{atm}$. Ban đầu bóng không có không khí. Coi nhiệt độ không đổi. Sau $${N}$ lần bơm, áp suất khí trong bóng là bao nhiêu atm?`,answer:fmt(p),solution:`Áp dụng định luật Boyle: $p_0n\\Delta V=pV$. Suy ra $p=\\dfrac{1\\cdot ${N}\\cdot ${fmt(d)}}{${V}}=${fmt(p)}\\,\\text{atm}$.`,gradable:true,issues:[]}
   }
   
+const MAX_EXAM_QUESTIONS=500,MAX_EXAM_TOKEN=8000;
 function encodeExam(qs){
- if(!Array.isArray(qs)||!qs.length||qs.length>60)throw Error("Mỗi link đề hỗ trợ từ 1 đến 60 câu.");
- let dict=[],items=[],seen=new Set();
- for(const q of qs){let f=q.fileId||"pilot",id=String(q.id),v=q.variant===undefined?"":String(q.variant);
-   if(!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f)||!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||v&&!/^\d{1,5}$/.test(v))throw Error("Câu không có ID chia sẻ hợp lệ.");
-   let k=f+":"+id+":"+v;if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);
-   let i=dict.indexOf(f);if(i<0){i=dict.length;dict.push(f)}
-   items.push(i.toString(36)+"."+id+(v?"."+v:""));
+ if(!Array.isArray(qs)||!qs.length||qs.length>MAX_EXAM_QUESTIONS)throw Error("Mỗi đề hỗ trợ từ 1 đến "+MAX_EXAM_QUESTIONS+" câu.");
+ let dict=[],items=[],seen=new Set(),run=null;
+ const flush=()=>{if(run){items.push(run.f.toString(36)+"."+run.start.toString(36)+(run.end!==run.start?"-"+run.end.toString(36):""));run=null}};
+ for(const q of qs){
+  let f=q.fileId||"pilot",id=String(q.id),v=q.variant===undefined?"":String(q.variant);
+  if(!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f)||!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||v&&!/^\d{1,5}$/.test(v))throw Error("Câu không có ID chia sẻ hợp lệ.");
+  let k=f+":"+id+":"+v;if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);
+  let i=dict.indexOf(f);if(i<0){i=dict.length;dict.push(f)}
+  if(/^[1-9]\d{0,5}$/.test(id)&&!v){
+   let n=Number(id);if(run&&run.f===i&&n===run.end+1)run.end=n;else{flush();run={f:i,start:n,end:n}};continue;
+  }
+  flush();let code=/^[1-9]\d{0,5}$/.test(id)?Number(id).toString(36):"!"+id;
+  items.push(i.toString(36)+"."+code+(v?"."+Number(v).toString(36):""));
  }
- let token=dict.join(",")+"~"+items.join(",");
- if(token.length>3500)throw Error("Link quá dài; hãy chia thành hai đề.");
+ flush();let token="v2~"+dict.join(",")+"~"+items.join(",");
+ if(token.length>MAX_EXAM_TOKEN)throw Error("Link tĩnh quá dài. Hãy dùng ADMIN để tạo link ngắn cho toàn bộ đề.");
  return token;
 }
 function decodeExam(token){
- if(typeof token!=="string"||!token||token.length>3500)throw Error("Link đề không hợp lệ.");
- let parts=token.split("~");if(parts.length!==2)throw Error("Link đề không hợp lệ.");
- let dict=parts[0].split(","),items=parts[1].split(",");
- if(!dict.length||dict.length>60||new Set(dict).size!==dict.length||dict.some(f=>!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f))||!items.length||items.length>60)throw Error("Link đề không hợp lệ.");
- let seen=new Set();
- return items.map(item=>{let [idx,id,v,...rest]=item.split(".");if(rest.length||!/^[0-9a-z]{1,2}$/.test(idx)||!dict[parseInt(idx,36)]||!(/^[1-9]\d{0,5}$/.test(id||"")||/^L12C2B9-[\w-]+$/.test(id||""))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu trong đề không hợp lệ.");let f=dict[parseInt(idx,36)],k=f+":"+id+":"+(v??"");if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);return {fileId:f==="pilot"?null:f,id,variant:v}});
+ if(typeof token!=="string"||!token||token.length>MAX_EXAM_TOKEN)throw Error("Link đề không hợp lệ.");
+ let parts=token.split("~"),v2=parts.length===3&&parts[0]==="v2";if(!v2&&parts.length!==2)throw Error("Link đề không hợp lệ.");
+ let dict=parts[v2?1:0].split(","),items=parts[v2?2:1].split(",");
+ if(!dict.length||dict.length>MAX_EXAM_QUESTIONS||new Set(dict).size!==dict.length||dict.some(f=>!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f))||!items.length||items.length>MAX_EXAM_QUESTIONS)throw Error("Link đề không hợp lệ.");
+ let seen=new Set(),out=[];
+ const append=(f,id,v)=>{if(out.length>=MAX_EXAM_QUESTIONS)throw Error("Đề vượt quá "+MAX_EXAM_QUESTIONS+" câu.");let k=f+":"+id+":"+(v??"");if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);out.push({fileId:f==="pilot"?null:f,id,variant:v})};
+ for(const item of items){
+  let [idx,id,v,...rest]=item.split(".");if(rest.length||!/^[0-9a-z]{1,2}$/.test(idx)||!dict[parseInt(idx,36)])throw Error("Mã câu không hợp lệ.");
+  let f=dict[parseInt(idx,36)];
+  if(!v2){if(!(/^[1-9]\d{0,5}$/.test(id||"")||/^L12C2B9-[\w-]+$/.test(id||""))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu không hợp lệ.");append(f,id,v);continue}
+  if(v!==undefined&&(!/^[0-9a-z]{1,4}$/.test(v)||parseInt(v,36)>99999))throw Error("Mã biến thể không hợp lệ.");
+  let variant=v===undefined?undefined:String(parseInt(v,36));
+  if(/^!L12C2B9-[\w-]+$/.test(id||"")){append(f,id.slice(1),variant);continue}
+  if(!/^[0-9a-z]{1,4}(?:-[0-9a-z]{1,4})?$/.test(id||""))throw Error("Mã câu không hợp lệ.");
+  let [first,last]=id.split("-"),lo=parseInt(first,36),hi=last===undefined?lo:parseInt(last,36);
+  if(lo<1||hi>999999||hi<lo||hi-lo+1>MAX_EXAM_QUESTIONS-out.length||last!==undefined&&v!==undefined)throw Error("Khoảng câu không hợp lệ.");
+  for(let n=lo;n<=hi;n++)append(f,String(n),variant);
+ }
+ return out;
 }
 function complete(q,a){if(q.kind==="TN")return Number.isInteger(a)&&a>=0&&a<q.options.length;if(q.kind==="DS")return q.options.length===4&&q.options.every((_,i)=>typeof a?.[i]==="boolean");return typeof a==="string"&&!!a.trim()}
 
