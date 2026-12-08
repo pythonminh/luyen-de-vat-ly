@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), C=BankCore;
 let manifest,active=null,rows=[],filtered=[],picked=new Set(),queue=[],pos=0,answers={},shown=false,student=false,loadSeq=0;let checkedState={},revealedMode="",fontScale=1,examMode=false,submitted=false,examToken="";let duration=45,startedAt=0,deadline=0,finishedAt=0,studentInfo={name:"",cls:""},examTitle="Bài luyện tập",reportData=null,clockTimer=null;
 const cache=new Map(),files=new Map();
-let liveAdmin=false,liveId="",liveToken="",liveBusy=false,livePending=false,liveTimer=null,liveSeq=0,liveRole="guest",livePoints=null,liveSubmitRequested=false,shareQueue=null;
+let liveVersion="",liveAdmin=false,liveId="",liveToken="",liveBusy=false,livePending=false,liveTimer=null,liveSeq=0,liveRole="guest",livePoints=null,liveSubmitRequested=false,shareQueue=null;
 function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n}
 function error(s){$("error").textContent=s||""}
 function typeset(nodes){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(nodes).catch(()=>{});else if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise(nodes)).catch(()=>{})}
@@ -169,17 +169,17 @@ function sharePanel(url,title,msg){
 }
 function share(){let q=queue[pos];if(!q)return;if(liveAdmin){shareExam([q]);return}sharePanel(link(q),"Gửi câu đang chiếu","Học sinh mở đúng câu và số liệu đang chiếu.")}
 function shareExam(qs=queue){
- try{shareQueue=Array.isArray(qs)?qs:queue;C.encodeExam(shareQueue);$("examSettingsCount").textContent=shareQueue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examMinutes").value=shareQueue.length===1?5:shareQueue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
+ try{shareQueue=Array.isArray(qs)?qs:queue;C.encodeExam(shareQueue);$("examSettingsCount").textContent=shareQueue.length+" câu · Giữ nguyên nội dung và số liệu";$("shuffleSettings").hidden=!liveAdmin;$("examMinutes").value=shareQueue.length===1?5:shareQueue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
-$("examForm").onsubmit=async e=>{e.preventDefault();try{let token=C.encodeExam(shareQueue||queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");if(liveAdmin){const submitButton=$("examForm").querySelector("button[type=submit]");if(submitButton.disabled)return;submitButton.disabled=true;submitButton.textContent="Đang chuẩn bị đề…";let r;try{r=await liveApi("/api/admin/create",{title,minutes:m,questions:shareQueue||queue},true)}finally{submitButton.disabled=false;submitButton.textContent="Tạo link đề"};$("examSettings").close();sharePanel(r.url,"Giao đề có ADMIN · "+(shareQueue||queue).length+" câu","Theo dõi trực tiếp và lưu kết quả SQLite. Mở ADMIN để xem.");return}u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp bài. Báo cáo lưu trên máy học sinh và có thể gửi Zalo.")}
+$("examForm").onsubmit=async e=>{e.preventDefault();try{let token=C.encodeExam(shareQueue||queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");if(liveAdmin){const submitButton=$("examForm").querySelector("button[type=submit]");if(submitButton.disabled)return;submitButton.disabled=true;submitButton.textContent="Đang chuẩn bị đề…";let r;try{r=await liveApi("/api/admin/create",{title,minutes:m,questions:shareQueue||queue,shuffle:{questions:$("shuffleQuestions").checked,options:$("shuffleOptions").checked,tf:$("shuffleTF").checked}},true)}finally{submitButton.disabled=false;submitButton.textContent="Tạo link đề"};$("examSettings").close();sharePanel(r.url,"Giao đề có ADMIN · "+(shareQueue||queue).length+" câu","Theo dõi trực tiếp và lưu kết quả SQLite. Mở ADMIN để xem.");return}u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp bài. Báo cáo lưu trên máy học sinh và có thể gửi Zalo.")}
 catch(e){alert(e.message)}};
 $("share").onclick=share;$("shareExam").onclick=()=>shareExam(queue);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
 function examStorageKey(){return liveId?"lhm-live:"+liveId:"lhm-exam-v2:"+examToken+"|"+duration+"|"+examTitle}
 function saveExam(){if(!examMode||!examToken)return;try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos,startedAt,deadline,finishedAt,studentInfo,liveToken,liveSeq,liveSubmitRequested}))}catch{}if(liveToken&&!submitted)syncLive()}
-function updateExamProgress(){if(!examMode)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(pos+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length;}
+function updateExamProgress(){if(!examMode)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(liveVersion?"Mã "+liveVersion+" · ":"")+(pos+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length;}
 let pilotPromise;
 async function getSharedQuestion(f,id,v){
  let q;if(f){let entry=files.get(f);if(!entry)throw Error("Tệp trong link không còn ở phiên bản ngân hàng này.");q=(await getFile(entry)).rows.find(x=>x.id===id)}
@@ -225,7 +225,7 @@ async function shared(p){
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=Date.now();finishedAt=0;show();startClock();return true;
 }
-$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=async e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(liveId){try{let btn=$("startForm").querySelector("button[type=submit]");if(btn.disabled)return;btn.disabled=true;let r;try{r=await liveApi("/api/live/join",{session:liveId,name,cls,vip_code:$("vipCode").value.trim()})}finally{btn.disabled=false}liveToken=r.token;liveRole=r.role;queue=r.questions;addLiveFiles(r);startedAt=r.started;deadline=r.deadline;liveSeq=0;startLiveHeartbeat()}catch(e){alert(e.message);return}}else{startedAt=Date.now();deadline=startedAt+duration*60000}saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
+$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=async e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(liveId){try{let btn=$("startForm").querySelector("button[type=submit]");if(btn.disabled)return;btn.disabled=true;let r;try{r=await liveApi("/api/live/join",{session:liveId,name,cls,vip_code:$("vipCode").value.trim()})}finally{btn.disabled=false}liveToken=r.token;liveRole=r.role;liveVersion=r.version_code||"";queue=r.questions;addLiveFiles(r);startedAt=r.started;deadline=r.deadline;liveSeq=0;startLiveHeartbeat()}catch(e){alert(e.message);return}}else{startedAt=Date.now();deadline=startedAt+duration*60000}saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
 function zoomText(delta){fontScale=Math.max(.75,Math.min(1.65,Math.round((fontScale+delta)*100)/100));$("presentView").style.setProperty("--font-scale",fontScale)}
 $("fontUp").onclick=()=>zoomText(.1);$("fontDown").onclick=()=>zoomText(-.1);
 $("toc").onclick=()=>{let g=$("tocGrid");g.replaceChildren();queue.forEach((q,i)=>{let b=el("button",String(i+1),g),s=checkedState[key(q)];if(i===pos)b.classList.add("current");if(examMode&&!submitted&&C.complete(q,answers[key(q)]))b.classList.add("answered");if(s===1)b.classList.add("correct");else if(s===0)b.classList.add("incorrect");else if(s!==undefined&&s!==null)b.classList.add("partial");b.onclick=()=>{pos=i;saveExam();$("tocDialog").close();show()}});$("tocDialog").showModal()};
@@ -266,7 +266,7 @@ function guestSummary(){
  let box=$("guestResult");box.hidden=false;box.replaceChildren();el("h2","BÀI LÀM ĐÃ ĐƯỢC LƯU",box);el("p","Điểm của em",box);el("strong",livePoints===null?"Chờ giáo viên chấm":Number(livePoints).toFixed(2).replace(".",",")+" / 10",box);el("p","Tài khoản khách chỉ xem tổng điểm. VIP được xem lại đề và lời giải.",box);
 }
 function acceptLive(r){
- addLiveFiles(r);liveRole=r.role||"guest";livePoints=r.points??null;
+ addLiveFiles(r);liveRole=r.role||"guest";liveVersion=r.version_code||liveVersion;livePoints=r.points??null;
  if(r.submitted){submitted=true;liveSubmitRequested=false;finishedAt=r.finished;document.body.classList.add("submitted");if(liveRole==="vip"){queue=r.questions||queue;answers=r.answers||{};for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);pos=Math.min(pos,Math.max(0,queue.length-1));show();summary()}else guestSummary();
  try{localStorage.setItem(examStorageKey(),JSON.stringify({liveToken,liveSeq,submitted:true}))}catch{}
  if(liveTimer!==null){clearInterval(liveTimer);liveTimer=null}if(clockTimer!==null){clearInterval(clockTimer);clockTimer=null}
@@ -284,7 +284,7 @@ async function openLive(id){
  let r=await liveApi("/api/live/exam/"+id);liveId=id;examToken=id;examMode=true;studentMode();queue=[];duration=r.minutes;examTitle=r.title;answers={};checkedState={};pos=0;startedAt=0;deadline=0;finishedAt=0;submitted=false;
  document.body.classList.add("examStudent");let old=null;try{old=JSON.parse(localStorage.getItem(examStorageKey())||"null")}catch{}
  if(old?.liveToken){
-   try{let s=await liveApi("/api/live/resume",{token:old.liveToken,session:id});liveToken=old.liveToken;liveRole=s.role||"guest";studentInfo=s.student;startedAt=s.started;deadline=s.deadline;finishedAt=s.finished||0;liveSeq=s.seq||0;pos=s.pos||0;addLiveFiles(s);queue=s.questions||[];answers=s.answers||{};if(s.submitted){acceptLive(s);return true}
+   try{let s=await liveApi("/api/live/resume",{token:old.liveToken,session:id});liveToken=old.liveToken;liveRole=s.role||"guest";liveVersion=s.version_code||"";studentInfo=s.student;startedAt=s.started;deadline=s.deadline;finishedAt=s.finished||0;liveSeq=s.seq||0;pos=s.pos||0;addLiveFiles(s);queue=s.questions||[];answers=s.answers||{};if(s.submitted){acceptLive(s);return true}
     pos=Math.max(0,Math.min(queue.length-1,pos));show();startClock();startLiveHeartbeat();if(old.liveSubmitRequested&&!submitted){liveSubmitRequested=true;show();syncLive()}return true}
    catch(e){liveMessage("Không khôi phục được bài cũ: "+e.message);throw e}
  }

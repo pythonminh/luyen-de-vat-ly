@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from decimal import Decimal, InvalidOperation
 from flask import Flask, request, jsonify, abort, send_from_directory, Response
 from .live_figures import prepare_question, figure_ids
+from .live_shuffle import shuffled_questions
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"LopHocThayMinh"/"live"
 WEB=ROOT/"classroom"/"bank-web"
@@ -36,6 +37,11 @@ def init(path):
         """)
         if "role" not in {r["name"] for r in d.execute("PRAGMA table_info(attempts)")}:
             d.execute("ALTER TABLE attempts ADD COLUMN role TEXT NOT NULL DEFAULT 'guest'")
+        columns={r["name"] for r in d.execute("PRAGMA table_info(attempts)")}
+        if "question_snapshot" not in columns:d.execute("ALTER TABLE attempts ADD COLUMN question_snapshot TEXT")
+        if "version_code" not in columns:d.execute("ALTER TABLE attempts ADD COLUMN version_code TEXT")
+        if "shuffle_settings" not in {r["name"] for r in d.execute("PRAGMA table_info(sessions)")}:
+            d.execute("ALTER TABLE sessions ADD COLUMN shuffle_settings TEXT NOT NULL DEFAULT '{}'")
 def qkey(q):return (q.get("fileId") or "pilot")+":"+str(q["id"])+(":"+str(q["variant"]) if "variant" in q else "")
 def validate_questions(qs):
     if not isinstance(qs,list) or not 1<=len(qs)<=60:raise ValueError("Chọn từ 1 đến 60 câu.")
@@ -90,7 +96,7 @@ def report(qs,answers):
         if q.get("gradable"):
             if q["kind"]=="TN":expected=next((i for i,o in enumerate(q["options"]) if o["correct"]),None)
             elif q["kind"]=="TLN":expected=q.get("answer","")
-        rows.append(dict(number=i+1,kind=q["kind"],answer=a,expected=expected,items=detail,done=done,score=s,status=status))
+        rows.append(dict(number=i+1,source_number=q.get("source_number",i+1),option_order=q.get("option_order",list(range(len(q.get("options",[]))))),kind=q["kind"],answer=a,expected=expected,items=detail,done=done,score=s,status=status))
     auto=[r for r in rows if r["score"] is not None]
     return dict(total=len(rows),done=sum(r["done"] for r in rows),correct=sum(r["done"] and r["score"]==1 for r in auto),wrong=sum(r["done"] and r["score"]==0 for r in auto),partial=sum(0<r["score"]<1 for r in auto),points=round(sum(r["score"] for r in auto)/len(auto)*10,2) if auto else None,rows=rows)
 def finalize(d,a,qs,stamp):
@@ -105,7 +111,7 @@ def public_question(q,review=False):
     return out
 def state(a):
     submitted=a["finished"] is not None
-    result=dict(pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=submitted,role=a["role"])
+    result=dict(pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=submitted,role=a["role"],version_code=a["version_code"] or "GỐC")
     if submitted:
         r=json.loads(a["report"]) if a["report"] else report(json.loads(a["questions"]),json.loads(a["answers"]))
         result["points"]=r["points"]
@@ -168,7 +174,10 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         if type(minutes) is not int or not 1<=minutes<=180:raise ValueError("Thời gian không hợp lệ")
         qs=validate_questions(x.get("questions"));sid=secrets.token_hex(8)
         qs=[prepare_question(q,figure_dir,strict=True) for q in qs]
-        with db_conn(path) as d:d.execute("INSERT INTO sessions VALUES(?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now()))
+        config=x.get("shuffle",{})
+        if not isinstance(config,dict) or any(type(v) is not bool for v in config.values()):raise ValueError("Cấu hình xáo trộn không hợp lệ")
+        settings={k:config.get(k,False) for k in ("questions","options","tf")}
+        with db_conn(path) as d:d.execute("INSERT INTO sessions(id,title,minutes,questions,created,shuffle_settings) VALUES(?,?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now(),json.dumps(settings)))
         return jsonify(session=sid,url=public_base.rstrip("/")+"/?session="+sid)
     @app.post("/api/admin/figure-preview")
     def figure_preview():
@@ -206,16 +215,17 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
                 if n!=1:raise ValueError("Mã VIP sai, đã dùng hoặc không thuộc đề này")
                 role="vip"
             token=secrets.token_urlsafe(32);start=now();deadline=start+s["minutes"]*60000
-            d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen,role) VALUES(?,?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start,role))
-            qs=json.loads(s["questions"])
-        return jsonify(token=token,started=start,deadline=deadline,role=role,questions=[public_question(q) for q in qs],files=media_files(qs))
+            source=json.loads(s["questions"]);settings=json.loads(s["shuffle_settings"])
+            qs=shuffled_questions(source,settings);version_code=secrets.token_hex(4).upper()
+            d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen,role,question_snapshot,version_code) VALUES(?,?,?,?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start,role,json.dumps(qs,ensure_ascii=False),version_code))
+        return jsonify(token=token,started=start,deadline=deadline,role=role,version_code=version_code,questions=[public_question(q) for q in qs],files=media_files(qs))
     def media_files(qs):
         try:m=json.loads((Path(site)/"bank-manifest.json").read_text(encoding="utf-8"))
         except (OSError,ValueError):return []
         ids={q.get("fileId") for q in qs}
         return [{k:f[k] for k in ("id","path","subject","grade","chapter","lesson","name") if k in f} for f in m.get("files",[])+m.get("archive",[]) if f["id"] in ids]
     def lookup(d,token):
-        a=d.execute("SELECT a.*,s.questions FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
+        a=d.execute("SELECT a.*,COALESCE(a.question_snapshot,s.questions) AS questions FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
         if not a:abort(404)
         return a
     @app.post("/api/live/resume")
@@ -261,21 +271,22 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             d.execute("BEGIN IMMEDIATE")
             s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
             if not s:abort(404)
-            qs=json.loads(s["questions"]);stamp=now();out=[]
+            stamp=now();out=[]
             for a in d.execute("SELECT * FROM attempts WHERE session=? ORDER BY started DESC",(sid,)).fetchall():
+                qs=json.loads(a["question_snapshot"] or s["questions"])
                 if a["finished"] is None and stamp>=a["deadline"]:finalize(d,a,qs,stamp);a=d.execute("SELECT * FROM attempts WHERE token=?",(a["token"],)).fetchone()
                 r=report(qs,json.loads(a["answers"]))
-                out.append(dict(name=a["name"],cls=a["cls"],role=a["role"],pos=a["pos"]+1,status="Đã nộp" if a["finished"] else "Đang làm" if stamp-a["last_seen"]<15000 else "Mất kết nối",seconds=max(0,((a["finished"] or stamp)-a["started"])//1000),**r))
+                out.append(dict(name=a["name"],cls=a["cls"],role=a["role"],version_code=a["version_code"] or "GỐC",pos=a["pos"]+1,status="Đã nộp" if a["finished"] else "Đang làm" if stamp-a["last_seen"]<15000 else "Mất kết nối",seconds=max(0,((a["finished"] or stamp)-a["started"])//1000),**r))
             return out
     @app.get("/api/admin/results/<sid>")
     def results(sid):guard();return jsonify(get_results(sid))
     @app.get("/api/admin/csv/<sid>")
     def export_csv(sid):
         guard();data=get_results(sid);f=io.StringIO();w=csv.writer(f)
-        w.writerow(["Họ tên","Lớp","Quyền","Trạng thái","Điểm","Đã làm","Đúng","Sai","Một phần","Giây","Chi tiết từng câu"])
+        w.writerow(["Họ tên","Lớp","Quyền","Mã đề cá nhân","Trạng thái","Điểm","Đã làm","Đúng","Sai","Một phần","Giây","Chi tiết từng câu"])
         def cell(v):
             s=str(v if v is not None else "");return "'"+s if s.lstrip().startswith(("=","+","-","@")) else s
-        for r in data:w.writerow([cell(v) for v in [r["name"],r["cls"],r["role"],r["status"],r["points"],r["done"],r["correct"],r["wrong"],r["partial"],r["seconds"],json.dumps(r["rows"],ensure_ascii=False)]])
+        for r in data:w.writerow([cell(v) for v in [r["name"],r["cls"],r["role"],r["version_code"],r["status"],r["points"],r["done"],r["correct"],r["wrong"],r["partial"],r["seconds"],json.dumps(r["rows"],ensure_ascii=False)]])
         return Response("\ufeff"+f.getvalue(),mimetype="text/csv",headers={"Content-Disposition":"attachment; filename=ket-qua.csv"})
     @app.post("/api/admin/backup")
     def backup():

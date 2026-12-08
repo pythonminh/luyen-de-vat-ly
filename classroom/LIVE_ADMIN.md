@@ -9,3 +9,6 @@ ADMIN chọn đề rồi tạo mã VIP 24 ký tự dùng một lần, gửi riê
 
 ## Hình TikZ
 Cài TeX Live (xelatex/pdflatex trong PATH). Chọn câu rồi bấm Biên dịch hình; khi giao đề, máy chủ tự biên dịch hình chưa có. Ảnh PNG được lưu trong thư mục figures bên cạnh SQLite, không đổi LaTeX gốc. Đề có TikZ chưa biên dịch được sẽ không được giao; hình lời giải lỗi được giữ nguyên mã và báo lỗi. Chỉ biên dịch học liệu tin cậy do giáo viên quản lý. Hình có lệnh phụ thuộc tệp riêng hoặc macro chưa hỗ trợ cần chỉnh nguồn/tiền tố. Không thực thi TeX từ học sinh. Khung hai cột trên màn hình lớn, hình riêng trên điện thoại.
+
+## V12 – Xáo trộn riêng từng lượt
+Khi giao đề ADMIN có ba tùy chọn: đảo câu trong từng khối liên tiếp cùng loại, đảo đáp án TN, đảo ý DS (mặc định tắt). Nội dung, số liệu, số lượng và trọng số không thay đổi. Máy chủ lưu snapshot cùng mã đề cá nhân trong SQLite, dùng đúng snapshot khi chấm và khôi phục. Đề cũ không có snapshot tiếp tục dùng đề gốc. ADMIN/CSV có mã đề và thứ tự gốc. Lời giải có bảng đối chiếu ký hiệu nếu phương án đã đảo. Bộ nhận diện tham chiếu và hình chỉ là heuristic, giáo viên cần kiểm tra, tắt đảo với câu phụ thuộc. Mã đề riêng không bảo đảm mọi hoán vị khác nhau; chưa ngăn việc tạo lượt mới bằng tên tự nhập. GitHub Pages tĩnh không có tính năng này.

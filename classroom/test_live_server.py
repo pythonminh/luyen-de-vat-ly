@@ -47,4 +47,45 @@ class RoleTests(unittest.TestCase):
                 self.assertEqual("questions" in r,role=="vip")
             self.assertEqual(guest.post("/api/live/join",json={"session":sid,"name":"reuse","cls":"12","vip_code":code}).status_code,400)
 
+
+
+class ShuffleTests(unittest.TestCase):
+    def test_shuffle_and_persistence(self):
+        from classroom.live_shuffle import shuffled_questions
+        import random
+        source=[{"id":str(i),"kind":"TN","text":"Đề độc lập "+str(i),"gradable":True,"solution":"Chọn A.","options":[{"text":"Phương án số "+str(j),"correct":j==0} for j in range(4)]} for i in range(1,9)]
+        source += [{"id":"9","kind":"DS","text":"Xét các phát biểu.","gradable":True,"options":[{"text":str(j),"correct":j%2==0} for j in range(4)]}]
+        config={"questions":True,"options":True,"tf":True}
+        v=shuffled_questions(source,config,random.Random(1))
+        self.assertNotEqual([q["id"] for q in v],[q["id"] for q in source])
+        self.assertEqual(v[-1]["kind"],"DS")
+        self.assertEqual(source[0]["options"][0]["correct"],True)
+        for q in v:
+            old=source[int(q["id"])-1]
+            self.assertEqual(q["options"],[old["options"][i] for i in q["option_order"]])
+        dependent={"id":"10","kind":"TN","text":"Dựa vào kết quả câu 1.","options":[{"text":str(i),"correct":i==0} for i in range(4)]}
+        self.assertEqual([q["id"] for q in shuffled_questions(source+[dependent],config,random.Random(1))],[q["id"] for q in source+[dependent]])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"test.sqlite3"
+            admin=create_app(p,tmp,True,"test","http://student.test").test_client();student=create_app(p,tmp).test_client()
+            admin.get("/login/test")
+            sid=admin.post("/api/admin/create",json={"title":"Shuffle","minutes":45,"questions":source,"shuffle":config}).json["session"]
+            code=admin.post("/api/admin/vip/"+sid,json={}).json["code"]
+            j=student.post("/api/live/join",json={"session":sid,"name":"VIP","cls":"12","vip_code":code}).json
+            self.assertTrue(j["version_code"])
+            with db_conn(p) as d:
+                qs=__import__("json").loads(d.execute("SELECT question_snapshot FROM attempts WHERE token=?",(j["token"],)).fetchone()[0])
+            answers={}
+            for q in qs:
+                answers["pilot:"+q["id"]]=next(i for i,o in enumerate(q["options"]) if o["correct"]) if q["kind"]=="TN" else {str(i):o["correct"] for i,o in enumerate(q["options"])}
+            resume=create_app(p,tmp).test_client().post("/api/live/resume",json={"token":j["token"],"session":sid}).json
+            self.assertEqual(resume["questions"],j["questions"])
+            self.assertEqual(resume["version_code"],j["version_code"])
+            result=student.post("/api/live/progress",json={"token":j["token"],"seq":1,"pos":0,"answers":answers,"submit":True}).json
+            self.assertEqual(result["points"],10)
+            self.assertEqual([q["id"] for q in result["questions"]],[q["id"] for q in j["questions"]])
+            row=admin.get("/api/admin/results/"+sid).json[0]
+            self.assertEqual(row["points"],10)
+            self.assertEqual(row["version_code"],j["version_code"])
+            self.assertEqual([q["source_number"] for q in row["rows"]],[q["source_number"] for q in qs])
 if __name__=="__main__":unittest.main()
