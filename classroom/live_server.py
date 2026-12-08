@@ -1,0 +1,249 @@
+"""Private live classroom server. Static practice bank stays separate from student data."""
+import argparse, csv, io, json, os, re, secrets, socket, sqlite3, subprocess, threading, time, urllib.request, zipfile, tempfile
+from pathlib import Path
+from contextlib import contextmanager
+from decimal import Decimal, InvalidOperation
+from flask import Flask, request, jsonify, abort, send_from_directory, Response
+ROOT=Path(__file__).resolve().parents[1]
+DATA=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"LopHocThayMinh"/"live"
+WEB=ROOT/"classroom"/"bank-web"
+SITE=DATA/"site"
+DB=DATA/"live.sqlite3"
+ADMIN_PORT=8765
+STUDENT_PORT=8766
+def now():return int(time.time()*1000)
+@contextmanager
+def db_conn(path):
+    con=sqlite3.connect(path,timeout=15)
+    con.row_factory=sqlite3.Row
+    try:
+        con.execute("PRAGMA foreign_keys=ON")
+        yield con
+        con.commit()
+    except Exception:
+        con.rollback();raise
+    finally:con.close()
+def init(path):
+    Path(path).parent.mkdir(parents=True,exist_ok=True)
+    with db_conn(path) as d:
+        d.execute("PRAGMA journal_mode=WAL")
+        d.executescript("""
+        CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,title TEXT,minutes INTEGER,questions TEXT,created INTEGER);
+        CREATE TABLE IF NOT EXISTS attempts(token TEXT PRIMARY KEY,session TEXT REFERENCES sessions(id),name TEXT,cls TEXT,started INTEGER,deadline INTEGER,last_seen INTEGER,finished INTEGER,seq INTEGER DEFAULT 0,pos INTEGER DEFAULT 0,answers TEXT DEFAULT '{}',report TEXT);
+        CREATE INDEX IF NOT EXISTS attempts_session ON attempts(session);
+        """)
+def qkey(q):return (q.get("fileId") or "pilot")+":"+str(q["id"])+(":"+str(q["variant"]) if "variant" in q else "")
+def validate_questions(qs):
+    if not isinstance(qs,list) or not 1<=len(qs)<=60:raise ValueError("Chọn từ 1 đến 60 câu.")
+    seen=set()
+    for q in qs:
+        if not isinstance(q,dict) or q.get("kind") not in ("TN","DS","TLN","TL") or not isinstance(q.get("text"),str) or not isinstance(q.get("id"),str):raise ValueError("Câu hỏi không hợp lệ")
+        if qkey(q) in seen:raise ValueError("Câu trùng")
+        seen.add(qkey(q))
+        if q.get("gradable") and q["kind"] in ("TN","DS"):
+            o=q.get("options",[])
+            if len(o)!=4 or any(not isinstance(v.get("correct"),bool) for v in o) or (q["kind"]=="TN" and sum(v["correct"] for v in o)!=1):raise ValueError("Cấu trúc đáp án không hợp lệ")
+    return qs
+def clean_answers(qs,values):
+    if not isinstance(values,dict):raise ValueError("Đáp án không hợp lệ")
+    out={}
+    for q in qs:
+        k=qkey(q);v=values.get(k)
+        if q["kind"]=="TN":
+            if type(v) is int and 0<=v<4:out[k]=v
+        elif q["kind"]=="DS":
+            if isinstance(v,dict):out[k]={str(i):v[str(i)] for i in range(4) if type(v.get(str(i))) is bool}
+        elif isinstance(v,str):out[k]=v[:4000]
+    return out
+def score_one(q,a):
+    k=q["kind"]
+    if k=="TN":done=type(a) is int and 0<=a<4
+    elif k=="DS":done=isinstance(a,dict) and all(type(a.get(str(i))) is bool for i in range(4))
+    else:done=isinstance(a,str) and bool(a.strip())
+    if not q.get("gradable") or k=="TL":return done,None
+    if k=="TN":return done,1 if done and q["options"][a]["correct"] else 0
+    if k=="DS":
+        n=sum(isinstance(a,dict) and a.get(str(i)) is o["correct"] for i,o in enumerate(q["options"]))
+        return done,[0,.1,.25,.5,1][n]
+    if not done:return done,0
+    expected=str(q.get("answer","")).strip()
+    try:
+        x=Decimal(a.strip().replace("{,}",",").replace(",","."));y=Decimal(expected.replace("{,}",",").replace(",","."))
+        if x.is_finite() and y.is_finite():return done,int(abs(x-y)<Decimal("0.000000001"))
+    except InvalidOperation:pass
+    return done,int(a.strip()==expected)
+def report(qs,answers):
+    rows=[]
+    for i,q in enumerate(qs):
+        a=answers.get(qkey(q));done,s=score_one(q,a)
+        status="Chưa làm" if not done else "Tự chấm" if s is None else "Đúng" if s==1 else "Sai" if s==0 else "Một phần"
+        rows.append(dict(number=i+1,kind=q["kind"],answer=a,done=done,score=s,status=status))
+    auto=[r for r in rows if r["score"] is not None]
+    return dict(total=len(rows),done=sum(r["done"] for r in rows),correct=sum(r["done"] and r["score"]==1 for r in auto),wrong=sum(r["done"] and r["score"]==0 for r in auto),partial=sum(0<r["score"]<1 for r in auto),points=round(sum(r["score"] for r in auto)/len(auto)*10,2) if auto else None,rows=rows)
+def finalize(d,a,qs,stamp):
+    r=report(qs,json.loads(a["answers"]))
+    d.execute("UPDATE attempts SET finished=?,report=? WHERE token=? AND finished IS NULL",(min(stamp,a["deadline"]),json.dumps(r,ensure_ascii=False),a["token"]))
+def state(a):
+    return dict(answers=json.loads(a["answers"]),pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=a["finished"] is not None)
+def create_app(path,site,admin=False,admin_key="",public_base=""):
+    init(path);app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
+    @app.errorhandler(ValueError)
+    def value_error(e):return jsonify(error=str(e)),400
+    @app.errorhandler(404)
+    def not_found(e):return jsonify(error="Không tìm thấy"),404
+    @app.errorhandler(403)
+    def forbidden(e):return jsonify(error="Không có quyền ADMIN"),403
+    @app.after_request
+    def headers(r):
+        r.headers["Cache-Control"]="no-store";r.headers["X-Content-Type-Options"]="nosniff";r.headers["Referrer-Policy"]="no-referrer";return r
+    def guard():
+        if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(request.cookies.get("lhm_admin",""),admin_key):abort(403)
+        if request.method=="POST" and request.headers.get("Origin") not in (None,"http://127.0.0.1:"+str(ADMIN_PORT),"http://localhost:"+str(ADMIN_PORT)):abort(403)
+    def payload():
+        x=request.get_json(silent=True)
+        if not isinstance(x,dict):raise ValueError("Dữ liệu không hợp lệ")
+        return x
+    @app.get("/login/<key>")
+    def login(key):
+        if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(key,admin_key):abort(403)
+        r=app.redirect("/");r.set_cookie("lhm_admin",admin_key,httponly=True,samesite="Strict",path="/");return r
+    @app.get("/")
+    def home():return send_from_directory(site,"index.html")
+    @app.get("/<path:name>")
+    def static(name):
+        if name in ("index.html","bank-app.js","bank-core.js","bank.css","bank-manifest.json") or re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or re.fullmatch(r"bank-img/[0-9a-f]{40}\.(png|jpg|jpeg)",name) or name=="lessons/boyle-khoi12.json":return send_from_directory(site,name)
+        abort(404)
+    @app.get("/api/admin/status")
+    def admin_status():guard();return jsonify(admin=True)
+    @app.get("/admin")
+    def dashboard():guard();return send_from_directory(ROOT/"classroom"/"live-admin","index.html")
+    @app.get("/admin.js")
+    def dashboard_js():guard();return send_from_directory(ROOT/"classroom"/"live-admin","admin.js")
+    @app.post("/api/admin/create")
+    def create():
+        guard();x=payload();minutes=x.get("minutes")
+        if type(minutes) is not int or not 1<=minutes<=180:raise ValueError("Thời gian không hợp lệ")
+        qs=validate_questions(x.get("questions"));sid=secrets.token_hex(8)
+        with db_conn(path) as d:d.execute("INSERT INTO sessions VALUES(?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now()))
+        return jsonify(session=sid,url=public_base.rstrip("/")+"/?session="+sid)
+    @app.get("/api/live/exam/<sid>")
+    def exam(sid):
+        with db_conn(path) as d:s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
+        if s is None:abort(404)
+        return jsonify(title=s["title"],minutes=s["minutes"],questions=json.loads(s["questions"]))
+    @app.post("/api/live/join")
+    def join():
+        x=payload();name=str(x.get("name","")).strip();cls=str(x.get("cls","")).strip();sid=x.get("session")
+        if not name or not cls or len(name)>100 or len(cls)>40:raise ValueError("Nhập họ tên và lớp hợp lệ")
+        with db_conn(path) as d:
+            s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
+            if not s:abort(404)
+            token=secrets.token_urlsafe(32);start=now();deadline=start+s["minutes"]*60000
+            d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen) VALUES(?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start))
+        return jsonify(token=token,started=start,deadline=deadline)
+    def lookup(d,token):
+        a=d.execute("SELECT a.*,s.questions FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
+        if not a:abort(404)
+        return a
+    @app.post("/api/live/resume")
+    def resume():
+        x=payload()
+        with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE");a=lookup(d,x.get("token"))
+            if a["session"]!=x.get("session"):abort(403)
+            if a["finished"] is None and now()>=a["deadline"]:finalize(d,a,json.loads(a["questions"]),now());a=lookup(d,a["token"])
+            return jsonify(state(a))
+    @app.post("/api/live/progress")
+    def progress():
+        x=payload();seq=x.get("seq");pos=x.get("pos")
+        if type(seq) is not int or seq<1 or type(pos) is not int:raise ValueError("Tiến trình không hợp lệ")
+        with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE");a=lookup(d,x.get("token"));qs=json.loads(a["questions"]);stamp=now()
+            if a["finished"] is None:
+                if stamp>=a["deadline"]:finalize(d,a,qs,stamp)
+                elif seq>a["seq"]:
+                    ans=clean_answers(qs,x.get("answers",{}))
+                    d.execute("UPDATE attempts SET answers=?,pos=?,seq=?,last_seen=? WHERE token=?",(json.dumps(ans,ensure_ascii=False),max(0,min(pos,len(qs)-1)),seq,stamp,a["token"]))
+                    if x.get("submit") is True:finalize(d,lookup(d,a["token"]),qs,stamp)
+            a=lookup(d,a["token"]);return jsonify(state(a))
+    @app.get("/api/admin/sessions")
+    def sessions():
+        guard()
+        with db_conn(path) as d:rs=d.execute("SELECT id,title,minutes,created FROM sessions ORDER BY created DESC").fetchall()
+        return jsonify([dict(r) for r in rs])
+    def get_results(sid):
+        with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE")
+            s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
+            if not s:abort(404)
+            qs=json.loads(s["questions"]);stamp=now();out=[]
+            for a in d.execute("SELECT * FROM attempts WHERE session=? ORDER BY started DESC",(sid,)).fetchall():
+                if a["finished"] is None and stamp>=a["deadline"]:finalize(d,a,qs,stamp);a=d.execute("SELECT * FROM attempts WHERE token=?",(a["token"],)).fetchone()
+                r=report(qs,json.loads(a["answers"]))
+                out.append(dict(name=a["name"],cls=a["cls"],pos=a["pos"]+1,status="Đã nộp" if a["finished"] else "Đang làm" if stamp-a["last_seen"]<15000 else "Mất kết nối",seconds=max(0,((a["finished"] or stamp)-a["started"])//1000),**r))
+            return out
+    @app.get("/api/admin/results/<sid>")
+    def results(sid):guard();return jsonify(get_results(sid))
+    @app.get("/api/admin/csv/<sid>")
+    def export_csv(sid):
+        guard();data=get_results(sid);f=io.StringIO();w=csv.writer(f)
+        w.writerow(["Họ tên","Lớp","Trạng thái","Điểm","Đã làm","Đúng","Sai","Một phần","Giây","Chi tiết từng câu"])
+        def cell(v):
+            s=str(v if v is not None else "");return "'"+s if s.lstrip().startswith(("=","+","-","@")) else s
+        for r in data:w.writerow([cell(v) for v in [r["name"],r["cls"],r["status"],r["points"],r["done"],r["correct"],r["wrong"],r["partial"],r["seconds"],json.dumps(r["rows"],ensure_ascii=False)]])
+        return Response("\ufeff"+f.getvalue(),mimetype="text/csv",headers={"Content-Disposition":"attachment; filename=ket-qua.csv"})
+    @app.post("/api/admin/backup")
+    def backup():
+        guard();folder=Path(path).parent/"backups";folder.mkdir(exist_ok=True);dest=folder/(str(time.time_ns())+".sqlite3")
+        with db_conn(path) as source:
+            with sqlite3.connect(dest) as target:source.backup(target)
+        return jsonify(file=str(dest))
+    return app
+def prepare_site():
+    SITE.mkdir(parents=True,exist_ok=True)
+    # Download only public static learning assets; never extract arbitrary paths.
+    url="https://github.com/pythonminh/luyen-de-vat-ly/archive/refs/heads/gh-pages.zip"
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            archive=Path(tmp)/"bank.zip"
+            with urllib.request.urlopen(url,timeout=45) as r,archive.open("wb") as f:
+                total=0
+                while True:
+                    block=r.read(1024*1024)
+                    if not block:break
+                    total+=len(block)
+                    if total>100*1024*1024:raise ValueError("Tệp học liệu quá lớn")
+                    f.write(block)
+            with zipfile.ZipFile(archive) as z:
+                for info in z.infolist():
+                    p=info.filename.split("/",1)
+                    if len(p)!=2 or info.is_dir():continue
+                    name=p[1]
+                    if name=="bank-manifest.json" or name=="lessons/boyle-khoi12.json" or re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or re.fullmatch(r"bank-img/[0-9a-f]{40}\.(png|jpg|jpeg)",name):
+                        out=SITE/name;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(z.read(info))
+    except Exception as e:
+        if not (SITE/"bank-manifest.json").exists():raise
+        print("Dùng học liệu đã tải trước đó:",e)
+    import shutil
+    for n in ("index.html","bank-app.js","bank-core.js","bank.css"):shutil.copy2(WEB/n,SITE/n)
+def lan_ip():
+    try:
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:s.connect(("8.8.8.8",80));return s.getsockname()[0]
+    except OSError:return "127.0.0.1"
+def main():
+    from waitress import serve
+    import webbrowser
+    DATA.mkdir(parents=True,exist_ok=True);prepare_site();init(DB)
+    lan=f"http://{lan_ip()}:{STUDENT_PORT}"
+    print("Link LAN:",lan)
+    print("Nếu cần Internet, chạy cloudflared tunnel --url http://127.0.0.1:8766 trong cửa sổ khác sau khi máy chủ chạy, rồi dùng URL HTTPS đó khi khởi động lại hoặc cấu hình tunnel cố định.")
+    base=input("URL học sinh (Enter dùng LAN; nhập URL HTTPS tunnel cố định nếu có): ").strip() or lan
+    if base!=lan and not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?",base):raise ValueError("URL HTTPS không hợp lệ")
+    key=secrets.token_urlsafe(32)
+    student=create_app(DB,SITE,False,public_base=base)
+    admin=create_app(DB,SITE,True,key,base)
+    threading.Thread(target=lambda:serve(student,host="0.0.0.0",port=STUDENT_PORT,threads=12),daemon=True).start()
+    print("ADMIN chỉ trên máy giáo viên. Dữ liệu:",DB)
+    threading.Timer(1,lambda:webbrowser.open(f"http://127.0.0.1:{ADMIN_PORT}/login/{key}")).start()
+    serve(admin,host="127.0.0.1",port=ADMIN_PORT,threads=8)
+if __name__=="__main__":main()
