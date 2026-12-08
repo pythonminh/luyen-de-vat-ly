@@ -88,4 +88,24 @@ class ShuffleTests(unittest.TestCase):
             self.assertEqual(row["points"],10)
             self.assertEqual(row["version_code"],j["version_code"])
             self.assertEqual([q["source_number"] for q in row["rows"]],[q["source_number"] for q in qs])
+
+
+class PracticeReviewTests(unittest.TestCase):
+    def test_review_modes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"test.sqlite3"
+            admin=create_app(p,tmp,True,"test","http://student.test").test_client();student=create_app(p,tmp).test_client()
+            admin.get("/login/test")
+            q={"id":"1","kind":"TN","text":"test","gradable":True,"solution":"Secret","options":[{"text":str(i),"correct":i==0} for i in range(4)]}
+            for mode in ("practice","exam"):
+                sid=admin.post("/api/admin/create",json={"title":mode,"minutes":45,"questions":[q],"review_mode":mode}).json["session"]
+                code=admin.post("/api/admin/vip/"+sid,json={}).json["code"]
+                for role,c in [("guest",""),("vip",code)]:
+                    j=student.post("/api/live/join",json={"session":sid,"name":role,"cls":"12","vip_code":c}).json
+                    self.assertNotIn("solution",j["questions"][0])
+                    r=student.post("/api/live/review-question",json={"token":j["token"],"pos":0})
+                    self.assertEqual(r.status_code,200 if role=="vip" and mode=="practice" else 403)
+                    if r.status_code==200:self.assertEqual(r.json["question"]["solution"],"Secret")
+                    student.post("/api/live/progress",json={"token":j["token"],"seq":1,"pos":0,"answers":{"pilot:1":0},"submit":True})
+                    self.assertEqual(student.post("/api/live/review-question",json={"token":j["token"],"pos":0}).status_code,200 if role=="vip" else 403)
 if __name__=="__main__":unittest.main()

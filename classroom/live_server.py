@@ -42,6 +42,8 @@ def init(path):
         if "version_code" not in columns:d.execute("ALTER TABLE attempts ADD COLUMN version_code TEXT")
         if "shuffle_settings" not in {r["name"] for r in d.execute("PRAGMA table_info(sessions)")}:
             d.execute("ALTER TABLE sessions ADD COLUMN shuffle_settings TEXT NOT NULL DEFAULT '{}'")
+        if "review_mode" not in {r["name"] for r in d.execute("PRAGMA table_info(sessions)")}:
+            d.execute("ALTER TABLE sessions ADD COLUMN review_mode TEXT NOT NULL DEFAULT 'exam'")
 def qkey(q):return (q.get("fileId") or "pilot")+":"+str(q["id"])+(":"+str(q["variant"]) if "variant" in q else "")
 def validate_questions(qs):
     if not isinstance(qs,list) or not 1<=len(qs)<=60:raise ValueError("Chọn từ 1 đến 60 câu.")
@@ -111,7 +113,7 @@ def public_question(q,review=False):
     return out
 def state(a):
     submitted=a["finished"] is not None
-    result=dict(pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=submitted,role=a["role"],version_code=a["version_code"] or "GỐC")
+    result=dict(pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=submitted,role=a["role"],version_code=a["version_code"] or "GỐC",review_mode=a["review_mode"])
     if submitted:
         r=json.loads(a["report"]) if a["report"] else report(json.loads(a["questions"]),json.loads(a["answers"]))
         result["points"]=r["points"]
@@ -177,7 +179,9 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         config=x.get("shuffle",{})
         if not isinstance(config,dict) or any(type(v) is not bool for v in config.values()):raise ValueError("Cấu hình xáo trộn không hợp lệ")
         settings={k:config.get(k,False) for k in ("questions","options","tf")}
-        with db_conn(path) as d:d.execute("INSERT INTO sessions(id,title,minutes,questions,created,shuffle_settings) VALUES(?,?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now(),json.dumps(settings)))
+        mode=x.get("review_mode","exam")
+        if mode not in ("practice","exam"):raise ValueError("Chế độ giao đề không hợp lệ")
+        with db_conn(path) as d:d.execute("INSERT INTO sessions(id,title,minutes,questions,created,shuffle_settings,review_mode) VALUES(?,?,?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now(),json.dumps(settings),mode))
         return jsonify(session=sid,url=public_base.rstrip("/")+"/?session="+sid)
     @app.post("/api/admin/figure-preview")
     def figure_preview():
@@ -192,13 +196,13 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             with db_conn(path) as d:
                 a=lookup(d,request.args.get("t",""))
                 if a["finished"] is not None and a["role"]!="vip":abort(403)
-                if not any(key in figure_ids(q,a["finished"] is not None and a["role"]=="vip") for q in json.loads(a["questions"])):abort(403)
+                if not any(key in figure_ids(q,a["role"]=="vip" and (a["finished"] is not None or a["review_mode"]=="practice")) for q in json.loads(a["questions"])):abort(403)
         return send_from_directory(figure_dir,key+".png")
     @app.get("/api/live/exam/<sid>")
     def exam(sid):
         with db_conn(path) as d:s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
         if s is None:abort(404)
-        return jsonify(title=s["title"],minutes=s["minutes"],count=len(json.loads(s["questions"])))
+        return jsonify(title=s["title"],minutes=s["minutes"],count=len(json.loads(s["questions"])),review_mode=s["review_mode"])
     @app.post("/api/live/join")
     def join():
         x=payload();name=str(x.get("name","")).strip();cls=str(x.get("cls","")).strip();sid=x.get("session")
@@ -218,14 +222,14 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             source=json.loads(s["questions"]);settings=json.loads(s["shuffle_settings"])
             qs=shuffled_questions(source,settings);version_code=secrets.token_hex(4).upper()
             d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen,role,question_snapshot,version_code) VALUES(?,?,?,?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start,role,json.dumps(qs,ensure_ascii=False),version_code))
-        return jsonify(token=token,started=start,deadline=deadline,role=role,version_code=version_code,questions=[public_question(q) for q in qs],files=media_files(qs))
+        return jsonify(token=token,started=start,deadline=deadline,role=role,version_code=version_code,review_mode=s["review_mode"],questions=[public_question(q) for q in qs],files=media_files(qs))
     def media_files(qs):
         try:m=json.loads((Path(site)/"bank-manifest.json").read_text(encoding="utf-8"))
         except (OSError,ValueError):return []
         ids={q.get("fileId") for q in qs}
         return [{k:f[k] for k in ("id","path","subject","grade","chapter","lesson","name") if k in f} for f in m.get("files",[])+m.get("archive",[]) if f["id"] in ids]
     def lookup(d,token):
-        a=d.execute("SELECT a.*,COALESCE(a.question_snapshot,s.questions) AS questions FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
+        a=d.execute("SELECT a.*,COALESCE(a.question_snapshot,s.questions) AS questions,s.review_mode FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
         if not a:abort(404)
         return a
     @app.post("/api/live/resume")
@@ -239,6 +243,17 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             if not result["submitted"] or a["role"]=="vip":
                 qs=json.loads(a["questions"]);result["questions"]=[public_question(q,result["submitted"] and a["role"]=="vip") for q in qs];result["files"]=media_files(qs)
             return jsonify(result)
+    @app.post("/api/live/review-question")
+    def review_question():
+        x=payload();pos=x.get("pos")
+        if type(pos) is not int:raise ValueError("Câu hỏi không hợp lệ")
+        with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE");a=lookup(d,x.get("token"));qs=json.loads(a["questions"])
+            if a["role"]!="vip":abort(403)
+            if a["finished"] is None and now()>=a["deadline"]:finalize(d,a,qs,now());a=lookup(d,a["token"])
+            if a["finished"] is None and a["review_mode"]!="practice":abort(403)
+            if not 0<=pos<len(qs):raise ValueError("Câu hỏi không hợp lệ")
+            return jsonify(question=public_question(qs[pos],True))
     @app.post("/api/live/progress")
     def progress():
         x=payload();seq=x.get("seq");pos=x.get("pos")

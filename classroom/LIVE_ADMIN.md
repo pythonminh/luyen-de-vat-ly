@@ -15,3 +15,6 @@ Khi giao đề ADMIN có ba tùy chọn: đảo câu trong từng khối liên t
 
 ## V13 – TikZ trên GitHub Pages
 Đã công bố hình của câu L12C2B13-79-TN. Các hình chưa xuất bản được báo rõ. Để xuất hàng loạt, dùng bản clone Git (không phải ZIP), cài XeLaTeX và PyMuPDF, chạy `python scripts/sync_bank_web.py --tikz --publish` rồi nhập PUBLISH. Công cụ giữ giao diện công khai, không đưa mã giao diện ADMIN riêng lên Pages; lưu ảnh thành bank-tikz và chỉ mục tikzImages. Không chạy với TeX không tin cậy. Các lỗi macro được báo, không tự thay hình. Chưa xuất hàng loạt toàn bộ ngân hàng.
+
+## V15 – Luyện tập và kiểm tra
+Chọn chế độ khi giao đề. Luyện tập: VIP có thể yêu cầu đáp án/lời giải từng câu khi đang làm; kiểm tra: chỉ sau nộp. Khách không có quyền gọi API lời giải. Điểm luyện tập có thể có trợ giúp, không dùng như điểm kiểm tra độc lập. Các đề cũ vẫn theo chế độ kiểm tra. GitHub Pages là học liệu công khai, không có xác thực VIP.
