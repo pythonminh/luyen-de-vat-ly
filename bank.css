@@ -45,3 +45,54 @@ body.student .slideBottom{justify-content:flex-end}body.student .slideIdentity h
 #inkLayer{position:fixed;inset:0;z-index:9999;pointer-events:none}#inkCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;pointer-events:auto}#inkTools{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;padding:9px;background:#fff;border:1px solid #aebdcd;border-radius:10px;box-shadow:0 3px 15px #0003;width:max-content;max-width:96vw;pointer-events:auto}#inkTools button{padding:7px 9px}#inkTools .active{outline:2px solid #1767bb}
 @media(max-width:800px){body.presenting main,body.student main{padding:0}body.presenting #workspace,body.student #workspace{border-radius:0;min-height:100dvh}#presentView{height:100dvh;padding:12px;--qsize:clamp(18px,calc(2.6vw + .5vh),27px);--bsize:14px}.slideHead{gap:8px;margin-bottom:8px;padding-bottom:8px}.slideTools button,.slideBottom button{padding:9px 10px;min-height:40px}.choiceGrid{grid-template-columns:1fr;gap:9px}#question .option{min-height:52px;padding:9px 11px}.tfHead{display:none}.tfRow{grid-template-columns:1fr;gap:9px;padding:11px}.tfText{font-size:.95em}#question .tf{justify-content:flex-end}#question .tf label{flex:1;min-width:0;padding:10px}.slideBottom{gap:7px;padding-top:8px}.slideBottom .controls{width:100%;justify-content:space-between}.slideBottom .controls button{flex:1}.slideCredit{font-size:10px}#question .immini{grid-template-columns:1fr}.teacherTools{gap:5px}.slideScroll{padding-right:2px}body.student .slideBottom .controls{justify-content:flex-end}body.student .slideBottom .controls button{flex:1}}
 @media(max-height:520px) and (min-width:801px){#presentView{padding:9px 15px}.slideHead{padding-bottom:5px;margin-bottom:5px}.slideCredit{display:none}.slideBottom{padding-top:6px}}
+
+/* Mobile-first bank navigation and comfortable touch controls */
+.headerActions{display:flex;gap:8px;align-items:center;flex:none}
+#mobileBank,#closeBank,#browseBank{display:none}
+.bankHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#tree summary{display:flex;align-items:flex-start;gap:6px;min-height:36px;list-style:none}
+#tree summary::-webkit-details-marker{display:none}
+#tree summary::before{content:"›";display:inline-block;flex:none;color:#145ba4;font-size:20px;line-height:1.1;transform:rotate(0)}
+#tree details[open]>summary::before{transform:rotate(90deg)}
+#tree summary span{flex:1;min-width:0}
+#tree summary small{font-size:11px;background:#edf3fa;border-radius:9px;color:#526d86;padding:1px 6px;flex:none}
+#tree button{line-height:1.5;min-height:34px}
+#bankBackdrop{display:none}
+@media(max-width:800px){
+ body:not(.student):not(.presenting)>header{position:sticky;top:0;z-index:50;flex-wrap:wrap;padding:10px 12px;gap:8px}
+ body:not(.student):not(.presenting)>header strong{font-size:16px;line-height:1.3}
+ body:not(.student):not(.presenting)>header small{font-size:11px}
+ #mobileBank,#closeBank,#browseBank{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ #home{display:none}#browseBank{width:100%;background:#174e91;color:white;margin:8px 0}
+ body:not(.student):not(.presenting) main{display:block;padding:8px}
+ #workspace{padding:12px}
+ #sidebar{display:none}
+ body.bankDrawer:not(.student):not(.presenting) #sidebar{display:block;position:fixed;z-index:101;left:0;top:0;bottom:0;width:min(92vw,390px);max-height:none;height:100dvh;overflow:auto;overscroll-behavior:contain;border-radius:0;padding:16px 12px calc(20px + env(safe-area-inset-bottom));box-shadow:4px 0 25px #17253644}
+ body.bankDrawer #bankBackdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:100;border:0;background:#17253677;border-radius:0;padding:0}
+ body.bankDrawer{overflow:hidden}
+ #tree summary{min-height:42px;padding:10px 2px}#tree button{min-height:44px;padding:10px 6px}
+ #questionList .qcard{padding:12px}#questionList .actions button{flex:1;min-height:44px}
+ #filters{grid-template-columns:1fr 1fr}#filters select{min-width:0}#filters>.actions button{flex:1 1 45%;min-height:44px}
+ #presentView{min-height:0;height:100vh;height:100dvh;padding:12px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));--qsize:clamp(18px,calc(2.9vw + .6vh),25px);--bsize:14px}
+ .slideHead{align-items:flex-start;gap:6px}.slideIdentity{flex:1 1 100%}.slideBrand{font-size:10px}.slideIdentity h2{font-size:23px}.slideIdentity #slideLesson{font-size:12px;line-height:1.35}
+ .slideTools{width:100%;gap:6px}.slideTools button{min-height:44px;padding:8px 10px;flex:0 1 auto}
+ body.student .slideIdentity{flex:1 1 55%}body.student .slideTools{width:auto;flex:none;gap:5px}
+ body.student .slideTools button{min-width:44px}
+ .slideScroll{padding-right:0;scrollbar-gutter:auto;min-height:0}
+ .questionPrompt{margin-bottom:12px}
+ #question .tf label{min-height:44px;font-size:.86em}
+ .tfRow{padding:10px;gap:8px}.tfText{font-size:.95em}
+ .slideBottom{padding-top:8px;gap:6px}.slideBottom button{min-height:44px;padding:9px 7px}
+ .teacherTools{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .teacherTools button{font-size:12px;line-height:1.2;min-width:0}
+ .slideBottom .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0}
+ .slideBottom .controls button{font-size:12px;min-width:0}
+ body.student .slideBottom .controls{grid-template-columns:1fr 1fr}
+ body.student .slideBottom .controls button{font-size:15px}
+ .slideCredit{font-size:10px;line-height:1.25}
+ #shortAnswer{font-size:20px}
+ #shareBox{overflow-wrap:anywhere}#shareUrl{min-width:0}
+ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+}
+@media(max-width:360px){.slideTools button{font-size:12px;padding:8px}.slideBottom .controls button{font-size:11px}.teacherTools button{font-size:11px}}
+@media(max-height:480px) and (orientation:landscape){#presentView{min-height:0;height:100dvh;padding:7px 12px}.slideHead{margin-bottom:5px;padding-bottom:5px}.slideCredit{display:none}.slideBottom{padding-top:5px}.slideTools button,.slideBottom button{min-height:38px;padding:6px 9px}.slideIdentity h2{font-size:20px}.slideIdentity #slideLesson{font-size:11px}.slideBrand{display:none}}
