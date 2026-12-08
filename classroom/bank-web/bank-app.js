@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), C=BankCore;
-let manifest,active=null,rows=[],filtered=[],picked=new Set(),queue=[],pos=0,answers={},shown=false,student=false,loadSeq=0;let checkedState={},revealedMode="",fontScale=1;
+let manifest,active=null,rows=[],filtered=[],picked=new Set(),queue=[],pos=0,answers={},shown=false,student=false,loadSeq=0;let checkedState={},revealedMode="",fontScale=1,examMode=false,submitted=false,examToken="";
 const cache=new Map(),files=new Map();
 function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n}
 function error(s){$("error").textContent=s||""}
@@ -79,7 +79,7 @@ function filter(){
  let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()}}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
-function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=qs.slice();pos=0;answers={};checkedState={};$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
+function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=qs.slice();pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
 $("practice").onclick=()=>begin(filtered);$("selected").onclick=()=>begin(rows.filter(q=>picked.has(key(q))));
 const kinds=["TN","DS","TLN"],levels=["NB","TH","VD","VDC"];
 for(const level of levels)for(const kind of kinds){let label=el("label",kind+" "+level,$("matrix"));label.className="matrixcell";let n=el("input",undefined,label);n.type="number";n.min=0;n.value=0;n.id="m"+kind+level}
@@ -96,7 +96,7 @@ function show(){
  let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
  let prompt=el("div",undefined,box);prompt.className="questionPrompt";render(q.text,prompt,f);
- function changed(){delete checkedState[key(q)];clearMarks();$("feedback").replaceChildren();revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án"}
+ function changed(){saveExam();updateExamProgress();delete checkedState[key(q)];clearMarks();$("feedback").replaceChildren();revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án"}
  if(q.kind==="TN"){
    let opts=el("div",undefined,box);opts.className="choiceGrid";
    q.options.forEach((o,i)=>{let l=el("label",undefined,opts);l.className="option";l.dataset.index=i;
@@ -114,10 +114,10 @@ function show(){
  }
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
- $("check").disabled=!q.gradable;$("prev").disabled=pos===0;$("next").disabled=pos===queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").disabled=!q.raw;$("share").disabled=false;
+ $("check").disabled=!q.gradable;$("prev").disabled=pos===0;$("next").disabled=pos===queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").disabled=!q.raw;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("studentToc").hidden=!examMode;for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
- if(checkedState[key(q)]!==undefined)mark(q,false);
+ if(checkedState[key(q)]!==undefined)mark(q,examMode&&submitted);
  typeset([box])
 }
 function clearMarks(){for(const n of $("question").querySelectorAll(".correct,.incorrect"))n.classList.remove("correct","incorrect")}
@@ -128,7 +128,7 @@ function mark(q,revealAll){
  if(q.kind==="TLN"&&a!==undefined&&a!=="")$("shortAnswer")?.classList.add(C.score(q,a)===1?"correct":"incorrect")
 }
 function reveal(withSolution){
- let q=queue[pos];if(!q)return;let mode=withSolution?"solution":"answer",f=$("feedback");
+ let q=queue[pos];if(!q||examMode&&!submitted)return;let mode=withSolution?"solution":"answer",f=$("feedback");
  if(revealedMode===mode){f.replaceChildren();f.className="";revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";clearMarks();if(checkedState[key(q)]!==undefined)mark(q,false);return}
  f.replaceChildren();f.className="solutionPanel";revealedMode=mode;
  $("solution").textContent=withSolution?"Ẩn lời giải":"Lời giải";$("reveal").textContent=withSolution?"Đáp án":"Ẩn đáp án";
@@ -136,27 +136,69 @@ function reveal(withSolution){
  if(withSolution){el("h3","LỜI GIẢI CHI TIẾT",f);let d=el("div",undefined,f);render(q.solution||"Chưa có lời giải trong nguồn.",d,files.get(q.fileId));for(const im of d.querySelectorAll("img"))im.onclick=()=>openMedia(im)}
  shown=true;typeset([f]);f.scrollIntoView({block:"nearest",behavior:"smooth"})
 }
-$("check").onclick=()=>{let q=queue[pos];if(!q)return;let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
+$("check").onclick=()=>{let q=queue[pos];if(!q||examMode&&!submitted)return;let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
  let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
-$("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>{if(pos>0){pos--;show()}};$("next").onclick=()=>{if(pos+1<queue.length){pos++;show()}};
+$("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>{if(pos>0){pos--;saveExam();show()}};$("next").onclick=()=>{if(pos+1<queue.length){pos++;saveExam();show()}};
 $("raw").onclick=()=>{let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
 $("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
 document.addEventListener("keydown",e=>{if(student||$("presentView").hidden||!$("inkLayer").hidden||$("tocDialog").open||$("mediaDialog").open||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"&&!document.fullscreenElement)bankMode()});
 function link(q){let u=new URL(location.href);u.search="";u.hash="";if(q.fileId){u.searchParams.set("file",q.fileId);u.searchParams.set("q",q.id)}else{u.searchParams.set("lesson","boyle-khoi12");u.searchParams.set("q",q.id)}if(q.variant!==undefined)u.searchParams.set("v",q.variant);return u.href}
-function share(){let q=queue[pos];if(!q)return;let url=link(q);$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent="Học sinh mở đúng câu và số liệu đang chiếu.";let target=$("qr");target.replaceChildren();try{if(window.QRCode)new window.QRCode(target,{text:url,width:180,height:180});else el("p","Không tải được bộ tạo QR. Vẫn có thể sao chép link.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}}
-$("share").onclick=share;$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
-async function shared(p){let file=p.get("file"),id=p.get("q"),lesson=p.get("lesson");if(!file&&!lesson&&!id)return false;student=true;document.body.classList.add("student");$("catalogView").hidden=true;$("presentView").hidden=false;let q;
- if(file){let f=files.get(file);if(!f)throw Error("Tệp trong link không còn ở phiên bản ngân hàng này.");q=(await getFile(f)).rows.find(x=>x.id===id)}
- else if(lesson==="boyle-khoi12"){let r=await fetch("lessons/boyle-khoi12.json");if(!r.ok)throw Error("Không tải được bài cũ.");q=(await r.json()).find(x=>x.id===id)}
- if(!q)throw Error("Không tìm thấy câu hỏi.");if(p.has("v")){q=C.variant(q,p.get("v"));if(!q)throw Error("Mã đổi số không hợp lệ.")}
- queue=[q];pos=0;answers={};show();return true;
-}
 
+function sharePanel(url,title,msg){
+ $("shareTitle").textContent=title;$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
+ let target=$("qr");target.replaceChildren();
+ try{if(window.QRCode&&url.length<1900)new window.QRCode(target,{text:url,width:300,height:300,correctLevel:window.QRCode.CorrectLevel.L});else el("p","Link dài hoặc không tải được bộ tạo QR. Hãy sao chép link gửi Zalo.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}
+ $("shareBox").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),"Gửi câu đang chiếu","Học sinh mở đúng câu và số liệu đang chiếu.")}
+function shareExam(){
+ try{let token=C.encodeExam(queue),u=new URL(location.href);u.search="";u.hash="de="+token;sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu","Một link chứa toàn bộ đề theo đúng thứ tự và số liệu. Học sinh nộp bài cuối đề; kết quả lưu trên thiết bị học sinh.")}
+ catch(e){error(e.message);alert(e.message)}
+}
+$("share").onclick=share;$("shareExam").onclick=shareExam;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
+function examStorageKey(){return "lhm-exam-v1:"+examToken}
+function saveExam(){if(!examMode||!examToken)return;try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos}))}catch{}}
+function updateExamProgress(){if(!examMode)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(pos+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length;}
+let pilotPromise;
+async function getSharedQuestion(f,id,v){
+ let q;if(f){let entry=files.get(f);if(!entry)throw Error("Tệp trong link không còn ở phiên bản ngân hàng này.");q=(await getFile(entry)).rows.find(x=>x.id===id)}
+ else{pilotPromise??=fetch("lessons/boyle-khoi12.json").then(r=>{if(!r.ok)throw Error("Không tải được bài cũ.");return r.json()});q=(await pilotPromise).find(x=>x.id===id)}
+ if(!q)throw Error("Không tìm thấy câu "+id+".");if(v!==undefined&&v!==null){q=C.variant(q,v);if(!q)throw Error("Mã đổi số không hợp lệ.")}
+ return q;
+}
+function studentMode(){student=true;document.body.classList.add("student");$("catalogView").hidden=true;$("presentView").hidden=false;}
+function summary(){
+ const f=$("feedback");f.replaceChildren();f.className="solutionPanel";
+ let auto=queue.filter(q=>q.gradable),points=auto.reduce((sum,q)=>sum+C.score(q,answers[key(q)]),0),done=queue.filter(q=>C.complete(q,answers[key(q)])).length;
+ el("h3","ĐÃ NỘP BÀI",f);el("p","Đã trả lời "+done+"/"+queue.length+" câu.",f);
+ el("strong",auto.length?"Điểm luyện tập: "+(points/auto.length*10).toFixed(2).replace(".",",")+" / 10":"Đề cần giáo viên tự chấm.",f);
+ el("p","Chấm "+auto.length+" câu tự động, các câu trọng số bằng nhau. Không phải thang điểm thi tốt nghiệp chính thức. Kết quả chỉ lưu trên trình duyệt này.",f);
+ let review=el("button","Xem từng câu và lời giải",f);review.onclick=()=>{$("studentToc").click()};
+ f.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+$("submitExam").onclick=()=>{if(!examMode||submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(!confirm("Nộp đề "+queue.length+" câu? Đã trả lời "+n+" câu. Sau khi nộp không sửa đáp án."))return;submitted=true;document.body.classList.add("submitted");for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);saveExam();show();summary()};
+$("studentToc").onclick=()=>$("toc").click();
+async function shared(p){
+ let token=new URLSearchParams(location.hash.slice(1)).get("de"),file=p.get("file"),id=p.get("q"),lesson=p.get("lesson");
+ if(!token&&!file&&!lesson&&!id)return false;studentMode();
+ if(token){let entries=C.decodeExam(token),loaded=[];$("progress").textContent="Đang tải đề "+entries.length+" câu…";
+   const groups=new Map();for(const entry of entries){let f=entry.fileId||"pilot";if(!groups.has(f))groups.set(f,[]);groups.get(f).push(entry)}
+   // Load each source once, then reconstruct the exact original order.
+   for(let i=0;i<entries.length;i+=6)loaded.push(...await Promise.all(entries.slice(i,i+6).map(e=>getSharedQuestion(e.fileId,e.id,e.variant))));
+   examMode=true;examToken=token;queue=loaded;pos=0;answers={};checkedState={};submitted=false;
+   try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0))}}catch{}
+   document.body.classList.add("examStudent");document.body.classList.toggle("submitted",submitted);if(submitted)for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);
+   show();if(submitted)summary();return true;
+ }
+ if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
+ queue=[await getSharedQuestion(file,id,p.get("v"))];pos=0;answers={};checkedState={};examMode=false;submitted=false;show();return true;
+}
 function zoomText(delta){fontScale=Math.max(.75,Math.min(1.65,Math.round((fontScale+delta)*100)/100));$("presentView").style.setProperty("--font-scale",fontScale)}
 $("fontUp").onclick=()=>zoomText(.1);$("fontDown").onclick=()=>zoomText(-.1);
-$("toc").onclick=()=>{let g=$("tocGrid");g.replaceChildren();queue.forEach((q,i)=>{let b=el("button",String(i+1),g),s=checkedState[key(q)];if(i===pos)b.classList.add("current");if(s===1)b.classList.add("correct");else if(s===0)b.classList.add("incorrect");else if(s!==undefined&&s!==null)b.classList.add("partial");b.onclick=()=>{pos=i;$("tocDialog").close();show()}});$("tocDialog").showModal()};
+$("toc").onclick=()=>{let g=$("tocGrid");g.replaceChildren();queue.forEach((q,i)=>{let b=el("button",String(i+1),g),s=checkedState[key(q)];if(i===pos)b.classList.add("current");if(examMode&&!submitted&&C.complete(q,answers[key(q)]))b.classList.add("answered");if(s===1)b.classList.add("correct");else if(s===0)b.classList.add("incorrect");else if(s!==undefined&&s!==null)b.classList.add("partial");b.onclick=()=>{pos=i;saveExam();$("tocDialog").close();show()}});$("tocDialog").showModal()};
 $("closeToc").onclick=()=>$("tocDialog").close();
 function openMedia(im){let b=$("mediaContent");b.replaceChildren();let img=el("img",undefined,b);img.src=im.src;img.alt=im.alt||"Hình minh họa";$("mediaDialog").showModal()}
 $("mediaClose").onclick=()=>$("mediaDialog").close();

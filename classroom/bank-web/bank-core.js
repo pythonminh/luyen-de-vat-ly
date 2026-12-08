@@ -39,5 +39,29 @@ const BankCore=(function makeCore(){
     const V=4+(n%5),d=.2+(Math.floor(n/5)%5)*.1,N=V*10,p=Number((N*d/V).toFixed(2)),fmt=x=>Number(x.toFixed(2)).toString().replace(".",",");
     return {...q,variant:n,text:`Một quả bóng có thể tích khi căng là $${V}\\,\\ell$. Mỗi lần bơm đưa vào bóng $${fmt(d)}\\,\\ell$ không khí ở áp suất $1\\,\\text{atm}$. Ban đầu bóng không có không khí. Coi nhiệt độ không đổi. Sau $${N}$ lần bơm, áp suất khí trong bóng là bao nhiêu atm?`,answer:fmt(p),solution:`Áp dụng định luật Boyle: $p_0n\\Delta V=pV$. Suy ra $p=\\dfrac{1\\cdot ${N}\\cdot ${fmt(d)}}{${V}}=${fmt(p)}\\,\\text{atm}$.`,gradable:true,issues:[]}
   }
-  return {clean,group,command,take,parse,score,answer,variant};
+  
+function encodeExam(qs){
+ if(!Array.isArray(qs)||!qs.length||qs.length>60)throw Error("Mỗi link đề hỗ trợ từ 1 đến 60 câu.");
+ let dict=[],items=[],seen=new Set();
+ for(const q of qs){let f=q.fileId||"pilot",id=String(q.id),v=q.variant===undefined?"":String(q.variant);
+   if(!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f)||!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||v&&!/^\d{1,5}$/.test(v))throw Error("Câu không có ID chia sẻ hợp lệ.");
+   let k=f+":"+id+":"+v;if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);
+   let i=dict.indexOf(f);if(i<0){i=dict.length;dict.push(f)}
+   items.push(i.toString(36)+"."+id+(v?"."+v:""));
+ }
+ let token=dict.join(",")+"~"+items.join(",");
+ if(token.length>3500)throw Error("Link quá dài; hãy chia thành hai đề.");
+ return token;
+}
+function decodeExam(token){
+ if(typeof token!=="string"||!token||token.length>3500)throw Error("Link đề không hợp lệ.");
+ let parts=token.split("~");if(parts.length!==2)throw Error("Link đề không hợp lệ.");
+ let dict=parts[0].split(","),items=parts[1].split(",");
+ if(!dict.length||dict.length>60||new Set(dict).size!==dict.length||dict.some(f=>!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f))||!items.length||items.length>60)throw Error("Link đề không hợp lệ.");
+ let seen=new Set();
+ return items.map(item=>{let [idx,id,v,...rest]=item.split(".");if(rest.length||!/^[0-9a-z]{1,2}$/.test(idx)||!dict[parseInt(idx,36)]||!(/^[1-9]\d{0,5}$/.test(id||"")||/^L12C2B9-[\w-]+$/.test(id||""))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu trong đề không hợp lệ.");let f=dict[parseInt(idx,36)],k=f+":"+id+":"+(v??"");if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);return {fileId:f==="pilot"?null:f,id,variant:v}});
+}
+function complete(q,a){if(q.kind==="TN")return Number.isInteger(a)&&a>=0&&a<q.options.length;if(q.kind==="DS")return q.options.length===4&&q.options.every((_,i)=>typeof a?.[i]==="boolean");return typeof a==="string"&&!!a.trim()}
+
+return {clean,group,command,take,parse,score,answer,variant,encodeExam,decodeExam,complete};
 })();
