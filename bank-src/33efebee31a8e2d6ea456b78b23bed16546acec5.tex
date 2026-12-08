@@ -1,0 +1,594 @@
+% Môn: Vật lý
+% Lớp: 11
+% Chương: Chương I. Dao động
+% Bài: L11C1 Bài 1. Dao động điều hòa
+% Số câu: 143
+% App đọc file này trực tiếp — sửa rồi Commit trên GitHub, bấm Đồng bộ GitHub .tex
+
+% L11C1 Bài 1. Dao động điều hòa
+
+% ===== Câu 11 =====
+% ID: L11C1B1-04-DS
+% Mức: TH
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}Một vật dao động điều hòa có phương trình $x=4\cos(2\pi t+0)$ cm. Xét các phát biểu sau:
+\choiceTF
+{\True Biên độ dao động là $4\,\text{cm}$.}
+{\True Tần số góc của dao động là $2\pi\,\text{rad/s}$.}
+{\True Tần số của dao động là $2\,\text{Hz}$.}
+{\True Chu kì dao động là $1\,\text{s}$.}
+\loigiai{
+Phương trình dao động điều hòa có dạng tổng quát $x=A\cos(\omega t+\varphi)$.
+So sánh với phương trình đề bài $x=4\cos(2\pi t+0)$ cm, ta có:
+a. Biên độ $A=4\,\text{cm}$. Phát biểu này ĐÚNG.
+b. Tần số góc $\omega=2\pi\,\text{rad/s}$. Phát biểu này ĐÚNG.
+c. Tần số $f=\frac{\omega}{2\pi}=\frac{2\pi}{2\pi}=1\,\text{Hz}$. Phát biểu "Tần số của dao động là $2\,\text{Hz}$" là SAI.
+d. Chu kì $T=\frac{2\pi}{\omega}=\frac{2\pi}{2\pi}=1\,\text{s}$. Phát biểu này ĐÚNG.
+}
+\end{ex}
+\begin{ex}
+% Phát triển từ: idx:0
+\nguon{Phát triển từ câu}
+Một chất điểm dao động điều hòa theo phương trình $x = 6\cos(4\pi t - \frac{\pi}{3})\text{ cm} (t$ tính bằng giây). Xét tính đúng/sai của các phát biểu sau:
+\choiceTF{\True Biên độ dao động của chất điểm là $6\text{ cm}$.}{\True Tần số góc của dao động là $4\pi\text{ rad/s}$.}{Chu kì dao động của chất điểm là $2\text{ s}$.}{\True Tần số dao động của chất điểm là $2\text{ Hz}$.}
+\loigiai{
+Phương trình dao động điều hòa có dạng tổng quát là $x = A\cos(\omega t + \varphi)$.
+So sánh với phương trình đã cho $x = 6\cos(4\pi t - \frac{\pi}{3})\text{ cm}$, ta xác định được:
+- Ý a: Biên độ dao động $A = 6\text{ cm}$. Do đó, ý này đúng.
+- Ý b: Tần số góc $\omega = 4\pi\text{ rad/s}$. Do đó, ý này đúng.
+- Ý c: Chu kì dao động $T = \frac{2\pi}{\omega} = \frac{2\pi}{4\pi} = \frac{1}{2} = 0{,}5\text{ s} \neq 2\text{ s}$. Do đó, ý này sai.
+- Ý d: Tần số dao động $f = \frac{\omega}{2\pi} = \frac{4\pi}{2\pi} = 2\text{ Hz}$. Do đó, ý này đúng.
+}
+\end{ex}
+
+
+% ===== Câu 12 =====
+% ID: L11C1B1-04-TLN
+% Mức: TH
+\begin{ex}Một con lắc lò xo thực hiện $25$ dao động toàn phần trong khoảng thời gian $12,5$ giây. Nếu khối lượng của vật nặng là $0,08$ kg, độ cứng của lò xo theo đơn vị N/m là bao nhiêu? (Lấy $\pi^2 = 10$)
+\shortans{12,8}
+\loigiai{
+Số dao động toàn phần là $N = 25$.
+Thời gian thực hiện dao động là $t = 12,5$ s.
+Chu kì dao động của con lắc lò xo là $T = \frac{t}{N} = \frac{12,5}{25} = 0,5$ s.
+Khối lượng của vật nặng là $m = 0,08$ kg.
+Công thức tính chu kì của con lắc lò xo là $T = 2\pi\sqrt{\frac{m}{k}}$.
+Bình phương hai vế, ta có $T^2 = 4\pi^2\frac{m}{k}$.
+Từ đó, độ cứng của lò xo là $k = \frac{4\pi^2m}{T^2}$.
+Thay các giá trị đã cho vào công thức, với giả định $\pi^2 = 10$:
+$k = \frac{4 \cdot 10 \cdot 0,08}{(0,5)^2}k = \frac{40 \cdot 0,08}{0,25}k = \frac{3,2}{0,25}k = 12,8$ N/m.
+}
+\end{ex}
+
+% ===== Câu 18 =====
+% ID: L11C1B1-06-TL
+% Mức: TH
+\begin{ex}Một vật dao động điều hòa theo phương trình $x=4\cos(2\pi t+\pi/3)$ cm. Hãy xét các phát biểu sau:
+\choiceTF{\True Biên độ dao động là $A=4$ cm.}{Tần số góc của dao động là $\omega=\pi$ rad/s.}{\True Chu kì dao động là $T=1$ s.}{Pha ban đầu của dao động là $\varphi=\pi$ rad.}
+\loigiai{
+Phương trình dao động điều hòa có dạng tổng quát $x=A\cos(\omega t+\varphi)$.
+So sánh với phương trình đã cho $x=4\cos(2\pi t+\pi/3)$ cm, ta có:
+Phương án A: Phát biểu này ĐÚNG.
+b. Tần số góc của dao động là $\omega=2\pi$ rad/s. Phát biểu này SAI vì mệnh đề đưa ra $\omega=\pi$.
+c. Chu kì dao động là $T=\frac{2\pi}{\omega}=\frac{2\pi}{2\pi}=1$ s. Phát biểu này ĐÚNG.
+d. Pha ban đầu của dao động là $\varphi=\pi/3$ rad. Phát biểu này SAI vì mệnh đề đưa ra $\varphi=\pi$.
+}
+\end{ex}
+
+% ===== Câu 22 =====
+% ID: L11C1B1-08-TN
+% Mức: TH
+\begin{ex}
+% ID: L11C1B1-08-TN
+% Mức: TH
+Một vật thực hiện dao động điều hòa trên một đoạn thẳng quỹ đạo dài $12$ cm. Biên độ dao động của vật là:
+\choice
+{$12$ cm}
+{\True $6$ cm}
+{$24$ cm}
+{$3$ cm}
+\loigiai{
+• Quỹ đạo chuyển động của vật dao động điều hòa là một đoạn thẳng nối liền hai vị trí giới hạn xa nhất (biên âm và biên dương).
+ 
+• Chiều dài quỹ đạo chuyển động $L$ liên hệ với biên độ dao động $A$ theo công thức: $L = 2A$.
+ 
+• Từ số liệu đề bài cho $L = 12$ cm, ta tính được biên độ dao động là: $A = \dfrac{L}{2} = \dfrac{12}{2} = 6$ cm.
+}
+\end{ex}
+
+% ===== Câu 25 =====
+% ID: L11C1B1-09-TN
+% Mức: TH
+\begin{ex}
+% ID: L11C1B1-09-TN
+% Mức: TH
+Một chất điểm chuyển động tròn đều trên đường tròn có bán kính $R = 10$ cm với tốc độ góc bằng $5$ rad/s. Hình chiếu của chất điểm này lên một đường kính nằm ngang dao động điều hòa với biên độ và tần số góc lần lượt là:
+\choice
+{$5$ cm; $10$ rad/s}
+{\True $10$ cm; $5$ rad/s}
+{$20$ cm; $5$ rad/s}
+{$10$ cm; $10\pi$ rad/s}
+\loigiai{
+• Dựa trên mối liên hệ giữa chuyển động tròn đều và dao động điều hòa: Hình chiếu của một chất điểm chuyển động tròn đều lên một đường kính nằm trong mặt phẳng quỹ đạo dao động điều hòa.
+ 
+• Biên độ dao động $A$ của hình chiếu bằng bán kính của quỹ đạo chuyển động tròn đều: $A = R = 10$ cm.
+ 
+• Tần số góc $\omega$ của dao động điều hòa bằng tốc độ góc $\omega$ của chuyển động tròn đều: $\omega = 5$ rad/s.
+}
+\end{ex}
+
+% ===== Câu 26 =====
+% ID: L11C1B1-10-DS
+% Mức: VD
+\dangbt{Xác định chu kì, tần số và biên độ từ các dữ kiện quỹ đạo và thời gian}
+\begin{ex}
+% ID: L11C1B1-10-DS
+% Mức: VD
+Một chất điểm chuyển động tròn đều với tốc độ góc bằng $5\pi$ rad/s trên đường tròn có bán kính bằng $6$ cm. Hình chiếu của chất điểm này lên một đường kính nằm ngang dao động điều hòa. Khảo sát các thông số của hình chiếu:
+\choiceTF
+{\True Biên độ dao động của hình chiếu bằng $6$ cm.}
+{\True Chu kì dao động của hình chiếu có giá trị bằng $0,4$ s.}
+{\True Tần số dao động của hình chiếu bằng $2,5$ Hz.}
+{Trong khoảng thời gian $1$ phút, hình chiếu thực hiện được đúng $100$ dao động toàn phần.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Biên độ dao động của hình chiếu bằng $6$ cm. (Vì): Mệnh đề thứ nhất đúng vì biên độ dao động của hình chiếu bằng bán kính quỹ đạo chuyển động tròn đều: $A = R = 6$ cm
+\item (Đúng) Chu kì dao động của hình chiếu có giá trị bằng $0,4$ s. (Vì): Mệnh đề thứ hai đúng vì chu kì dao động của hình chiếu bằng chu kì quay của chất điểm: $T = \dfrac{2\pi}{\omega} = \dfrac{2\pi}{5\pi} = 0,4$ s
+\item (Đúng) Tần số dao động của hình chiếu bằng $2,5$ Hz. (Vì): Mệnh đề thứ ba đúng vì tần số dao động là: $f = \dfrac{1}{T} = \dfrac{1}{0,4} = 2,5$ Hz
+\item (Sai) Trong khoảng thời gian $1$ phút, hình chiếu thực hiện được đúng $100$ dao động toàn phần. (Vì): Mệnh đề thứ tư sai vì số dao động thực hiện được trong $1$ phút ($\Delta t = 60$ s) là: $N = f \cdot \Delta t = 2,5 \cdot 60 = 150$ dao động
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 27 =====
+% ID: L11C1B1-10-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-10-TLN
+% Mức: VD
+[SGK CTST]
+	Một vật dao động điều hòa có chu kỳ $T=0,5~\mathrm{s}$. Trong thời gian $3\,\text{s}$, vật đi qua vị trí cân bằng bao nhiêu lần?
+\shortans{12}
+\loigiai{12}
+\end{ex}
+
+% ===== Câu 28 =====
+% ID: L11C1B1-10-TN
+% Mức: VD
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}
+% ID: L11C1B1-10-TN
+% Mức: VD
+Trong khoảng thời gian $1$ phút, một chất điểm thực hiện được đúng $30$ dao động toàn phần quanh vị trí cân bằng. Chu kì dao động của chất điểm này là:
+\choice
+{\True $2$ s}
+{$0,5$ s}
+{$30$ s}
+{$1$ s}
+\loigiai{
+• Phân tích các thông số thời gian và số dao động toàn phần: khoảng thời gian $\Delta t = 1 \text{ phút} = 60$ s, số dao động thực hiện được $N = 30$.
+ 
+• Chu kì dao động $T$ là thời gian để vật thực hiện được một dao động toàn phần: $T = \dfrac{\Delta t}{N}$.
+ 
+• Thay các giá trị vào biểu thức: $T = \dfrac{60}{30} = 2$ s.
+}
+\end{ex}
+
+% ===== Câu 30 =====
+% ID: L11C1B1-11-DS
+% Mức: VD
+\dangbt{Xác định chu kì, tần số và biên độ từ các dữ kiện quỹ đạo và thời gian}
+\begin{ex}
+% ID: L11C1B1-11-DS
+% Mức: VD
+Một vật dao động điều hòa có đồ thị li độ – thời gian dạng hình sin biến thiên tuần hoàn. Khoảng thời gian đo được giữa hai đỉnh cực đại liên tiếp trên đồ thị là $0,8$ s, và khoảng cách thẳng đứng từ đỉnh cao nhất đến đáy thấp nhất của đồ thị là $16$ cm. Đánh giá các mệnh đề sau:
+\choiceTF
+{Biên độ dao động của vật là $16$ cm.}
+{\True Chu kì dao động của vật bằng $0,8$ s.}
+{\True Tần số dao động của vật bằng $1,25$ Hz.}
+{\True Tần số góc của dao động có giá trị bằng $2,5\pi$ rad/s.}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) Biên độ dao động của vật là $16$ cm. (Vì): Mệnh đề thứ nhất sai vì khoảng cách thẳng đứng từ đỉnh đến đáy đồ thị là $2A = 16$ cm, suy ra biên độ dao động của vật là $A = 8$ cm
+\item (Đúng) Chu kì dao động của vật bằng $0,8$ s. (Vì): Mệnh đề thứ hai đúng vì khoảng thời gian giữa hai đỉnh cực đại (hai lần liên tiếp vật đạt biên dương) chính là một chu kì dao động $T = 0,8$ s
+\item (Đúng) Tần số dao động của vật bằng $1,25$ Hz. (Vì): Mệnh đề thứ ba đúng vì tần số dao động là: $f = \dfrac{1}{T} = \dfrac{1}{0,8} = 1,25$ Hz
+\item (Đúng) Tần số góc của dao động có giá trị bằng $2,5\pi$ rad/s. (Vì): Mệnh đề thứ tư đúng vì tần số góc của dao động là: $\omega = 2\pi f = 2\pi \cdot 1,25 = 2,5\pi$ rad/s
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 31 =====
+% ID: L11C1B1-11-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-11-TLN
+% Mức: VD
+Một vật dao động điều hòa trên một quỹ đạo là đoạn thẳng dài $18\,\text{cm}$. Xác định biên độ dao động của vật (theo cm).
+\shortans{9}
+\loigiai{9}
+\end{ex}
+
+% ===== Câu 32 =====
+% ID: L11C1B1-11-TN
+% Mức: VD
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}
+% ID: L11C1B1-11-TN
+% Mức: VD
+Một bàn xoay hình tròn có gắn một thanh nhỏ cách tâm bàn một khoảng $15$ cm đang quay đều quanh trục với tốc độ quay đạt $2\pi$ rad/s. Khi chiếu một chùm sáng rộng, song song theo phương ngang lên một tấm màn đặt phía sau, bóng của thanh nhỏ trên màn dao động điều hòa với chu kì và tần số lần lượt là:
+\choice
+{\True $1$ s và $1$ Hz}
+{$2$ s và $0,5$ Hz}
+{$1$ s và $2$ Hz}
+{$0,5$ s và $2$ Hz}
+\loigiai{
+• Bóng của thanh nhỏ trên màn dao động điều hòa với tần số góc bằng chính tốc độ góc quay của bàn xoay: $\omega = 2\pi$ rad/s.
+ 
+• Chu kì dao động của bóng được xác định qua biểu thức liên hệ: $T = \dfrac{2\pi}{\omega} = \dfrac{2\pi}{2\pi} = 1$ s.
+ 
+• Tần số dao động tương ứng của bóng trên màn là: $f = \dfrac{1}{T} = \dfrac{1}{1} = 1$ Hz.
+}
+\end{ex}
+
+% ===== Câu 33 =====
+% ID: L11C1B1-12-DS
+% Mức: VD
+\dangbt{Xác định chu kì, tần số và biên độ từ các dữ kiện quỹ đạo và thời gian}
+\begin{ex}
+% ID: L11C1B1-12-DS
+% Mức: VD
+Một vật thực hiện dao động điều hòa trên quỹ đạo là một đoạn thẳng dài $10$ cm. Biết rằng trong khoảng thời gian $10$ giây vật thực hiện được đúng $20$ dao động toàn phần. Xét các thông số động học của vật:
+\choiceTF
+{Biên độ dao động của vật bằng $10$ cm.}
+{\True Chu kì dao động của vật bằng $0,5$ s.}
+{\True Quãng đường vật đi được trong một chu kì dao động đầy đủ bằng $20$ cm.}
+{\True Tốc độ trung bình của vật trong một dao động toàn phần có giá trị bằng $40$ cm/s.}
+\loigiai{
+\begin{itemchoice}
+\item (Sai) Biên độ dao động của vật bằng $10$ cm. (Vì): Mệnh đề thứ nhất sai vì chiều dài quỹ đạo chuyển động thẳng là $L = 2A = 10$ cm, suy ra biên độ dao động của vật là $A = 5$ cm
+\item (Đúng) Chu kì dao động của vật bằng $0,5$ s. (Vì): Mệnh đề thứ hai đúng vì chu kì dao động của vật là: $T = \dfrac{\Delta t}{N} = \dfrac{10}{20} = 0,5$ s
+\item (Đúng) Quãng đường vật đi được trong một chu kì dao động đầy đủ bằng $20$ cm. (Vì): Mệnh đề thứ ba đúng vì quãng đường vật đi được trong một chu kì luôn bằng $S = 4A = 4 \cdot 5 = 20$ cm
+\item (Đúng) Tốc độ trung bình của vật trong một dao động toàn phần có giá trị bằng $40$ cm/s. (Vì): Mệnh đề thứ tư đúng vì tốc độ trung bình được tính bằng tỉ số giữa quãng đường một chu kì và thời gian một chu kì: $v_{\text{tb}} = \dfrac{S}{T} = \dfrac{20}{0,5} = 40$ cm/s
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 34 =====
+% ID: L11C1B1-12-TN
+% Mức: VD
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}Một chất điểm dao động điều hòa thực hiện được $10$ dao động toàn phần liên tiếp và đi được tổng quãng đường là $120$ cm. Chiều dài quỹ đạo chuyển động của chất điểm là
+\choice
+{$3$ cm}
+{\True $6$ cm}
+{$12$ cm}
+{$9$ cm}
+\loigiai{
+Trong mỗi dao động toàn phần, quãng đường chất điểm đi được bằng $4$ lần biên độ: $S_1 = 4A$.
+Tổng quãng đường chất điểm đi được trong $10$ dao động toàn phần là: $S_{\text{total}} = 10 \cdot 4A = 40A$.
+Theo đề bài, ta có phương trình: $40A = 120 \text{ cm} \Rightarrow A = 3$ cm.
+Chiều dài quỹ đạo chuyển động bằng $2$ lần biên độ: $L = 2A = 2 \cdot 3 = 6$ cm.
+Vậy chọn phương án B.
+}
+\end{ex}
+
+% ===== Câu 35 =====
+% ID: L11C1B1-13-DS
+% Mức: VD
+\dangbt{Xác định chu kì, tần số và biên độ từ các dữ kiện quỹ đạo và thời gian}
+\begin{ex}
+% ID: L11C1B1-13-DS
+% Mức: VD
+Một vật dao động điều hòa thực hiện được đúng $120$ dao động toàn phần trong khoảng thời gian $1$ phút. Khảo sát các đại lượng chu kì và tần số của dao động:
+\choiceTF
+{\True Tần số dao động của vật bằng $2$ Hz.}
+{\True Chu kì dao động của vật bằng $0,5$ s.}
+{\True Tần số góc của dao động đạt giá trị $4\pi$ rad/s.}
+{Khoảng thời gian ngắn nhất giữa hai lần liên tiếp vật đi qua vị trí cân bằng là $0,5$ s.}
+\loigiai{
+\begin{itemchoice}
+\item (Đúng) Tần số dao động của vật bằng $2$ Hz. (Vì): Mệnh đề thứ nhất đúng vì khoảng thời gian $\Delta t = 1 \text{ phút} = 60$ s. Tần số dao động là số dao động thực hiện được trong một giây: $f = \dfrac{N}{\Delta t} = \dfrac{120}{60} = 2$ Hz
+\item (Đúng) Chu kì dao động của vật bằng $0,5$ s. (Vì): Mệnh đề thứ hai đúng vì chu kì dao động là thời gian thực hiện một dao động: $T = \dfrac{1}{f} = \dfrac{1}{2} = 0,5$ s
+\item (Đúng) Tần số góc của dao động đạt giá trị $4\pi$ rad/s. (Vì): Mệnh đề thứ ba đúng vì tần số góc của vật là: $\omega = 2\pi f = 2\pi \cdot 2 = 4\pi$ rad/s
+\item (Sai) Khoảng thời gian ngắn nhất giữa hai lần liên tiếp vật đi qua vị trí cân bằng là $0,5$ s. (Vì): Mệnh đề thứ tư sai vì khoảng thời gian giữa hai lần liên tiếp vật qua vị trí cân bằng là một nửa chu kì: $\Delta t = \dfrac{T}{2} = \dfrac{0,5}{2} = 0,25$ s
+\end{itemchoice}
+}
+\end{ex}
+
+% ===== Câu 38 =====
+% ID: L11C1B1-14-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-14-TLN
+% Mức: VD
+Một vật dao động điều hòa với biên độ $8\,\text{cm}$ và chu kì dao động là $2\,\text{s}$. Tính tốc độ trung bình của vật trong một chu kì (theo cm/s).
+\shortans{16}
+\loigiai{16}
+\end{ex}
+
+% ===== Câu 41 =====
+% ID: L11C1B1-17-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-17-TLN
+% Mức: VD
+Một vật dao động điều hòa có chu kì dao động là $0,25\,\text{s}$. Tính tần số góc ($\omega$) của dao động (theo rad/s). Lấy $\pi \approx 3,14$.
+\shortans{25,12}
+\loigiai{25,12}
+\end{ex}
+
+% ===== Câu 43 =====
+% ID: L11C1B1-18-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-18-TLN
+% Mức: VD
+[SGK CTST]
+	Một vật dao động điều hòa với tần số $f=2$ Hz. Tính chu kỳ dao động (kết quả làm tròn đến số nguyên phần trăm mili giây).
+\shortans{500}
+\loigiai{
+$T=\dfrac{1}{f}=\dfrac{1}{2}=0,5\ s=500$ mili giây.
+}
+\end{ex}
+
+% ===== Câu 45 =====
+% ID: L11C1B1-19-TLN
+% Mức: VD
+\begin{ex}
+% ID: L11C1B1-19-TLN
+% Mức: VD
+Một vật dao động điều hòa với biên độ $6\,\text{cm}$. Tính quãng đường vật đi được sau $4$ dao động toàn phần (theo cm).
+\shortans{96}
+\loigiai{
+Trong $1$ dao động toàn phần:
+ $S_1 = 4A = 4 \cdot 6 = 24.$
+ Sau $4$ dao động:
+ $S = 4S_1 = 4 \cdot 24 = 96.$
+}
+\end{ex}
+
+% ===== Câu 47 =====
+% ID: L11C1B1-20-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-20-TN
+% Mức: NB
+Một chất điểm dao động điều hòa trên trục Ox xung quanh gốc $O$ với biên độ $6\text{cm}$ và chu kì $2\text{s}$. Mốc để tính thời gian là khi vật đi qua vị trí $x = 3\text{cm}$ theo chiều dương. Khoảng thời gian chất điểm đi được quãng đường $249\text{ cm}$ kể từ thời điểm ban đầu là:
+\choice
+{\True $\dfrac{125}{6}\text{ s}$}
+{$\dfrac{62}{3}\text{ s}$}
+{$\dfrac{127}{6}\text{ s}$}
+{$\dfrac{61}{3}\text{ s}$}
+\loigiai{
+Biên độ $A = 6\text{ cm}$. Chu kì $T = 2\text{ s}$.
+ Thời điểm ban đầu $t=0$: vật đi qua $x=3\text{ cm}$ theo chiều dương.
+ Ta có $3\text{ cm} = A/2$.
+ Thời điểm ban đầu, pha ban đầu $\phi_0$: $x(0) = A\cos\phi_0 \Rightarrow 3 = 6\cos\phi_0 \Rightarrow \cos\phi_0 = 1/2$.
+ Vì vật đi theo chiều dương, $v = -A\omega\sin\phi_0 {\gt } 0 \Rightarrow \sin\phi_0 {\lt } 0$.
+ Vậy $\phi_0 = -\pi/3$.
+ Quãng đường cần đi là $S = 249\text{ cm}$.
+ Quãng đường vật đi được trong một chu kì là $4A = 4 \times 6 = 24\text{ cm}$.
+ Số chu kì nguyên: $N = \left\lfloor S / (4A) \right\rfloor = \left\lfloor 249 / 24 \right\rfloor = 10$ chu kì.
+ Thời gian cho $N$ chu kì là $t_N = N \times T = 10 \times 2 = 20\text{ s}$.
+ Quãng đường còn lại là $\Delta S = S - N \times 4A = 249 - 10 \times 24 = 249 - 240 = 9\text{ cm}$.
+ Sau $10$ chu kì, vật trở về trạng thái ban đầu: $x=3\text{ cm}$, đang đi theo chiều dương.
+ Từ $x=3\text{ cm}$ (chiều dương), để đi quãng đường $\Delta S = 9\text{ cm}$:
+ 
+ 
+• Vật đi từ $x=3\text{ cm}$ đến biên dương $x=A=6\text{ cm}$: quãng đường $3\text{ cm}$ ($A/2$). Thời gian $t_1 = T/6 = 2/6 = 1/3\text{ s}$.
+ 
+• Vật đang ở $x=A=6\text{ cm}$. Quãng đường còn lại $9-3 = 6\text{ cm}$.
+ 
+• Vật đi từ $x=A=6\text{ cm}$ về vị trí cân bằng $x=0$: quãng đường $6\text{ cm}$ ($A$). Thời gian $t_2 = T/4 = 2/4 = 1/2\text{ s}$.
+ 
+ Tổng thời gian cho quãng đường còn lại là $\Delta t = t_1 + t_2 = 1/3 + 1/2 = 5/6\text{ s}$.
+ Tổng thời gian chất điểm đi được quãng đường $249\text{ cm}$ là $t = t_N + \Delta t = 20 + 5/6 = \dfrac{125}{6}\text{ s}$.
+}
+\end{ex}
+
+% ===== Câu 49 =====
+% ID: L11C1B1-21-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-21-TN
+% Mức: NB
+Dựa vào đồ thị li độ – thời gian của một vật dao động điều hòa như hình vẽ bên, tần số góc của dao động là:
+\choice
+{$2\pi\ \mathrm{rad/s}$}
+{\True $\pi\ \mathrm{rad/s}$}
+{$10\ \mathrm{rad/s}$}
+{$5\ \mathrm{rad/s}$}
+\loigiai{
+Chu kỳ từ đồ thị là $2\,\text{s}$, $\omega = \dfrac{2\pi}{T} = \pi\ \mathrm{rad/s}$.
+}
+\end{ex}
+
+% ===== Câu 51 =====
+% ID: L11C1B1-24-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-24-TN
+% Mức: NB
+Một vật dao động điều hoà với biên độ $4$ cm. Khi nó có li độ là $2$ cm thì vận tốc là $1$ m/s. Tần số dao động là:
+\choice
+{$1$ Hz}
+{$3$ Hz}
+{$1{,}2$ Hz}
+{\True $4{,}6$ Hz}
+\loigiai{
+Biên độ dao động $A = 4\,\mathrm{cm}= 0,04$ m, li độ $x = 2\,\mathrm{cm}= 0,02$ m, vận tốc $v = 1$ m/s.
+Ta có công thức liên hệ giữa vận tốc, li độ và tần số góc là $v = \omega \sqrt{A^2 - x^2}$.
+Suy ra $\omega = \frac{v}{\sqrt{A^2 - x^2}} = \frac{1}{\sqrt{(0,04)^2 - (0,02)^2}} = \frac{1}{\sqrt{0,0016 - 0,0004}} = \frac{1}{\sqrt{0,0012}} = \frac{1}{0,02\sqrt{3}} = \frac{50}{\sqrt{3}}$ rad/s.
+Tần số dao động $f = \frac{\omega}{2\pi} = \frac{50/\sqrt{3}}{2\pi} = \frac{25}{\pi\sqrt{3}}$ Hz.
+Kiểm tra phương án D: $f = \frac{25}{\pi\sqrt{3}} \approx 4,6$ Hz.
+Chọn D.
+}
+\end{ex}
+
+% ===== Câu 53 =====
+% ID: L11C1B1-25-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-25-TN
+% Mức: NB
+Một con ong mật đang bay tại chỗ trong không trung đập cánh với tần số khoảng $300\,\text{Hz}$. Chu kì dao động của cánh ong là
+\choice
+{$300\,\text{s}$}
+{\True $3,33\mathrm{~ms}$}
+{$3\,\text{s}$}
+{$0,0033\mathrm{~s}$}
+\loigiai{
+Chu kì của dao động $T = \frac{1}{f} = \frac{1}{300} \approx 0,0033\mathrm{~s}$
+}
+\end{ex}
+
+% ===== Câu 56 =====
+% ID: L11C1B1-26-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-26-TN
+% Mức: NB
+Một vật nhỏ dao động điều hòa thực hiện $50$ dao động toàn phần trong $1$ s. Tần số dao động của vật là
+\choice
+{$50\pi ~\mathrm{Hz}$}
+{$100\pi ~\mathrm{Hz}$}
+{\True $50 ~\mathrm{Hz}$}
+{$0,02~\mathrm{Hz}$}
+\loigiai{
+Tần số của dao động là số dao động thực hiện được trong $1$ giây, bằng $50$ Hz
+}
+\end{ex}
+
+% ===== Câu 60 =====
+% ID: L11C1B1-27-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-27-TN
+% Mức: NB
+\immini{
+Một chất điểm dao động điều hòa với biên độ $A = 3\,\mathrm{cm}$ và chu kì $T = 1\,\mathrm{s}$. Đồ thị li độ–thời gian như hình bên. Tốc độ trung bình của chất điểm trong một chu kì bằng
+}{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=1.05]
+  \draw[->] (-0.15,0) -- (2.35,0) node[below] {$t\,(\mathrm{s})$};
+  \draw[->] (0,-1.55) -- (0,1.7) node[left] {$x\,(\mathrm{cm})$};
+  \foreach \x/\lab in {0.5/0{,}5,1/1,1.5/1{,}5,2/2}
+    \draw (\x,0.06) -- (\x,-0.06) node[below=2pt] {\lab};
+  \draw (0.06,1.2) -- (-0.06,1.2) node[left=2pt] {$3$};
+  \draw (0.06,-1.2) -- (-0.06,-1.2) node[left=2pt] {$-3$};
+  \draw[thick, domain=0:2, samples=200, smooth]
+    plot (\x, {1.2*cos(360*\x)});
+\end{tikzpicture}
+}
+\choice
+{$24\,\mathrm{cm/s}$}
+{$6\,\mathrm{cm/s}$}
+{\True $12\,\mathrm{cm/s}$}
+{$3\,\mathrm{cm/s}$}
+\loigiai{
+Tốc độ trung bình là $v_{\mathrm{tb}} = \dfrac{S}{\Delta t}$, khác với vận tốc trung bình $\vec{v}_{\mathrm{tb}} = \dfrac{\Delta x}{\Delta t}$.
+
+Trong một chu kì, chất điểm đi hết một dao động toàn phần nên quãng đường $S = 4A = 4\cdot 3 = 12\,\mathrm{cm}$ và $\Delta t = T = 1\,\mathrm{s}$. Do đó $v_{\mathrm{tb}} = \dfrac{S}{T} = \dfrac{12}{1} = 12\,\mathrm{cm/s}$. Đây là phương án C.
+
+Các nhiễu thường gặp: $\dfrac{A}{T} = 3\,\mathrm{cm/s}$, $\dfrac{2A}{T} = 6\,\mathrm{cm/s}$, $\dfrac{8A}{T} = 24\,\mathrm{cm/s}$. Vận tốc trung bình trong một chu kì bằng $0$ vì độ dời $\Delta x = 0$.
+}
+\end{ex}
+
+% ===== Câu 65 =====
+% ID: L11C1B1-30-TN
+% Mức: TH
+\begin{ex}
+% ID: L11C1B1-30-TN
+% Mức: TH
+Một con lắc lò xo dao động với biên độ $A$. Trong một chu kì thời gian dài nhất để con lắc di chuyển từ vị trí có li độ $x_1 = -A$ đến vị trí có li độ $x_2 = A/2$ là $1\text{s}$. Chu kì dao động của con lắc là:
+\choice
+{$2\text{s}$}
+{\True $1,5\text{s}$}
+{$4\text{s}$}
+{$3\text{s}$}
+\loigiai{
+Vật dao động điều hòa với biên độ $A$ và chu kì $T$. Vị trí ban đầu là $x_1 = -A$. Pha ban đầu là $\phi_1 = \pi$. Vị trí đích là $x_2 = A/2$. Các pha tương ứng là $\pm \pi/3$. Để tìm thời gian dài nhất từ $x_1=-A$ đến $x_2=A/2$: Ta xét góc quét trên đường tròn lượng giác từ pha $\phi_1 = \pi$ đến một trong hai pha của $x_2$.
+
+A. Pha đích 1: $\phi_{2a} = \pi/3$. Góc quét ngắn nhất (ngược chiều kim đồng hồ) là $\Delta\alpha_1 = (2\pi - \pi) + \pi/3 = \pi + \pi/3 = 4\pi/3$. Thời gian tương ứng là $t_1 = (4\pi/3)/\omega = (4\pi/3) \times (T/2\pi) = 2T/3$.
+B. Pha đích 2: $\phi_{2b} = -\pi/3$. Góc quét ngắn nhất (ngược chiều kim đồng hồ) là $\Delta\alpha_2 = \pi - (-\pi/3) = \pi + \pi/3 = 4\pi/3$. Thời gian tương ứng là $t_2 = (4\pi/3)/\omega = 2T/3$.  Cả hai trường hợp đều cho thời gian là $2T/3$. Đây là thời gian dài nhất để đi từ $x=-A$ đến $x=A/2$ (trong một chu kì). Theo đề bài, thời gian này là $1\text{ s}$. $\dfrac{2T}{3} = 1\text{ s} \Rightarrow T = \dfrac{3}{2} = 1,5\text{ s}$.
+}
+\end{ex}
+
+% ===== Câu 68 =====
+% ID: L11C1B1-33-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-33-TN
+% Mức: NB
+Một con lắc đơn gồm một hòn bi nhỏ khối lượng m, treo vào một sợi dây không giãn, khối lượng dây không đáng kể. Khi con lắc đơn này dao động điều hòa với chu kì $3\text{s}$ thì hòn bi chuyển động trên cung tròn $4\text{cm}$. Thời gian để hòn bi đi được $2\text{cm}$ kể từ vị trí cân bằng là:
+\choice
+{$1\text{s}$}
+{\True $0,75\text{s}$}
+{$2\text{s}$}
+{$4\text{s}$}
+\loigiai{
+Chu kì $T = 3\text{ s}$. "Hòn bi chuyển động trên cung tròn $4\text{cm}$ " nghĩa là quỹ đạo dao động của hòn bi là $4\text{cm}$. Do đó, biên độ dao động $A = \dfrac{4}{2} = 2\text{ cm}$. Vật bắt đầu chuyển động từ vị trí cân bằng ($x=0$). Quãng đường cần đi là $S = 2\text{ cm}$. Vì $A=2\text{ cm}$, quãng đường $2\text{cm}$ chính là từ vị trí cân bằng đến biên ($x=0 \to x=A$ hoặc $x=0 \to x=-A$). Thời gian ngắn nhất để vật đi từ vị trí cân bằng đến biên là $t = T/4$. $t = 3/4 = 0,75\text{ s}$.
+}
+\end{ex}
+
+% ===== Câu 79 =====
+% ID: L11C1B1-39-TN
+% Mức: NB
+\begin{ex}
+% ID: L11C1B1-39-TN
+% Mức: NB
+Một chất điểm dao động điều hòa có chu kỳ $T=1$ s. Tần số góc $\omega$ của dao động là:
+\choice
+{$\pi$ rad/s}
+{\True $2\pi$ rad/s}
+{$1$ rad/s}
+{$2$ rad/s}
+\loigiai{
+Tần số góc $\omega$ của dao động là $\omega=\dfrac{2\pi}{T}=2\pi$ rad/s.
+}
+\end{ex}
+
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}Một vật dao động điều hoà theo phương trình $x = 2,5\cos(4\pi t + \pi/6)$ (cm), với $t$ tính bằng giây. Quãng đường vật đi được sau khoảng thời gian $t = 3,75$ s kể từ thời điểm ban đầu $t=0$ là
+\choice
+{$37,5$ cm.}
+{\True $75$ cm.}
+{$112,5$ cm.}
+{$150$ cm.}
+\loigiai{
+Từ phương trình dao động điều hoà $x = 2,5\cos(4\pi t + \pi/6)$ cm, ta có:
+- Biên độ: $A = 2,5$ cm.
+- Tần số góc: $\omega = 4\pi$ rad/s.
+- Chu kì dao động: $T = \frac{2\pi}{\omega} = \frac{2\pi}{4\pi} = \frac{1}{2} = 0,5$ s.
+Khoảng thời gian khảo sát: $\Delta t = 3,75$ s.
+Phân tích $\Delta t$ theo chu kì $T$:
+$\Delta t = 3,75 = \frac{3,75}{0,5} T = 7,5 T = 7T + 0,5T$.
+Trong mỗi chu kì, quãng đường vật đi được là $4A$. Quãng đường đi được sau $7$ chu kì là:
+$S_1 = 7 \times 4A = 28A$.
+Trong khoảng thời gian $0,5T$ bất kì, quãng đường vật luôn đi được là $2A$:
+$S_2 = 2A$.
+Tổng quãng đường vật đã di chuyển được là:
+$S = S_1 + S_2 = 28A + 2A = 30A$.
+Thay $A = 2,5$ cm, ta được:
+$S = 30 \times 2,5 = 75$ cm.
+Do đó, chọn phương án B.
+}
+\end{ex}
+
+\dangbt{Mối liên hệ giữa dao động điều hòa và chuyển động tròn đều. Bài toán đếm số dao động}
+\begin{ex}
+% ID: L11C1B1-10-TN
+% Mức: VD
+Trong khoảng thời gian $1$ phút, một chất điểm thực hiện được đúng $30$ dao động toàn phần quanh vị trí cân bằng. Chu kì dao động của chất điểm này là:
+\choice
+{\True $2$ s}
+{$0,5$ s}
+{$30$ s}
+{$1$ s}
+\loigiai{
+• Phân tích các thông số thời gian và số dao động toàn phần: khoảng thời gian $\Delta t = 1 \text{ phút} = 60$ s, số dao động thực hiện được $N = 30$.
+ 
+• Chu kì dao động $T$ là thời gian để vật thực hiện được một dao động toàn phần: $T = \dfrac{\Delta t}{N}$.
+ 
+• Thay các giá trị vào biểu thức: $T = \dfrac{60}{30} = 2$ s.
+}
+\end{ex}
