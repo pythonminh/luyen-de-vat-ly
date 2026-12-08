@@ -21,7 +21,12 @@ function render(s,root,f,depth=0){
       let env=arg.value,stop="\\end{"+env+"}",j=s.indexOf(stop,arg.end);
       if(j>=0){
         let inner=s.slice(arg.end,j);
-        if(["tikzpicture","axis","pspicture","picture"].includes(env)){let d=el("details",undefined,root);el("summary","Hình "+env+" — chưa biên dịch SVG",d).className="warning";el("pre",s.slice(i,j+stop.length),d).className="texraw"}
+        if(["tikzpicture","axis","pspicture","picture"].includes(env)){
+          let source=s.slice(i,j+stop.length),k=C.clean(source).replace(/\s+/g," ").trim(),url=manifest?.tikzImages?.[k];
+          if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){
+            let im=el("img",undefined,root);im.className="diagram tikzDiagram";im.alt="Hình TikZ từ đề gốc";im.src=url;im.onerror=()=>im.replaceWith(el("div","Không tải được hình đã xuất bản."));
+          }else{let d=el("div","Hình TikZ chưa được xuất bản. Cần biên dịch hình trước khi giao bài.",root);d.className="warning missingFigure";if(!student){let detail=el("details",undefined,d);el("summary","Xem mã TikZ (giáo viên)",detail);el("pre",source,detail).className="texraw"}}
+        }
         else if(["tabular","tabularx","array"].includes(env)){let spec=C.group(inner,0);if(spec){let table=el("table",undefined,root);table.className="texTable";let text=inner.slice(spec.end).replace(/\\hline\b/g,"");for(let line of text.split(/\\\\(?:\[[^\]]*\])?/)){if(!line.trim())continue;let tr=el("tr",undefined,table);for(let cell of line.split("&"))render(cell,el("td",undefined,tr),f,depth+1)}}else el("pre",inner,root).className="texraw"}
         else if(["center","flushleft","flushright","itemchoice","itemize","enumerate","multicols"].includes(env)){let b=el("div",undefined,root);render(inner,b,f,depth+1)}
         else if(["align","align*","equation","equation*","gather","gather*"].includes(env))el("span","\\["+ (env.startsWith("align")?"\\begin{aligned}"+inner+"\\end{aligned}":inner)+"\\]",root).className="texmath";
