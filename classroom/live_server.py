@@ -357,8 +357,35 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             with sqlite3.connect(dest) as target:source.backup(target)
         return jsonify(file=str(dest))
     return app
+def prepare_local_bank():
+    """First-start fallback: index the trusted bank included in the downloaded source ZIP."""
+    bank=ROOT/"ngan-hang"
+    if not bank.is_dir():raise RuntimeError("Không có ngân hàng đề trong thư mục giải nén.")
+    files=[];images={}
+    for src in sorted(bank.rglob("*")):
+        if not src.is_file() or src.suffix.lower() not in (".tex",".png",".jpg",".jpeg"):continue
+        rel=src.relative_to(ROOT).as_posix();parts=rel.split("/")
+        if len(parts)<2:continue
+        raw=src.read_bytes();sha=hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()
+        suffix=src.suffix.lower()
+        if suffix==".tex":
+            h=2166136261
+            for char in rel:h=((h^ord(char))*16777619)&0xffffffff
+            target="bank-src/"+sha+".tex"
+            files.append(dict(id=sha[:16]+"-"+format(h,"08x"),sha=sha,path=rel,subject="Khác" if parts[1].startswith("_") else parts[1],grade=parts[2] if len(parts)>2 and parts[2].startswith("Lớp") else "Chưa phân loại",chapter=parts[3] if len(parts)>=6 else "Khác",lesson=parts[4] if len(parts)>=6 else "Tệp nguồn",name=parts[-1],size=len(raw)))
+        else:
+            target="bank-img/"+sha+suffix;images[rel]=target
+        out=SITE/target;out.parent.mkdir(parents=True,exist_ok=True)
+        if not out.exists():out.write_bytes(raw)
+    if not files:raise RuntimeError("Không tìm thấy tệp LaTeX trong ngân hàng đi kèm.")
+    dest=SITE/"bank-manifest.json";temp=dest.with_suffix(".tmp")
+    temp.write_text(json.dumps(dict(version=1,sourceCommit="github-pages-classroom",files=files,archive=[],images=images,tikzImages={}),ensure_ascii=False),encoding="utf-8")
+    temp.replace(dest)
+    print("Dùng ngân hàng đi kèm bản tải về:",len(files),"tệp LaTeX.",flush=True)
+
 def prepare_site():
     SITE.mkdir(parents=True,exist_ok=True)
+    print("[2/4] Kiểm tra ngân hàng đề...",flush=True)
     # Download only public static learning assets; never extract arbitrary paths.
     url="https://github.com/pythonminh/luyen-de-vat-ly/archive/refs/heads/gh-pages.zip"
     try:
@@ -380,8 +407,9 @@ def prepare_site():
                     if name=="bank-manifest.json" or name=="lessons/boyle-khoi12.json" or re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or re.fullmatch(r"bank-img/[0-9a-f]{40}\.(png|jpg|jpeg)",name):
                         out=SITE/name;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(z.read(info))
     except Exception as e:
-        if not (SITE/"bank-manifest.json").exists():raise
-        print("Dùng học liệu đã tải trước đó:",e)
+        print("Không tải được học liệu từ GitHub:",e,flush=True)
+        if not (SITE/"bank-manifest.json").exists():prepare_local_bank()
+        else:print("Dùng học liệu đã tải trước đó.",flush=True)
     import shutil
     for n in ("index.html","bank-app.js","bank-core.js","bank.css"):shutil.copy2(WEB/n,SITE/n)
 def lan_ip():
@@ -391,6 +419,7 @@ def lan_ip():
 def main():
     from waitress import serve
     import webbrowser
+    print("[1/4] Khởi động ADMIN. Dữ liệu:",DB,flush=True)
     DATA.mkdir(parents=True,exist_ok=True);prepare_site();init(DB)
     lan=f"http://{lan_ip()}:{STUDENT_PORT}"
     print("Link LAN:",lan)
@@ -398,6 +427,7 @@ def main():
     base=input("URL học sinh (Enter dùng LAN; nhập URL HTTPS tunnel cố định nếu có): ").strip() or lan
     if base!=lan and not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?",base):raise ValueError("URL HTTPS không hợp lệ")
     from getpass import getpass
+    print("[3/4] Đặt mật khẩu ADMIN. Khi gõ mật khẩu, cửa sổ không hiện ký tự; đây là bình thường.",flush=True)
     while True:
         key=getpass("Dat mat khau ADMIN (it nhat 12 ky tu): ")
         if 12<=len(key)<=256 and key==getpass("Nhap lai mat khau ADMIN: "):break
@@ -405,7 +435,8 @@ def main():
     student=create_app(DB,SITE,False,public_base=base)
     admin=create_app(DB,SITE,True,key,base)
     threading.Thread(target=lambda:serve(student,host="0.0.0.0",port=STUDENT_PORT,threads=12),daemon=True).start()
-    print("ADMIN chỉ trên máy giáo viên. Dữ liệu:",DB)
+    print("[4/4] ADMIN đang khởi động tại http://127.0.0.1:8765/login",flush=True)
+    print("ADMIN chỉ trên máy giáo viên. Dữ liệu:",DB,flush=True)
     threading.Timer(1,lambda:webbrowser.open(f"http://127.0.0.1:{ADMIN_PORT}/login")).start()
     serve(admin,host="127.0.0.1",port=ADMIN_PORT,threads=8)
 if __name__=="__main__":main()

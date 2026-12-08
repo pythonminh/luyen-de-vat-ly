@@ -41,3 +41,6 @@ GitHub Pages chỉ có giao diện khách, không hiện đáp án, lời giải
 
 ## V23 – Nhập mã VIP trong bài làm
 Mã VIP riêng theo đề có thể nhập lúc bắt đầu, khi bấm nút bị khóa hoặc sau khi nộp với tư cách khách. Máy chủ kiểm tra và tiêu thụ mã trong giao dịch SQLite, nâng quyền lượt hiện tại; không đổi đề, điểm đã nộp hoặc thời hạn. Chế độ kiểm tra vẫn chỉ xem sau nộp. GitHub Pages không có API VIP; học viên phải mở link ADMIN đúng đề.
+
+## Khắc phục không mở được ADMIN
+Giải nén toàn bộ ZIP, chạy START_ADMIN_LIVE.bat. Bản mới dùng Python đã cài hoặc launcher py, chỉ cài thư viện khi thiếu. Nếu không tải được ngân hàng GitHub, dùng cache cũ hoặc ngân hàng đi kèm ZIP khi chưa có cache. Bản đi kèm có thể cũ hơn ngân hàng công khai. Chờ dòng [4/4] rồi mở http://127.0.0.1:8765/login. Mật khẩu tự đặt mỗi lần chạy, ít nhất 12 ký tự, không hiện ký tự trong cửa sổ đen khi nhập. Nếu lỗi, chụp cửa sổ đen (không chụp mật khẩu). Không xóa SQLite hay thư mục dữ liệu.
