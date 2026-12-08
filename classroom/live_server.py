@@ -4,6 +4,7 @@ from pathlib import Path
 from contextlib import contextmanager
 from decimal import Decimal, InvalidOperation
 from flask import Flask, request, jsonify, abort, send_from_directory, Response
+from .live_figures import prepare_question, figure_ids
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"LopHocThayMinh"/"live"
 WEB=ROOT/"classroom"/"bank-web"
@@ -113,7 +114,7 @@ def state(a):
     return result
 def digest_code(code):return hashlib.sha256(code.encode("utf-8")).hexdigest()
 def create_app(path,site,admin=False,admin_key="",public_base=""):
-    init(path);app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
+    init(path);figure_dir=Path(path).parent/"figures";app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
     @app.errorhandler(ValueError)
     def value_error(e):return jsonify(error=str(e)),400
     @app.errorhandler(404)
@@ -166,8 +167,24 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         guard();x=payload();minutes=x.get("minutes")
         if type(minutes) is not int or not 1<=minutes<=180:raise ValueError("Thời gian không hợp lệ")
         qs=validate_questions(x.get("questions"));sid=secrets.token_hex(8)
+        qs=[prepare_question(q,figure_dir,strict=True) for q in qs]
         with db_conn(path) as d:d.execute("INSERT INTO sessions VALUES(?,?,?,?,?)",(sid,str(x.get("title","Bài luyện tập"))[:100],minutes,json.dumps(qs,ensure_ascii=False),now()))
         return jsonify(session=sid,url=public_base.rstrip("/")+"/?session="+sid)
+    @app.post("/api/admin/figure-preview")
+    def figure_preview():
+        guard();x=payload()
+        qs=validate_questions([x.get("question")])
+        return jsonify(question=prepare_question(qs[0],figure_dir))
+    @app.get("/live-fig/<key>.png")
+    def live_figure(key):
+        if not re.fullmatch(r"[0-9a-f]{32}",key):abort(404)
+        if admin:guard()
+        else:
+            with db_conn(path) as d:
+                a=lookup(d,request.args.get("t",""))
+                if a["finished"] is not None and a["role"]!="vip":abort(403)
+                if not any(key in figure_ids(q,a["finished"] is not None and a["role"]=="vip") for q in json.loads(a["questions"])):abort(403)
+        return send_from_directory(figure_dir,key+".png")
     @app.get("/api/live/exam/<sid>")
     def exam(sid):
         with db_conn(path) as d:s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()

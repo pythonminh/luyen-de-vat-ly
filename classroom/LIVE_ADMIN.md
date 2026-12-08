@@ -6,3 +6,6 @@ ADMIN chấm lại từ đáp án nguồn đã đóng băng khi giao đề, khô
 
 ## Khách và VIP
 ADMIN chọn đề rồi tạo mã VIP 24 ký tự dùng một lần, gửi riêng học viên. Khách để trống mã. Trước nộp, API không gửi đáp án/lời giải/raw; sau nộp khách chỉ nhận tổng điểm, VIP nhận đề và lời giải. Nâng cấp SQLite bổ sung cột role không xóa dữ liệu. Đây là quyền theo từng lượt làm, không phải tài khoản VIP lâu dài. Ngân hàng đã công khai ở GitHub Pages vẫn có thể tìm được lời giải; dùng đề riêng chưa công khai nếu cần bảo mật nội dung.
+
+## Hình TikZ
+Cài TeX Live (xelatex/pdflatex trong PATH). Chọn câu rồi bấm Biên dịch hình; khi giao đề, máy chủ tự biên dịch hình chưa có. Ảnh PNG được lưu trong thư mục figures bên cạnh SQLite, không đổi LaTeX gốc. Đề có TikZ chưa biên dịch được sẽ không được giao; hình lời giải lỗi được giữ nguyên mã và báo lỗi. Chỉ biên dịch học liệu tin cậy do giáo viên quản lý. Hình có lệnh phụ thuộc tệp riêng hoặc macro chưa hỗ trợ cần chỉnh nguồn/tiền tố. Không thực thi TeX từ học sinh. Khung hai cột trên màn hình lớn, hình riêng trên điện thoại.
