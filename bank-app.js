@@ -168,7 +168,7 @@ function link(q){let u=new URL(location.href);u.search="";u.hash="";if(q.fileId)
 function sharePanel(url,title,msg){
  $("shareTitle").textContent=title;$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
  let target=$("qr");target.replaceChildren();
- try{if(window.QRCode&&url.length<1900)new window.QRCode(target,{text:url,width:300,height:300,correctLevel:window.QRCode.CorrectLevel.L});else el("p","Link dài hoặc không tải được bộ tạo QR. Hãy sao chép link gửi Zalo.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}
+ try{if(window.QRCode&&new TextEncoder().encode(url).length<=2400)new window.QRCode(target,{text:url,width:url.length>700?560:300,height:url.length>700?560:300,correctLevel:window.QRCode.CorrectLevel.L});else el("p","Link dài hoặc không tải được bộ tạo QR. Hãy sao chép link gửi Zalo.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}
  $("shareBox").scrollIntoView({block:"start",behavior:"smooth"});
 }
 function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),"Gửi câu đang chiếu","Học sinh mở đúng câu và số liệu đang chiếu.")}
@@ -177,7 +177,7 @@ function shareExam(){
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
-$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title,mode:"exam"}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp. Khách chỉ xem tổng điểm.")}
+$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash="de="+token+"&"+new URLSearchParams({m:String(m),title,mode:"exam"}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp. Khách chỉ xem tổng điểm.")}
 catch(e){alert(e.message)}};
 $("share").onclick=share;$("shareExam").onclick=shareExam;
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
