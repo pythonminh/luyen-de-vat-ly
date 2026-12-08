@@ -1,5 +1,5 @@
 """Private live classroom server. Static practice bank stays separate from student data."""
-import argparse, csv, io, json, os, re, secrets, socket, sqlite3, subprocess, threading, time, urllib.request, zipfile, tempfile
+import argparse, csv, io, json, os, re, secrets, hashlib, socket, sqlite3, subprocess, threading, time, urllib.request, zipfile, tempfile
 from pathlib import Path
 from contextlib import contextmanager
 from decimal import Decimal, InvalidOperation
@@ -31,7 +31,10 @@ def init(path):
         CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,title TEXT,minutes INTEGER,questions TEXT,created INTEGER);
         CREATE TABLE IF NOT EXISTS attempts(token TEXT PRIMARY KEY,session TEXT REFERENCES sessions(id),name TEXT,cls TEXT,started INTEGER,deadline INTEGER,last_seen INTEGER,finished INTEGER,seq INTEGER DEFAULT 0,pos INTEGER DEFAULT 0,answers TEXT DEFAULT '{}',report TEXT);
         CREATE INDEX IF NOT EXISTS attempts_session ON attempts(session);
+        CREATE TABLE IF NOT EXISTS vip_invites(digest TEXT PRIMARY KEY,session TEXT NOT NULL REFERENCES sessions(id),created INTEGER NOT NULL,used INTEGER);
         """)
+        if "role" not in {r["name"] for r in d.execute("PRAGMA table_info(attempts)")}:
+            d.execute("ALTER TABLE attempts ADD COLUMN role TEXT NOT NULL DEFAULT 'guest'")
 def qkey(q):return (q.get("fileId") or "pilot")+":"+str(q["id"])+(":"+str(q["variant"]) if "variant" in q else "")
 def validate_questions(qs):
     if not isinstance(qs,list) or not 1<=len(qs)<=60:raise ValueError("Chọn từ 1 đến 60 câu.")
@@ -92,8 +95,23 @@ def report(qs,answers):
 def finalize(d,a,qs,stamp):
     r=report(qs,json.loads(a["answers"]))
     d.execute("UPDATE attempts SET finished=?,report=? WHERE token=? AND finished IS NULL",(min(stamp,a["deadline"]),json.dumps(r,ensure_ascii=False),a["token"]))
+def public_question(q,review=False):
+    out={k:q[k] for k in ("id","fileId","variant","kind","text","level","dang","gradable") if k in q}
+    out["options"]=[{"text":str(o.get("text","")),**({"correct":bool(o.get("correct"))} if review else {})} for o in q.get("options",[])]
+    if review:
+        out["answer"]=q.get("answer","")
+        out["solution"]=q.get("solution","")
+    return out
 def state(a):
-    return dict(answers=json.loads(a["answers"]),pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=a["finished"] is not None)
+    submitted=a["finished"] is not None
+    result=dict(pos=a["pos"],seq=a["seq"],student=dict(name=a["name"],cls=a["cls"]),started=a["started"],deadline=a["deadline"],finished=a["finished"],submitted=submitted,role=a["role"])
+    if submitted:
+        r=json.loads(a["report"]) if a["report"] else report(json.loads(a["questions"]),json.loads(a["answers"]))
+        result["points"]=r["points"]
+        if a["role"]!="vip":return result
+    result["answers"]=json.loads(a["answers"])
+    return result
+def digest_code(code):return hashlib.sha256(code.encode("utf-8")).hexdigest()
 def create_app(path,site,admin=False,admin_key="",public_base=""):
     init(path);app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
     @app.errorhandler(ValueError)
@@ -117,10 +135,25 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(key,admin_key):abort(403)
         r=app.redirect("/");r.set_cookie("lhm_admin",admin_key,httponly=True,samesite="Strict",path="/");return r
     @app.get("/")
-    def home():return send_from_directory(site,"index.html")
+    def home():
+        if admin:guard()
+        elif not request.args.get("session"):return Response("<!doctype html><html lang=vi><meta charset=utf-8><h2>Lớp Học Thầy Minh</h2><p>Hãy mở link đề do giáo viên gửi.</p></html>",mimetype="text/html")
+        return send_from_directory(site,"index.html")
     @app.get("/<path:name>")
     def static(name):
-        if name in ("index.html","bank-app.js","bank-core.js","bank.css","bank-manifest.json") or re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or re.fullmatch(r"bank-img/[0-9a-f]{40}\.(png|jpg|jpeg)",name) or name=="lessons/boyle-khoi12.json":return send_from_directory(site,name)
+        if name in ("bank-app.js","bank-core.js","bank.css") or re.fullmatch(r"bank-img/[0-9a-f]{40}\.(png|jpg|jpeg)",name):return send_from_directory(site,name)
+        if name=="bank-manifest.json":
+            if admin:
+                guard();return send_from_directory(site,name)
+            try:m=json.loads((Path(site)/name).read_text(encoding="utf-8"))
+            except (OSError,ValueError):m={}
+            return jsonify(files=[],images=m.get("images",{}))
+        if name=="index.html":
+            if admin:guard()
+            elif not request.args.get("session"):abort(403)
+            return send_from_directory(site,name)
+        if re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or name=="lessons/boyle-khoi12.json":
+            guard();return send_from_directory(site,name)
         abort(404)
     @app.get("/api/admin/status")
     def admin_status():guard();return jsonify(admin=True)
@@ -139,17 +172,31 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
     def exam(sid):
         with db_conn(path) as d:s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
         if s is None:abort(404)
-        return jsonify(title=s["title"],minutes=s["minutes"],questions=json.loads(s["questions"]))
+        return jsonify(title=s["title"],minutes=s["minutes"],count=len(json.loads(s["questions"])))
     @app.post("/api/live/join")
     def join():
         x=payload();name=str(x.get("name","")).strip();cls=str(x.get("cls","")).strip();sid=x.get("session")
         if not name or not cls or len(name)>100 or len(cls)>40:raise ValueError("Nhập họ tên và lớp hợp lệ")
+        code=str(x.get("vip_code","")).strip().upper()
         with db_conn(path) as d:
+            d.execute("BEGIN IMMEDIATE")
             s=d.execute("SELECT * FROM sessions WHERE id=?",(sid,)).fetchone()
             if not s:abort(404)
+            role="guest"
+            if code:
+                if not re.fullmatch(r"[A-F0-9]{24}",code):raise ValueError("Mã VIP không hợp lệ")
+                n=d.execute("UPDATE vip_invites SET used=? WHERE digest=? AND session=? AND used IS NULL",(now(),digest_code(code),sid)).rowcount
+                if n!=1:raise ValueError("Mã VIP sai, đã dùng hoặc không thuộc đề này")
+                role="vip"
             token=secrets.token_urlsafe(32);start=now();deadline=start+s["minutes"]*60000
-            d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen) VALUES(?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start))
-        return jsonify(token=token,started=start,deadline=deadline)
+            d.execute("INSERT INTO attempts(token,session,name,cls,started,deadline,last_seen,role) VALUES(?,?,?,?,?,?,?,?)",(token,sid,name,cls,start,deadline,start,role))
+            qs=json.loads(s["questions"])
+        return jsonify(token=token,started=start,deadline=deadline,role=role,questions=[public_question(q) for q in qs],files=media_files(qs))
+    def media_files(qs):
+        try:m=json.loads((Path(site)/"bank-manifest.json").read_text(encoding="utf-8"))
+        except (OSError,ValueError):return []
+        ids={q.get("fileId") for q in qs}
+        return [{k:f[k] for k in ("id","path","subject","grade","chapter","lesson","name") if k in f} for f in m.get("files",[])+m.get("archive",[]) if f["id"] in ids]
     def lookup(d,token):
         a=d.execute("SELECT a.*,s.questions FROM attempts a JOIN sessions s ON a.session=s.id WHERE token=?",(token,)).fetchone()
         if not a:abort(404)
@@ -161,7 +208,10 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             d.execute("BEGIN IMMEDIATE");a=lookup(d,x.get("token"))
             if a["session"]!=x.get("session"):abort(403)
             if a["finished"] is None and now()>=a["deadline"]:finalize(d,a,json.loads(a["questions"]),now());a=lookup(d,a["token"])
-            return jsonify(state(a))
+            result=state(a)
+            if not result["submitted"] or a["role"]=="vip":
+                qs=json.loads(a["questions"]);result["questions"]=[public_question(q,result["submitted"] and a["role"]=="vip") for q in qs];result["files"]=media_files(qs)
+            return jsonify(result)
     @app.post("/api/live/progress")
     def progress():
         x=payload();seq=x.get("seq");pos=x.get("pos")
@@ -174,7 +224,16 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
                     ans=clean_answers(qs,x.get("answers",{}))
                     d.execute("UPDATE attempts SET answers=?,pos=?,seq=?,last_seen=? WHERE token=?",(json.dumps(ans,ensure_ascii=False),max(0,min(pos,len(qs)-1)),seq,stamp,a["token"]))
                     if x.get("submit") is True:finalize(d,lookup(d,a["token"]),qs,stamp)
-            a=lookup(d,a["token"]);return jsonify(state(a))
+            a=lookup(d,a["token"]);result=state(a)
+            if result["submitted"] and a["role"]=="vip":result["questions"]=[public_question(q,True) for q in qs];result["files"]=media_files(qs)
+            return jsonify(result)
+    @app.post("/api/admin/vip/<sid>")
+    def create_vip(sid):
+        guard()
+        with db_conn(path) as d:
+            if not d.execute("SELECT 1 FROM sessions WHERE id=?",(sid,)).fetchone():abort(404)
+            code=secrets.token_hex(12).upper();d.execute("INSERT INTO vip_invites(digest,session,created) VALUES(?,?,?)",(digest_code(code),sid,now()))
+        return jsonify(code=code)
     @app.get("/api/admin/sessions")
     def sessions():
         guard()
@@ -189,17 +248,17 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
             for a in d.execute("SELECT * FROM attempts WHERE session=? ORDER BY started DESC",(sid,)).fetchall():
                 if a["finished"] is None and stamp>=a["deadline"]:finalize(d,a,qs,stamp);a=d.execute("SELECT * FROM attempts WHERE token=?",(a["token"],)).fetchone()
                 r=report(qs,json.loads(a["answers"]))
-                out.append(dict(name=a["name"],cls=a["cls"],pos=a["pos"]+1,status="Đã nộp" if a["finished"] else "Đang làm" if stamp-a["last_seen"]<15000 else "Mất kết nối",seconds=max(0,((a["finished"] or stamp)-a["started"])//1000),**r))
+                out.append(dict(name=a["name"],cls=a["cls"],role=a["role"],pos=a["pos"]+1,status="Đã nộp" if a["finished"] else "Đang làm" if stamp-a["last_seen"]<15000 else "Mất kết nối",seconds=max(0,((a["finished"] or stamp)-a["started"])//1000),**r))
             return out
     @app.get("/api/admin/results/<sid>")
     def results(sid):guard();return jsonify(get_results(sid))
     @app.get("/api/admin/csv/<sid>")
     def export_csv(sid):
         guard();data=get_results(sid);f=io.StringIO();w=csv.writer(f)
-        w.writerow(["Họ tên","Lớp","Trạng thái","Điểm","Đã làm","Đúng","Sai","Một phần","Giây","Chi tiết từng câu"])
+        w.writerow(["Họ tên","Lớp","Quyền","Trạng thái","Điểm","Đã làm","Đúng","Sai","Một phần","Giây","Chi tiết từng câu"])
         def cell(v):
             s=str(v if v is not None else "");return "'"+s if s.lstrip().startswith(("=","+","-","@")) else s
-        for r in data:w.writerow([cell(v) for v in [r["name"],r["cls"],r["status"],r["points"],r["done"],r["correct"],r["wrong"],r["partial"],r["seconds"],json.dumps(r["rows"],ensure_ascii=False)]])
+        for r in data:w.writerow([cell(v) for v in [r["name"],r["cls"],r["role"],r["status"],r["points"],r["done"],r["correct"],r["wrong"],r["partial"],r["seconds"],json.dumps(r["rows"],ensure_ascii=False)]])
         return Response("\ufeff"+f.getvalue(),mimetype="text/csv",headers={"Content-Disposition":"attachment; filename=ket-qua.csv"})
     @app.post("/api/admin/backup")
     def backup():
