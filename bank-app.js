@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), C=BankCore;
-let manifest,active=null,rows=[],filtered=[],picked=new Set(),queue=[],pos=0,answers={},shown=false,student=false,loadSeq=0;let checkedState={},revealedMode="",fontScale=1,examMode=false,submitted=false,examToken="";let duration=45,startedAt=0,deadline=0,finishedAt=0,studentInfo={name:"",cls:""},examTitle="Bài luyện tập",reportData=null,clockTimer=null;
+let manifest,active=null,rows=[],filtered=[],picked=new Set(),queue=[],pos=0,answers={},shown=false,student=false,loadSeq=0;let checkedState={},revealedMode="",fontScale=1,examMode=false,submitted=false,examToken="";let reviewMode="exam",duration=45,startedAt=0,deadline=0,finishedAt=0,studentInfo={name:"",cls:""},examTitle="Bài luyện tập",reportData=null,clockTimer=null;
 const cache=new Map(),files=new Map();
 function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n}
 function error(s){$("error").textContent=s||""}
@@ -96,7 +96,7 @@ function show(){
  let q=queue[pos];if(!q)return;shown=false;revealedMode="";$("feedback").replaceChildren();$("feedback").className="";$("shareBox").hidden=true;$("rawView").hidden=true;
  $("progress").textContent="Câu "+(pos+1)+" · "+labelType(q.kind);
  $("slideCounter").textContent=(pos+1)+" / "+queue.length;
- $("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
+ document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);$("solution").hidden=!allowReview();$("check").hidden=!allowReview();$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
  let box=$("question");box.replaceChildren();box.classList.remove("withFigures");box.dataset.kind=q.kind;
  let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
@@ -144,8 +144,9 @@ function mark(q,revealAll){
  if(q.kind==="DS")for(const n of $("question").querySelectorAll(".tf label")){let i=Number(n.dataset.index),v=n.dataset.value==="true",ok=q.options[i]?.correct===v;if((revealAll||a?.[i]===v)&&ok)n.classList.add("correct");else if(a?.[i]===v&&!ok)n.classList.add("incorrect")}
  if(q.kind==="TLN"&&a!==undefined&&a!=="")$("shortAnswer")?.classList.add(C.score(q,a)===1?"correct":"incorrect")
 }
+function allowReview(){return !examMode||submitted||reviewMode==="practice"}
 function reveal(withSolution){
- let q=queue[pos];if(!q||examMode&&!submitted)return;let mode=withSolution?"solution":"answer",f=$("feedback");
+ let q=queue[pos];if(!q||!allowReview())return;let mode=withSolution?"solution":"answer",f=$("feedback");
  if(revealedMode===mode){f.replaceChildren();f.className="";revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";clearMarks();if(checkedState[key(q)]!==undefined)mark(q,false);return}
  f.replaceChildren();f.className="solutionPanel";revealedMode=mode;
  $("solution").textContent=withSolution?"Ẩn lời giải":"Lời giải";$("reveal").textContent=withSolution?"Đáp án":"Ẩn đáp án";
@@ -153,7 +154,7 @@ function reveal(withSolution){
  if(withSolution){el("h3","LỜI GIẢI CHI TIẾT",f);let d=el("div",undefined,f);render(q.solution||"Chưa có lời giải trong nguồn.",d,files.get(q.fileId));for(const im of d.querySelectorAll("img"))im.onclick=()=>openMedia(im)}
  shown=true;typeset([f]);f.scrollIntoView({block:"nearest",behavior:"smooth"})
 }
-$("check").onclick=()=>{let q=queue[pos];if(!q||examMode&&!submitted)return;let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
+$("check").onclick=()=>{let q=queue[pos];if(!q||!allowReview())return;let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
  let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
 $("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>{if(pos>0){pos--;saveExam();show()}};$("next").onclick=()=>{if(pos+1<queue.length){pos++;saveExam();show()}};
 $("raw").onclick=()=>{let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
@@ -175,11 +176,11 @@ function shareExam(){
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
-$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp bài. Báo cáo lưu trên máy học sinh và có thể gửi Zalo.")}
+$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title,mode:$("reviewMode").value}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp bài. Báo cáo lưu trên máy học sinh và có thể gửi Zalo.")}
 catch(e){alert(e.message)}};
 $("share").onclick=share;$("shareExam").onclick=shareExam;
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
-function examStorageKey(){return "lhm-exam-v2:"+examToken+"|"+duration+"|"+examTitle}
+function examStorageKey(){return "lhm-exam-v2:"+examToken+"|"+duration+"|"+examTitle+(reviewMode==="practice"?"|practice":"")}
 function saveExam(){if(!examMode||!examToken)return;try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos,startedAt,deadline,finishedAt,studentInfo}))}catch{}}
 function updateExamProgress(){if(!examMode)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(pos+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length;}
 let pilotPromise;
@@ -219,10 +220,10 @@ async function shared(p){
    const groups=new Map();for(const entry of entries){let f=entry.fileId||"pilot";if(!groups.has(f))groups.set(f,[]);groups.get(f).push(entry)}
    // Load each source once, then reconstruct the exact original order.
    for(let i=0;i<entries.length;i+=6)loaded.push(...await Promise.all(entries.slice(i,i+6).map(e=>getSharedQuestion(e.fileId,e.id,e.variant))));
-   examMode=true;examToken=token;queue=loaded;pos=0;answers={};checkedState={};submitted=false;duration=Number(hp.get("m")||45);if(!Number.isInteger(duration)||duration<1||duration>180)throw Error("Thời gian đề không hợp lệ.");examTitle=(hp.get("title")||"Bài luyện tập").slice(0,100);startedAt=0;deadline=0;finishedAt=0;studentInfo={name:"",cls:""};
+   examMode=true;reviewMode=hp.get("mode")==="practice"?"practice":"exam";examToken=token;queue=loaded;pos=0;answers={};checkedState={};submitted=false;duration=Number(hp.get("m")||45);if(!Number.isInteger(duration)||duration<1||duration>180)throw Error("Thời gian đề không hợp lệ.");examTitle=(hp.get("title")||"Bài luyện tập").slice(0,100);startedAt=0;deadline=0;finishedAt=0;studentInfo={name:"",cls:""};
    try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0));startedAt=Number(old.startedAt)||0;deadline=startedAt?startedAt+duration*60000:0;finishedAt=Number(old.finishedAt)||0;studentInfo=old.studentInfo||studentInfo}}catch{}
    document.body.classList.add("examStudent");document.body.classList.toggle("submitted",submitted);if(submitted)for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);
-   if(startedAt){show();startClock();if(submitted)summary()}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút";$("presentView").hidden=true;$("startDialog").showModal()}return true;
+   if(startedAt){show();startClock();if(submitted)summary()}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+(reviewMode==="practice"?"Luyện tập – xem lời giải từng câu":"Kiểm tra – xem lời giải sau nộp");$("presentView").hidden=true;$("startDialog").showModal()}return true;
  }
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=Date.now();finishedAt=0;show();startClock();return true;
@@ -237,7 +238,7 @@ function tocGroups(qs){
 }
 $("toc").onclick=()=>{
  if(!queue.length)return;
- let g=$("tocGrid");g.replaceChildren();let canReview=!examMode||submitted;
+ let g=$("tocGrid");g.replaceChildren();let canReview=allowReview();
  let count=queue.filter(q=>C.complete(q,answers[key(q)])).length;
  $("tocSummary").textContent=queue.length+" câu · Đã làm "+count+"/"+queue.length;
  let legend=$("tocLegend");legend.replaceChildren();
