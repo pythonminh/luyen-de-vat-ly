@@ -32,3 +32,6 @@ Chọn chế độ khi giao đề. Luyện tập: VIP có thể yêu cầu đáp
   Chạy SYNC_BANK_WEB.bat và gõ PUBLISH. Nếu muốn đồng bộ cả TikZ, cài XeLaTeX, PyMuPDF rồi chạy python scripts/sync_bank_web.py --tikz --publish.
 - Công cụ chỉ xuất học liệu công khai từ main, giữ giao diện công khai và các tệp nguồn phiên bản cũ trên gh-pages. Sau khi Pages triển khai xong, tải lại website. Khởi động lại START_ADMIN_LIVE.bat để tải ngân hàng mới về máy chủ riêng; không thay đổi đề đã giao hoặc SQLite.
 - Không chạy đồng bộ bản ZIP vì thiếu .git. Không đưa học liệu VIP riêng tư vào ngân hàng công khai.
+
+## V18 – Phân quyền chỉnh sửa
+Khởi động START_ADMIN_LIVE.bat, đặt mật khẩu ADMIN tối thiểu 12 ký tự mỗi lần chạy và đăng nhập tại 127.0.0.1:8765/login. Không đưa mật khẩu lên GitHub. ADMIN chỉ chạy loopback, cookie HttpOnly SameSite Strict, khóa đăng nhập sai trong 60 giây. Trang công khai bỏ trình sửa và nút LaTeX; học liệu công khai vẫn có thể đọc từ kho. Lịch sử bản nháp lưu SQLite theo snapshot gốc, có nút khôi phục vào bản nháp mới; không tự commit hoặc ghi đè đề. Các quyền VIP/khách giữ nguyên. GitHub vẫn xác thực quyền ghi độc lập. Không mở tunnel đến port ADMIN 8765.

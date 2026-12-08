@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 from flask import Flask, request, jsonify, abort, send_from_directory, Response
 from .live_figures import prepare_question, figure_ids
 from .live_shuffle import shuffled_questions
+from .live_editor import register_editor
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"LopHocThayMinh"/"live"
 WEB=ROOT/"classroom"/"bank-web"
@@ -33,6 +34,8 @@ def init(path):
         CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,title TEXT,minutes INTEGER,questions TEXT,created INTEGER);
         CREATE TABLE IF NOT EXISTS attempts(token TEXT PRIMARY KEY,session TEXT REFERENCES sessions(id),name TEXT,cls TEXT,started INTEGER,deadline INTEGER,last_seen INTEGER,finished INTEGER,seq INTEGER DEFAULT 0,pos INTEGER DEFAULT 0,answers TEXT DEFAULT '{}',report TEXT);
         CREATE INDEX IF NOT EXISTS attempts_session ON attempts(session);
+        CREATE TABLE IF NOT EXISTS latex_drafts(id INTEGER PRIMARY KEY AUTOINCREMENT,file_id TEXT NOT NULL,question_id TEXT NOT NULL,source_hash TEXT NOT NULL,original TEXT NOT NULL,draft TEXT NOT NULL,created INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS latex_drafts_source ON latex_drafts(file_id,question_id,source_hash,id);
         CREATE TABLE IF NOT EXISTS vip_invites(digest TEXT PRIMARY KEY,session TEXT NOT NULL REFERENCES sessions(id),created INTEGER NOT NULL,used INTEGER);
         """)
         if "role" not in {r["name"] for r in d.execute("PRAGMA table_info(attempts)")}:
@@ -123,6 +126,12 @@ def state(a):
 def digest_code(code):return hashlib.sha256(code.encode("utf-8")).hexdigest()
 def create_app(path,site,admin=False,admin_key="",public_base=""):
     init(path);figure_dir=Path(path).parent/"figures";app=Flask(__name__,static_folder=None);app.config["MAX_CONTENT_LENGTH"]=4*1024*1024
+    admin_session=secrets.token_urlsafe(32);salt=secrets.token_bytes(16)
+    password_hash=hashlib.scrypt(admin_key.encode(),salt=salt,n=16384,r=8,p=1) if admin else b""
+    login_lock=threading.Lock();failures=[]
+    @app.before_request
+    def local_admin_only():
+        if admin and (request.remote_addr not in ("127.0.0.1","::1") or request.host not in ("127.0.0.1:"+str(ADMIN_PORT),"localhost:"+str(ADMIN_PORT),"localhost","127.0.0.1")):abort(403)
     @app.errorhandler(ValueError)
     def value_error(e):return jsonify(error=str(e)),400
     @app.errorhandler(404)
@@ -133,19 +142,36 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
     def headers(r):
         r.headers["Cache-Control"]="no-store";r.headers["X-Content-Type-Options"]="nosniff";r.headers["Referrer-Policy"]="no-referrer";return r
     def guard():
-        if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(request.cookies.get("lhm_admin",""),admin_key):abort(403)
+        if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(request.cookies.get("lhm_admin",""),admin_session):abort(403)
         if request.method=="POST" and request.headers.get("Origin") not in (None,"http://127.0.0.1:"+str(ADMIN_PORT),"http://localhost:"+str(ADMIN_PORT)):abort(403)
     def payload():
         x=request.get_json(silent=True)
         if not isinstance(x,dict):raise ValueError("Dữ liệu không hợp lệ")
         return x
-    @app.get("/login/<key>")
-    def login(key):
-        if not admin or request.remote_addr not in ("127.0.0.1","::1") or not secrets.compare_digest(key,admin_key):abort(403)
-        r=app.redirect("/");r.set_cookie("lhm_admin",admin_key,httponly=True,samesite="Strict",path="/");return r
+    @app.route("/login",methods=["GET","POST"])
+    def login():
+        if not admin:abort(403)
+        message=""
+        if request.method=="POST":
+            if request.headers.get("Origin") not in (None,"http://127.0.0.1:"+str(ADMIN_PORT),"http://localhost:"+str(ADMIN_PORT)):abort(403)
+            with login_lock:
+                stamp=time.monotonic()
+                failures[:]=[t for t in failures if stamp-t<60]
+                if len(failures)>=5:return Response("Quá nhiều lần đăng nhập sai. Thử lại sau 60 giây.",status=429)
+                password=request.form.get("password","")
+                ok=len(password)<=256 and secrets.compare_digest(hashlib.scrypt(password.encode(),salt=salt,n=16384,r=8,p=1),password_hash)
+                if ok:
+                    failures.clear();r=app.redirect("/");r.set_cookie("lhm_admin",admin_session,httponly=True,samesite="Strict",path="/",max_age=43200);return r
+                failures.append(stamp);message="Mật khẩu không đúng."
+        return Response("""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADMIN đăng nhập</title><style>body{font:16px system-ui;background:#eef3fa;color:#17324d;display:grid;place-items:center;min-height:90vh}form{background:white;border-radius:14px;padding:25px;width:min(85vw,400px);box-shadow:0 4px 20px #19364d22}input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;font:inherit}button{background:#175aa2;color:white;border:0;border-radius:8px}</style><form method="post"><h2>Lớp Học Thầy Minh · ADMIN</h2><p>Nhập mật khẩu đã đặt khi khởi động máy chủ.</p><label>Mật khẩu<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label><button>Đăng nhập</button><p>"""+message+"</p></form></html>",mimetype="text/html")
+    @app.post("/logout")
+    def logout():
+        guard();r=app.redirect("/login");r.delete_cookie("lhm_admin",path="/");return r
     @app.get("/")
     def home():
-        if admin:guard()
+        if admin:
+            if not secrets.compare_digest(request.cookies.get("lhm_admin",""),admin_session):return app.redirect("/login")
+            guard()
         elif not request.args.get("session"):return Response("<!doctype html><html lang=vi><meta charset=utf-8><h2>Lớp Học Thầy Minh</h2><p>Hãy mở link đề do giáo viên gửi.</p></html>",mimetype="text/html")
         return send_from_directory(site,"index.html")
     @app.get("/<path:name>")
@@ -164,6 +190,7 @@ def create_app(path,site,admin=False,admin_key="",public_base=""):
         if re.fullmatch(r"bank-src/[0-9a-f]{40}\.tex",name) or name=="lessons/boyle-khoi12.json":
             guard();return send_from_directory(site,name)
         abort(404)
+    register_editor(app,path,site,guard,db_conn,payload,now)
     @app.get("/api/admin/status")
     def admin_status():guard();return jsonify(admin=True)
     @app.get("/admin")
@@ -350,11 +377,15 @@ def main():
     print("Nếu cần Internet, chạy cloudflared tunnel --url http://127.0.0.1:8766 trong cửa sổ khác sau khi máy chủ chạy, rồi dùng URL HTTPS đó khi khởi động lại hoặc cấu hình tunnel cố định.")
     base=input("URL học sinh (Enter dùng LAN; nhập URL HTTPS tunnel cố định nếu có): ").strip() or lan
     if base!=lan and not re.fullmatch(r"https://[A-Za-z0-9.-]+(?::[0-9]+)?",base):raise ValueError("URL HTTPS không hợp lệ")
-    key=secrets.token_urlsafe(32)
+    from getpass import getpass
+    while True:
+        key=getpass("Dat mat khau ADMIN (it nhat 12 ky tu): ")
+        if 12<=len(key)<=256 and key==getpass("Nhap lai mat khau ADMIN: "):break
+        print("Mat khau qua ngan hoac khong khop.")
     student=create_app(DB,SITE,False,public_base=base)
     admin=create_app(DB,SITE,True,key,base)
     threading.Thread(target=lambda:serve(student,host="0.0.0.0",port=STUDENT_PORT,threads=12),daemon=True).start()
     print("ADMIN chỉ trên máy giáo viên. Dữ liệu:",DB)
-    threading.Timer(1,lambda:webbrowser.open(f"http://127.0.0.1:{ADMIN_PORT}/login/{key}")).start()
+    threading.Timer(1,lambda:webbrowser.open(f"http://127.0.0.1:{ADMIN_PORT}/login")).start()
     serve(admin,host="127.0.0.1",port=ADMIN_PORT,threads=8)
 if __name__=="__main__":main()

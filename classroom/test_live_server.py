@@ -9,7 +9,7 @@ class LiveTests(unittest.TestCase):
             student=create_app(p,tmp).test_client()
             self.assertEqual(student.get("/api/admin/sessions").status_code,403)
             self.assertEqual(admin.get("/api/admin/sessions").status_code,403)
-            admin.get("/login/test")
+            admin.post("/login",data={"password":"test"})
             q={"id":"1","kind":"TN","text":"test","gradable":True,"options":[{"correct":True},{"correct":False},{"correct":False},{"correct":False}]}
             sid=admin.post("/api/admin/create",json={"title":"Test","minutes":1,"questions":[q]}).json["session"]
             t=student.post("/api/live/join",json={"session":sid,"name":"Test","cls":"12"}).json["token"]
@@ -28,7 +28,7 @@ class RoleTests(unittest.TestCase):
             p=Path(tmp)/"test.sqlite3"
             admin=create_app(p,tmp,True,"test","http://student.test").test_client()
             guest=create_app(p,tmp).test_client()
-            admin.get("/login/test")
+            admin.post("/login",data={"password":"test"})
             q={"id":"1","kind":"TN","text":"test","raw":"SECRET","solution":"SECRET","answer":"A","gradable":True,"options":[{"text":str(i),"correct":i==0} for i in range(4)]}
             sid=admin.post("/api/admin/create",json={"title":"Test","minutes":1,"questions":[q]}).json["session"]
             self.assertNotIn("questions",guest.get("/api/live/exam/"+sid).json)
@@ -68,7 +68,7 @@ class ShuffleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"test.sqlite3"
             admin=create_app(p,tmp,True,"test","http://student.test").test_client();student=create_app(p,tmp).test_client()
-            admin.get("/login/test")
+            admin.post("/login",data={"password":"test"})
             sid=admin.post("/api/admin/create",json={"title":"Shuffle","minutes":45,"questions":source,"shuffle":config}).json["session"]
             code=admin.post("/api/admin/vip/"+sid,json={}).json["code"]
             j=student.post("/api/live/join",json={"session":sid,"name":"VIP","cls":"12","vip_code":code}).json
@@ -95,7 +95,7 @@ class PracticeReviewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"test.sqlite3"
             admin=create_app(p,tmp,True,"test","http://student.test").test_client();student=create_app(p,tmp).test_client()
-            admin.get("/login/test")
+            admin.post("/login",data={"password":"test"})
             q={"id":"1","kind":"TN","text":"test","gradable":True,"solution":"Secret","options":[{"text":str(i),"correct":i==0} for i in range(4)]}
             for mode in ("practice","exam"):
                 sid=admin.post("/api/admin/create",json={"title":mode,"minutes":45,"questions":[q],"review_mode":mode}).json["session"]

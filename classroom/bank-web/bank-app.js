@@ -70,7 +70,7 @@ function bankMode(){stopClock();closeInk();setBankDrawer(false);student=false;do
 function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!rows.length;let d=$("dang");d.replaceChildren(new Option("Mọi dạng bài",""));for(const x of [...new Set(rows.map(q=>q.dang))])d.add(new Option(x,x));$("questionSearch").value="";$("kind").value="";$("level").value="";$("validOnly").checked=false;filter()}
 async function openFile(f){
  let seq=++loadSeq;bankMode();active=f;for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
- $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("sourceLink").href=sourceURL(f);$("editFileLink").href=githubEditURL(f);$("documentSource").hidden=true;setRows([]);
+ $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;if(liveAdmin&&!student){$("sourceLink").href=sourceURL(f);$("editFileLink").href=githubEditURL(f);}$("documentSource").hidden=true;setRows([]);
  try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){$("documentSource").hidden=false;$("documentSource").textContent=data.raw||"Tệp trống.";}}
  catch(e){if(seq===loadSeq){$("loadStatus").textContent=e.message;error(e.message)}}
 }
@@ -78,7 +78,7 @@ $("loadLesson").onclick=async()=>{if(!active)return;let seq=++loadSeq;let same=m
 function filter(){
  let term=$("questionSearch").value.toLocaleLowerCase("vi").trim();filtered=rows.filter(q=>(!term||[q.text,q.sourceId,q.dang].join(" ").toLocaleLowerCase("vi").includes(term))&&(!$("kind").value||q.kind===$("kind").value)&&(!$("level").value||q.level===$("level").value)&&(!$("dang").value||q.dang===$("dang").value)&&(!$("validOnly").checked||q.gradable));
  let box=$("questionList");box.replaceChildren();if(!rows.length)return;el("p",filtered.length+" / "+rows.length+" câu phù hợp",box).className="muted";
- let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};el("button","Sửa LaTeX",buttons).onclick=()=>editQuestion(q)}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
+ let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};if(liveAdmin&&!student)el("button","Sửa LaTeX",buttons).onclick=()=>editQuestion(q)}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
 function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=orderedQuestions(qs);pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";stopClock();document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
@@ -118,7 +118,7 @@ function show(){
  }
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
- $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").disabled=!q.raw;$("editLatex").disabled=!q.fileId;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("submitExam").disabled=liveSubmitRequested;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&(submitted||liveSubmitRequested);
+ $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("raw").hidden=!liveAdmin||student;$("editLatex").hidden=!liveAdmin||student;$("raw").disabled=!q.raw;$("editLatex").disabled=!q.fileId;$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("submitExam").disabled=liveSubmitRequested;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&(submitted||liveSubmitRequested);
  layoutFigures(box);$("compileFigure").hidden=student||!liveAdmin||!hasTikz(q);if(!student&&q.figureErrors?.length)el("p",q.figureErrors.join(" · "),box).className="warning";
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
@@ -158,7 +158,7 @@ async function reveal(withSolution){
 $("check").onclick=async()=>{if(!await loadReview())return;let q=queue[pos];let a=answers[key(q)],f=$("feedback");if(a===undefined||a===""||(q.kind==="DS"&&Object.keys(a).length!==4)){f.className="noticePanel";f.textContent="Hãy trả lời đầy đủ trước khi kiểm tra.";return}
  let s=C.score(q,a);checkedState[key(q)]=s;revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";mark(q,false);f.className=s===1?"resultPanel good":s===0?"resultPanel bad":"resultPanel partial";f.textContent=s===null?"Tự đối chiếu":s===1?"✓ Chính xác!":s===0?"✕ Chưa đúng.":"Đúng một phần · "+String(s).replace(".",",");f.scrollIntoView({block:"nearest",behavior:"smooth"})};
 $("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>reveal(true);$("prev").onclick=()=>moveQuestion(-1);$("next").onclick=()=>moveQuestion(1);
-$("raw").onclick=()=>{let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
+$("raw").onclick=()=>{if(!liveAdmin||student)return;let q=queue[pos];if(!q)return;$("rawView").textContent=q.raw||"";$("rawView").hidden=!$("rawView").hidden};
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
 $("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
@@ -191,7 +191,7 @@ async function getSharedQuestion(f,id,v){
  if(!q)throw Error("Không tìm thấy câu "+id+".");if(v!==undefined&&v!==null){q=C.variant(q,v);if(!q)throw Error("Mã đổi số không hợp lệ.")}
  return q;
 }
-function studentMode(){student=true;document.body.classList.add("student");$("catalogView").hidden=true;$("presentView").hidden=false;}
+function studentMode(){student=true;for(let id of ["sourceLink","editFileLink","syncGuide","raw","editLatex"])$(id).hidden=true;document.body.classList.add("student");$("catalogView").hidden=true;$("presentView").hidden=false;}
 
 function stopClock(){if(clockTimer!==null){clearInterval(clockTimer);clockTimer=null}$("clockBox").hidden=true}
 function tickClock(){if(!startedAt)return;let now=Date.now(),end=finishedAt||now;
@@ -300,7 +300,7 @@ async function liveApi(path,data,longTask=false){
  if(!res.ok)throw Error(r.error||"Máy chủ báo lỗi");return r;
 }
 function liveMessage(s){$("liveStatus").hidden=false;$("liveStatus").textContent=s}
-async function detectLive(){try{let r=await liveApi("/api/admin/status");liveAdmin=r.admin===true;$("adminLink").hidden=!liveAdmin}catch{}}
+async function detectLive(){liveAdmin=false;try{let r=await liveApi("/api/admin/status");liveAdmin=r.admin===true}catch{}$("adminLink").hidden=!liveAdmin;for(let id of ["sourceLink","editFileLink","syncGuide","raw","editLatex"])$(id).hidden=!liveAdmin}
 function startLiveHeartbeat(){if(liveTimer!==null)clearInterval(liveTimer);liveTimer=setInterval(()=>{if(liveToken)syncLive()},4000);window.addEventListener("online",syncLive)}
 
 function addLiveFiles(r){for(const f of r.files||[])files.set(f.id,f)}
@@ -352,17 +352,17 @@ function checkDraft(text,original){
  return q;
 }
 async function editQuestion(q){
- if(student||!q)return;let f=files.get(q.fileId);if(!f){error("Câu này không có tệp LaTeX nguồn trong danh mục.");return}
+ if(!liveAdmin||student||!q)return;let f=files.get(q.fileId);if(!f){error("Câu này không có tệp LaTeX nguồn trong danh mục.");return}
  try{
   let data=await getFile(f),original=data.rows.find(x=>x.id===q.id);
   if(!original||!Number.isInteger(original.sourceStart)||data.raw.slice(original.sourceStart,original.sourceEnd)!==original.raw)throw Error("Không xác định được chính xác vị trí câu gốc.");
   editContext={f,data,original};
   $("editPath").textContent=f.path;$("editLocation").textContent=(original.sourceId||"Câu "+original.id)+" · Dòng "+original.lineStart+"–"+original.lineEnd+(q.variant!==undefined?" · Đang sửa số liệu gốc, không phải biến thể.":"");
   $("editSnapshot").href=snapshotLink(f,original);$("editGithub").href=githubEditURL(f);
-  $("editText").value=original.raw;$("editStatus").textContent="Đang mở bản học liệu đã xuất bản. Chưa thay đổi tệp gốc.";$("latexEditor").showModal()
+  $("editText").value=original.raw;$("editStatus").textContent="Đang mở bản học liệu đã xuất bản. Chưa thay đổi tệp gốc.";$("latexEditor").showModal();await loadDraftHistory()
  }catch(e){error(e.message)}
 }
-function validateEditor(){if(!editContext)throw Error("Chưa chọn câu");const text=$("editText").value.trim();return {text,q:checkDraft(text,editContext.original)}}
+function validateEditor(){if(!liveAdmin||student)throw Error("Chỉ ADMIN được sửa.");if(!editContext)throw Error("Chưa chọn câu");const text=$("editText").value.trim();return {text,q:checkDraft(text,editContext.original)}}
 $("closeEditor").onclick=()=>$("latexEditor").close();
 $("checkEdit").onclick=()=>{try{let {q}=validateEditor();$("editStatus").textContent="Cấu trúc hợp lệ · "+labelType(q.kind)+(q.gradable?" · Đáp án: "+C.answer(q):"")+" · Chưa kiểm chứng nội dung hoặc biên dịch TeX."+ (q.issues.length?" "+q.issues.join(" · "):"")}catch(e){$("editStatus").textContent=e.message}};
 $("copyEdit").onclick=async()=>{try{let {text}=validateEditor();await navigator.clipboard.writeText(text);$("editStatus").textContent="Đã sao chép câu. Dán thay đúng khối trên GitHub."}catch(e){$("editText").focus();$("editText").select();$("editStatus").textContent=e.message+" · Có thể sao chép thủ công bằng Ctrl+C."}};
@@ -372,6 +372,11 @@ $("downloadEdit").onclick=()=>{try{
  let url=URL.createObjectURL(new Blob([output],{type:"text/plain;charset=utf-8"})),a=el("a",undefined,document.body);a.href=url;a.download=f.name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  $("editStatus").textContent="Đã tạo bản nháp toàn tệp. Chỉ thay câu đã chọn; chưa ghi lên GitHub."
  }catch(e){$("editStatus").textContent=e.message}};
+
+function editorPayload(){if(!liveAdmin||student||!editContext)throw Error("Chỉ ADMIN được sửa");return {file_id:editContext.f.id,question_id:editContext.original.id,original:editContext.original.raw}}
+async function loadDraftHistory(){try{let r=await liveApi("/api/admin/editor/history",editorPayload()),select=$("draftHistory");select.replaceChildren(new Option("Chọn bản đã lưu",""));for(let v of r.versions)select.add(new Option("#"+v.id+" · "+new Date(v.created).toLocaleString("vi-VN"),String(v.id)));$("restoreDraft").disabled=!r.versions.length}catch(e){$("editStatus").textContent=e.message}}
+$("saveDraft").onclick=async()=>{try{let {text}=validateEditor();let r=await liveApi("/api/admin/editor/save",{...editorPayload(),draft:text});await loadDraftHistory();$("editStatus").textContent="Đã lưu bản nháp #"+r.id+" vào SQLite. Chưa commit GitHub."}catch(e){$("editStatus").textContent=e.message}};
+$("restoreDraft").onclick=async()=>{try{let v=Number($("draftHistory").value);if(!v)return;if(!confirm("Khôi phục bản đã chọn vào trình sửa? Bản nháp chưa lưu sẽ bị thay thế."))return;let r=await liveApi("/api/admin/editor/restore",{...editorPayload(),version:v});$("editText").value=r.draft;await loadDraftHistory();$("editStatus").textContent="Đã khôi phục vào bản nháp mới #"+r.id+". Chưa thay đổi học liệu đã xuất bản."}catch(e){$("editStatus").textContent=e.message}};
 $("editLatex").onclick=()=>editQuestion(queue[pos]);
 
 $("treeSearch").oninput=treeRender;
