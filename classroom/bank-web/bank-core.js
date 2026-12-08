@@ -1,0 +1,43 @@
+const BankCore=(function makeCore(){
+  "use strict";
+  function clean(s){return s.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))).replace(/\r\n/g,"\n")}
+  function skip(s,i){while(/\s/.test(s[i]||"")&&i<s.length)i++;return i}
+  function group(s,i,open="{",close="}"){i=skip(s,i);if(s[i]!==open)return null;let d=1;for(let j=i+1;j<s.length;j++){if(s[j]==="\\"){if(s[j+1]===open||s[j+1]===close||s[j+1]==="\\"){j++;continue}}if(s[j]===open)d++;if(s[j]===close&&!--d)return {value:s.slice(i+1,j),end:j+1,start:i}}return null}
+  function command(s,name,from=0){let re=new RegExp("\\\\"+name+"(?![A-Za-z])","g");re.lastIndex=from;let m=re.exec(s);if(!m)return null;let end=skip(s,re.lastIndex),opt=group(s,end,"[","]");if(opt)end=skip(s,opt.end);return {start:m.index,end,name}}
+  function take(s,c,n){let out=[],end=c.end;for(let i=0;i<n;i++){let a=group(s,end);if(!a)break;out.push(a.value);end=a.end}return {args:out,end}}
+  function parse(raw){
+    let rows=[],lastEnd=0,dang="Chưa phân dạng";const re=/\\begin\s*\{(ex|bt)\}([\s\S]*?)\\end\s*\{\1\}/g;let m;
+    while((m=re.exec(raw))){
+      const prefix=raw.slice(lastEnd,m.index),before=clean(prefix);lastEnd=re.lastIndex;
+      let c,off=0;while((c=command(before,"dangbt",off))){let a=take(before,c,1);if(a.args.length)dang=a.args[0].trim();off=Math.max(c.end,a.end,c.start+1)}
+      let body=clean(m[2]).trim();let id=(m[2].match(/%\s*ID:\s*([^\r\n]+)/i)||prefix.match(/%\s*ID:\s*([^\r\n]+)[\s\S]*$/i)||[])[1]?.trim()||"";
+      let level=(m[2].match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||prefix.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||[])[1]?.toUpperCase()||"";
+      const lead=group(body,0,"[","]");if(lead)body=body.slice(lead.end).trim();
+      let sol="",issue=[];const sc=command(body,"loigiai");
+      if(sc){let a=take(body,sc,1);if(a.args.length){sol=a.args[0];body=body.slice(0,sc.start)+body.slice(a.end)}else issue.push("Lời giải thiếu dấu ngoặc")}
+      const cmds=["choiceTF","choice","shortans"].map(x=>command(body,x)).filter(Boolean).sort((a,b)=>a.start-b.start);
+      let kind="TL",options=[],answer="",valid=false;
+      if(cmds.length){let c=cmds[0],n=c.name==="shortans"?1:4,a=take(body,c,n);kind={choice:"TN",choiceTF:"DS",shortans:"TLN"}[c.name];
+        if(kind==="TLN"){answer=(a.args[0]||"").trim().replace(/^\$|\$$/g,"").trim();valid=!!answer}
+        else{options=a.args.map(t=>({correct:/\\True(?![A-Za-z])/.test(t),text:t.replace(/\\True(?![A-Za-z])/g,"").trim()}));valid=options.length===4&&options.every(o=>o.text)&& (kind==="DS"||options.filter(o=>o.correct).length===1)}
+        body=body.slice(0,c.start)+body.slice(a.end);if(!valid)issue.push("Thiếu hoặc sai cấu trúc đáp án");if(cmds.length>1){valid=false;issue.push("Nhiều lệnh đáp án trong một câu")}
+      }
+      if(!body.trim()){valid=false;issue.push("Thiếu đề bài")}
+      if(/\\begin\s*\{(?:tikzpicture|axis|pspicture)\}/.test(body+sol))issue.push("TikZ cần biên dịch SVG");
+      if(/\\(?:tkzTabInit|tkzTabVar|begin\s*\{tabular|begin\s*\{tabularx)/.test(body+sol))issue.push("Bảng LaTeX cần kiểm tra hiển thị");
+      if(!sol.trim())issue.push("Chưa có lời giải nguồn");
+      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:m[0]});
+    }
+    return rows;
+  }
+  function number(s){let t=String(s??"").trim().replace(/\{,\}/g,",").replace(",",".");return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):null}
+  function score(q,a){if(!q.gradable)return null;if(q.kind==="TN")return Number.isInteger(a)&&!!q.options[a]?.correct?1:0;if(q.kind==="DS"){let n=q.options.filter((o,i)=>a?.[i]===o.correct).length;return [0,.1,.25,.5,1][n]}let x=number(a),y=number(q.answer);return x!==null&&y!==null?Number(Math.abs(x-y)<1e-9):Number(!!String(a??"").trim()&&String(a).trim()===q.answer.trim())}
+  function answer(q){return q.kind==="TN"?q.options.map((o,i)=>o.correct?"ABCD"[i]:"").filter(Boolean).join(", "):q.kind==="DS"?q.options.map(o=>o.correct?"Đ":"S").join(" – "):q.answer}
+  function variant(q,n){
+    if(q.sourceId!=="L12C2B9-57-TLN"&&q.id!=="L12C2B9-57-TLN")return null;
+    if(!/^\d{1,5}$/.test(String(n)))return null;n=Number(n);
+    const V=4+(n%5),d=.2+(Math.floor(n/5)%5)*.1,N=V*10,p=Number((N*d/V).toFixed(2)),fmt=x=>Number(x.toFixed(2)).toString().replace(".",",");
+    return {...q,variant:n,text:`Một quả bóng có thể tích khi căng là $${V}\\,\\ell$. Mỗi lần bơm đưa vào bóng $${fmt(d)}\\,\\ell$ không khí ở áp suất $1\\,\\text{atm}$. Ban đầu bóng không có không khí. Coi nhiệt độ không đổi. Sau $${N}$ lần bơm, áp suất khí trong bóng là bao nhiêu atm?`,answer:fmt(p),solution:`Áp dụng định luật Boyle: $p_0n\\Delta V=pV$. Suy ra $p=\\dfrac{1\\cdot ${N}\\cdot ${fmt(d)}}{${V}}=${fmt(p)}\\,\\text{atm}$.`,gradable:true,issues:[]}
+  }
+  return {clean,group,command,take,parse,score,answer,variant};
+})();
