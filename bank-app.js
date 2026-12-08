@@ -68,7 +68,7 @@ async function getFile(f){
  let r=await fetch("bank-src/"+f.sha+".tex");if(!r.ok)throw Error("Không tải được "+f.name);
  let raw=await r.text(),parsed=C.parse(raw).map(q=>({...q,fileId:f.id}));let v={raw,rows:parsed};cache.set(f.id,v);return v;
 }
-function bankMode(){stopClock();closeInk();setBankDrawer(false);student=false;document.body.classList.remove("student","presenting");$("catalogView").hidden=false;$("presentView").hidden=true;$("shareBox").hidden=true;error("")}
+function bankMode(){document.body.classList.remove("publicFinished");$("guestScore").hidden=true;stopClock();closeInk();setBankDrawer(false);student=false;document.body.classList.remove("student","presenting");$("catalogView").hidden=false;$("presentView").hidden=true;$("shareBox").hidden=true;error("")}
 function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!rows.length;let d=$("dang");d.replaceChildren(new Option("Mọi dạng bài",""));for(const x of [...new Set(rows.map(q=>q.dang))])d.add(new Option(x,x));$("questionSearch").value="";$("kind").value="";$("level").value="";$("validOnly").checked=false;filter()}
 async function openFile(f){
  let seq=++loadSeq;bankMode();active=f;for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
@@ -80,10 +80,10 @@ $("loadLesson").onclick=async()=>{if(!active)return;let seq=++loadSeq;let same=m
 function filter(){
  let term=$("questionSearch").value.toLocaleLowerCase("vi").trim();filtered=rows.filter(q=>(!term||[q.text,q.sourceId,q.dang].join(" ").toLocaleLowerCase("vi").includes(term))&&(!$("kind").value||q.kind===$("kind").value)&&(!$("level").value||q.level===$("level").value)&&(!$("dang").value||q.dang===$("dang").value)&&(!$("validOnly").checked||q.gradable));
  let box=$("questionList");box.replaceChildren();if(!rows.length)return;el("p",filtered.length+" / "+rows.length+" câu phù hợp",box).className="muted";
- let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Xem lời giải",buttons).onclick=()=>{begin([q]);reveal(true)};el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
+ let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+50);for(const q of batch){let card=el("div",undefined,box);card.className="qcard";let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>ck.checked?picked.add(key(q)):picked.delete(key(q));label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));if(!q.gradable||q.issues?.length)el("div",(q.issues||[]).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);el("button","Gửi link",buttons).onclick=()=>{begin([q]);share()};}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
-function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=orderedQuestions(qs);pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";stopClock();document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
+function begin(qs){if(!qs.length){error("Chưa có câu để chiếu.");return}queue=orderedQuestions(qs);pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";startedAt=Date.now();finishedAt=0;deadline=0;document.body.classList.remove("publicFinished");$("guestScore").hidden=true;stopClock();document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
 $("practice").onclick=()=>begin(filtered);$("selected").onclick=()=>begin(rows.filter(q=>picked.has(key(q))));
 const kinds=["TN","DS","TLN"],levels=["NB","TH","VD","VDC"];
 for(const level of levels)for(const kind of kinds){let label=el("label",kind+" "+level,$("matrix"));label.className="matrixcell";let n=el("input",undefined,label);n.type="number";n.min=0;n.value=0;n.id="m"+kind+level}
@@ -92,12 +92,12 @@ $("matrixStart").onclick=()=>{let out=[];for(const l of levels)for(const k of ki
 
 function labelType(k){return {TN:"Trắc nghiệm",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"}[k]||k}
 function show(){
- let q=queue[pos];if(!q)return;shown=false;revealedMode="";$("feedback").replaceChildren();$("feedback").className="";$("shareBox").hidden=true;$("rawView").hidden=true;
+ if(submitted){summary();return}let q=queue[pos];if(!q)return;shown=false;revealedMode="";$("feedback").replaceChildren();$("feedback").className="";$("shareBox").hidden=true;$("rawView").hidden=true;
  const nav=navigationInfo(queue,pos);
  $("progress").textContent=partName(q.kind)+" · Câu "+nav.partNumber+"/"+(nav.group?.items.length||1)+" · "+labelType(q.kind);
  $("slideCounter").textContent=(nav.rank+1)+" / "+queue.length+(nav.mixed?" · Số gốc "+(pos+1):"");
  $("progress").title="Câu số "+(pos+1)+" trong đề đã lưu";
- document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);$("solution").hidden=!allowReview();$("check").hidden=!allowReview();$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
+ document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);$("solution").hidden=true;$("check").hidden=true;$("reveal").hidden=true;$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";
  let box=$("question");box.replaceChildren();box.classList.remove("withFigures");box.dataset.kind=q.kind;
  let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
@@ -120,11 +120,11 @@ function show(){
  }
  if(!q.gradable&&q.kind!=="TL")el("p","Câu nguồn chưa đủ cấu trúc chấm điểm; cần giáo viên kiểm tra.",box).className="warning";
  if(!student&&q.issues?.length)el("p",q.issues.join(" · "),box).className="warning";
- $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=!examMode||submitted;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=!(examMode&&submitted||student&&!examMode);for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
+ $("check").disabled=!q.gradable;$("prev").disabled=nav.rank<=0;$("next").disabled=nav.rank>=queue.length-1;$("variant").disabled=!C.variant(q,0);$("share").disabled=false;$("shareExam").disabled=!queue.length;updateExamProgress();$("submitExam").hidden=submitted;$("studentToc").hidden=!examMode;$("studentPen").hidden=!student;$("reportBtn").hidden=true;for(const input of box.querySelectorAll("input,textarea"))input.disabled=examMode&&submitted;
  layoutFigures(box);
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
- syncSelection();if(checkedState[key(q)]!==undefined)mark(q,examMode&&submitted);
+ syncSelection();
  typeset([box])
 }
 function layoutFigures(box){
@@ -145,7 +145,7 @@ function mark(q,revealAll){
  if(q.kind==="DS")for(const n of $("question").querySelectorAll(".tf label")){let i=Number(n.dataset.index),v=n.dataset.value==="true",ok=q.options[i]?.correct===v;if((revealAll||a?.[i]===v)&&ok)n.classList.add("correct");else if(a?.[i]===v&&!ok)n.classList.add("incorrect")}
  if(q.kind==="TLN"&&a!==undefined&&a!=="")$("shortAnswer")?.classList.add(C.score(q,a)===1?"correct":"incorrect")
 }
-function allowReview(){return !examMode||submitted||reviewMode==="practice"}
+function allowReview(){return false}
 function reveal(withSolution){
  let q=queue[pos];if(!q||!allowReview())return;let mode=withSolution?"solution":"answer",f=$("feedback");
  if(revealedMode===mode){f.replaceChildren();f.className="";revealedMode="";$("solution").textContent="Lời giải";$("reveal").textContent="Đáp án";clearMarks();if(checkedState[key(q)]!==undefined)mark(q,false);return}
@@ -177,7 +177,7 @@ function shareExam(){
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
-$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title,mode:$("reviewMode").value}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp bài. Báo cáo lưu trên máy học sinh và có thể gửi Zalo.")}
+$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL(location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash=new URLSearchParams({de:token,m:String(m),title,mode:"exam"}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp. Khách chỉ xem tổng điểm.")}
 catch(e){alert(e.message)}};
 $("share").onclick=share;$("shareExam").onclick=shareExam;
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
@@ -200,19 +200,21 @@ function tickClock(){if(!startedAt)return;let now=Date.now(),end=finishedAt||now
  if(examMode&&!submitted&&sec===0)finishExam(true)
 }
 function startClock(){stopClock();$("clockBox").hidden=false;$("clockLabel").textContent=examMode?"Còn lại":"Đã làm";tickClock();if(!submitted)clockTimer=setInterval(tickClock,500)}
-function summary(){const f=$("feedback");f.replaceChildren();f.className="solutionPanel";let r=C.examReport(queue,answers,key);el("h3","ĐÃ NỘP BÀI",f);el("p","Đã làm "+r.done+"/"+r.total+" câu · "+C.formatTime(Math.max(0,Math.floor(((finishedAt||Date.now())-startedAt)/1000))),f);el("strong",r.points===null?"Đề cần tự chấm":"Điểm luyện tập: "+r.points.toFixed(2).replace(".",",")+" / 10",f);let b=el("button","Xem báo cáo chi tiết",f);b.onclick=openReport;f.scrollIntoView({block:"nearest",behavior:"smooth"})}
-function finishExam(auto=false){if(!examMode||submitted||!startedAt)return;submitted=true;finishedAt=auto?Math.min(Date.now(),deadline):Date.now();document.body.classList.add("submitted");for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);saveExam();if(clockTimer!==null){clearInterval(clockTimer);clockTimer=null}tickClock();show();summary();openReport()}
-$("submitExam").onclick=()=>{if(!examMode||submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(confirm("Nộp đề "+queue.length+" câu? Đã trả lời "+n+" câu. Sau khi nộp không sửa đáp án."))finishExam(false)};
-function openReport(){if(examMode&&!submitted)return;let r=C.examReport(queue,answers,key),secs=Math.max(0,Math.floor(((finishedAt||Date.now())-(startedAt||Date.now()))/1000));reportData={...r,secs,title:examMode?examTitle:"Bài tập luyện tập",name:studentInfo.name,cls:studentInfo.cls};let b=$("reportContent");b.replaceChildren();
- el("h3",reportData.title,b);if(reportData.name)el("p",reportData.name+" · "+reportData.cls,b);let stats=el("div",undefined,b);stats.className="reportStats";
- for(let [label,val] of [["Điểm luyện tập",r.points===null?"—":r.points.toFixed(2).replace(".",",")+"/10"],["Đã làm",r.done+"/"+r.total],["Đúng",r.correct],["Sai",r.wrong],["Đúng một phần",r.partial],["Thời gian",C.formatTime(secs)]]){let card=el("div",undefined,stats);el("small",label,card);el("strong",String(val),card)}
- let table=el("table",undefined,b);table.className="reportTable";let hr=el("tr",undefined,el("thead",undefined,table));for(let h of ["Câu","Loại","Đã chọn","Đáp án","Kết quả"])el("th",h,hr);let body=el("tbody",undefined,table);for(let x of r.rows){let tr=el("tr",undefined,body);for(let v of [x.number,x.kind,x.given||"—",x.expected||"—",x.status])el("td",String(v),tr)}
- el("p","Điểm luyện tập tính theo các câu chấm được, trọng số bằng nhau. "+r.ungraded+" câu tự đối chiếu. Báo cáo không tự gửi về giáo viên.",b).className="muted";$("reportStatus").textContent="";$("reportDialog").showModal()
+function summary(){
+ if(!submitted)return;stopClock();closeInk();resetInk();
+ for(const id of ["tocDialog","mediaDialog","reportDialog"])if($(id).open)$(id).close();
+ for(const id of ["question","feedback","rawView","tocGrid","reportContent","mediaContent"])$(id).replaceChildren();
+ reportData=null;checkedState={};$("shareBox").hidden=true;
+ document.body.classList.add("publicFinished");$("presentView").hidden=false;$("progress").textContent="Đã nộp bài";$("slideCounter").textContent="";
+ let r=C.examReport(queue,answers,key),box=$("guestScore");box.hidden=false;box.replaceChildren();
+ el("h2","BÀI LÀM ĐÃ KẾT THÚC",box);el("p","Tổng điểm luyện tập",box);el("strong",r.points===null?"Chưa có điểm tự động":r.points.toFixed(2).replace(".",",")+" / 10",box);
+ el("p","Lời giải chỉ dành cho VIP trên hệ thống ADMIN của giáo viên. Điểm này được tính trên thiết bị, không gửi về ADMIN.",box);
+ if(!student)el("button","Về ngân hàng đề",box).onclick=bankMode;
 }
-$("reportBtn").onclick=openReport;$("closeReport").onclick=()=>$("reportDialog").close();
-function reportText(r){return ["LỚP HỌC THẦY MINH",r.title,r.name&&("Học sinh: "+r.name+" · "+r.cls),"Điểm luyện tập: "+(r.points===null?"Tự chấm":r.points.toFixed(2).replace(".",",")+"/10"),"Đã làm: "+r.done+"/"+r.total,"Thời gian: "+C.formatTime(r.secs),"Đúng: "+r.correct+" · Sai: "+r.wrong+" · Một phần: "+r.partial,...r.rows.map(x=>"Câu "+x.number+" ("+x.kind+"): "+(x.given||"—")+" | Đáp án "+(x.expected||"—")+" | "+x.status)].filter(Boolean).join("\n")}
-$("copyReport").onclick=async()=>{if(!reportData)return;try{await navigator.clipboard.writeText(reportText(reportData));$("reportStatus").textContent="Đã sao chép. Dán vào Zalo gửi giáo viên."}catch{$("reportStatus").textContent="Không sao chép được; dùng nút tải CSV."}};
-$("downloadReport").onclick=()=>{if(!reportData)return;let r=reportData,escape=v=>{let s=String(v??"");if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},rows=[["Tên đề",r.title],["Học sinh",r.name],["Lớp",r.cls],["Điểm",r.points===null?"":r.points.toFixed(2)],["Thời gian",C.formatTime(r.secs)],["Câu","Loại","Đã chọn","Đáp án","Kết quả"],...r.rows.map(x=>[x.number,x.kind,x.given,x.expected,x.status])],blob=new Blob(["\ufeff"+rows.map(a=>a.map(escape).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=el("a",undefined,document.body);a.href=url;a.download="Bao-cao-Lop-Hoc-Thay-Minh.csv";a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function finishExam(auto=false){if(submitted||!startedAt||!queue.length)return;submitted=true;finishedAt=auto?Math.min(Date.now(),deadline):Date.now();document.body.classList.add("submitted");saveExam();summary()}
+$("submitExam").onclick=()=>{if(submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(confirm("Nộp bài? Đã trả lời "+n+"/"+queue.length+" câu. Chỉ hiển thị tổng điểm."))finishExam(false)};
+$("reportBtn").onclick=()=>{};$("closeReport").onclick=()=>$("reportDialog").close();
+$("copyReport").onclick=()=>{};$("downloadReport").onclick=()=>{};
 $("studentToc").onclick=()=>$("toc").click();
 async function shared(p){
  let hp=new URLSearchParams(location.hash.slice(1)),token=hp.get("de"),file=p.get("file"),id=p.get("q"),lesson=p.get("lesson");
@@ -224,7 +226,7 @@ async function shared(p){
    examMode=true;reviewMode=hp.get("mode")==="practice"?"practice":"exam";examToken=token;queue=loaded;pos=navigationOrder(queue)[0]??0;answers={};checkedState={};submitted=false;duration=Number(hp.get("m")||45);if(!Number.isInteger(duration)||duration<1||duration>180)throw Error("Thời gian đề không hợp lệ.");examTitle=(hp.get("title")||"Bài luyện tập").slice(0,100);startedAt=0;deadline=0;finishedAt=0;studentInfo={name:"",cls:""};
    try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0));startedAt=Number(old.startedAt)||0;deadline=startedAt?startedAt+duration*60000:0;finishedAt=Number(old.finishedAt)||0;studentInfo=old.studentInfo||studentInfo}}catch{}
    document.body.classList.add("examStudent");document.body.classList.toggle("submitted",submitted);if(submitted)for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);
-   if(startedAt){show();startClock();if(submitted)summary()}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+(reviewMode==="practice"?"Luyện tập – xem lời giải từng câu":"Kiểm tra – xem lời giải sau nộp");$("presentView").hidden=true;$("startDialog").showModal()}return true;
+   if(startedAt){if(submitted)summary();else{show();startClock()}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+"Khách · chỉ xem tổng điểm";$("presentView").hidden=true;$("startDialog").showModal()}return true;
  }
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=Date.now();finishedAt=0;show();startClock();return true;
@@ -244,10 +246,10 @@ function navigationInfo(qs,index){
  const rank=order.indexOf(index),group=groups.find(g=>g.items.some(x=>x.i===index));
  return {order,rank,group,partNumber:group?group.items.findIndex(x=>x.i===index)+1:0,mixed:order.some((x,i)=>x!==i)}
 }
-function moveQuestion(delta){const info=navigationInfo(queue,pos),next=info.order[info.rank+delta];if(info.rank<0||next===undefined)return;pos=next;saveExam();show()}
+function moveQuestion(delta){if(submitted)return;const info=navigationInfo(queue,pos),next=info.order[info.rank+delta];if(info.rank<0||next===undefined)return;pos=next;saveExam();show()}
 function partName(kind){return {TN:"Phần I",DS:"Phần II",TLN:"Phần III",TL:"Phần IV"}[kind]||"Phần khác"}
 $("toc").onclick=()=>{
- if(!queue.length)return;
+ if(submitted||!queue.length)return;
  let g=$("tocGrid");g.replaceChildren();let canReview=allowReview();
  let count=queue.filter(q=>C.complete(q,answers[key(q)])).length;
  $("tocSummary").textContent=queue.length+" câu · Đã làm "+count+"/"+queue.length+" · Số câu tính riêng từng phần";
