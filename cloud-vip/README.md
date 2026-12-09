@@ -1,0 +1,7 @@
+# VIP device binding + ADMIN JSON (STAGING, not deployed)
+1. Back up existing D1 database first. Apply migration-device.sql in D1 console, preserving DB binding and ADMIN_SECRET.
+2. Deploy worker.js to existing Worker lop-hocthayminh-vip. Verify / returns deviceBindingVersion:1 and jsonAdminVersion:1. Then publish matching bank-app-v51.js and HTML on gh-pages. Old sessions require re-login. Do not deploy frontend by itself.
+3. ADMIN /admin supports list, create, metadata edit, revoke, rotate on same browser, export hashed backup, preview and non-overwriting restore. Backup contains hashes and device links, not plaintext code or session tokens. Issued-code JSON is a separate private credential file. Store both securely. Existing codes cannot be decoded from hashes; rotate if lost.
+4. Restore only missing IDs; conflicts abort all changes. Existing identical rows are skipped. Max 1000 profiles and 1 MB request; use D1 backups for larger sets. Reinstating an old backup cannot recover a browser secret lost by clearing storage. No automatic device transfer.
+5. Browser token identifies a browser profile, not hardware IMEI. A sophisticated user could copy its secret; no absolute hardware lock. Public answers in Pages remain public. Test two devices, expiration, logout, admin and backup with real D1 before production.
+6. Keep earlier Worker and frontend for rollback; do not drop new tables or delete VIP records.
