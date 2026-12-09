@@ -27,7 +27,15 @@ def build(dest,ref,old=None,tikz=False):
         p=p.decode("utf-8");parts=p.split("/");suffix=pathlib.PurePosixPath(p).suffix.lower()
         if suffix==".tex":
             target=f"bank-src/{sha}.tex"
-            files.append(dict(id=sha[:16]+"-"+hash_path(p),sha=sha,path=p,sourceCommit=commit,subject="Khác" if parts[1].startswith("_") else parts[1],grade=parts[2] if len(parts)>2 and parts[2].startswith("Lớp") else "Chưa phân loại",chapter=parts[3] if len(parts)>=6 else "Khác",lesson=parts[4] if len(parts)>=6 else "Tệp nguồn",name=parts[-1],size=int(git("cat-file","-s",sha))))
+            exam_folders={"GK1":"GK1 – Giữa học kì I","HK1":"HK1 – Cuối học kì I","GK2":"GK2 – Giữa học kì II","HK2":"HK2 – Cuối học kì II"}
+            folder=parts[3].upper() if len(parts)>=5 else ""
+            if folder in exam_folders:
+                chapter="Đề kiểm tra"
+                lesson=exam_folders[folder]
+            else:
+                chapter=parts[3] if len(parts)>=6 else "Khác"
+                lesson=parts[4] if len(parts)>=6 else "Tệp nguồn"
+            files.append(dict(id=sha[:16]+"-"+hash_path(p),sha=sha,path=p,sourceCommit=commit,subject="Khác" if parts[1].startswith("_") else parts[1],grade=parts[2] if len(parts)>2 and parts[2].startswith("Lớp") else "Chưa phân loại",chapter=chapter,lesson=lesson,name=parts[-1],size=int(git("cat-file","-s",sha))))
         elif suffix in (".png",".jpg",".jpeg"):
             target=f"bank-img/{sha}{suffix}";images[p]=target
         else:continue
