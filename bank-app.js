@@ -421,6 +421,36 @@ function resultText(r,info,title,elapsed){
  const points=r.points===null?"Chưa có điểm tự động":r.points.toFixed(2).replace(".",",")+" / 10";
  return ["LỚP HỌC THẦY MINH – KẾT QUẢ","Họ tên: "+(info.name||"Chưa nhập"),"Lớp: "+(info.cls||"—"),"Bài: "+title,"Điểm: "+points,"Hoàn thành: "+r.done+"/"+r.total+" câu","Thời gian: "+elapsed,r.ungraded?"Câu chưa chấm tự động: "+r.ungraded:"","Điểm luyện tập tính trên thiết bị."].filter(Boolean).join("\n")
 }
+// Browser-level signals only; OS overlays may be invisible.
+let guardBaseline=null,guardResizeTimer=null,guardBlurTimer=null,guardFullscreen=false;
+function guardMetrics(){
+ const angle=screen.orientation?.angle??window.orientation??0;
+ return {w:innerWidth,h:innerHeight,sw:screen.width,sh:screen.height,angle};
+}
+function guardMobile(){return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&matchMedia("(pointer:coarse)").matches}
+function guardTyping(){return !!document.activeElement?.matches('textarea,input:not([type=radio]):not([type=checkbox]),[contenteditable=true]')}
+function guardSmallWindow(m){return m.sw>0&&m.sh>0&&(m.w/m.sw<.78||m.h/m.sh<.55)}
+function guardShrunk(b,m,typing=false){
+ if(!b||b.angle!==m.angle)return false;
+ return m.w<b.w*.80||(!typing&&m.h<b.h*.72&&b.h-m.h>110);
+}
+function inspectGuardWindow(){
+ if(!strictExamActive())return;
+ const m=guardMetrics();
+ if(!guardBaseline||m.angle!==guardBaseline.angle){guardBaseline=m;return}
+ if(guardMobile()&&guardShrunk(guardBaseline,m,guardTyping()))lockExam("Phát hiện vùng hiển thị bị thu nhỏ bất thường (nghi chia đôi màn hình hoặc cửa sổ nổi)");
+}
+function scheduleGuardWindow(){if(!strictExamActive())return;clearTimeout(guardResizeTimer);guardResizeTimer=setTimeout(inspectGuardWindow,650)}
+window.addEventListener("resize",scheduleGuardWindow);
+window.addEventListener("orientationchange",()=>{if(strictExamActive()){clearTimeout(guardResizeTimer);setTimeout(()=>{if(strictExamActive())guardBaseline=guardMetrics()},800)}});
+window.addEventListener("blur",()=>{if(!strictExamActive())return;clearTimeout(guardBlurTimer);guardBlurTimer=setTimeout(()=>{if(strictExamActive()&&!document.hasFocus())lockExam("Mất tiêu điểm màn hình làm bài (có thể do cửa sổ nổi hoặc ứng dụng phủ)")},900)});
+window.addEventListener("focus",()=>clearTimeout(guardBlurTimer));
+document.addEventListener("fullscreenchange",()=>{if(!strictExamActive())return;if(document.fullscreenElement)guardFullscreen=true;else if(guardFullscreen)lockExam("Thoát chế độ toàn màn hình")});
+document.addEventListener("contextmenu",e=>{if(strictExamActive())e.preventDefault()});
+document.addEventListener("copy",e=>{if(strictExamActive())e.preventDefault()});
+document.addEventListener("cut",e=>{if(strictExamActive())e.preventDefault()});
+document.addEventListener("paste",e=>{if(strictExamActive())e.preventDefault()});
+
 function strictExamActive(){return student&&examMode&&reviewMode==="exam"&&!!startedAt&&!submitted&&!examLock}
 function lockExam(reason,render=true){
  if(!strictExamActive())return;
@@ -435,7 +465,7 @@ function showLockedExam(){
  for(const id of ["question","feedback","rawView","tocGrid","reportContent","mediaContent"])$(id).replaceChildren();
  $("shareBox").hidden=true;
  const box=$("guestScore");box.hidden=false;box.replaceChildren();
- el("h2","BÀI KIỂM TRA ĐÃ BỊ KHÓA",box);el("p","Hệ thống phát hiện em đã rời màn hình làm bài.",box);
+ el("h2","BÀI KIỂM TRA ĐÃ BỊ KHÓA",box);el("p","Hệ thống phát hiện dấu hiệu vi phạm quy định màn hình làm bài.",box);
  el("p","Lý do: "+examLock.reason,box);
  el("p","Thời điểm: "+new Date(examLock.at).toLocaleString("vi-VN"),box);
  el("p","Học sinh: "+studentInfo.name+" · "+studentInfo.cls,box);
@@ -488,12 +518,12 @@ async function shared(p){
    examMode=true;reviewMode=hp.get("mode")==="practice"?"practice":"exam";examToken=token;queue=loaded;pos=navigationOrder(queue)[0]??0;answers={};checkedState={};submitted=false;duration=Number(hp.get("m")||45);if(!Number.isInteger(duration)||duration<1||duration>180)throw Error("Thời gian đề không hợp lệ.");examTitle=(hp.get("title")||"Bài luyện tập").slice(0,100);startedAt=0;deadline=0;finishedAt=0;studentInfo={name:"",cls:""};
    try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0));startedAt=Number(old.startedAt)||0;deadline=startedAt?startedAt+duration*60000:0;finishedAt=Number(old.finishedAt)||0;studentInfo=old.studentInfo||studentInfo;examLock=reviewMode==="exam"&&old.examLock&&typeof old.examLock.reason==="string"&&Number.isFinite(old.examLock.at)?old.examLock:null}}catch{}
    document.body.classList.add("examStudent");document.body.classList.toggle("submitted",submitted);if(submitted)for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);
-   if(startedAt){if(examLock){submitted=true;showLockedExam()}else if(submitted)summary();else if(reviewMode==="exam"){lockExam("Mở lại trang khi bài kiểm tra chưa nộp")}else{show();startClock()}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+(reviewMode==="exam"?"Không rời tab, chuyển ứng dụng hoặc tải lại trang. Vi phạm sẽ khóa bài ngay.":"Luyện tập · chỉ xem tổng điểm đối với khách");$("presentView").hidden=true;$("startDialog").showModal()}return true;
+   if(startedAt){if(examLock){submitted=true;showLockedExam()}else if(submitted)summary();else if(reviewMode==="exam"){lockExam("Mở lại trang khi bài kiểm tra chưa nộp")}else{show();startClock()}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+(reviewMode==="exam"?"Không rời tab, chia đôi màn hình, dùng cửa sổ nổi hoặc AI phủ, tải lại trang. Dấu hiệu vi phạm sẽ khóa bài.":"Luyện tập · chỉ xem tổng điểm đối với khách");$("presentView").hidden=true;$("startDialog").showModal()}return true;
  }
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];if(queue.length!==1)throw Error("Link một câu không hợp lệ.");examToken="";deadline=0;document.body.classList.remove("examStudent","submitted");document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=0;finishedAt=0;reviewMode="practice";examTitle=questionShareTitle(queue[0]);studentInfo={name:"",cls:""};$("startTitle").textContent=examTitle;$("startInfo").textContent="1 câu · Luyện tập không giới hạn thời gian";$("presentView").hidden=true;$("startDialog").showModal();return true;
 }
-$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode&&reviewMode==="exam"){try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
+$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode&&reviewMode==="exam"){if(guardMobile()&&guardSmallWindow(guardMetrics())){alert("Hãy tắt chia đôi màn hình hoặc cửa sổ nổi, mở trình duyệt toàn màn hình rồi bắt đầu.");return}try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock();if(strictExamActive()){guardBaseline=guardMetrics();guardFullscreen=!!document.fullscreenElement;if(guardMobile()&&document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{if(strictExamActive()){guardFullscreen=true;guardBaseline=guardMetrics()}}).catch(()=>{})}}};
 const mobileToolsToggle=$("mobileToolsToggle");
 function closeMobileTools(){ $("presentView").classList.remove("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded","false");}
 mobileToolsToggle.onclick=()=>{let on=$("presentView").classList.toggle("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded",String(on))};
