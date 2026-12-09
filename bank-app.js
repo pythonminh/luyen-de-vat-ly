@@ -31,6 +31,12 @@ function tikzSourceOptions(source){
 }
 function createTikzFigure(source,root,url,env){
  const box=el("div",undefined,root);box.className="tikzLiveFigure";box.dataset.tikzState="pending";
+ if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){
+  const im=el("img",undefined,box);im.className="diagram";im.alt="Hình TikZ đã xuất bản";im.src=url;box.dataset.tikzState="ready";
+  im.onerror=()=>{box.replaceWith(createTikzFigure(source,root,null,env))};
+  return box;
+ }
+
  const status=el("div","TikZ · Chờ biên dịch mã gốc",box);status.className="tikzStatus";status.setAttribute("role","status");
  let fallback=null;
  if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){fallback=el("img",undefined,box);fallback.className="diagram tikzFallback";fallback.src=url;fallback.alt="Hình dự phòng đã xuất bản";fallback.onerror=()=>{fallback.hidden=true}}
@@ -597,7 +603,7 @@ function isSharedRoute(){const p=new URLSearchParams(location.search),hp=new URL
 window.addEventListener("hashchange",()=>location.reload());
 (async()=>{const sharing=isSharedRoute();try{
  if(sharing){studentMode();document.body.classList.add("loadingShared");$("progress").textContent="Đang tải câu hỏi…";$("question").textContent="Đang mở bài được giao…"}
- let r=await fetch("bank-manifest.json?build=37",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);
+ let r=await fetch("bank-manifest.json?build=42",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);
  $("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";
  if(sharing){if(!await shared(new URLSearchParams(location.search)))throw Error("Link không chứa mã bài hợp lệ.");verifyVip().catch(()=>{});return}
  treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";syncVipUI();refreshAdminUI();verifyVip().catch(()=>{});
