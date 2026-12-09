@@ -169,7 +169,7 @@ $("matrixToggle").onclick=()=>$("matrixPanel").hidden=!$("matrixPanel").hidden;
 $("matrixStart").onclick=()=>{let out=[];for(const l of levels)for(const k of kinds){let n=Number($("m"+k+l).value),pool=filtered.filter(q=>q.gradable&&q.kind===k&&q.level===l);if(!Number.isInteger(n)||n<0||n>pool.length){error(k+" "+l+": chỉ có "+pool.length+" câu hợp lệ, yêu cầu "+n);return}for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}out.push(...pool.slice(0,n))}begin(out.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)))};
 
 function labelType(k){return {TN:"Trắc nghiệm",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"}[k]||k}
-function show(){
+function show(){closeMobileTools();
  if(submitted&&(!vipReview||!allowReview())){summary();return}let q=queue[pos];if(!q)return;shown=false;revealedMode="";$("feedback").replaceChildren();$("feedback").className="";$("shareBox").hidden=true;$("rawView").hidden=true;
  const nav=navigationInfo(queue,pos);
  $("progress").textContent=partName(q.kind)+" · Câu "+nav.partNumber+"/"+(nav.group?.items.length||1)+" · "+labelType(q.kind);
@@ -384,6 +384,10 @@ async function shared(p){
  queue=[await getSharedQuestion(file,id,p.get("v"))];document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=Date.now();finishedAt=0;show();startClock();return true;
 }
 $("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};startedAt=Date.now();deadline=startedAt+duration*60000;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
+const mobileToolsToggle=$("mobileToolsToggle");
+function closeMobileTools(){ $("presentView").classList.remove("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded","false");}
+mobileToolsToggle.onclick=()=>{let on=$("presentView").classList.toggle("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded",String(on))};
+$("slideTools").addEventListener("click",e=>{if(e.target.closest("button")&&!["fontDown","fontUp"].includes(e.target.id))closeMobileTools()});
 function zoomText(delta){fontScale=Math.max(.75,Math.min(1.65,Math.round((fontScale+delta)*100)/100));$("presentView").style.setProperty("--font-scale",fontScale)}
 $("fontUp").onclick=()=>zoomText(.1);$("fontDown").onclick=()=>zoomText(-.1);
 function tocGroups(qs){
