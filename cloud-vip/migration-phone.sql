@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS vip_phones (vip_id TEXT PRIMARY KEY REFERENCES vip_codes(id), phone TEXT NOT NULL UNIQUE);
