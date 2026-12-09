@@ -343,16 +343,45 @@ function expandExam(token){const parts=token.split("~");if(parts.length!==2)thro
 function decodeShortQuestion(code){const p=code.split(".");if(p.length<2||p.length>3)throw Error("Mã câu không hợp lệ.");const f=resolveAlias(p[0]),id=p[1],v=p[2];if(!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu không hợp lệ.");return {file:f==="pilot"?null:f,id,lesson:f==="pilot"?"boyle-khoi12":null,v:v??null}}
 function link(q){let u=new URL("b.html",location.href);u.search="";u.hash="c="+aliasFor(q.fileId||"pilot")+"."+q.id+(q.variant!==undefined?"."+q.variant:"");return u.href}
 function lessonShareName(qs){let labels=[...new Set(qs.map(q=>{let f=files.get(q.fileId);return f?[f.subject,f.grade.replace(/^Lớp\s*/i,""),displayLesson(f)].join(" · "):"Bài tập luyện tập"}))];return labels.length===1?labels[0]:"Bài tập tổng hợp"}
-function shareText(url,title,detail){return "LỚP HỌC THẦY MINH\n"+title+(detail?"\n"+detail:"")+"\n"+url}
+function questionExcerpt(q){
+ let s=C.clean(String(q.text||"")),out="";
+ function plain(s,depth=0){
+  if(depth>8)return "";let t="";
+  for(let i=0;i<s.length;){
+   if(s[i]!=="\\"){t+=s[i++];continue}
+   let m=/^\\([A-Za-z]+|.)/.exec(s.slice(i));if(!m){i++;continue}
+   let cmd=m[1],end=i+m[0].length,opt=C.group(s,end,"[","]");if(opt)end=opt.end;let g=C.group(s,end);
+   if(["loigiai","choice","choiceTF","shortans","True"].includes(cmd))break;
+   if(cmd==="begin"&&g){let env=g.value,stop="\\end{"+env+"}",j=s.indexOf(stop,g.end);if(j<0)break;if(["center","flushleft","flushright"].includes(env))t+=" "+plain(s.slice(g.end,j),depth+1)+" ";else t+=" … ";i=j+stop.length;continue}
+   if(cmd==="immini"&&g){let b=C.group(s,g.end);t+=plain(g.value,depth+1);i=b?b.end:g.end;continue}
+   if(["dangbt","nguon","label","includegraphics","color","vspace","hspace"].includes(cmd)&&g){i=g.end;continue}
+   if(["text","mathrm","textbf","textit","emph","underline","mathbf","mathit","operatorname"].includes(cmd)&&g){t+=plain(g.value,depth+1);i=g.end;continue}
+   if(cmd==="textcolor"&&g){let b=C.group(s,g.end);if(b){t+=plain(b.value,depth+1);i=b.end;continue}}
+   if(["frac","dfrac","tfrac"].includes(cmd)&&g){let b=C.group(s,g.end);if(b){t+="("+plain(g.value,depth+1)+")/("+plain(b.value,depth+1)+")";i=b.end;continue}}
+   if(cmd==="sqrt"&&g){t+="√("+plain(g.value,depth+1)+")";i=g.end;continue}
+   const symbols={lambda:"λ",pi:"π",Delta:"Δ",alpha:"α",beta:"β",omega:"ω",mu:"μ",rho:"ρ",theta:"θ",cdot:"·",times:"×",div:"÷",approx:"≈",le:"≤",ge:"≥",circ:"°",ell:"l",pm:"±",infty:"∞","%":"%","_":"_","&":"&"};
+   if(Object.hasOwn(symbols,cmd))t+=symbols[cmd];else if(["newline","linebreak","par","\\",",",";","quad","qquad"," "].includes(cmd))t+=" ";else if(g){t+=plain(g.value,depth+1);i=g.end;continue}
+   i=end;
+  }return t
+ }
+ out=plain(s).replace(/\^\s*\{?°\}?/g,"°").replace(/\^\{2\}/g,"²").replace(/\^\{3\}/g,"³").replace(/[\${}]/g,"").replace(/~/g," ").replace(/\s+/g," ").trim();
+ if(!out)return "Mở link để xem nội dung và hình minh họa.";
+ const chars=Array.from(out);if(chars.length>180){let short=chars.slice(0,180).join(""),cut=short.lastIndexOf(" ");out=(cut>130?short.slice(0,cut):short)+"…"}
+ return out;
+}
+function questionShareTitle(q){return lessonShareName([q])+" · Câu "+(q.sourceId||q.id)}
+function questionShareMessage(q){return shareText(link(q),questionShareTitle(q),labelType(q.kind),questionExcerpt(q))}
 
-async function quickCopyQuestion(q,b){const url=link(q);try{await navigator.clipboard.writeText(url);b.textContent="✓ Đã sao chép";setTimeout(()=>{b.textContent="Sao chép link"},1800)}catch{window.prompt("Sao chép link đúng câu này:",url)}}
-function sharePanel(url,title,msg,detail=""){
- $("shareTitle").textContent=title;$("shareMessage").value=shareText(url,title,detail);$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
+function shareText(url,title,detail,excerpt=""){return "📚 LỚP HỌC THẦY MINH\n"+title+(detail?"\n"+detail:"")+(excerpt?"\n\n"+excerpt:"")+"\n\n🔗 "+url}
+
+async function quickCopyQuestion(q,b){const url=questionShareMessage(q);try{await navigator.clipboard.writeText(url);b.textContent="✓ Đã sao chép";setTimeout(()=>{b.textContent="Sao chép link"},1800)}catch{window.prompt("Sao chép nội dung và link câu này:",url)}}
+function sharePanel(url,title,msg,detail="",excerpt=""){
+ $("shareTitle").textContent=title;$("shareMessage").value=shareText(url,title,detail,excerpt);$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
  let target=$("qr");target.replaceChildren();
  try{if(window.QRCode&&new TextEncoder().encode(url).length<=2400)new window.QRCode(target,{text:url,width:url.length>700?560:300,height:url.length>700?560:300,correctLevel:window.QRCode.CorrectLevel.L});else el("p","Link dài hoặc không tải được bộ tạo QR. Hãy sao chép link gửi Zalo.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}
  $("shareBox").scrollIntoView({block:"start",behavior:"smooth"});
 }
-function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),lessonShareName([q])+" · "+partName(q.kind)+" · Câu "+navigationInfo(queue,pos).partNumber,"Học sinh mở đúng câu và số liệu đang chiếu.",labelType(q.kind))}
+function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),questionShareTitle(q),"Học sinh mở đúng câu và số liệu đang chiếu.",labelType(q.kind),questionExcerpt(q))}
 function shareExam(){
  try{C.encodeExam(queue);$("examSettingsCount").textContent=queue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examTitle").value=lessonShareName(queue).slice(0,100);$("examMinutes").value=queue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
  catch(e){error(e.message);alert(e.message)}
