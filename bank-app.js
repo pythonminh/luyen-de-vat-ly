@@ -416,6 +416,10 @@ function tickClock(){if(!startedAt)return;let now=Date.now(),end=finishedAt||now
  if(examMode&&!submitted&&sec===0)finishExam(true)
 }
 function startClock(){stopClock();$("clockBox").hidden=false;$("clockLabel").textContent=examMode?"Còn lại":"Đã làm";tickClock();if(!submitted)clockTimer=setInterval(tickClock,500)}
+function resultText(r,info,title,elapsed){
+ const points=r.points===null?"Chưa có điểm tự động":r.points.toFixed(2).replace(".",",")+" / 10";
+ return ["LỚP HỌC THẦY MINH – KẾT QUẢ","Họ tên: "+(info.name||"Chưa nhập"),"Lớp: "+(info.cls||"—"),"Bài: "+title,"Điểm: "+points,"Hoàn thành: "+r.done+"/"+r.total+" câu","Thời gian: "+elapsed,r.ungraded?"Câu chưa chấm tự động: "+r.ungraded:"","Điểm luyện tập tính trên thiết bị."].filter(Boolean).join("\n")
+}
 function summary(){
  if(!submitted)return;leaveProjection();vipReview=false;stopClock();closeInk();resetInk();
  for(const id of ["tocDialog","mediaDialog","reportDialog"])if($(id).open)$(id).close();
@@ -424,12 +428,19 @@ function summary(){
  document.body.classList.add("publicFinished");$("presentView").hidden=false;$("progress").textContent="Đã nộp bài";$("slideCounter").textContent="";
  let r=C.examReport(queue,answers,key),box=$("guestScore");box.hidden=false;box.replaceChildren();
  el("h2","BÀI LÀM ĐÃ KẾT THÚC",box);el("p","Tổng điểm luyện tập",box);el("strong",r.points===null?"Chưa có điểm tự động":r.points.toFixed(2).replace(".",",")+" / 10",box);
- el("p","Khách chỉ nhận tổng điểm. VIP được xem lại từng câu. Điểm tính trên thiết bị, không gửi về ADMIN.",box);if(allowReview()){el("button","Xem lại từng câu (VIP)",box).onclick=async()=>{if(!await verifyVip())return;vipReview=true;document.body.classList.remove("publicFinished");$("guestScore").hidden=true;pos=0;show()}}else el("button","Nhập mã VIP",box).onclick=openVip;
+ if(student){
+ const elapsed=C.formatTime(Math.max(0,Math.floor(((finishedAt||Date.now())-startedAt)/1000)));
+ const info=el("div",undefined,box);info.className="resultInfo";
+ for(const [label,value] of [["Họ và tên",studentInfo.name||"Chưa nhập"],["Lớp",studentInfo.cls||"—"],["Bài tập",examTitle],["Đã hoàn thành",r.done+"/"+r.total+" câu"],["Thời gian làm",elapsed],["Câu chưa chấm tự động",String(r.ungraded)]]){const row=el("div",undefined,info);el("span",label,row);el("b",value,row)}
+ const message=resultText(r,studentInfo,examTitle,elapsed);
+ const copy=el("button","Sao chép kết quả gửi thầy",box);copy.onclick=async()=>{try{await navigator.clipboard.writeText(message);copy.textContent="✓ Đã sao chép kết quả"}catch{window.prompt("Sao chép kết quả:",message)}};
+ }
+ el("p","Điểm luyện tập tính trên các câu chấm tự động, trên thiết bị. Không tự gửi về ADMIN. VIP được xem lại từng câu.",box);if(allowReview()){el("button","Xem lại từng câu (VIP)",box).onclick=async()=>{if(!await verifyVip())return;vipReview=true;document.body.classList.remove("publicFinished");$("guestScore").hidden=true;pos=0;show()}}else el("button","Nhập mã VIP",box).onclick=openVip;
  if(!student)el("button","Về ngân hàng đề",box).onclick=bankMode;
 }
 function finishExam(auto=false){if(submitted||!startedAt||!queue.length)return;submitted=true;finishedAt=auto?Math.min(Date.now(),deadline):Date.now();document.body.classList.add("submitted");saveExam();summary()}
 $("returnScore").onclick=summary;
-$("submitExam").onclick=()=>{if(submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(confirm("Nộp bài? Đã trả lời "+n+"/"+queue.length+" câu. Chỉ hiển thị tổng điểm."))finishExam(false)};
+$("submitExam").onclick=()=>{if(submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(confirm("Nộp bài? Đã trả lời "+n+"/"+queue.length+" câu. Sau khi nộp sẽ hiện phiếu kết quả."))finishExam(false)};
 $("reportBtn").onclick=()=>{};$("closeReport").onclick=()=>$("reportDialog").close();
 $("copyReport").onclick=()=>{};$("downloadReport").onclick=()=>{};
 $("studentToc").onclick=()=>$("toc").click();
@@ -451,9 +462,9 @@ async function shared(p){
    if(startedAt){if(submitted)summary();else{show();startClock()}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+"Khách · chỉ xem tổng điểm";$("presentView").hidden=true;$("startDialog").showModal()}return true;
  }
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
- queue=[await getSharedQuestion(file,id,p.get("v"))];if(queue.length!==1)throw Error("Link một câu không hợp lệ.");examToken="";deadline=0;document.body.classList.remove("examStudent","submitted");document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=Date.now();finishedAt=0;show();startClock();return true;
+ queue=[await getSharedQuestion(file,id,p.get("v"))];if(queue.length!==1)throw Error("Link một câu không hợp lệ.");examToken="";deadline=0;document.body.classList.remove("examStudent","submitted");document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=0;finishedAt=0;reviewMode="practice";examTitle=questionShareTitle(queue[0]);studentInfo={name:"",cls:""};$("startTitle").textContent=examTitle;$("startInfo").textContent="1 câu · Luyện tập không giới hạn thời gian";$("presentView").hidden=true;$("startDialog").showModal();return true;
 }
-$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};startedAt=Date.now();deadline=startedAt+duration*60000;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
+$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock()};
 const mobileToolsToggle=$("mobileToolsToggle");
 function closeMobileTools(){ $("presentView").classList.remove("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded","false");}
 mobileToolsToggle.onclick=()=>{let on=$("presentView").classList.toggle("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded",String(on))};
