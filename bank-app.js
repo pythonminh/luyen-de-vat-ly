@@ -202,7 +202,7 @@ function show(){closeMobileTools();
  layoutFigures(box);
  $("slideScroll").scrollTop=0;closeInk();resetInk();
  for(const im of box.querySelectorAll("img")){im.tabIndex=0;im.title="Bấm để phóng to hình";im.onclick=()=>openMedia(im);im.onkeydown=e=>{if(e.key==="Enter")openMedia(im)}}
- syncSelection();
+ syncSelection();if(projectionActive())updateFocusBar();
  typeset([box])
 }
 function layoutFigures(box){
@@ -295,11 +295,13 @@ $("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>allowReview()?re
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
 $("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
-let projectionOwnFullscreen=false,projectionEntering=false;
+let projectionOwnFullscreen=false,projectionEntering=false,focusTimer=null;
+function updateFocusBar(){const now=Date.now();$("focusReal").textContent=new Date(now).toLocaleTimeString("vi-VN",{hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"});$("focusElapsed").textContent=C.formatTime(startedAt?Math.max(0,Math.floor(((finishedAt||now)-startedAt)/1000)):0);$("focusRemainBox").hidden=!examMode||!deadline;$("focusRemain").textContent=C.formatTime(deadline?C.remaining(deadline,finishedAt||now):0);$("focusRemainBox").classList.toggle("urgent",examMode&&deadline>0&&!submitted&&C.remaining(deadline,now)<=60);$("focusCount").textContent=$("slideCounter").textContent;$("focusPrev").disabled=$("prev").disabled;$("focusNext").disabled=$("next").disabled}
+$("focusPrev").onclick=()=>moveQuestion(-1);$("focusNext").onclick=()=>moveQuestion(1);$("focusPen").onclick=()=> $("pen").click();
 function projectionActive(){return document.body.classList.contains("focusProjection")}
 function leaveProjection(){
  if(!projectionActive())return;
- document.body.classList.remove("focusProjection");$("focusExit").hidden=true;
+ document.body.classList.remove("focusProjection");$("focusExit").hidden=true;$("focusBar").hidden=true;if(focusTimer!==null){clearInterval(focusTimer);focusTimer=null}closeInk();
  $("focusProjection").setAttribute("aria-pressed","false");
  if(projectionOwnFullscreen&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
  projectionOwnFullscreen=false;projectionEntering=false;
@@ -307,7 +309,7 @@ function leaveProjection(){
 async function enterProjection(){
  if($("presentView").hidden||!queue.length||document.body.classList.contains("publicFinished"))return;
  closeMobileTools();closeInk();$("shareBox").hidden=true;
- document.body.classList.add("focusProjection");$("focusExit").hidden=false;$("focusProjection").setAttribute("aria-pressed","true");
+ document.body.classList.add("focusProjection");$("focusExit").hidden=false;$("focusBar").hidden=false;updateFocusBar();if(focusTimer!==null)clearInterval(focusTimer);focusTimer=setInterval(updateFocusBar,500);$("focusProjection").setAttribute("aria-pressed","true");
  projectionEntering=true;
  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen();if(projectionActive())projectionOwnFullscreen=true;else if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch{}}
  projectionEntering=false;
