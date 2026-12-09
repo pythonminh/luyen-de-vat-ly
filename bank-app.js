@@ -417,7 +417,7 @@ async function getSharedQuestion(f,id,v){
 function studentMode(){document.body.classList.remove("sharedBoot");student=true;clearEditorAdmin();document.body.classList.add("student");$("catalogView").hidden=true;$("presentView").hidden=false;}
 
 function stopClock(){if(clockTimer!==null){clearInterval(clockTimer);clockTimer=null}$("clockBox").hidden=true}
-function tickClock(){if(!startedAt)return;let now=Date.now(),end=finishedAt||now;
+function tickClock(){if(!startedAt)return;inspectGuardWindow();if(examLock)return;let now=Date.now(),end=finishedAt||now;
  let sec=examMode?C.remaining(deadline,end):Math.max(0,Math.floor((end-startedAt)/1000));
  $("examClock").textContent=C.formatTime(sec);$("clockBox").classList.toggle("urgent",examMode&&!submitted&&sec<=60);
  if(examMode&&!submitted&&sec===0)finishExam(true)
@@ -428,27 +428,42 @@ function resultText(r,info,title,elapsed){
  return ["LỚP HỌC THẦY MINH – KẾT QUẢ","Họ tên: "+(info.name||"Chưa nhập"),"Lớp: "+(info.cls||"—"),"Bài: "+title,"Điểm: "+points,"Hoàn thành: "+r.done+"/"+r.total+" câu","Thời gian: "+elapsed,r.ungraded?"Câu chưa chấm tự động: "+r.ungraded:"","Điểm luyện tập tính trên thiết bị."].filter(Boolean).join("\n")
 }
 // Browser-level signals only; OS overlays may be invisible.
-let guardBaseline=null,guardResizeTimer=null,guardBlurTimer=null,guardFullscreen=false;
+let guardBaseline=null,guardResizeTimer=null,guardBlurTimer=null,guardFullscreen=false,guardSuspiciousAt=0,guardRotationAt=0;
 function guardMetrics(){
- const angle=screen.orientation?.angle??window.orientation??0;
- return {w:innerWidth,h:innerHeight,sw:screen.width,sh:screen.height,angle};
+ const angle=screen.orientation?.angle??window.orientation??0,v=window.visualViewport;
+ return {w:innerWidth,h:innerHeight,sw:screen.width,sh:screen.height,angle,ow:outerWidth,oh:outerHeight,vw:v?v.width*v.scale:innerWidth,vh:v?v.height*v.scale:innerHeight,aw:screen.availWidth,ah:screen.availHeight};
 }
 function guardMobile(){return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&matchMedia("(pointer:coarse)").matches}
 function guardTyping(){return !!document.activeElement?.matches('textarea,input:not([type=radio]):not([type=checkbox]),[contenteditable=true]')}
-function guardSmallWindow(m){return m.sw>0&&m.sh>0&&(m.w/m.sw<.78||m.h/m.sh<.55)}
+function guardSmallWindow(m,typing=false){
+ const sw=Math.max(m.sw||0,m.aw||0),sh=Math.max(m.sh||0,m.ah||0);
+ const w=Math.min(m.w,m.vw||m.w),h=Math.min(m.h,m.vh||m.h);
+ return sw>0&&sh>0&&(w/sw<.82||(!typing&&h/sh<.64)||(m.ow>0&&m.ow/sw<.82)||(m.oh>0&&!typing&&m.oh/sh<.64));
+}
 function guardShrunk(b,m,typing=false){
  if(!b||b.angle!==m.angle)return false;
- return m.w<b.w*.80||(!typing&&m.h<b.h*.72&&b.h-m.h>110);
+ return Math.min(m.w,m.vw||m.w)<Math.min(b.w,b.vw||b.w)*.87||
+ (m.sw>0&&b.sw>0&&m.sw<b.sw*.87)||
+ (!typing&&(Math.min(m.h,m.vh||m.h)<Math.min(b.h,b.vh||b.h)*.80&&b.h-m.h>75||
+ (m.sh>0&&b.sh>0&&m.sh<b.sh*.80)));
 }
 function inspectGuardWindow(){
- if(!strictExamActive())return;
- const m=guardMetrics();
- if(!guardBaseline||m.angle!==guardBaseline.angle){guardBaseline=m;return}
- if(guardMobile()&&guardShrunk(guardBaseline,m,guardTyping()))lockExam("Phát hiện vùng hiển thị bị thu nhỏ bất thường (nghi chia đôi màn hình hoặc cửa sổ nổi)");
+ if(!strictExamActive()||!guardMobile())return;
+ const now=Date.now(),m=guardMetrics(),typing=guardTyping();
+ if(guardBaseline&&m.angle!==guardBaseline.angle){
+  guardBaseline={...guardBaseline,angle:m.angle,w:guardBaseline.h,h:guardBaseline.w,vw:guardBaseline.vh,vh:guardBaseline.vw,sw:guardBaseline.sh,sh:guardBaseline.sw};guardRotationAt=now;guardSuspiciousAt=0;return;
+ }
+ if(now-guardRotationAt<1500)return;
+ const bad=guardSmallWindow(m,typing)||guardShrunk(guardBaseline,m,typing);
+ if(bad){if(!guardSuspiciousAt)guardSuspiciousAt=now;else if(now-guardSuspiciousAt>=700)lockExam("Phát hiện vùng màn hình bị thu nhỏ bất thường (nghi chia đôi màn hình hoặc cửa sổ nổi)");return}
+ guardSuspiciousAt=0;
+ if(!guardBaseline)guardBaseline=m;
+ else if(!typing&&m.w>=guardBaseline.w&&m.h>=guardBaseline.h)guardBaseline=m;
 }
-function scheduleGuardWindow(){if(!strictExamActive())return;clearTimeout(guardResizeTimer);guardResizeTimer=setTimeout(inspectGuardWindow,650)}
+function scheduleGuardWindow(){if(!strictExamActive())return;inspectGuardWindow();clearTimeout(guardResizeTimer);guardResizeTimer=setTimeout(inspectGuardWindow,850)}
 window.addEventListener("resize",scheduleGuardWindow);
-window.addEventListener("orientationchange",()=>{if(strictExamActive()){clearTimeout(guardResizeTimer);setTimeout(()=>{if(strictExamActive())guardBaseline=guardMetrics()},800)}});
+window.visualViewport?.addEventListener("resize",scheduleGuardWindow);
+window.addEventListener("orientationchange",scheduleGuardWindow);
 window.addEventListener("blur",()=>{if(!strictExamActive())return;clearTimeout(guardBlurTimer);guardBlurTimer=setTimeout(()=>{if(strictExamActive()&&!document.hasFocus())lockExam("Mất tiêu điểm màn hình làm bài (có thể do cửa sổ nổi hoặc ứng dụng phủ)")},900)});
 window.addEventListener("focus",()=>clearTimeout(guardBlurTimer));
 document.addEventListener("fullscreenchange",()=>{if(!strictExamActive())return;if(document.fullscreenElement)guardFullscreen=true;else if(guardFullscreen)lockExam("Thoát chế độ toàn màn hình")});
@@ -529,7 +544,7 @@ async function shared(p){
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];if(queue.length!==1)throw Error("Link một câu không hợp lệ.");examToken="";deadline=0;document.body.classList.remove("examStudent","submitted");document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=0;finishedAt=0;reviewMode="practice";examTitle=questionShareTitle(queue[0]);studentInfo={name:"",cls:""};$("startTitle").textContent=examTitle;$("startInfo").textContent="1 câu · Luyện tập không giới hạn thời gian";$("presentView").hidden=true;$("startDialog").showModal();return true;
 }
-$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode&&reviewMode==="exam"){if(guardMobile()&&guardSmallWindow(guardMetrics())){alert("Hãy tắt chia đôi màn hình hoặc cửa sổ nổi, mở trình duyệt toàn màn hình rồi bắt đầu.");return}try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock();if(strictExamActive()){guardBaseline=guardMetrics();guardFullscreen=!!document.fullscreenElement;if(guardMobile()&&document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{if(strictExamActive()){guardFullscreen=true;guardBaseline=guardMetrics()}}).catch(()=>{})}}};
+$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode&&reviewMode==="exam"){if(guardMobile()&&guardSmallWindow(guardMetrics())){alert("Hãy tắt chia đôi màn hình hoặc cửa sổ nổi, mở trình duyệt toàn màn hình rồi bắt đầu.");return}try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock();if(strictExamActive()){guardBaseline=guardMetrics();guardSuspiciousAt=0;guardRotationAt=0;guardFullscreen=!!document.fullscreenElement;if(guardMobile()&&document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{if(strictExamActive()){guardFullscreen=true;inspectGuardWindow()}}).catch(()=>{})}}};
 const mobileToolsToggle=$("mobileToolsToggle");
 function closeMobileTools(){ $("presentView").classList.remove("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded","false");}
 mobileToolsToggle.onclick=()=>{let on=$("presentView").classList.toggle("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded",String(on))};
@@ -603,7 +618,7 @@ function isSharedRoute(){const p=new URLSearchParams(location.search),hp=new URL
 window.addEventListener("hashchange",()=>location.reload());
 (async()=>{const sharing=isSharedRoute();try{
  if(sharing){studentMode();document.body.classList.add("loadingShared");$("progress").textContent="Đang tải câu hỏi…";$("question").textContent="Đang mở bài được giao…"}
- let r=await fetch("bank-manifest.json?build=42",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);
+ let r=await fetch("bank-manifest.json?build=43",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);
  $("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";
  if(sharing){if(!await shared(new URLSearchParams(location.search)))throw Error("Link không chứa mã bài hợp lệ.");verifyVip().catch(()=>{});return}
  treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";syncVipUI();refreshAdminUI();verifyVip().catch(()=>{});
