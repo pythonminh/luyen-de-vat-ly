@@ -1,0 +1,3996 @@
+\section{Toán 10HK1}
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+\Opensolutionfile{ans}[Ans/Chuong1TN]
+\Opensolutionfile{ansex}[Ans/LGChuong1TN]
+\dangbt{Các định nghĩa về vectơ}
+
+%--------------Câu 1-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 9
+	Vectơ có điểm đầu là $B$, điểm cuối là $A$ được kí hiệu là
+	\choice
+	{$|\vec{AB}|$.}
+	{\True $\vec{BA}$}
+	{$\vec{AB} $.}
+	{$BA$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\draw[thick] (B)--(A);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (A) circle (1pt) node[below] {$A$};
+				\draw[->,very thick,blue] (B) -- (A) node[midway,above] {$\vec{BA}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vectơ có điểm đầu $B$ và điểm cuối $A$ được kí hiệu là $\vec{BA}$.
+	}
+\end{ex}
+
+%--------------Câu 2-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 10
+	Vectơ có điểm đầu là $N$, điểm cuối là $M$ được kí hiệu là
+	\choice
+	{$|\vec{MN}|$.}
+	{\True $\vec{NM}$}
+	{$MN$.}
+	{$\vec{MN}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (N) at (0,0);
+				\coordinate (M) at (3.2,0);
+				\draw[thick] (N)--(M);
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\draw[->,very thick,blue] (N) -- (M) node[midway,above] {$\vec{NM}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vectơ có điểm đầu $N$ và điểm cuối $M$ được kí hiệu là $\vec{NM}$.
+	}
+\end{ex}
+
+%--------------Câu 3-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 11
+	Vectơ có điểm đầu là $H$, điểm cuối là $K$ được kí hiệu là
+	\choice
+	{$|\vec{HK}|$.}
+	{\True $\vec{HK}$}
+	{$\vec{KH}$.}
+	{$HK$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (H) at (0,0);
+				\coordinate (K) at (3.2,0);
+				\draw[thick] (H)--(K);
+				\fill (H) circle (1pt) node[below] {$H$};
+				\fill (K) circle (1pt) node[below] {$K$};
+				\draw[->,very thick,blue] (H) -- (K) node[midway,above] {$\vec{HK}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vectơ có điểm đầu $H$ và điểm cuối $K$ được kí hiệu là $\vec{HK}$.
+	}
+\end{ex}
+
+%--------------Câu 4-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 12
+	Vectơ có điểm đầu là $K$, điểm cuối là $H$ được kí hiệu là
+	\choice
+	{$|\vec{HK}|$.}
+	{$\vec{HK}$}
+	{\True $\vec{KH}$.}
+	{$HK$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (K) at (0,0);
+				\coordinate (H) at (3.2,0);
+				\draw[thick] (K)--(H);
+				\fill (K) circle (1pt) node[below] {$K$};
+				\fill (H) circle (1pt) node[below] {$H$};
+				\draw[->,very thick,blue] (K) -- (H) node[midway,above] {$\vec{KH}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vectơ có điểm đầu $K$ và điểm cuối $H$ được kí hiệu là $\vec{KH}$.
+	}
+\end{ex}
+
+%--------------Câu 5-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 29
+	Cho hình bình hành $ABCD$, vectơ $\vec{AB}$ bằng vectơ nào dưới đây?
+	\choice
+	{$\vec{BA}$}
+	{\True $\vec{DC}$}
+	{$\vec{BC}$}
+	{$\vec{AC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (4.2,2.2);
+				\coordinate (D) at (1.2,2.2);
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{AB}=\vec{DC}$.
+	}
+\end{ex}
+
+%--------------Câu 6-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 30
+	Cho hình bình hành $MNPQ$, vectơ $\vec{PQ}$ bằng vectơ nào dưới đây?
+	\choice
+	{$\vec{NQ}$}
+	{\True $\vec{NM}$}
+	{$\vec{QM}$}
+	{$\vec{MN}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3,0);
+				\coordinate (P) at (4.2,2.2);
+				\coordinate (Q) at (1.2,2.2);
+				\draw[thick] (M)--(N)--(P)--(Q)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\fill (Q) circle (1pt) node[above] {$Q$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{PQ}=\vec{NM}$.
+	}
+\end{ex}
+
+%--------------Câu 7-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 31
+	Cho hình bình hành $MNPQ$, vectơ $\vec{QM}$ bằng vectơ nào dưới đây?
+	\choice
+	{\True $\vec{PN}$.}
+	{$\vec{NM}$.}
+	{$\vec{MQ}$}
+	{$\vec{MN}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3,0);
+				\coordinate (P) at (4.2,2.2);
+				\coordinate (Q) at (1.2,2.2);
+				\draw[thick] (M)--(N)--(P)--(Q)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\fill (Q) circle (1pt) node[above] {$Q$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{QM}=\vec{PN}$.
+	}
+\end{ex}
+
+%--------------Câu 8-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 32
+	Cho hình bình hành $MNPQ$, có hai đường chéo cắt nhau tại $O$, vectơ $\vec{OP}$ bằng vectơ nào dưới đây?
+	\choice
+	{$\vec{ON}$}
+	{\True $\vec{MO}$}
+	{$\vec{MN}$}
+	{$\vec{OM}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3,0);
+				\coordinate (P) at (4.2,2.2);
+				\coordinate (Q) at (1.2,2.2);
+				\draw[thick] (M)--(N)--(P)--(Q)--cycle;
+				\draw[dashed] (M)--(P);
+				\draw[dashed] (N)--(Q);
+				\fill (1.8,1.1) circle (1pt) node[right] {$O$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\fill (Q) circle (1pt) node[above] {$Q$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $O$ là trung điểm của $MP$ nên $\vec{OP}=\vec{MO}$.
+	}
+\end{ex}
+
+\dangbt{Hai vectơ cùng phương}
+
+%--------------Câu 9-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 33
+	Cho ba điểm $A, B, C$ thẳng hàng, $C$ nằm giữa $A, B$. Cặp vectơ nào sau đây cùng hướng?
+	\choice
+	{\True $\vec{AB}$ và $\vec{AC}$.}
+	{$\vec{AB}$ và $\vec{BC}$}
+	{$\vec{CA}$ và $\vec{AB}$.}
+	{$\vec{BA}$ và $\vec{AC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (C) at (1.8,0);
+				\coordinate (B) at (3.8,0);
+				\draw[thick] (A)--(B);
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\draw[->,blue,thick] (A) -- (B) node[midway,above] {$\vec{AB}$};
+				\draw[->,red,thick] (A) -- (C) node[midway,above left] {$\vec{AC}$};
+				\draw[->,teal!70!black,thick] (B) -- (A) node[midway,below] {$\vec{BA}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $C$ nằm giữa $A$ và $B$ nên $\vec{AB}$ và $\vec{AC}$ cùng hướng.
+	}
+\end{ex}
+
+%--------------Câu 10-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 34
+	Cho ba điểm A, B, C thẳng hàng, C nằm giữa A, B. Cặp vectơ nào sau đây cùng hướng?
+	\choice
+	{$\vec{BA}$ và $\vec{CB}$.}
+	{\True $\vec{BA}$ và $\vec{BC}$}
+	{$\vec{CA}$ và $\vec{AB}$.}
+	{$\vec{BA}$ và $\vec{AC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (C) at (1.8,0);
+				\coordinate (B) at (3.8,0);
+				\draw[thick] (A)--(B);
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\draw[->,blue,thick] (A) -- (B) node[midway,above] {$\vec{AB}$};
+				\draw[->,red,thick] (A) -- (C) node[midway,above left] {$\vec{AC}$};
+				\draw[->,teal!70!black,thick] (B) -- (A) node[midway,below] {$\vec{BA}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $C$ nằm giữa $A$ và $B$ nên $\vec{BA}$ và $\vec{BC}$ cùng hướng.
+	}
+\end{ex}
+
+%--------------Câu 11-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 35
+	Cho ba điểm $A$, $B$, $C$ thẳng hàng, $C$ nằm giữa $A$, $B$. Cặp vectơ nào sau đây cùng hướng?
+	\choice
+	{$\vec{AB}$ và $\vec{CA}$.}
+	{$\vec{AC}$ và $\vec{BC}$}
+	{\True $\vec{CA}$ và $\vec{BA}$.}
+	{$\vec{BA}$ và $\vec{AC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (C) at (1.8,0);
+				\coordinate (B) at (3.8,0);
+				\draw[thick] (A)--(B);
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\draw[->,blue,thick] (A) -- (B) node[midway,above] {$\vec{AB}$};
+				\draw[->,red,thick] (A) -- (C) node[midway,above left] {$\vec{AC}$};
+				\draw[->,teal!70!black,thick] (B) -- (A) node[midway,below] {$\vec{BA}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $C$ nằm giữa $A$ và $B$ nên $\vec{CA}$ và $\vec{BA}$ cùng hướng.
+	}
+\end{ex}
+
+\dangbt{Hệ thức lượng trong tam giác}
+
+%--------------Câu 12-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 1
+	Trong tam giác $ABC$, định lí cosin được phát biểu theo công thức nào sau đây?
+	\choice
+	{\True $a^{2}=b^{2}+c^{2}-2bc\cos A$}
+	{$a^{2}=b^{2}+c^{2}+2bc\cos A$}
+	{$a^{2}=b^{2}-c^{2}-2bc\cos A$}
+	{$a^2=b^2-c^2+2bc\cos A$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		a^2=b^2+c^2-2bc\cos A.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 13-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 2
+	Trong tam giác $ABC$, công thức $\cos A$ tính theo định lí cosin là:
+	\choice
+	{\True $\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}$}
+	{$\cos A=\dfrac{b^{2}-c^{2}-a^{2}}{2bc}$}
+	{$\cos A=\dfrac{b^{2}+c^{2}+a^{2}}{2bc}$}
+	{$\cos A=\dfrac{a^2-b^2-c^2}{2bc}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		\cos A=\dfrac{b^2+c^2-a^2}{2bc}.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 14-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 3
+	Trong tam giác $ABC$, định lí sin được phát biểu theo công thức nào?
+	\choice
+	{$\dfrac{a}{2\sin A}=\dfrac{b}{2\sin B}=\dfrac{c}{2\sin C}=2R$}
+	{\True $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$}
+	{$\dfrac{2\sin A}{a}=\dfrac{2\sin B}{b}=\dfrac{2\sin C}{c}=2R$}
+	{$\dfrac{\sin A}{a}=\dfrac{\sin B}{b}=\dfrac{\sin C}{c}=2R$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 15-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 4
+	Công thức tính diện tích tam giác khi biết $2$ cạnh $b, c$ và góc xen giữa $A$ là:
+	\choice
+	{$S=\dfrac{1}{2}bc\cos A$}
+	{$S=bc\cos A$}
+	{\True $S=\dfrac{1}{2}bc\sin A$}
+	{$S=bc\sin A$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		S=\dfrac{1}{2}bc\sin A.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 16-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 5
+	Công thức tính diện tích tam giác theo ba cạnh $a, b, c$ và với $p=\dfrac{a+b+c}{2}$ là:
+	\choice
+	{$S=\sqrt{(p-a)(p-b)(p-c)}$}
+	{$S=\sqrt{p(p+a)(p+b)(p+c)}$}
+	{\True $S=\sqrt{p(p-a)(p-b)(p-c)}$}
+	{$S=\sqrt{p(p+a)(p-b)(p+c)}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		S=\sqrt{p(p-a)(p-b)(p-c)}.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 17-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 6
+	Công thức nào sau đây đúng? (Với $R$ là bán kính đường tròn ngoại tiếp tam giác, $a, b, c$ là các cạnh của tam giác, $S$ là diện tích tam giác)
+	\choice
+	{$R=\dfrac{abc}{S}$}
+	{$R=\dfrac{abc}{2S}$}
+	{$R=\dfrac{abc}{3S}$}
+	{\True $R=\dfrac{abc}{4S}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		R=\dfrac{abc}{4S}.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 18-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 7
+	Công thức nào sau đây đúng? (Với $r$ là bán kính đường tròn nội tiếp tam giác, $a, b, c$ là các cạnh của tam giác và $S$ là diện tích tam giác, $p=\dfrac{a+b+c}{2}$)
+	\choice
+	{\True $r=\dfrac{S}{p}$}
+	{$r=\dfrac{2S}{p}$}
+	{$r=\dfrac{3S}{p}$}
+	{$r=\dfrac{4S}{p}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		r=\dfrac{S}{p}.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 19-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 8
+	Hệ thức nào sau đây là hệ thức đúng của định lí sin:
+	\choice
+	{\True $\dfrac{a}{\sin A} = 2R$}
+	{$\dfrac{b}{\sin B} = R$}
+	{$\dfrac{a}{2\sin A}=2R$}
+	{$\dfrac{2c}{\sin C} = R$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo hệ thức lượng trong tam giác, ta có\[
+		\dfrac{a}{\sin A}=2R.
+		\]
+	}
+\end{ex}
+
+%--------------Câu 20-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 25
+	Cho tam giác $ABC$ có $AC=b=4$, $AB=c=8$, $\widehat{A}=60^\circ$. Giá trị của cạnh $BC=a=$ ?
+	\choice
+	{\True $4\sqrt{3}$}
+	{$4\sqrt{2}$}
+	{$4\sqrt{5}$}
+	{$4$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Áp dụng định lí cosin:\[a^2=4^2+8^2-2\cdot 4\cdot 8\cos 60^\circ=48.
+		\] Suy ra $a=4\sqrt{3}$.
+	}
+\end{ex}
+
+%--------------Câu 21-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 26
+	Cho tam giác $ABC$ có $AC=b=6$, $AB=c=10$, $\widehat{A}=120^\circ$. Giá trị của cạnh $BC=a=$ ?
+	\choice
+	{$13$}
+	{\True $14$}
+	{$15$}
+	{$16$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Áp dụng định lí cosin:\[a^2=6^2+10^2-2\cdot 6\cdot 10\cos 120^\circ=196.
+		\] Suy ra $a=14$.
+	}
+\end{ex}
+
+%--------------Câu 22-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 27
+	Cho tam giác $ABC$ có $AC=b=7$, $AB=c=9$, $\widehat{A}=60^\circ$. Giá trị của cạnh $BC = a = ?$
+	\choice
+	{\True $\sqrt{67}$}
+	{${67}$}
+	{$\sqrt{53}$}
+	{${53}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Áp dụng định lí cosin:\[a^2=7^2+9^2-2\cdot 7\cdot 9\cos 60^\circ=67.
+		\] Suy ra $a=\sqrt{67}$.
+	}
+\end{ex}
+
+%--------------Câu 23-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 28
+	Cho tam giác $ABC$ có $AC=b=2$, $AB=c=5$, $\widehat{A}=120^\circ$. Giá trị của cạnh $BC = a = ?$
+	\choice
+	{${39}$}
+	{\True ${\sqrt{39}}$}
+	{${6}$}
+	{${\sqrt{6}}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Áp dụng định lí cosin:\[a^2=2^2+5^2-2\cdot 2\cdot 5\cos 120^\circ=39.
+		\] Suy ra $a=\sqrt{39}$.
+	}
+\end{ex}
+
+\dangbt{Toạ độ trong mặt phẳng}
+
+%--------------Câu 24-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 53
+	Một thiết bị thăm dò đáy biển đang lặn với vận tốc $\vec{v} = (8; -10)$. Cho biết vận tốc của dòng hải lưu vùng biển là $\vec{w} = (3; 9)$. Toạ độ của vectơ tổng hai vận tốc $\vec{v}$ và $\vec{w}$ là
+	\choice
+	{\True $(11; -1)$}
+	{$(0; -1)$}
+	{$(5; -19)$}
+	{$(11; 0)$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Cộng các tọa độ tương ứng của hai vectơ vận tốc, ta được $(8+3;-10+9)=(11;-1)$.
+	}
+\end{ex}
+
+%--------------Câu 25-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 54
+	Một thiết bị thăm dò đáy biển đang lặn với vận tốc $\vec{u} = (-10; -9)$. Cho biết vận tốc của dòng hải lưu vùng biển là $\vec{w} = (5; -6)$. Toạ độ của vectơ tổng hai vận tốc $\vec{u}$ và $\vec{w}$ là
+	\choice
+	{\True $(-5; -15)$}
+	{$(0; -15)$}
+	{$(5; 15)$}
+	{$(-5; 0)$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Cộng các tọa độ tương ứng của hai vectơ vận tốc, ta được $(-10+5;-9-6)=(-5;-15)$.
+	}
+\end{ex}
+
+%--------------Câu 26-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 55
+	Một thiết bị thăm dò đáy biển đang lặn với vận tốc $\vec{b} = (9; -5)$. Cho biết vận tốc của dòng hải lưu vùng biển là $\vec{v} = (-8; -4)$. Toạ độ của vectơ tổng hai vận tốc $\vec{b}$ và $\vec{v}$ là
+	\choice
+	{$(0; -9)$}
+	{$(-1; 9)$}
+	{$(17; -1)$}
+	{\True $(1; -9)$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Cộng các tọa độ tương ứng của hai vectơ vận tốc, ta được $(9-8;-5-4)=(1;-9)$.
+	}
+\end{ex}
+
+%--------------Câu 27-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 56
+	Một thiết bị thăm dò đáy biển đang lặn với vận tốc $\vec{v} = (4; -12)$. Cho biết vận tốc của dòng hải lưu vùng biển là $\vec{w} = (9; -2)$. Toạ độ của vectơ tổng hai vận tốc $\vec{v}$ và $\vec{w}$ là
+	\choice
+	{$(0; -14)$}
+	{$(-5; -10)$}
+	{\True $(13; -14)$}
+	{$(13; 0)$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Cộng các tọa độ tương ứng của hai vectơ vận tốc, ta được $(4+9;-12-2)=(13;-14)$.
+	}
+\end{ex}
+
+\dangbt{Tổng và hiệu của các vectơ}
+
+%--------------Câu 28-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 17
+	Cho vectơ $\vec{a} \neq \vec{0}$ và số thực $k > 0$. Khẳng định nào sau đây là đúng?
+	\choice
+	{\True Vectơ $k\vec{a}$ cùng hướng với vectơ $\vec{a}$.}
+	{Vectơ $k\vec{a}$ ngược hướng với vectơ $\vec{a}$.}
+	{Vectơ $k\vec{a}$ cùng phương, ngược hướng với vectơ $\vec{a}$.}
+	{Vectơ $k\vec{a}$ vuông góc với vectơ $\vec{a}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $k>0$ và $\vec{a}\ne\vec{0}$ nên $k\vec{a}$ cùng hướng với $\vec{a}$.
+	}
+\end{ex}
+
+%--------------Câu 29-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 18
+	Cho vectơ $\vec{a} \neq \vec{0}$ và số thực $k < 0$. Khẳng định nào sau đây là đúng?
+	\choice
+	{Vectơ $k\vec{a}$ cùng hướng với vectơ $\vec{a}$.}
+	{Vectơ $k\vec{a}$ cùng phương, cùng hướng với vectơ $\vec{a}$.}
+	{\True Vectơ $k\vec{a}$ cùng phương, ngược hướng với vectơ $\vec{a}$.}
+	{Vectơ $k\vec{a}$ vuông góc với vectơ $\vec{a}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $k<0$ và $\vec{a}\ne\vec{0}$ nên $k\vec{a}$ cùng phương, ngược hướng với $\vec{a}$.
+	}
+\end{ex}
+
+%--------------Câu 30-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 19
+	Cho vectơ $\vec{a}$ và số thực $k$. Mệnh đề nào sau đây đúng về độ dài của vectơ $k\vec{a}$?
+	\choice
+	{$|k\vec{a}|=k|\vec{a}|$}
+	{\True $|k\vec{a}|=|k|\cdot|\vec{a}|$}
+	{$|k\vec{a}|=-k|\vec{a}|$}
+	{$|k\vec{a}|=k^{2}|\vec{a}|$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất của tích vectơ với một số, $|k\vec{a}|=|k|\cdot|\vec{a}|$.
+	}
+\end{ex}
+
+%--------------Câu 31-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 20
+	Cho hai vectơ $\vec{a}$ và $\vec{b}$ đều khác vectơ-không. Điều kiện cần và đủ để hai vectơ $\vec{a}$ và $\vec{b}$ cùng phương là:
+	\choice
+	{\True Có một số thực $k$ sao cho $\vec{a} = k\vec{b}$.}
+	{Có một số thực $k > 0$ sao cho $\vec{a} = k\vec{b}$.}
+	{Có một số thực $k < 0$ sao cho $\vec{a} = k\vec{b}$.}
+	{$\vec{a} = \vec{b}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Hai vectơ khác vectơ không cùng phương khi và chỉ khi tồn tại $k\in\mathbb{R}$ sao cho $\vec{a}=k\vec{b}$.
+	}
+\end{ex}
+
+%--------------Câu 32-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 21
+	Ba điểm phân biệt $A, B, C$ thẳng hàng khi và chỉ khi tồn tại số thực $k \neq 0$ thỏa mãn điều kiện nào sau đây?
+	\choice
+	{$\vec{AB}=\vec{AC}$}
+	{\True $\vec{AB}=k\vec{AC}$}
+	{$\vec{AB}+\vec{AC}=\vec{0}$}
+	{$\vec{AB}=k\vec{BC}$ với $k>0$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (C) at (1.8,0);
+				\coordinate (B) at (3.8,0);
+				\draw[thick] (A)--(B);
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\draw[->,blue,thick] (A) -- (B) node[midway,above] {$\vec{AB}$};
+				\draw[->,red,thick] (A) -- (C) node[midway,above left] {$\vec{AC}$};
+				\draw[->,teal!70!black,thick] (B) -- (A) node[midway,below] {$\vec{BA}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Ba điểm phân biệt thẳng hàng khi và chỉ khi $\vec{AB}$ và $\vec{AC}$ cùng phương, tức là $\vec{AB}=k\vec{AC}$ với $k\ne0$.
+	}
+\end{ex}
+
+%--------------Câu 33-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 22
+	Cho hai vectơ $\vec{a}, \vec{b}$ và các số thực $h, k$. Đẳng thức nào sau đây là sai?
+	\choice
+	{$k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$}
+	{$(h+k)\vec{a}=h\vec{a}+k\vec{a}$}
+	{$h(k\vec{a})=(hk)\vec{a}$}
+	{\True $k(\vec{a}+\vec{b})=k\vec{a}+\vec{b}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Tính chất phân phối cho $k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$. Vì vậy phương án D không đúng trong trường hợp tổng quát.
+	}
+\end{ex}
+
+%--------------Câu 34-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 23
+	Cho $\vec{a} = k\vec{b}$. Đẳng thức vectơ nào sau đây đúng?
+	\choice
+	{$\left|\vec{a}\right| = k\left|\vec{b}\right|$}
+	{\True $\left|\vec{a}\right| = \left|k\right|\left|\vec{b}\right|$}
+	{$\left|\vec{a}\right| = -k\left|\vec{b}\right|$}
+	{$\vec{a} = \left|k\right|\vec{b}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Từ $\vec{a}=k\vec{b}$ suy ra $|\vec{a}|=|k|\cdot|\vec{b}|$.
+	}
+\end{ex}
+
+%--------------Câu 35-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 24
+	Cho hai vectơ $\vec{a}, \vec{b}$ và các số thực $h, k$. Đẳng thức nào sau đây là đúng?
+	\choice
+	{$k(\vec{a}+\vec{b})=k\vec{a}+\vec{b}$}
+	{$(h+k)\vec{a}=hk\vec{a}$}
+	{$h(k\vec{a})=(h+k)\vec{a}$}
+	{\True $k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất phân phối, $k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}$.
+	}
+\end{ex}
+
+%--------------Câu 36-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 36
+	Cho hình bình hành $ABCD$. Vectơ $\vec{CB} + \vec{CD}$ bằng?
+	\choice
+	{$\vec{AB}$}
+	{$\vec{AC}$}
+	{\True $\vec{CA}$.}
+	{$\vec{BD}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (4.2,2.2);
+				\coordinate (D) at (1.2,2.2);
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{CB}+\vec{CD}=\vec{CA}$.
+	}
+\end{ex}
+
+%--------------Câu 37-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 37
+	Cho hình bình hành $ABCD$. Vectơ $\vec{AB} + \vec{AD}$ bằng?
+	\choice
+	{$\vec{AB}$.}
+	{$\vec{CA}$}
+	{$\vec{AD}$.}
+	{\True $\vec{AC}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (4.2,2.2);
+				\coordinate (D) at (1.2,2.2);
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{AB}+\vec{AD}=\vec{AC}$.
+	}
+\end{ex}
+
+%--------------Câu 38-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 39
+	Cho hình bình hành $ABCD$. Vectơ $\vec{BA}+\vec{BC}$ bằng?
+	\choice
+	{$\vec{DB}$.}
+	{\True $\vec{BD}$}
+	{$\vec{BA}$.}
+	{$\vec{BC}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (4.2,2.2);
+				\coordinate (D) at (1.2,2.2);
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{BA}+\vec{BC}=\vec{BD}$.
+	}
+\end{ex}
+
+%--------------Câu 39-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 40
+	Cho hình bình hành $ABCD$. Vectơ $\vec{DA}+\vec{DC}$ bằng?
+	\choice
+	{\True $\vec{DB}$.}
+	{$\vec{BD}$}
+	{$\vec{BA}$.}
+	{$\vec{BC}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (4.2,2.2);
+				\coordinate (D) at (1.2,2.2);
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất và quy tắc hình bình hành, ta có $\vec{DA}+\vec{DC}=\vec{DB}$.
+	}
+\end{ex}
+%--------------Câu 40-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 41
+	Cho bốn điểm $A$, $B$, $C$, $D$. Tính tổng
+	$\vec{AB}+\vec{BC}+\vec{CD}$.
+	\choice
+	{\True $\vec{AD}$}
+	{$\vec{DA}$}
+	{$\vec{CB}$}
+	{$\vec{AC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các điểm
+				\path
+				(0,0) coordinate (A)
+				(0.8,2.1) coordinate (B)
+				(3.5,2.1) coordinate (C)
+				(4.5,0) coordinate (D);
+				
+				% Vectơ trung gian
+				\draw[->,dashed,gray,thick]
+				(A)--(C)
+				node[pos=0.58,above,sloped]
+				{$\vec{AC}$};
+				
+				% Các vectơ thành phần
+				\draw[->,blue,thick]
+				(A)--(B)
+				node[midway,left] {$\vec{AB}$};
+				
+				\draw[->,blue,thick]
+				(B)--(C)
+				node[midway,above] {$\vec{BC}$};
+				
+				\draw[->,blue,thick]
+				(C)--(D)
+				node[midway,right] {$\vec{CD}$};
+				
+				% Vectơ tổng
+				\draw[->,red,very thick]
+				(A)--(D)
+				node[midway,below] {$\vec{AD}$};
+				
+				% Điểm và nhãn
+				\foreach \p/\g in {
+					A/225,B/135,C/45,D/315
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc ba điểm, ta có
+		\[
+		\begin{aligned}
+			\vec{AB}+\vec{BC}+\vec{CD}
+			&=\vec{AC}+\vec{CD}\\
+			&=\vec{AD}.
+		\end{aligned}
+		\]
+		Vậy tổng các vectơ đã cho bằng $\vec{AD}$.
+	}
+\end{ex}
+
+%--------------Câu 41-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 42
+	Cho bốn điểm $A$, $B$, $C$, $D$. Tính tổng
+	$\vec{AB}+\vec{BC}+\vec{CD}+\vec{DA}$.
+	\choice
+	{$\vec{AD}$}
+	{$\vec{DA}$}
+	{$\vec{CB}$}
+	{\True $\vec{0}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các điểm
+				\path
+				(0,0) coordinate (A)
+				(0.8,2.1) coordinate (B)
+				(3.5,2.1) coordinate (C)
+				(4.5,0) coordinate (D);
+				
+				% Đường gấp khúc kín
+				\draw[->,blue,thick]
+				(A)--(B)
+				node[midway,left] {$\vec{AB}$};
+				
+				\draw[->,blue,thick]
+				(B)--(C)
+				node[midway,above] {$\vec{BC}$};
+				
+				\draw[->,blue,thick]
+				(C)--(D)
+				node[midway,right] {$\vec{CD}$};
+				
+				\draw[->,blue,thick]
+				(D)--(A)
+				node[midway,below] {$\vec{DA}$};
+				
+				% Vectơ tổng của đường kín
+				\node[red] at (2.25,1)
+				{$\vec{AA}=\vec{0}$};
+				
+				% Điểm và nhãn
+				\foreach \p/\g in {
+					A/225,B/135,C/45,D/315
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc ba điểm, ta có
+		\[
+		\begin{aligned}
+			&\vec{AB}+\vec{BC}+\vec{CD}+\vec{DA}\\
+			&=\vec{AC}+\vec{CD}+\vec{DA}\\
+			&=\vec{AD}+\vec{DA}\\
+			&=\vec{AA}\\
+			&=\vec{0}.
+		\end{aligned}
+		\]
+		Vậy tổng các vectơ đã cho bằng $\vec{0}$.
+	}
+\end{ex}
+
+%--------------Câu 42-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 43
+	Cho bốn điểm $M$, $N$, $P$, $Q$. Tính
+	$\vec{NM}+\vec{MP}-\vec{NQ}$.
+	\choice
+	{$\vec{NQ}$}
+	{$\vec{PQ}$}
+	{$\vec{QN}$}
+	{\True $\vec{QP}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các điểm
+				\path
+				(0,0) coordinate (N)
+				(0.8,2.2) coordinate (M)
+				(3.5,2.2) coordinate (P)
+				(4.5,0) coordinate (Q);
+				
+				% Vectơ trung gian
+				\draw[->,dashed,gray,thick]
+				(N)--(P)
+				node[midway,above,sloped]
+				{$\vec{NP}$};
+				
+				% Các vectơ thành phần
+				\draw[->,blue,thick]
+				(N)--(M)
+				node[midway,left] {$\vec{NM}$};
+				
+				\draw[->,blue,thick]
+				(M)--(P)
+				node[midway,above] {$\vec{MP}$};
+				
+				\draw[->,blue,thick]
+				(N)--(Q)
+				node[midway,below] {$\vec{NQ}$};
+				
+				% Vectơ kết quả
+				\draw[->,red,very thick]
+				(Q)--(P)
+				node[midway,right] {$\vec{QP}$};
+				
+				% Điểm và nhãn
+				\foreach \p/\g in {
+					N/225,M/135,P/45,Q/315
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc ba điểm:
+		\[
+		\vec{NM}+\vec{MP}=\vec{NP}.
+		\]
+		
+		Theo quy tắc hiệu hai vectơ cùng điểm đầu:
+		\[
+		\vec{NP}-\vec{NQ}=\vec{QP}.
+		\]
+		
+		Do đó
+		\[
+		\begin{aligned}
+			\vec{NM}+\vec{MP}-\vec{NQ}
+			&=\vec{NP}-\vec{NQ}\\
+			&=\vec{QP}.
+		\end{aligned}
+		\]
+		Vậy vectơ cần tìm là $\vec{QP}$.
+	}
+\end{ex}
+
+%--------------Câu 43-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 44
+	Cho bốn điểm $M$, $N$, $P$, $Q$. Tính
+	$\vec{NM}-\vec{NP}+\vec{PQ}-\vec{PM}$.
+	\choice
+	{$\vec{NQ}$}
+	{\True $\vec{PQ}$}
+	{$\vec{QN}$}
+	{$\vec{NM}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các điểm
+				\path
+				(0,0) coordinate (N)
+				(0.8,2.2) coordinate (M)
+				(3.5,2.2) coordinate (P)
+				(4.5,0) coordinate (Q);
+				
+				% Các vectơ thành phần
+				\draw[->,blue,thick]
+				(N)--(M)
+				node[midway,left] {$\vec{NM}$};
+				
+				\draw[->,blue,thick]
+				(N)--(P)
+				node[midway,below right]
+				{$\vec{NP}$};
+				
+				% Vectơ PM
+				\draw[->,gray,dashed,thick]
+				(P)--(M)
+				node[midway,above] {$\vec{PM}$};
+				
+				% Vectơ kết quả
+				\draw[->,red,very thick]
+				(P)--(Q)
+				node[midway,right] {$\vec{PQ}$};
+				
+				% Điểm và nhãn
+				\foreach \p/\g in {
+					N/225,M/135,P/45,Q/315
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc hiệu hai vectơ cùng điểm đầu:
+		\[
+		\vec{NM}-\vec{NP}=\vec{PM}.
+		\]
+		
+		Do đó
+		\[
+		\begin{aligned}
+			&\vec{NM}-\vec{NP}+\vec{PQ}-\vec{PM}\\
+			&=\vec{PM}+\vec{PQ}-\vec{PM}\\
+			&=\vec{PQ}
+			+\left(\vec{PM}-\vec{PM}\right)\\
+			&=\vec{PQ}+\vec{0}\\
+			&=\vec{PQ}.
+		\end{aligned}
+		\]
+		Vậy vectơ cần tìm là $\vec{PQ}$.
+	}
+\end{ex}
+
+%--------------Câu 44-------------
+%--------------Câu 47-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 48
+	Cho tứ giác $ABEF$. Gọi $G$ là trọng tâm
+	của tam giác $BEF$. Tìm khẳng định 
+	\choice
+	{$\vec{GB}+\vec{GE}+\vec{GF}=3\vec{AG}$}
+	{$\vec{GB}+\vec{GE}+\vec{GF}=3\vec{GA}$}
+	{\True $\vec{GB}+\vec{GE}+\vec{GF}=\vec{0}$}
+	{$\vec{AB}+\vec{AE}+\vec{AF}=\vec{0}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các đỉnh
+				\coordinate (A) at (-1,2.5);
+				\coordinate (B) at (0,0);
+				\coordinate (E) at (5,0);
+				\coordinate (F) at (3,3.5);
+				
+				% Xác định trung điểm
+				\coordinate (M) at ($(B)!0.5!(E)$);
+				\coordinate (N) at ($(E)!0.5!(F)$);
+				\coordinate (P) at ($(F)!0.5!(B)$);
+				
+				% Xác định trọng tâm G
+				\coordinate (G) at ($(F)!2/3!(M)$);
+				
+				% Tô nền tam giác
+				\fill[blue!5] (B)--(E)--(F)--cycle;
+				
+				% Vẽ tứ giác ABEF
+				\draw[thick] (A)--(B)--(E)--(F)--cycle;
+				\draw[thick] (B)--(F);
+				
+				% Ba đường trung tuyến
+				% Vẽ trực tiếp để tránh lỗi PGF
+				\draw[gray,dashed] (F)--(M);
+				\draw[gray,dashed] (B)--(N);
+				\draw[gray,dashed] (E)--(P);
+				
+				% Vectơ GB
+				\draw[->,blue,very thick]
+				(G)--(B)
+				node[pos=0.65,above left] {$\vec{GB}$};
+				
+				% Vectơ GE
+				\draw[->,blue,very thick]
+				(G)--(E)
+				node[pos=0.65,above right] {$\vec{GE}$};
+				
+				% Vectơ GF
+				\draw[->,blue,very thick]
+				(G)--(F)
+				node[midway,right] {$\vec{GF}$};
+				
+				% Đánh dấu các điểm
+				\foreach \diem/\goc in {A/150,B/225,E/315,F/90,M/270,N/30,P/140}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}] {$\diem$};
+				}
+				
+				% Đánh dấu trọng tâm
+				\fill[red] (G) circle (1pt)
+				node[shift={(10:8pt)},red] {$G$};
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $M$ là trung điểm của cạnh $BE$.
+		
+		Theo tính chất trung điểm, ta có
+		\[
+		\vec{GB}+\vec{GE}=2\vec{GM}.
+		\]
+		
+		Vì $G$ là trọng tâm của tam giác $BEF$
+		nên
+		\[
+		\vec{GF}=-2\vec{GM}.
+		\]
+		
+		Do đó
+		\[
+		\begin{aligned}
+			\vec{GB}+\vec{GE}+\vec{GF}
+			&=2\vec{GM}+\vec{GF}\\
+			&=2\vec{GM}-2\vec{GM}\\
+			&=\vec{0}.
+		\end{aligned}
+		\]
+		
+		Vậy
+		$\boxed{\vec{GB}+\vec{GE}+\vec{GF}=\vec{0}}$.
+	}
+\end{ex}
+%--------------Câu 45-------------
+\begin{ex}
+	% V16_STATUS: SOLUTION
+	
+	% AI_SOLVED: Gemini tạo đáp án/lời giải; cần giáo viên duyệt
+	% WORD_PENDING: chờ duyệt lời giải AI
+	
+	% PDF_LOCK: bc24607334e1ff219e1c79e4ca97e9ccff956d6b9f40f5cc534fcec157a1ac74
+	
+	% EXAM_ID: Biên soạn nhanh TN Câu 1
+	
+	% V19_SOURCE: TEX
+	
+	% Nguồn PDF: TN Câu 46
+	Cho tứ giác $CDEF$. Gọi $G$ là trọng tâm của tam giác $DEF$. Gọi $\vec{x} = \vec{CD} + \vec{CE} + \vec{CF}$. Tìm khẳng định 
+	\choice
+	{\True $\vec{x} = 3\vec{CG}$.}
+	{$\vec{x} = \dfrac{3}{2}\vec{CG}$.}
+	{$\vec{x} = \dfrac{2}{3}\vec{CG}$.}
+	{$\vec{x} = 2\vec{CG}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.85,line cap=round,line join=round,>=stealth]
+				\coordinate (D) at (0,0);
+				\coordinate (E) at (4.8,0);
+				\coordinate (F) at (3,3);
+				\coordinate (M) at (2.4,0);
+				\coordinate (G) at (2.6,1);
+				\coordinate (C) at (-1,2);
+				\draw[thick] (C)--(D)--(E)--(F)--cycle;
+				\draw[thick] (D)--(F);
+				\draw[dashed] (F)--(M);
+				\foreach \diem/\goc in {D/225,E/315,F/90,M/270,G/0,C/150}{
+					\fill (\diem) circle (1pt) node[shift={(\goc:7pt)}] {$\diem$};
+				}
+			\end{tikzpicture}
+		\end{center}
+		
+		Vì $G$ là trọng tâm của tam giác $DEF$ nên với mọi điểm $C$, ta có hệ thức vectơ:
+		
+		\[\vec{CD} + \vec{CE} + \vec{CF} = 3\vec{CG}\]
+		
+		Theo giả thiết, ta có $\vec{x} = \vec{CD} + \vec{CE} + \vec{CF}$.
+		
+		Do đó, ta suy ra được $\vec{x} = 3\vec{CG}$.
+	}
+\end{ex}
+
+
+%--------------Câu 46-------------
+\begin{ex}
+	% V16_STATUS: REVIEW
+	
+	% PDF_LOCK: 5a015cabd1e7336b2679433dcdc1d14d0793d7434dea6237e7b0fcf26b6e5ada
+	
+	% EXAM_ID: Biên soạn nhanh TN Câu 2
+	
+	% V19_SOURCE: TEX
+	
+	% Nguồn PDF: TN Câu 47
+	Cho tứ giác MNPQ. Gọi $G$ là trọng tâm của tam giác NPQ. Tìm khẳng định 
+	\choice
+	{\True $\vec{MN} + \vec{MP} + \vec{MQ} = 3\vec{MG}$.}
+	{$\vec{MN} + \vec{MP} + \vec{MQ} = \vec{0}$.}
+	{$\vec{GN} + \vec{GP} + \vec{GQ} = 3\vec{MG}$.}
+	{$\vec{GN} + \vec{GP} + \vec{GQ} = 3\vec{GM}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.85,line cap=round,line join=round,>=stealth]
+				\coordinate (N) at (0,0);
+				\coordinate (P) at (4.8,0);
+				\coordinate (Q) at (3,3);
+				\coordinate (H) at (2.4,0);
+				\coordinate (G) at (2.6,1);
+				\coordinate (M) at (-1,2);
+				\draw[thick] (M)--(N)--(P)--(Q)--cycle;
+				\draw[thick] (N)--(Q);
+				\draw[dashed] (Q)--(H);
+				\foreach \diem/\goc in {N/225,P/315,Q/90,H/270,G/0,M/150}{
+					\fill (\diem) circle (1pt) node[shift={(\goc:7pt)}] {$\diem$};
+				}
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất trọng tâm của tam giác, ta có $\vec{MN}+\vec{MP}+\vec{MQ}=3\vec{MG}$.
+	}
+\end{ex}
+
+%--------------Câu 47-------------
+%--------------Câu 47-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 48
+	Cho tứ giác $ABEF$. Gọi $G$ là trọng tâm
+	của tam giác $BEF$. Tìm khẳng định 
+	\choice
+	{$\vec{GB}+\vec{GE}+\vec{GF}=3\vec{AG}$}
+	{$\vec{GB}+\vec{GE}+\vec{GF}=3\vec{GA}$}
+	{\True $\vec{GB}+\vec{GE}+\vec{GF}=\vec{0}$}
+	{$\vec{AB}+\vec{AE}+\vec{AF}=\vec{0}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.85,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các đỉnh
+				\coordinate (A) at (-1,2.5);
+				\coordinate (B) at (0,0);
+				\coordinate (E) at (5,0);
+				\coordinate (F) at (3,3.5);
+				
+				% Xác định trung điểm
+				\coordinate (M) at ($(B)!0.5!(E)$);
+				\coordinate (N) at ($(E)!0.5!(F)$);
+				\coordinate (P) at ($(F)!0.5!(B)$);
+				
+				% Xác định trọng tâm G
+				\coordinate (G) at ($(F)!2/3!(M)$);
+				
+				% Tô nền tam giác
+				\fill[blue!5] (B)--(E)--(F)--cycle;
+				
+				% Vẽ tứ giác ABEF
+				\draw[thick] (A)--(B)--(E)--(F)--cycle;
+				\draw[thick] (B)--(F);
+				
+				% Ba đường trung tuyến
+				% Vẽ trực tiếp để tránh lỗi PGF
+				\draw[gray,dashed] (F)--(M);
+				\draw[gray,dashed] (B)--(N);
+				\draw[gray,dashed] (E)--(P);
+				
+				% Vectơ GB
+				\draw[->,blue,very thick]
+				(G)--(B)
+				node[pos=0.65,above left] {$\vec{GB}$};
+				
+				% Vectơ GE
+				\draw[->,blue,very thick]
+				(G)--(E)
+				node[pos=0.65,above right] {$\vec{GE}$};
+				
+				% Vectơ GF
+				\draw[->,blue,very thick]
+				(G)--(F)
+				node[midway,right] {$\vec{GF}$};
+				
+				% Đánh dấu các điểm
+				\foreach \diem/\goc in {A/150,B/225,E/315,F/90,M/270,N/30,P/140}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}] {$\diem$};
+				}
+				
+				% Đánh dấu trọng tâm
+				\fill[red] (G) circle (1pt)
+				node[shift={(10:8pt)},red] {$G$};
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $M$ là trung điểm của cạnh $BE$.
+		
+		Theo tính chất trung điểm, ta có
+		\[
+		\vec{GB}+\vec{GE}=2\vec{GM}.
+		\]
+		
+		Vì $G$ là trọng tâm của tam giác $BEF$
+		nên
+		\[
+		\vec{GF}=-2\vec{GM}.
+		\]
+		
+		Do đó
+		\[
+		\begin{aligned}
+			\vec{GB}+\vec{GE}+\vec{GF}
+			&=2\vec{GM}+\vec{GF}\\
+			&=2\vec{GM}-2\vec{GM}\\
+			&=\vec{0}.
+		\end{aligned}
+		\]
+		
+		Vậy
+		$\boxed{\vec{GB}+\vec{GE}+\vec{GF}=\vec{0}}$.
+	}
+\end{ex}
+%--------------Câu 48-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 49
+	Cho tam giác $BCD$ có trung tuyến $DM$ và trọng tâm $H$. Tìm khẳng định đúng trong các khẳng định nào sau.
+	\choice
+	{$\vec{HD} = \vec{HM}$}
+	{\True $\vec{DM} = \dfrac{3}{2}\vec{DH}$}
+	{$\vec{DH} = \dfrac{2}{3}\vec{MD}$}
+	{$\vec{DH} = \dfrac{1}{2}\vec{HM}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (M) at (2,0);
+				\coordinate (H) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (G) circle (1pt) node[right] {$H$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất trọng tâm của tam giác, ta có $\vec{DH}=\dfrac{2}{3}\vec{DM}\Rightarrow\vec{DM}=\dfrac{3}{2}\vec{DH}$.
+	}
+\end{ex}
+
+%--------------Câu 49-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 50
+	Cho tam giác $BCD$ có trung tuyến $DP$ và trọng tâm $G$. Tìm khẳng định đúng trong các khẳng định nào sau.
+	\choice
+	{$\vec{GD} = 2\vec{GP}$.}
+	{$\vec{DG} = \dfrac{1}{2}\vec{GP}$.}
+	{\True $\vec{DG} = -2\vec{PG}$.}
+	{$\vec{GD} = -2\vec{PG}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (P) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$P$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất trọng tâm của tam giác, ta có $\vec{DG}=2\vec{GP}=-2\vec{PG}$.
+	}
+\end{ex}
+
+%--------------Câu 50-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 51
+	Cho tam giác $ABC$ có trung tuyến $AP$ và trọng tâm $H$. Tìm khẳng định đúng trong các khẳng định nào sau.
+	\choice
+	{$\vec{AH}=-\dfrac{1}{3}\vec{AP}$.}
+	{$\vec{HA}=\vec{HP}$.}
+	{\True $\vec{AH}=-\dfrac{2}{3}\vec{PA}$.}
+	{$\vec{AH}=\dfrac{2}{3}\vec{PA}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (A) at (1.1,3.0);
+				\coordinate (P) at (2,0);
+				\coordinate (H) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$A$};
+				\fill (M) circle (1pt) node[below] {$P$};
+				\fill (G) circle (1pt) node[right] {$H$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất trọng tâm của tam giác, ta có $\vec{AH}=\dfrac{2}{3}\vec{AP}=-\dfrac{2}{3}\vec{PA}$.
+	}
+\end{ex}
+
+%--------------Câu 51-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 52
+	Cho tam giác $BCD$ có trung tuyến $DN$ và trọng tâm $G$. Tìm khẳng định đúng trong các khẳng định nào sau.
+	\choice
+	{$\vec{DG}=\dfrac{1}{2}\vec{GN}$.}
+	{$\vec{GD}=-2\vec{NG}$.}
+	{$\vec{NG}=\dfrac{1}{3}\vec{DN}$.}
+	{\True $\vec{DN}=\dfrac{3}{2}\vec{DG}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (N) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(N);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$N$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo tính chất trọng tâm của tam giác, ta có $\vec{DG}=\dfrac{2}{3}\vec{DN}\Rightarrow\vec{DN}=\dfrac{3}{2}\vec{DG}$.
+	}
+\end{ex}
+
+\dangbt{Tổng và hiệu của hai vectơ}
+
+%--------------Câu 52-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 13
+	Cho ba điểm $M$, $N$, $P$ bất kì, khẳng định nào là đúng?
+	\choice
+	{\True $\vec{MN}=\vec{MP}+\vec{PN}$.}
+	{$\vec{MN}=\vec{MP}+\vec{NP}$}
+	{$\vec{MN}=\vec{MP}-\vec{PN}$.}
+	{$\vec{MN}=\vec{MN}+\vec{PN}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc cộng và trừ vectơ, ta có $\vec{MN}=\vec{MP}+\vec{PN}$.
+	}
+\end{ex}
+
+%--------------Câu 53-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 14
+	Cho ba điểm $M$, $N$, $P$ bất kì, khẳng định nào là đúng?
+	\choice
+	{$\vec{MP} = \vec{MN} + \vec{PN} $.}
+	{\True $\vec{MP} = \vec{MN} + \vec{NP}$}
+	{$\vec{MP} = \vec{MP} - \vec{PN} $.}
+	{$\vec{MP}=\vec{NM}+\vec{PN}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc cộng và trừ vectơ, ta có $\vec{MP}=\vec{MN}+\vec{NP}$.
+	}
+\end{ex}
+
+%--------------Câu 54-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 15
+	Cho ba điểm $M$, $N$, $P$ bất kì, khẳng định nào là đúng?
+	\choice
+	{\True $\vec{NM} = \vec{PM} - \vec{PN} $}
+	{$\vec{NM} = \vec{MP} + \vec{NP}$}
+	{$\vec{NM} = \vec{MP} + \vec{PN} $}
+	{$\vec{NM} = \vec{MN} + \vec{PN} $}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc cộng và trừ vectơ, ta có $\vec{NM}=\vec{PM}-\vec{PN}$.
+	}
+\end{ex}
+
+%--------------Câu 55-------------
+\begin{ex}
+	% Nguồn PDF: TN Câu 16
+	Cho ba điểm $M$, $N$, $P$ bất kì, khẳng định nào là đúng?
+	\choice
+	{\True $\vec{PN} = \vec{PM} + \vec{MN}$.}
+	{$\vec{PN} = \vec{MP} - \vec{MN}$}
+	{$\vec{PN} = \vec{PM} - \vec{MN}$.}
+	{$\vec{PN} = \vec{PM} + \vec{NM}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (M) at (0,0);
+				\coordinate (N) at (3.6,0.4);
+				\coordinate (P) at (1.5,2.2);
+				\draw[thick] (M)--(N)--(P)--cycle;
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (N) circle (1pt) node[below] {$N$};
+				\fill (P) circle (1pt) node[above] {$P$};
+				\draw[->,blue,thick] (M)--(P) node[midway,left] {$\vec{MP}$};
+				\draw[->,red,thick] (P)--(N) node[midway,right] {$\vec{PN}$};
+				\draw[->,teal!70!black,thick] (M)--(N) node[midway,below] {$\vec{MN}$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo quy tắc cộng và trừ vectơ, ta có $\vec{PN}=\vec{PM}+\vec{MN}$.
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ans}
+\subsection{Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc }
+\setcounter{ex}{0}
+\Opensolutionfile{ansbook}[Ansbook/Chuong1TF]
+\Opensolutionfile{ansex}[Ans/LGTFChuong1TF]
+\dangbt{Hệ thức lượng trong tam giác}
+
+%--------------Câu 1-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 1
+	Cho tam giác ABC có $AB=c=5, AC=b=7, \widehat{A}=60^\circ$
+	\choiceTF[t]
+	{\True Diện tích tam giác ABC bằng $\dfrac{35\sqrt{3}}{4}$}
+	{\True Cạnh $BC=a=\sqrt{39}$}
+	{Bán kính đường tròn ngoại tiếp tam giác $R=\dfrac{7\sqrt{3}}{3}$}
+	{\True Diện tích tam giác ABC là $S=\dfrac{1}{2}bc\,\sin\widehat{A}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $S=\dfrac{1}{2}\cdot5\cdot7\sin60^\circ=\dfrac{35\sqrt{3}}{4}$.
+			\item  $a^2=5^2+7^2-2\cdot5\cdot7\cos60^\circ=39$, nên $a=\sqrt{39}$.
+			\item  $R=\dfrac{\sqrt{39}}{2\sin60^\circ}=\sqrt{13}$.
+			\item  Công thức đúng là $S=\dfrac{1}{2}bc\sin A$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 2-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 2
+	Cho tam giác ABC có $AB=c=6$, $AC=b=10$, $\widehat{A}=120^\circ$
+	\choiceTF[t]
+	{\True Diện tích tam giác ABC bằng $15\sqrt{3}$}
+	{\True Cạnh $BC=a=14$}
+	{\True Bán kính đường tròn ngoại tiếp tam giác $R=\dfrac{14\sqrt{3}}{3}$}
+	{Diện tích tam giác ABC là $S = \dfrac{1}{2}bc\,\cos\widehat{A}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $S=\dfrac{1}{2}\cdot6\cdot10\sin120^\circ=15\sqrt{3}$.
+			\item  $a^2=6^2+10^2-120\cos120^\circ=196$, nên $a=14$.
+			\item  $R=\dfrac{14}{2\sin120^\circ}=\dfrac{14\sqrt{3}}{3}$.
+			\item  Phải dùng $\sin A$, không phải $\cos A$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 3-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 3
+	Cho tam giác ABC có $AB=c=4$, $AC=b=6$, $\widehat{A}=60^\circ$
+	\choiceTF[t]
+	{\True Diện tích tam giác ABC bằng $6\sqrt{3}$}
+	{\True Cạnh $BC=a=2\sqrt{7}$}
+	{Bán kính đường tròn ngoại tiếp tam giác $R=\dfrac{4\sqrt{3}}{3}$}
+	{\True Diện tích tam giác ABC là $S=\dfrac{1}{2}bc\,\sin\widehat{A}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $S=\dfrac{1}{2}\cdot4\cdot6\sin60^\circ=6\sqrt{3}$.
+			\item  $a^2=4^2+6^2-48\cos60^\circ=28$, nên $a=2\sqrt{7}$.
+			\item  $R=\dfrac{2\sqrt{7}}{\sqrt{3}}=\dfrac{2\sqrt{21}}3$.
+			\item  Công thức diện tích đã cho 
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 4-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 4
+	Cho tam giác ABC có $AB=c=6, AC=b=6, \widehat{A}=120^{\circ}$
+	\choiceTF[t]
+	{Diện tích tam giác ABC bằng $9$}
+	{\True Cạnh $BC=a=6\sqrt{3}$}
+	{Bán kính đường tròn ngoại tiếp tam giác $R=2\sqrt{3}$}
+	{\True Diện tích tam giác ABC là $S = \dfrac{1}{2}bc\,\sin\widehat{A}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $S=\dfrac{1}{2}\cdot6\cdot6\sin120^\circ=9\sqrt{3}$.
+			\item  $a^2=36+36-72\cos120^\circ=108$, nên $a=6\sqrt{3}$.
+			\item  $R=\dfrac{6\sqrt{3}}{2\sin120^\circ}=6$.
+			\item  Công thức diện tích đã cho 
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Toạ độ trong mặt phẳng}
+
+%--------------Câu 5-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 13
+	Trong mặt phẳng tọa độ $Oxy$, hai xe ô tô
+	cùng xuất phát để gặp nhau tại trung điểm
+	của đoạn đường nối giữa hai xe. Xe thứ nhất
+	ở vị trí $A(-8;-6)$, xe thứ hai ở vị trí
+	$B(16;4)$. Biết mỗi đơn vị trên hệ trục
+	tọa độ ứng với $1\ \mathrm{km}$.
+	\choiceTF[t]
+	{\True Vectơ vị trí tương đối của xe thứ hai so với xe thứ nhất là $\vec{AB}=(24;10)$.}
+	{\True Khoảng cách ban đầu giữa hai xe là $26\ \mathrm{km}$.}
+	{Tọa độ điểm gặp nhau $M$ là $M(8;-2)$.}
+	{\True Biết xe thứ nhất chạy thẳng tới $M$ với tốc độ $39\ \mathrm{km/h}$. Thời gian để xe thứ nhất đến điểm hẹn $M$ là $20$ phút.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.38,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\scriptsize
+				]
+				
+				%--------------------------------
+				% Tọa độ các điểm
+				%--------------------------------
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (-8,-6);
+				\coordinate (B) at (16,4);
+				\coordinate (M) at ($(A)!0.5!(B)$);
+				
+				%--------------------------------
+				% Lưới
+				%--------------------------------
+				\draw[step=2,gray!20,very thin] (-10,-10) grid (18,8);
+				
+				%--------------------------------
+				% Trục tọa độ
+				%--------------------------------
+				\draw[->,thick] (-11,0)--(19,0) node[below] {$x$};
+				\draw[->,thick] (0,-11)--(0,9) node[left] {$y$};
+				
+				% Vạch chia trục Ox
+				\foreach \x in {-8,-4,4,8,12,16}{
+					\draw (\x,0.18)--(\x,-0.18) node[below=2pt] {$\x$};
+				}
+				
+				% Vạch chia trục Oy
+				\foreach \y in {-8,-6,-4,-2,2,4,6,8}{
+					\draw (0.18,\y)--(-0.18,\y) node[left=2pt] {$\y$};
+				}
+				\node[left=2pt] at (0,-1) {$-1$};
+				
+				%--------------------------------
+				% Đường chiếu tọa độ
+				%--------------------------------
+				\draw[gray,dashed,thin] (-8,0)--(-8,-6)--(0,-6);
+				\draw[gray,dashed,thin] (16,0)--(16,4)--(0,4);
+				\draw[gray,dashed,thin] (4,0)--(4,-1)--(0,-1);
+				
+				%--------------------------------
+				% Đoạn nối hai xe
+				%--------------------------------
+				\draw[gray!25,line width=8pt] (A)--(B);
+				\draw[gray!80,dashed,thick] (A)--(B);
+				
+				%--------------------------------
+				% Hai xe đi về trung điểm M
+				%--------------------------------
+				\draw[->,blue,very thick]
+				(A)--(M)
+				node[midway,above,sloped] {$13\ \mathrm{km}$};
+				
+				\draw[->,red,very thick]
+				(B)--(M)
+				node[midway,above,sloped] {$13\ \mathrm{km}$};
+				
+				%--------------------------------
+				% Vectơ AB đặt phía dưới để dễ nhìn
+				%--------------------------------
+				\draw[->,violet,thick]
+				($(A)+(0,-2.2)$)--($(B)+(0,-2.2)$)
+				node[midway,below] {$\vec{AB}=(24;10)$};
+				
+				\draw[gray,densely dotted] (A)--($(A)+(0,-2.2)$);
+				\draw[gray,densely dotted] (B)--($(B)+(0,-2.2)$);
+				
+				%--------------------------------
+				% Đánh dấu các điểm
+				%--------------------------------
+				\fill (O) circle (1pt) node[shift={(225:7pt)}] {$O$};
+				\fill[blue] (A) circle (1.2pt) node[blue,shift={(135:9pt)}] {$A$};
+				\fill[red] (B) circle (1.2pt) node[red,shift={(45:9pt)}] {$B$};
+				\fill[green!50!black] (M) circle (1.2pt) node[green!50!black,shift={(315:9pt)}] {$M$};
+				
+				% Ghi tọa độ
+				\node[blue,above left] at ($(A)+(-0.3,0.9)$) {$(-8;-6)$};
+				\node[red,above left] at ($(B)+(0,0.9)$) {$(16;4)$};
+				\node[green!50!black,below right] at ($(M)+(0.4,-0.9)$) {$(4;-1)$};
+				
+				% Đánh dấu điểm hẹn
+				\draw[green!50!black,thick] (M) circle (3pt);
+				\node[
+				fill=green!8,
+				draw=green!50!black,
+				rounded corners=2pt,
+				inner sep=3pt
+				] (H) at (7,5.8) {Điểm hẹn};
+				\draw[->,green!50!black,thin] (H.south)--(M);
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item \textbf{}
+			Ta có
+			\[
+			\begin{aligned}
+				\vec{AB}
+				&=(x_B-x_A;\,y_B-y_A)\\
+				&=(16-(-8);\;4-(-6))\\
+				&=(24;\,10).
+			\end{aligned}
+			\]
+			
+			\item \textbf{}
+			Khoảng cách ban đầu giữa hai xe là
+			\[
+			\begin{aligned}
+				AB
+				&=\left|\vec{AB}\right|\\
+				&=\sqrt{24^2+10^2}\\
+				&=\sqrt{676}\\
+				&=26\ \mathrm{km}.
+			\end{aligned}
+			\]
+			
+			\item \textbf{}
+			Vì $M$ là trung điểm của đoạn thẳng $AB$ nên
+			\[
+			\begin{aligned}
+				x_M&=\dfrac{x_A+x_B}{2}=\dfrac{-8+16}{2}=4,\\
+				y_M&=\dfrac{y_A+y_B}{2}=\dfrac{-6+4}{2}=-1.
+			\end{aligned}
+			\]
+			Vậy tọa độ điểm gặp nhau là $M(4;-1)$.
+			
+			\item \textbf{}
+			Quãng đường xe thứ nhất đi đến điểm hẹn là
+			\[
+			AM=\dfrac{AB}{2}=\dfrac{26}{2}=13\ \mathrm{km}.
+			\]
+			Thời gian xe thứ nhất đi đến điểm hẹn là
+			\[
+			\begin{aligned}
+				t&=\dfrac{AM}{v}
+				=\dfrac{13}{39}\ \mathrm{h}
+				=\dfrac{1}{3}\ \mathrm{h}
+				=20\ \text{phút}.
+			\end{aligned}
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 6-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 14
+	Một nhân viên kiểm lâm đang ở vị trí trạm gác $P(3;4)$ thì phát hiện khói báo cháy tại vị trí $F(-3;7)$. Anh lập tức lấy xe máy chạy tới tháp quan sát $T(-9;-1)$ để lấy dụng cụ chữa cháy trước, rồi mới chạy thẳng từ $T$ tới $F$.
+	\choiceTF[t]
+	{\True Vectơ biểu diễn quãng đường từ trạm gác đến tháp quan sát là $\vec{PT}=(-12;-5)$.}
+	{\True Khoảng cách từ trạm gác $P$ đến tháp quan sát $T$ là $13\mathrm{km}$.}
+	{\True Khoảng cách từ tháp quan sát $T$ tới đám cháy $F$ là $10\mathrm{km}$.}
+	{Nếu người kiểm lâm không đi qua tháp quan sát mà chạy xe máy thẳng từ $P$ đến đám cháy $F$ với vận tốc $20\mathrm{km/h}$, anh ta sẽ đến nơi đúng sau $30\text{ phút}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{PT}=(-9-3;-1-4)=(-12;-5)$.
+			\item  $PT=\sqrt{144+25}=13\ \mathrm{km}$.
+			\item  $TF=\sqrt{6^2+8^2}=10\ \mathrm{km}$.
+			\item  $PF=\sqrt{45}=3\sqrt{5}\ \mathrm{km}$ nên $t=9\sqrt{5}\ \mathrm{phút}\approx20{,}1\ \mathrm{phút}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 7-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 15
+	Căn cứ chỉ huy đặt tại gốc tọa độ $B(0;0)$. Một chiếc tàu ngầm đang ở vị trí $S(-15;20)$ nhận lệnh di chuyển thẳng tới vị trí mục tiêu $T(25;-10)$.
+	\choiceTF[t]
+	{\True Tọa độ của vectơ hành trình $\vec{ST}$ là $(40;-30)$.}
+	{Lúc nhận lệnh, tàu ngầm cách căn cứ chỉ huy $30\mathrm{km}$.}
+	{\True Quãng đường tàu ngầm cần di chuyển tới mục tiêu là $50\mathrm{km}$.}
+	{\True Biết tàu ngầm chạy thẳng từ $S$ đến $T$ mất đúng $2$ giờ. Vận tốc di chuyển của chiếc tàu ngầm là $25\mathrm{km/h}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{ST}=(40;-30)$.
+			\item  $BS=\sqrt{15^2+20^2}=25\ \mathrm{km}$.
+			\item  $ST=\sqrt{40^2+30^2}=50\ \mathrm{km}$.
+			\item  $v=50/2=25\ \mathrm{km/h}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 8-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 16
+	Một vận động viên chạy việt dã xuất phát từ điểm $A(-4;-3)$, chạy thẳng đến trạm tiếp nước $B(4;3)$, rồi tiếp tục chạy thẳng về vạch đích tại $C(16;-2)$.
+	\choiceTF[t]
+	{\True Tọa độ vectơ biểu diễn chặng đường đầu tiên là $\vec{AB}=(8;6)$.}
+	{\True Quãng đường từ vạch xuất phát đến trạm tiếp nước dài $10\mathrm{km}$.}
+	{\True Tọa độ vectơ chặng đường thứ hai là $\vec{BC}=(12;-5)$.}
+	{Nếu vận động viên hoàn thành toàn bộ quãng đường (từ $A$ qua $B$ tới $C$) với vận tốc trung bình $10\mathrm{km/h}$ thì thời gian hoàn thành tổng cộng là đúng $2$ giờ.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{b}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{AB}=(8;6)$.
+			\item  $AB=\sqrt{8^2+6^2}=10\ \mathrm{km}$.
+			\item  $\vec{BC}=(12;-5)$.
+			\item  $BC=13\ \mathrm{km}$ nên $t=\dfrac{10+13}{10}=2{,}3\ \mathrm{h}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Tổng và hiệu của các vectơ}
+
+%--------------Câu 9-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 9
+	Cho tam giác $ACD$ có điểm $F$ là trung điểm của $CD$, điểm $H$ là trọng tâm của tam giác. Xét tính đúng-sai của các khẳng định sau.
+	\choiceTF[t]
+	{\True $\vec{AC} - \vec{DC} = \vec{AD}$.}
+	{\True $\vec{AC} + \vec{AD} = 2\vec{AF}$.}
+	{$\vec{AH} = \dfrac{5}{3}\vec{AF}$.}
+	{\True Với điểm $M$ bất kì, ta có hệ thức $\vec{MA} + \vec{MC} + \vec{MD} = 3\vec{MH}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (M) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{AC}-\vec{DC}=\vec{AD}$.
+			\item  Vì $F$ là trung điểm của $CD$ nên $\vec{AC}+\vec{AD}=2\vec{AF}$.
+			\item  $\vec{AH}=\dfrac{2}{3}\vec{AF}$.
+			\item  Theo hệ thức trọng tâm, tổng bằng $3\vec{MH}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 10-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 10
+	Cho tam giác $AEF$ có điểm $G$ là trung điểm của $EF$, điểm $J$ là trọng tâm của tam giác. Xét tính đúng-sai của các khẳng định sau.
+	\choiceTF[t]
+	{$\vec{AE} - \vec{FE} = \vec{FA}$.}
+	{$\vec{AE} + \vec{AF} = 4\vec{AG}$.}
+	{$\vec{JG} = \dfrac{1}{3}\vec{AJ}$.}
+	{\True Với điểm $K$ bất kì ta có hệ thức $\vec{KE} + \vec{KF} + \vec{KA} = 3\vec{KJ}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (M) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{AE}-\vec{FE}=\vec{AF}$.
+			\item  $\vec{AE}+\vec{AF}=2\vec{AG}$.
+			\item  $\vec{JG}=\dfrac{1}{2}\vec{AJ}$.
+			\item  Theo hệ thức trọng tâm, tổng bằng $3\vec{KJ}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 11-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 11
+	Cho tam giác $AFI$ có điểm $K$ là trung điểm của $FI$, điểm $L$ là trọng tâm của tam giác. Xét tính đúng-sai của các khẳng định sau.
+	\choiceTF[t]
+	{$\vec{AF} - \vec{IF} = \vec{IA}$.}
+	{\True $\vec{AF} + \vec{AI} = 2\vec{AK}$.}
+	{$\vec{AL} = \dfrac{5}{3}\vec{AK}$.}
+	{Với điểm $M$ bất kì, ta có hệ thức $\vec{MA} + \vec{MF} + 4\vec{MI} = \vec{0}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (M) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{AF}-\vec{IF}=\vec{AI}$.
+			\item  Vì $K$ là trung điểm của $FI$ nên tổng bằng $2\vec{AK}$.
+			\item  $\vec{AL}=\dfrac{2}{3}\vec{AK}$.
+			\item  Hệ thức đã cho không đúng với mọi điểm $M$; chẳng hạn $M=I$ thì tổng là $\vec{IA}+\vec{IF}\ne\vec{0}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 12-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 12
+	Cho tam giác $EGH$ có điểm $J$ là trung điểm của $GH$, điểm $K$ là trọng tâm của tam giác. Xét tính đúng-sai của các khẳng định sau.
+	\choiceTF[t]
+	{$\vec{EG} - \vec{HG} = \vec{HE}$.}
+	{\True $\vec{EG} + \vec{EH} = 2\vec{EJ}$.}
+	{$\vec{EK} = \dfrac{1}{3}\vec{EJ}$.}
+	{Với điểm $M$ bất kì, ta có hệ thức $\vec{ME} + \vec{MG} + \vec{MH} = \vec{0}$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (B) at (0,0);
+				\coordinate (C) at (4,0);
+				\coordinate (D) at (1.1,3.0);
+				\coordinate (M) at (2,0);
+				\coordinate (G) at (1.7,1.0);
+				\draw[thick] (B)--(C)--(D)--cycle;
+				\draw[dashed] (D)--(M);
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[below] {$C$};
+				\fill (D) circle (1pt) node[above] {$D$};
+				\fill (M) circle (1pt) node[below] {$M$};
+				\fill (G) circle (1pt) node[right] {$G$};
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item  $\vec{EG}-\vec{HG}=\vec{EH}$.
+			\item  Vì $J$ là trung điểm của $GH$ nên tổng bằng $2\vec{EJ}$.
+			\item  $\vec{EK}=\dfrac{2}{3}\vec{EJ}$.
+			\item  Tổng đúng là $3\vec{MK}$, không luôn bằng vectơ không.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%--------------Câu 13-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 5
+	Cho hình chữ nhật $ABCD$, có $AB=8$ và $BC=6$.
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF[t]
+	{\True $|\vec{DC}|=8$}
+	{\True $\vec{AB}=\vec{DC}$}
+	{$\vec{BA}+\vec{BC}=\vec{AC}$}
+	{\True $|\vec{AC}|=10$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.6,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Các đỉnh
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (8,0);
+				\coordinate (C) at (8,6);
+				\coordinate (D) at (0,6);
+				
+				% Tô nền
+				\fill[blue!4] (A)--(B)--(C)--(D)--cycle;
+				
+				% Hình chữ nhật
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				
+				% Dấu góc vuông
+				\draw[thin] (0,0.35)--(0.35,0.35)--(0.35,0);
+				\draw[thin] (7.65,0)--(7.65,0.35)--(8,0.35);
+				\draw[thin] (8,5.65)--(7.65,5.65)--(7.65,6);
+				\draw[thin] (0.35,6)--(0.35,5.65)--(0,5.65);
+				
+				% Vectơ AB
+				\draw[->,blue,thick]
+				(A)--(B)
+				node[midway,below=10pt] {$\vec{AB}$};
+				
+				% Vectơ DC
+				\draw[->,blue,thick]
+				(D)--(C)
+				node[midway,above=3pt] {$\vec{DC}$};
+				
+				% Vectơ BA
+				\draw[->,blue,thick]
+				($(B)+(0,0.23)$)--($(A)+(0,0.23)$)
+				node[midway,above] {$\vec{BA}$};
+				
+				% Vectơ BC
+				\draw[->,blue,thick]
+				(B)--(C)
+				node[midway,right=3pt] {$\vec{BC}$};
+				
+				% Đường chéo AC
+				\draw[->,violet,dashed,thick]
+				(A)--(C)
+				node[pos=0.72,above,sloped] {$\vec{AC}$};
+				
+				% Tổng BA + BC = BD
+				\draw[->,red,very thick]
+				(B)--(D)
+				node[pos=0.7,above,sloped] {$\vec{BD}$};
+				
+				% Độ dài cạnh
+				\path (A)--(B) node[midway,below=4pt] {$8$};
+				\path (A)--(D) node[midway,left=4pt] {$6$};
+				
+				% Tên điểm
+				\foreach \diem/\goc in {A/225,B/315,C/45,D/135}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}] {$\diem$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item \textbf{}
+			Vì $ABCD$ là hình chữ nhật nên $DC=AB=8$.
+			Do đó
+			\[
+			|\vec{DC}|=DC=8.
+			\]
+			
+			\item \textbf{}
+			Hai vectơ $\vec{AB}$ và $\vec{DC}$ cùng hướng và có cùng độ dài nên
+			\[
+			\vec{AB}=\vec{DC}.
+			\]
+			
+			\item \textbf{}
+			Theo quy tắc hình bình hành, ta có
+			\[
+			\vec{BA}+\vec{BC}=\vec{BD}.
+			\]
+			Do đó
+			\[
+			\vec{BA}+\vec{BC}\ne\vec{AC}.
+			\]
+			
+			\item \textbf{}
+			Tam giác $ABC$ vuông tại $B$. Theo định lí Pythagore:
+			\[
+			\begin{aligned}
+				|\vec{AC}|
+				&=AC\\
+				&=\sqrt{AB^2+BC^2}\\
+				&=\sqrt{8^2+6^2}\\
+				&=10.
+			\end{aligned}
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 14-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 6
+	Cho hình chữ nhật $ABCD$, có $AB=3$ và $BC=4$.
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF[t]
+	{$|\vec{DC}|=4$}
+	{$\vec{AD}=\vec{CB}$}
+	{\True $\vec{AB}+\vec{AD}=\vec{AC}$}
+	{\True $|\vec{DB}|=5$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.95,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3,0);
+				\coordinate (C) at (3,4);
+				\coordinate (D) at (0,4);
+				
+				\fill[blue!4] (A)--(B)--(C)--(D)--cycle;
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				
+				% Dấu góc vuông
+				\draw[thin] (0,0.28)--(0.28,0.28)--(0.28,0);
+				\draw[thin] (2.72,0)--(2.72,0.28)--(3,0.28);
+				\draw[thin] (3,3.72)--(2.72,3.72)--(2.72,4);
+				\draw[thin] (0.28,4)--(0.28,3.72)--(0,3.72);
+				
+				% Vectơ AB và AD
+				\draw[->,blue,very thick]
+				(A)--(B)
+				node[midway,above] {$\vec{AB}$};
+				
+				\draw[->,blue,very thick]
+				(A)--(D)
+				node[midway,left] {$\vec{AD}$};
+				
+				% Vectơ CB
+				\draw[->,violet,thick]
+				(C)--(B)
+				node[midway,right=3pt] {$\vec{CB}$};
+				
+				% Vectơ DC
+				\draw[->,blue,thick]
+				(D)--(C)
+				node[midway,above=3pt] {$\vec{DC}$};
+				
+				% Đường chéo DB
+				\draw[->,violet,dashed,thick]
+				(D)--(B)
+				node[pos=0.7,above,sloped] {$\vec{DB}$};
+				
+				% Vectơ AC
+				\draw[->,red,very thick]
+				(A)--(C)
+				node[pos=0.75,above,sloped] {$\vec{AC}$};
+				
+				\path (A)--(B) node[midway,below=4pt] {$3$};
+				\path (A)--(D) node[midway,left=4pt] {$4$};
+				
+				\foreach \diem/\goc in {A/225,B/315,C/45,D/135}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}] {$\diem$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item \textbf{}
+			Vì $ABCD$ là hình chữ nhật nên
+			\[
+			|\vec{DC}|=DC=AB=3.
+			\]
+			
+			\item \textbf{}
+			Hai vectơ $\vec{AD}$ và $\vec{CB}$ có cùng độ dài nhưng ngược hướng.
+			Do đó
+			\[
+			\vec{AD}=-\vec{CB}.
+			\]
+			
+			\item \textbf{}
+			Vì $ABCD$ là hình chữ nhật nên theo quy tắc hình bình hành, ta có
+			\[
+			\vec{AB}+\vec{AD}=\vec{AC}.
+			\]
+			
+			\item \textbf{}
+			Tam giác $DAB$ vuông tại $A$. Theo định lí Pythagore:
+			\[
+			\begin{aligned}
+				|\vec{DB}|
+				&=DB\\
+				&=\sqrt{DA^2+AB^2}\\
+				&=\sqrt{4^2+3^2}\\
+				&=5.
+			\end{aligned}
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 15-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 7
+	Cho hình chữ nhật $ABCD$, có $AB=5$ và $BC=7$.
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF[t]
+	{$|\vec{AD}|=5$}
+	{$\vec{AC}=\vec{BD}$}
+	{$\vec{DA}+\vec{DC}=\vec{AC}$}
+	{\True $|\vec{DB}|=\sqrt{74}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.65,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (5,0);
+				\coordinate (C) at (5,7);
+				\coordinate (D) at (0,7);
+				
+				\fill[blue!4] (A)--(B)--(C)--(D)--cycle;
+				\draw[thick] (A)--(B)--(C)--(D)--cycle;
+				
+				% Dấu góc vuông
+				\draw[thin] (0,0.35)--(0.35,0.35)--(0.35,0);
+				\draw[thin] (4.65,0)--(4.65,0.35)--(5,0.35);
+				\draw[thin] (5,6.65)--(4.65,6.65)--(4.65,7);
+				\draw[thin] (0.35,7)--(0.35,6.65)--(0,6.65);
+				
+				% Vectơ DA và DC
+				\draw[->,blue,very thick]
+				(D)--(A)
+				node[midway,left] {$\vec{DA}$};
+				
+				\draw[->,blue,very thick]
+				(D)--(C)
+				node[midway,above=3pt] {$\vec{DC}$};
+				
+				% Vectơ AD phụ
+				\draw[->,blue,thick]
+				($(A)+(-0.25,0)$)--($(D)+(-0.25,0)$);
+				
+				% Đường chéo AC
+				\draw[->,violet,dashed,thick]
+				(A)--(C)
+				node[pos=0.75,above,sloped] {$\vec{AC}$};
+				
+				% Vectơ DB
+				\draw[->,red,very thick]
+				(D)--(B)
+				node[pos=0.68,above,sloped] {$\vec{DB}$};
+				
+				% Vectơ BD
+				\draw[->,violet,dashed,thick]
+				($(B)+(0.18,0.13)$)--($(D)+(0.18,0.13)$)
+				node[pos=0.72,above,sloped] {$\vec{BD}$};
+				
+				\path (A)--(B) node[midway,below=4pt] {$5$};
+				\path (B)--(C) node[midway,right=4pt] {$7$};
+				
+				\foreach \diem/\goc in {A/225,B/315,C/45,D/135}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}] {$\diem$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			\item \textbf{}
+			Vì $ABCD$ là hình chữ nhật nên
+			\[
+			|\vec{AD}|=AD=BC=7.
+			\]
+			
+			\item \textbf{}
+			Hai đường chéo của hình chữ nhật có độ dài bằng nhau nên
+			\[
+			|\vec{AC}|=|\vec{BD}|.
+			\]
+			Tuy nhiên, hai vectơ $\vec{AC}$ và $\vec{BD}$ không cùng hướng.
+			Do đó
+			\[
+			\vec{AC}\ne\vec{BD}.
+			\]
+			
+			\item \textbf{}
+			Theo quy tắc hình bình hành, ta có
+			\[
+			\vec{DA}+\vec{DC}=\vec{DB}.
+			\]
+			Do đó
+			\[
+			\vec{DA}+\vec{DC}\ne\vec{AC}.
+			\]
+			
+			\item \textbf{}
+			Tam giác $DAB$ vuông tại $A$. Theo định lí Pythagore:
+			\[
+			\begin{aligned}
+				|\vec{DB}|
+				&=DB\\
+				&=\sqrt{DA^2+AB^2}\\
+				&=\sqrt{7^2+5^2}\\
+				&=\sqrt{74}.
+			\end{aligned}
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+%--------------Câu 16-------------
+\begin{ex}
+	% Nguồn PDF: TF Câu 8
+	Cho hình chữ nhật $ABCD$, có $AB=8$ và $BC=4$.
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF[t]
+	{\True $\left|\vec{CD}\right|=8$}
+	{$\vec{AB}=\vec{CD}$}
+	{\True $\vec{CB}+\vec{CD}=\vec{CA}$}
+	{\True $\left|\vec{DB}\right|=4\sqrt{5}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.6,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các đỉnh
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (8,0);
+				\coordinate (C) at (8,4);
+				\coordinate (D) at (0,4);
+				
+				% Tô nền hình chữ nhật
+				\fill[blue!4]
+				(A)--(B)--(C)--(D)--cycle;
+				
+				% Vẽ hình chữ nhật
+				\draw[thick]
+				(A)--(B)--(C)--(D)--cycle;
+				
+				% Đánh dấu bốn góc vuông
+				% Không sử dụng pic
+				\draw[thin]
+				(0,0.35)--(0.35,0.35)--(0.35,0);
+				
+				\draw[thin]
+				(7.65,0)--(7.65,0.35)--(8,0.35);
+				
+				\draw[thin]
+				(8,3.65)--(7.65,3.65)--(7.65,4);
+				
+				\draw[thin]
+				(0.35,4)--(0.35,3.65)--(0,3.65);
+				
+				% Vectơ AB
+				\draw[->,blue,thick]
+				(A)--(B)
+				node[midway,above=3pt]
+				{$\vec{AB}$};
+				
+				% Vectơ CD
+				\draw[->,blue,very thick]
+				(C)--(D)
+				node[midway,above=4pt]
+				{$\vec{CD}$};
+				
+				% Vectơ CB
+				\draw[->,blue,very thick]
+				(C)--(B)
+				node[midway,right=4pt]
+				{$\vec{CB}$};
+				
+				% Đường chéo DB
+				\draw[->,violet,dashed,thick]
+				(D)--(B)
+				node[pos=0.27,above,sloped]
+				{$\vec{DB}$};
+				
+				% Vectơ tổng CB + CD = CA
+				\draw[->,red,very thick]
+				(C)--(A)
+				node[pos=0.27,above,sloped]
+				{$\vec{CA}$};
+				
+				% Ghi độ dài các cạnh
+				\path (A)--(B)
+				node[midway,below=4pt] {$8$};
+				
+				\path (A)--(D)
+				node[midway,left=4pt] {$4$};
+				
+				% Đánh dấu và ghi tên các điểm
+				\foreach \diem/\goc in {A/225,B/315,C/45,D/135}{
+					\fill (\diem) circle (1pt)
+					node[shift={(\goc:7pt)}]
+					{$\diem$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\begin{itemchoice}
+			
+			\item \textbf{}
+			Vì $ABCD$ là hình chữ nhật nên
+			$CD=AB=8$. Do đó
+			\[
+			\left|\vec{CD}\right|=CD=8.
+			\]
+			
+			\item \textbf{}
+			Hai vectơ $\vec{AB}$ và $\vec{CD}$
+			có cùng độ dài nhưng ngược hướng.
+			Do đó
+			\[
+			\vec{AB}=-\vec{CD}.
+			\]
+			
+			\item \textbf{}
+			Theo quy tắc hình bình hành, ta có
+			\[
+			\vec{CB}+\vec{CD}=\vec{CA}.
+			\]
+			
+			\item \textbf{}
+			Tam giác $DAB$ vuông tại $A$.
+			Theo định lí Pythagore, ta có
+			\[
+			\begin{aligned}
+				\left|\vec{DB}\right|
+				&=DB\\
+				&=\sqrt{DA^2+AB^2}\\
+				&=\sqrt{4^2+8^2}\\
+				&=\sqrt{80}\\
+				&=4\sqrt{5}.
+			\end{aligned}
+			\]
+			
+		\end{itemchoice}
+	}
+\end{ex}
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbook}
+\subsection{Trả lời ngắn. Ghi đáp án}
+\setcounter{ex}{0}
+\Opensolutionfile{ansbt}[Ansbook/Chuong1SA]
+\Opensolutionfile{ansex}[Ans/LGTLNChuong1SA]
+\dangbt{Các định nghĩa về vectơ}
+%--------------Câu 1-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 1
+	Cho tam giác $ABC$. Có thể xác định bao nhiêu
+	vectơ khác vectơ không, có điểm đầu và điểm
+	cuối là các đỉnh $A$, $B$, $C$?
+	\shortans{6}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.9,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định các đỉnh tam giác
+				\path
+				(0,0) coordinate (A)
+				(4,0) coordinate (B)
+				(2,3) coordinate (C);
+				
+				% Tô nền tam giác
+				\fill[blue!3]
+				(A)--(B)--(C)--cycle;
+				
+				% Vẽ tam giác ABC
+				\draw[gray!50,thin]
+				(A)--(B)--(C)--cycle;
+				
+				% Hai vectơ AB và BA
+				\draw[->,blue,thick]
+				(A) to[bend left=12]
+				node[midway,above] {$\vec{AB}$}
+				(B);
+				
+				\draw[->,red,thick]
+				(B) to[bend left=12]
+				node[midway,below] {$\vec{BA}$}
+				(A);
+				
+				% Hai vectơ AC và CA
+				\draw[->,blue,thick]
+				(A) to[bend left=12]
+				node[midway,left] {$\vec{AC}$}
+				(C);
+				
+				\draw[->,green!50!black,thick]
+				(C) to[bend left=12]
+				node[midway,right] {$\vec{CA}$}
+				(A);
+				
+				% Hai vectơ BC và CB
+				\draw[->,red,thick]
+				(B) to[bend left=12]
+				node[midway,left] {$\vec{BC}$}
+				(C);
+				
+				\draw[->,green!50!black,thick]
+				(C) to[bend left=12]
+				node[midway,right] {$\vec{CB}$}
+				(B);
+				
+				% Đánh dấu các đỉnh
+				\foreach \p/\g in {
+					A/225,B/315,C/90
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Các vectơ khác vectơ không có điểm đầu
+		và điểm cuối là các đỉnh của tam giác
+		$ABC$ gồm:
+		\[
+		\begin{aligned}
+			&\vec{AB},\quad \vec{AC},\\
+			&\vec{BA},\quad \vec{BC},\\
+			&\vec{CA},\quad \vec{CB}.
+		\end{aligned}
+		\]
+		
+		Có $3$ cách chọn điểm đầu.
+		
+		Với mỗi cách chọn điểm đầu, có $2$ cách
+		chọn điểm cuối khác điểm đầu.
+		
+		Vậy số vectơ cần tìm là
+		\[
+		3\cdot 2=\boxed{6}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 2-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 2
+	Cho ba điểm phân biệt $A$, $B$, $C$.
+	Có thể chọn bao nhiêu cặp điểm đầu và điểm
+	cuối khác nhau từ các điểm $A$, $B$, $C$?
+	\shortans{6}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.9,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\small
+				]
+				
+				% Xác định ba điểm phân biệt
+				\path
+				(0,0) coordinate (A)
+				(4,-0.5) coordinate (B)
+				(2.8,3) coordinate (C);
+				
+				% Vectơ có điểm đầu A
+				\foreach \p in {B,C}{
+					\draw[->,blue,thick]
+					(A) to[bend left=12]
+					(\p);
+				}
+				
+				% Vectơ có điểm đầu B
+				\foreach \p in {A,C}{
+					\draw[->,red,thick]
+					(B) to[bend left=12]
+					(\p);
+				}
+				
+				% Vectơ có điểm đầu C
+				\foreach \p in {A,B}{
+					\draw[->,green!50!black,thick]
+					(C) to[bend left=12]
+					(\p);
+				}
+				
+				% Đánh dấu các điểm
+				\foreach \p/\g in {
+					A/225,B/315,C/90
+				}{
+					\fill (\p) circle (1pt)
+					node[shift={(\g:7pt)}]
+					{$\p$};
+				}
+				
+				% Chú thích các nhóm vectơ
+				\node[blue] at (2,-1.2)
+				{$\vec{AB},\ \vec{AC}$};
+				
+				\node[red] at (2,-1.8)
+				{$\vec{BA},\ \vec{BC}$};
+				
+				\node[green!50!black] at (2,-2.4)
+				{$\vec{CA},\ \vec{CB}$};
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Có $3$ cách chọn điểm đầu từ ba điểm
+		$A$, $B$, $C$.
+		
+		Với mỗi điểm đầu đã chọn, có $2$ cách
+		chọn điểm cuối khác điểm đầu.
+		
+		Các cặp điểm có thứ tự thỏa mãn là
+		\[
+		\begin{aligned}
+			&(A;B),\quad (A;C),\\
+			&(B;A),\quad (B;C),\\
+			&(C;A),\quad (C;B).
+		\end{aligned}
+		\]
+		
+		Vậy số cặp điểm đầu và điểm cuối
+		khác nhau là
+		\[
+		3\cdot 2=\boxed{6}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 3-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 3
+	Cho năm điểm phân biệt $A$, $B$, $C$, $D$, $E$.
+	Có thể chọn bao nhiêu cặp điểm đầu và điểm
+	cuối khác nhau từ các điểm trên?
+	\shortans{20}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.8,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\scriptsize
+				]
+				
+				% Mỗi hình gồm 4 vectơ cùng điểm đầu
+				\foreach \p/\mau/\i in {
+					A/blue/0,
+					B/red/1,
+					C/green!50!black/2,
+					D/violet/3,
+					E/orange!85!black/4
+				}{
+					\begin{scope}[shift={(\i*2.7,0)}]
+						
+						% Xác định năm điểm phân biệt
+						\foreach \q/\g in {
+							A/90,
+							B/18,
+							C/-54,
+							D/-126,
+							E/162
+						}{
+							\coordinate (\q) at (\g:1);
+						}
+						
+						% Vẽ 4 vectơ cùng điểm đầu
+						\foreach \q in {A,B,C,D,E}{
+							\ifx\p\q
+							\else
+							\draw[
+							->,
+							\mau,
+							thick
+							]
+							(\p)--(\q);
+							\fi
+						}
+						
+						% Đánh dấu các điểm
+						\foreach \q/\g in {
+							A/90,
+							B/18,
+							C/-54,
+							D/-126,
+							E/162
+						}{
+							\fill (\q) circle (1pt)
+							node[shift={(\g:7pt)}]
+							{$\q$};
+						}
+						
+						% Làm nổi bật điểm đầu
+						\fill[\mau]
+						(\p) circle (2pt);
+						
+						% Chú thích dưới hình
+						\node[\mau] at (0,-1.5)
+						{$\p$: $4$ vectơ};
+						
+					\end{scope}
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Ứng với mỗi điểm đầu, ta có $4$ cách
+		chọn điểm cuối khác điểm đầu.
+		
+		Cụ thể, các vectơ được xác định như sau:
+		\[
+		\renewcommand{\arraystretch}{1.4}
+		\begin{array}{c|cccc}
+			\text{Điểm đầu}
+			&\multicolumn{4}{c}{\text{Các vectơ}}\\
+			\hline
+			\textcolor{blue}{A}
+			&\vec{AB}&\vec{AC}&\vec{AD}&\vec{AE}\\
+			\textcolor{red}{B}
+			&\vec{BA}&\vec{BC}&\vec{BD}&\vec{BE}\\
+			\textcolor{green!50!black}{C}
+			&\vec{CA}&\vec{CB}&\vec{CD}&\vec{CE}\\
+			\textcolor{violet}{D}
+			&\vec{DA}&\vec{DB}&\vec{DC}&\vec{DE}\\
+			\textcolor{orange!85!black}{E}
+			&\vec{EA}&\vec{EB}&\vec{EC}&\vec{ED}
+		\end{array}
+		\]
+		
+		Có $5$ cách chọn điểm đầu và ứng với
+		mỗi cách chọn điểm đầu có $4$ cách
+		chọn điểm cuối.
+		
+		Theo quy tắc nhân, số cặp điểm có thứ tự
+		cần tìm là
+		\[
+		5\cdot4=\boxed{20}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 4-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 4
+	Cho ngũ giác $MNPQK$. Có thể chọn bao nhiêu
+	cặp điểm đầu và điểm cuối khác nhau từ
+	các đỉnh của ngũ giác trên?
+	\shortans{20}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[
+				scale=0.8,
+				>=stealth,
+				line cap=round,
+				line join=round,
+				font=\scriptsize
+				]
+				
+				% Mỗi hình gồm 4 vectơ cùng điểm đầu
+				\foreach \p/\mau/\i in {
+					M/blue/0,
+					N/red/1,
+					P/green!50!black/2,
+					Q/violet/3,
+					K/orange!85!black/4
+				}{
+					\begin{scope}[shift={(\i*2.7,0)}]
+						
+						% Xác định các đỉnh ngũ giác
+						\foreach \q/\g in {
+							M/90,
+							N/18,
+							P/-54,
+							Q/-126,
+							K/162
+						}{
+							\coordinate (\q) at (\g:1);
+						}
+						
+						% Tô nền nhẹ
+						\fill[\mau!5]
+						(M)--(N)--(P)--(Q)--(K)--cycle;
+						
+						% Đường bao ngũ giác
+						\draw[gray!60,thin]
+						(M)--(N)--(P)--(Q)--(K)--cycle;
+						
+						% Vẽ 4 vectơ cùng điểm đầu
+						\foreach \q in {M,N,P,Q,K}{
+							\ifx\p\q
+							\else
+							\draw[
+							->,
+							\mau,
+							thick
+							]
+							(\p)--(\q);
+							\fi
+						}
+						
+						% Đánh dấu các đỉnh
+						\foreach \q/\g in {
+							M/90,
+							N/18,
+							P/-54,
+							Q/-126,
+							K/162
+						}{
+							\fill (\q) circle (1pt)
+							node[shift={(\g:7pt)}]
+							{$\q$};
+						}
+						
+						% Làm nổi bật điểm đầu
+						\fill[\mau]
+						(\p) circle (2pt);
+						
+						% Chú thích dưới hình
+						\node[\mau] at (0,-1.5)
+						{$\p$: $4$ vectơ};
+						
+					\end{scope}
+				}
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		Ngũ giác $MNPQK$ có $5$ đỉnh.
+		
+		Với mỗi đỉnh được chọn làm điểm đầu,
+		ta có $4$ cách chọn điểm cuối khác
+		điểm đầu.
+		
+		Các vectơ được xác định như sau:
+		\[
+		\renewcommand{\arraystretch}{1.4}
+		\begin{array}{c|cccc}
+			\text{Điểm đầu}
+			&\multicolumn{4}{c}{\text{Các vectơ}}\\
+			\hline
+			\textcolor{blue}{M}
+			&\vec{MN}&\vec{MP}&\vec{MQ}&\vec{MK}\\
+			\textcolor{red}{N}
+			&\vec{NM}&\vec{NP}&\vec{NQ}&\vec{NK}\\
+			\textcolor{green!50!black}{P}
+			&\vec{PM}&\vec{PN}&\vec{PQ}&\vec{PK}\\
+			\textcolor{violet}{Q}
+			&\vec{QM}&\vec{QN}&\vec{QP}&\vec{QK}\\
+			\textcolor{orange!85!black}{K}
+			&\vec{KM}&\vec{KN}&\vec{KP}&\vec{KQ}
+		\end{array}
+		\]
+		
+		Có $5$ cách chọn điểm đầu và $4$ cách
+		chọn điểm cuối khác điểm đầu.
+		
+		Theo quy tắc nhân, số cặp điểm có thứ tự
+		cần tìm là
+		\[
+		5\cdot4=\boxed{20}.
+		\]
+	}
+\end{bt}
+\dangbt{Hai vectơ cùng phương}
+
+%--------------Câu 5-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 13
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{w} = (6 - x; 4)$ và $\vec{v} = (6 - 4x; -1)$. Tìm giá trị $x$ để hai vectơ $\vec{w}$ và $\vec{v}$ cùng phương (kết quả làm tròn đến hàng phần mười).
+	\shortans{1,8}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{u}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{v}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Hai vectơ cùng phương khi và chỉ khi định thức tọa độ bằng không. Do đó:\[
+		(6-x)(-1)-4(6-4x)=0\Leftrightarrow17x=30\Leftrightarrow x=\dfrac{30}{17}\approx1{,}8.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 6-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 14
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{u} = (-4x - 1; 5)$ và $\vec{a} = (3 - 4x; -4)$. Tìm giá trị $x$ để hai vectơ $\vec{u}$ và $\vec{a}$ cùng phương (kết quả làm tròn đến hàng phần mười).
+	\shortans{0,3}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{u}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{v}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Hai vectơ cùng phương khi và chỉ khi định thức tọa độ bằng không. Do đó:\[
+		(-4x-1)(-4)-5(3-4x)=0\Leftrightarrow36x=11\Leftrightarrow x=\dfrac{11}{36}\approx0{,}3.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 7-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 15
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{v} = (4 - x; -5)$ và $\vec{u} = (5x - 4; -3)$. Tìm giá trị $x$ để hai vectơ $\vec{v}$ và $\vec{u}$ cùng phương (kết quả làm tròn đến hàng phần mười).
+	\shortans{1,1}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{u}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{v}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Hai vectơ cùng phương khi và chỉ khi định thức tọa độ bằng không. Do đó:\[
+		(4-x)(-3)-(-5)(5x-4)=0\Leftrightarrow28x=32\Leftrightarrow x=\dfrac{8}{7}\approx1{,}1.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 8-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 16
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{b} = (4x + 3; 1)$ và $\vec{a} = (-3x - 4; -1)$. Tìm giá trị $x$ để hai vectơ $\vec{b}$ và $\vec{a}$ cùng phương.
+	\shortans{1}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4.2) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3,0.8);
+				\coordinate (B) at (1.4,3.1);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{u}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,left] {$\vec{v}$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Hai vectơ cùng phương khi và chỉ khi định thức tọa độ bằng không. Do đó:\[
+		(4x+3)(-1)-1(-3x-4)=0\Leftrightarrow1-x=0\Leftrightarrow x=1.
+		\]
+	}
+\end{bt}
+
+\dangbt{Hệ thức lượng trong tam giác}
+
+%--------------Câu 9-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 9
+	Tam giác $ABC$ có độ dài ba cạnh lần lượt là $a=13$, $b=14$, $c=15$. Diện tích tam giác $ABC$ là bao nhiêu?
+	\shortans{84}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Nửa chu vi $p=\dfrac{13+14+15}2=21$. Áp dụng công thức Heron:\[S=\sqrt{21\cdot 8\cdot 7\cdot 6}=84.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 10-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 10
+	Tam giác $ABC$ có độ dài ba cạnh lần lượt là $a=10$, $b=10$, $c=12$. Diện tích tam giác $ABC$ là bao nhiêu?
+	\shortans{48}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Nửa chu vi $p=\dfrac{10+10+12}2=16$. Áp dụng công thức Heron:\[S=\sqrt{16\cdot 6\cdot 6\cdot 4}=48.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 11-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 11
+	Tam giác $ABC$ có độ dài ba cạnh lần lượt là $a=8$, $b=15$, $c=17$. Diện tích tam giác $ABC$ là bao nhiêu?
+	\shortans{60}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Nửa chu vi $p=\dfrac{8+15+17}2=20$. Áp dụng công thức Heron:\[S=\sqrt{20\cdot 12\cdot 5\cdot 3}=60.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 12-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 12
+	Tam giác $ABC$ có độ dài ba cạnh lần lượt là $a=7$, $b=15$, $c=20$. Diện tích tam giác $ABC$ là bao nhiêu?
+	\shortans{42}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (4.2,0);
+				\coordinate (C) at (1.1,2.8);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.55,1.4) {$b$};
+				\node[below] at (2.1,0) {$c$};
+				\node[right] at (2.9,1.45) {$a$};
+				\node at (0.55,0.35) {$A$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Nửa chu vi $p=\dfrac{7+15+20}2=21$. Áp dụng công thức Heron:\[S=\sqrt{21\cdot 14\cdot 6\cdot 1}=42.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 13-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 21
+	Hai trạm quan sát $A$ và $B$ bị ngăn cách bởi 
+	một khu vực hiểm trở. Từ điểm $C$, người ta đo 
+	được $CA=50\ \mathrm{m}$, 
+	$\widehat{ACB}=30^\circ$, 
+	$\widehat{CAB}=60^\circ$. 
+	Tính khoảng cách $AB$ theo đơn vị mét 
+	(làm tròn kết quả đến chữ số hàng phần mười).
+	\shortans{25}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3.2,0);
+				\coordinate (C) at (0.8,3.0);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.3,1.5) {$AC$};
+				\node[below] at (1.6,0) {$AB$};
+				\draw (0.55,0) arc[start angle=0,end angle=75,radius=0.55];
+				\draw (1.05,2.7) arc[start angle=-55,end angle=-125,radius=0.42];
+			\end{tikzpicture}
+		\end{center}
+		
+		Ta có $\widehat{ABC}=180^\circ-60^\circ-30^\circ=90^\circ$. Áp dụng định lí sin:\[AB=\dfrac{AC\cdot\sin\widehat{ACB}}{\sin\widehat{ABC}}=\dfrac{50\sin 30^\circ}{\sin 90^\circ}=25\ \mathrm{m}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 14-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 22
+	Hai vị trí $A$ và $B$ nằm ở hai khu vực bị ngăn cách bởi một khu rừng. Người khảo sát chọn điểm $C$ bên ngoài khu rừng, đo được $AC=60\ \mathrm{m}$, $\widehat{BAC}=45^\circ$, $\widehat{ACB}=45^\circ$. Tính khoảng cách $AB$ (làm tròn kết quả đến chữ số hàng phần mười).
+	\shortans{42,4}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3.2,0);
+				\coordinate (C) at (0.8,3.0);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.3,1.5) {$AC$};
+				\node[below] at (1.6,0) {$AB$};
+				\draw (0.55,0) arc[start angle=0,end angle=75,radius=0.55];
+				\draw (1.05,2.7) arc[start angle=-55,end angle=-125,radius=0.42];
+			\end{tikzpicture}
+		\end{center}
+		
+		Ta có $\widehat{ABC}=180^\circ-45^\circ-45^\circ=90^\circ$. Áp dụng định lí sin:\[AB=\dfrac{AC\cdot\sin\widehat{ACB}}{\sin\widehat{ABC}}=\dfrac{60\sin 45^\circ}{\sin 90^\circ}=30\sqrt{2}\approx42{,}4\ \mathrm{m}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 15-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 23
+	Hai ngọn núi $A$ và $B$ bị ngăn cách bởi một thung lũng sâu nên không thể đo trực tiếp khoảng cách. Người khảo sát chọn điểm $C$, đo được $AC=100\ \mathrm{m}$, $\widehat{BAC}=30^\circ$, $\widehat{ACB}=30^\circ$. Tính khoảng cách $AB$ theo đơn vị mét (làm tròn đến chữ số hàng phần mười).
+	\shortans{57,7}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3.2,0);
+				\coordinate (C) at (0.8,3.0);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.3,1.5) {$AC$};
+				\node[below] at (1.6,0) {$AB$};
+				\draw (0.55,0) arc[start angle=0,end angle=75,radius=0.55];
+				\draw (1.05,2.7) arc[start angle=-55,end angle=-125,radius=0.42];
+			\end{tikzpicture}
+		\end{center}
+		
+		Ta có $\widehat{ABC}=180^\circ-30^\circ-30^\circ=120^\circ$. Áp dụng định lí sin:\[AB=\dfrac{AC\cdot\sin\widehat{ACB}}{\sin\widehat{ABC}}=\dfrac{100\sin 30^\circ}{\sin 120^\circ}=\dfrac{100\sqrt{3}}{3}\approx57{,}7\ \mathrm{m}.
+		\]
+	}
+\end{bt}
+
+%--------------Câu 16-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 24
+	Hai vị trí $A$ và $B$ nằm ở hai phía của một khu vực đầm lầy. Người khảo sát chọn điểm $C$ bên ngoài khu vực này, đo được $AC=120\ \mathrm{m}$, $\widehat{BAC}=60^\circ$ và $\widehat{ACB}=30^\circ$. Tính khoảng cách $AB$.
+	\shortans{60}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (3.2,0);
+				\coordinate (C) at (0.8,3.0);
+				\draw[thick] (A)--(B)--(C)--cycle;
+				\fill (A) circle (1pt) node[below] {$A$};
+				\fill (B) circle (1pt) node[below] {$B$};
+				\fill (C) circle (1pt) node[above] {$C$};
+				\node[left] at (0.3,1.5) {$AC$};
+				\node[below] at (1.6,0) {$AB$};
+				\draw (0.55,0) arc[start angle=0,end angle=75,radius=0.55];
+				\draw (1.05,2.7) arc[start angle=-55,end angle=-125,radius=0.42];
+			\end{tikzpicture}
+		\end{center}
+		
+		Ta có $\widehat{ABC}=180^\circ-60^\circ-30^\circ=90^\circ$. Áp dụng định lí sin:\[AB=\dfrac{AC\cdot\sin\widehat{ACB}}{\sin\widehat{ABC}}=\dfrac{120\sin 30^\circ}{\sin 90^\circ}=60\ \mathrm{m}.
+		\]
+	}
+\end{bt}
+
+\dangbt{Tích vô hướng của hai vectơ}
+
+%--------------Câu 17-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 5
+	Tính tích vô hướng của cặp vectơ sau $\vec{a}=(2;-5)$ và $\vec{b}=(-1;4)$
+	\shortans{-22}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo công thức tích vô hướng theo tọa độ, $\vec{a}\cdot\vec{b}=2\cdot(-1)+(-5)\cdot4=-22$.
+	}
+\end{bt}
+
+%--------------Câu 18-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 6
+	Tính tích vô hướng của cặp vectơ sau $\vec{a}=(-2;3)$ và $\vec{b}=(1;5)$
+	\shortans{13}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo công thức tích vô hướng theo tọa độ, $\vec{a}\cdot\vec{b}=(-2)\cdot1+3\cdot5=13$.
+	}
+\end{bt}
+
+%--------------Câu 19-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 7
+	Tính tích vô hướng của cặp vectơ sau $\vec{a}=(-3;6)$ và $\vec{b}=(-1;-2)$
+	\shortans{-9}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo công thức tích vô hướng theo tọa độ, $\vec{a}\cdot\vec{b}=(-3)\cdot(-1)+6\cdot(-2)=-9$.
+	}
+\end{bt}
+
+%--------------Câu 20-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 8
+	Tính tích vô hướng của cặp vectơ sau $\vec{a}=(0;-5)$ và $\vec{b}=(1;-4)$.
+	\shortans{20}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Theo công thức tích vô hướng theo tọa độ, $\vec{a}\cdot\vec{b}=0\cdot1+(-5)\cdot(-4)=20$.
+	}
+\end{bt}
+
+%--------------Câu 21-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 17
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{a} = (1; 0)$ và $\vec{b} = (-1; \sqrt{3})$. Tính góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ theo đơn vị độ.
+	\shortans{120}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $\alpha$ là góc giữa hai vectơ. Ta có $\cos\alpha=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}=\dfrac{-1}{1\cdot2}=-\dfrac{1}{2}$. Suy ra $\alpha=120^\circ$.
+	}
+\end{bt}
+
+%--------------Câu 22-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 18
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{a} = (1; \sqrt{3})$ và $\vec{b} = (1; 0)$. Tính góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ theo đơn vị độ.
+	\shortans{60}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $\alpha$ là góc giữa hai vectơ. Ta có $\cos\alpha=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}=\dfrac{1}{2\cdot1}=\dfrac{1}{2}$. Suy ra $\alpha=60^\circ$.
+	}
+\end{bt}
+
+%--------------Câu 23-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 19
+	Trong mặt phẳng tọa độ $(Oxy)$, cho hai vectơ $\vec{a} = (\sqrt{3}; 1)$ và $\vec{b} = (1; \sqrt{3})$. Tính góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ theo đơn vị độ.
+	\shortans{30}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $\alpha$ là góc giữa hai vectơ. Ta có $\cos\alpha=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}=\dfrac{2\sqrt{3}}{2\cdot2}=\dfrac{\sqrt{3}}{2}$. Suy ra $\alpha=30^\circ$.
+	}
+\end{bt}
+
+%--------------Câu 24-------------
+\begin{bt}
+	% Nguồn PDF: SA Câu 20
+	Trong mặt phẳng tọa độ $\mathrm{Oxy}$, cho hai vectơ $\vec{a}=(1;0)$ và $\vec{b}=(-1;0)$. Tính góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ theo đơn vị độ.
+	\shortans{180}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9,>=stealth,line cap=round,line join=round]
+				\draw[->] (-0.5,0)--(4.5,0) node[below] {$x$};
+				\draw[->] (0,-0.5)--(0,4) node[left] {$y$};
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (3.2,0);
+				\coordinate (B) at (2,2.4);
+				\draw[->,very thick,blue] (O)--(A) node[midway,below] {$\vec{a}$};
+				\draw[->,very thick,red] (O)--(B) node[midway,above left] {$\vec{b}$};
+				\draw (0.85,0) arc[start angle=0,end angle=50,radius=0.85];
+				\node at (1.1,0.45) {$\alpha$};
+				\fill (O) circle (1pt) node[below left] {$O$};
+			\end{tikzpicture}
+		\end{center}
+		
+		Gọi $\alpha$ là góc giữa hai vectơ. Ta có $\cos\alpha=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot|\vec{b}|}=\dfrac{-1}{1\cdot1}=-1$. Suy ra $\alpha=180^\circ$.
+	}
+\end{bt}
+
+
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbt}
+
+\BangDapAnBai
+\newpage
