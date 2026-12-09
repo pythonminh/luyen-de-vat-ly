@@ -6,6 +6,59 @@ function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined
 function error(s){$("error").textContent=s||""}
 function typeset(nodes){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(nodes).catch(()=>{});else if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise(nodes)).catch(()=>{})}
 function readImage(f,name){if(!f)return null;let p=name.trim().replace(/\\/g,"/");let base=f.path.split("/");base.pop();let resolve=(parts)=>{let a=[];for(let v of parts){if(v==="..")a.pop();else if(v&&v!==".")a.push(v)}return a.join("/")};let candidates=[p,resolve([...base,...p.split("/")])];for(let n of [...candidates])if(!/\.[a-z]+$/i.test(n))candidates.push(n+".png",n+".jpg",n+".jpeg");for(let x of candidates)if(manifest.images[x])return manifest.images[x];return null}
+// Compile actual source using browser TeX/WASM. Existing images are explicitly fallbacks.
+const TIKZ_CDN="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/";
+let tikzEnginePromise=null;
+function loadTikzEngine(){
+ if(tikzEnginePromise)return tikzEnginePromise;
+ tikzEnginePromise=new Promise((resolve,reject)=>{
+  window.TikzJaxOptions={...(window.TikzJaxOptions||{}),assetBaseUrl:TIKZ_CDN,workerMode:"blob",renderTimeout:30000,maxRetries:0,tex:{tikzLibraries:["arrows.meta","calc","positioning","angles","quotes","patterns","intersections","decorations.pathmorphing","decorations.markings","shapes.geometric","backgrounds"]}};
+  const css=document.createElement("link");css.rel="stylesheet";css.href=TIKZ_CDN+"fonts.min.css";document.head.append(css);
+  const js=document.createElement("script");js.src=TIKZ_CDN+"tikzjax.min.js";js.async=true;
+  let timer=setTimeout(()=>{js.remove();reject(Error("Quá thời gian tải bộ biên dịch TikZ."))},20000);
+  js.onload=()=>{clearTimeout(timer);resolve()};js.onerror=()=>{clearTimeout(timer);js.remove();reject(Error("Không tải được bộ biên dịch TikZ."))};document.head.append(js);
+ }).catch(e=>{tikzEnginePromise=null;throw e});return tikzEnginePromise;
+}
+function tikzSourceOptions(source){
+ const packages={};
+ if(/\\(?:tkzTab|tkzTabInit)/.test(source))packages["tkz-tab"]="";
+ if(/\\(?:tkzDef|tkzDraw|tkzLabel|tkzMark|tkzInter)/.test(source))packages["tkz-euclide"]="";
+ if(/\\begin\s*\{(?:axis|semilogxaxis|semilogyaxis|loglogaxis)\}|\\addplot/.test(source))packages.pgfplots="";
+ if(/\\begin\s*\{circuitikz\}/.test(source))packages.circuitikz="";
+ if(/\\(?:dfrac|text|binom|overset|underset)\b/.test(source))packages.amsmath="";
+ return packages;
+}
+function createTikzFigure(source,root,url,env){
+ const box=el("div",undefined,root);box.className="tikzLiveFigure";box.dataset.tikzState="pending";
+ const status=el("div","TikZ · Chờ biên dịch mã gốc",box);status.className="tikzStatus";status.setAttribute("role","status");
+ let fallback=null;
+ if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){fallback=el("img",undefined,box);fallback.className="diagram tikzFallback";fallback.src=url;fallback.alt="Hình dự phòng đã xuất bản";fallback.onerror=()=>{fallback.hidden=true}}
+ const host=el("div",undefined,box);host.className="tikzCompiledHost";
+ const retry=el("button","Biên dịch lại",box);retry.className="tikzRetry";retry.hidden=true;
+ let generation=0,timer=null;
+ function fail(message){clearTimeout(timer);box.dataset.tikzState="failed";host.replaceChildren();status.textContent=message+(fallback&&!fallback.hidden?" Đang dùng hình dự phòng.":"");retry.hidden=false}
+ async function run(){
+  const current=++generation;retry.hidden=true;box.dataset.tikzState="loading";status.textContent="Đang biên dịch TikZ gốc…";host.replaceChildren();if(fallback)fallback.hidden=false;
+  if(source.length>100000){fail("Mã hình vượt giới hạn biên dịch trực tuyến.");return}
+  if(!["tikzpicture","axis","circuitikz"].includes(env)){fail("Môi trường này cần bộ LaTeX riêng.");return}
+  try{
+   await loadTikzEngine();if(current!==generation||!box.isConnected)return;
+   const tag=document.createElement("script");tag.type="text/tikz";tag.textContent=env==="axis"?"\\begin{tikzpicture}\n"+source+"\n\\end{tikzpicture}":source;
+   const packages=tikzSourceOptions(source);if(Object.keys(packages).length)tag.setAttribute("data-tex-packages",JSON.stringify(packages));
+   tag.setAttribute("data-render-timeout","30000");host.append(tag);
+   timer=setTimeout(()=>{if(current===generation&&box.dataset.tikzState==="loading"){generation++;fail("TikZ chưa biên dịch thành công. Kiểm tra thư viện, macro hoặc kết nối.")}},45000);
+  }catch(e){if(current===generation)fail(e.message)}
+ }
+ box.addEventListener("tikzjax-load-finished",e=>{
+  if(!host.contains(e.target)||e.target.localName!=="svg"||box.dataset.tikzState!=="loading")return;
+  clearTimeout(timer);box.dataset.tikzState="ready";status.textContent="Đã biên dịch mã TikZ gốc";if(fallback)fallback.hidden=true;retry.hidden=true;
+ });
+ retry.onclick=()=>run();
+ // The bank lists up to 50 questions per batch: compile only near-visible figures.
+ if(typeof IntersectionObserver==="function"){const io=new IntersectionObserver(items=>{if(items.some(x=>x.isIntersecting)){io.disconnect();run()}},{rootMargin:"150px"});io.observe(box)}else requestAnimationFrame(()=>{if(box.isConnected)run()});
+ return box;
+}
+
 function renderTexList(inner,env,root,f,depth){
  const box=el("div",undefined,root);box.className="texList";
  let parts=[],start=0,label=null,brace=0,level=0,math="";
@@ -39,11 +92,9 @@ function render(s,root,f,depth=0){
       let env=arg.value,stop="\\end{"+env+"}",j=s.indexOf(stop,arg.end);
       if(j>=0){
         let inner=s.slice(arg.end,j);
-        if(["tikzpicture","axis","pspicture","picture"].includes(env)){
-          let source=s.slice(i,j+stop.length),k=C.clean(source).replace(/\s+/g," ").trim(),url=manifest?.tikzImages?.[k];
-          if(typeof url==="string"&&/^bank-tikz\/[A-Za-z0-9_-]+\.(?:svg|png)$/.test(url)){
-            let im=el("img",undefined,root);im.className="diagram tikzDiagram";im.alt="Hình TikZ từ đề gốc";im.src=url;im.onerror=()=>im.replaceWith(el("div","Không tải được hình đã xuất bản."));
-          }else{let d=el("div","Hình TikZ chưa được xuất bản. Cần biên dịch hình trước khi giao bài.",root);d.className="warning missingFigure";}
+        if(["tikzpicture","axis","circuitikz","pspicture","picture"].includes(env)){
+          const source=s.slice(i,j+stop.length),key=C.clean(source).replace(/\s+/g," ").trim(),url=manifest?.tikzImages?.[key];
+          createTikzFigure(source,root,url,env);
         }
         else if(["tabular","tabularx","array"].includes(env)){let spec=C.group(inner,0);if(spec){let table=el("table",undefined,root);table.className="texTable";let text=inner.slice(spec.end).replace(/\\hline\b/g,"");for(let line of text.split(/\\\\(?:\[[^\]]*\])?/)){if(!line.trim())continue;let tr=el("tr",undefined,table);for(let cell of line.split("&"))render(cell,el("td",undefined,tr),f,depth+1)}}else el("pre",inner,root).className="texraw"}
         else if(["itemchoice","itemize","enumerate"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
@@ -156,7 +207,7 @@ function show(){
 }
 function layoutFigures(box){
  let prompt=box.querySelector(".questionPrompt");if(!prompt)return;
- let media=[...prompt.querySelectorAll("img.diagram")];if(!media.length)return;
+ let media=[...prompt.querySelectorAll(".tikzLiveFigure,img.diagram")].filter(n=>n.classList.contains("tikzLiveFigure")||!n.closest(".tikzLiveFigure"));if(!media.length)return;
  let content=el("div");content.className="slideQuestionText";let aside=el("aside");aside.className="slideFigurePanel";el("div","HÌNH MINH HỌA",aside).className="figureHeading";
  for(let im of media){let figure=el("figure",undefined,aside);figure.append(im);let z=el("button","Phóng to hình",figure);z.onclick=()=>openMedia(im)}
  for(const grid of prompt.querySelectorAll(".immini")){if(grid.children.length===2&&!grid.children[1].textContent.trim()&&!grid.children[1].querySelector("img,table"))grid.classList.add("figureMoved")}
@@ -378,7 +429,7 @@ $("toc").onclick=()=>{
  $("tocDialog").showModal();g.querySelector(".current")?.scrollIntoView({block:"nearest"});
 };
 $("closeToc").onclick=()=>$("tocDialog").close();
-function openMedia(im){let b=$("mediaContent");b.replaceChildren();let img=el("img",undefined,b);img.src=im.src;img.alt=im.alt||"Hình minh họa";$("mediaDialog").showModal()}
+function openMedia(im){let b=$("mediaContent");b.replaceChildren();if(im.classList.contains("tikzLiveFigure")){let svg=im.querySelector(".tikzCompiledHost svg");if(im.dataset.tikzState==="ready"&&svg){const copy=svg.cloneNode(true);copy.style.width="100%";copy.style.height="auto";b.append(copy)}else{const fallback=im.querySelector("img.tikzFallback:not([hidden])");if(fallback){let img=el("img",undefined,b);img.src=fallback.src;img.alt=fallback.alt}else el("p","Hình đang chờ biên dịch hoặc chưa biên dịch được.",b)}}else{let img=el("img",undefined,b);img.src=im.src;img.alt=im.alt||"Hình minh họa"}$("mediaDialog").showModal()}
 $("mediaClose").onclick=()=>$("mediaDialog").close();
 let inkColor="#194fb0",eraser=false,strokes=[],stroke=null,inkW=0,inkH=0;
 const canvas=$("inkCanvas");
@@ -398,4 +449,4 @@ canvas.onpointerup=endInk;canvas.onpointercancel=endInk;window.addEventListener(
 
 
 $("treeSearch").oninput=treeRender;
-(async()=>{try{let r=await fetch("bank-manifest.json?build=29",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();refreshAdminUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||hp.has("c")||hp.has("d")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("b.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
+(async()=>{try{let r=await fetch("bank-manifest.json?build=30",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();refreshAdminUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||hp.has("c")||hp.has("d")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("b.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
