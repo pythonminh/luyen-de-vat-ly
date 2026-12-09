@@ -103,7 +103,7 @@ function show(){
  $("progress").title="Câu số "+(pos+1)+" trong đề đã lưu";
  document.body.classList.toggle("practiceReview",allowReview()&&examMode&&!submitted);updateReviewButtons();$("reveal").textContent="Đáp án";
  let box=$("question");box.replaceChildren();box.classList.remove("withFigures");box.dataset.kind=q.kind;
- let f=files.get(q.fileId),a=answers[key(q)];$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
+ let f=files.get(q.fileId),a=answers[key(q)];if(student&&f)document.title=lessonShareName([q])+" · Lớp Học Thầy Minh";$("slideLesson").textContent=f?[f.subject,f.grade,displayLesson(f)].join(" · "):"Bài tập luyện tập";
  if(q.variant!==undefined)el("p","Bài đổi số "+q.variant,box).className="meta";
  let prompt=el("div",undefined,box);prompt.className="questionPrompt";render(q.text,prompt,f);
  function changed(){if(examMode&&deadline&&Date.now()>=deadline){finishExam(true);return}syncSelection();saveExam();updateExamProgress();delete checkedState[key(q)];clearMarks();$("feedback").replaceChildren();revealedMode="";updateReviewButtons();$("reveal").textContent="Đáp án"}
@@ -190,23 +190,39 @@ $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
 $("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
 document.addEventListener("keydown",e=>{if(student||$("presentView").hidden||!$("inkLayer").hidden||$("tocDialog").open||$("mediaDialog").open||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"&&!document.fullscreenElement)bankMode()});
-function link(q){let u=new URL("exam-v24.html",location.href);u.search="";u.hash="";if(q.fileId){u.searchParams.set("file",q.fileId);u.searchParams.set("q",q.id)}else{u.searchParams.set("lesson","boyle-khoi12");u.searchParams.set("q",q.id)}if(q.variant!==undefined)u.searchParams.set("v",q.variant);return u.href}
+function shortAlias(id){return id==="pilot"?"p":id.slice(0,8)+id.slice(-4)}
+function resolveAlias(alias){
+ if(alias==="p"||alias==="pilot")return "pilot";
+ if(/^[a-f0-9]{16}-[a-f0-9]{8}$/.test(alias)){if(!files.has(alias))throw Error("Tệp đề không còn trong ngân hàng.");return alias}
+ if(!/^[a-f0-9]{12}$/.test(alias))throw Error("Mã tệp không hợp lệ.");
+ const found=[...files.keys()].filter(id=>shortAlias(id)===alias);
+ if(found.length!==1)throw Error("Mã tệp không còn duy nhất. Hãy xin lại link từ giáo viên.");
+ return found[0]
+}
+function aliasFor(id){if(id==="pilot")return "p";const alias=shortAlias(id);return [...files.keys()].filter(x=>shortAlias(x)===alias).length===1?alias:id}
+function shortenExam(token){const parts=token.split("~");if(parts.length!==3||parts[0]!=="v2")throw Error("Mã đề không hợp lệ.");return parts[1].split(",").map(aliasFor).join(",")+"~"+parts[2]}
+function expandExam(token){const parts=token.split("~");if(parts.length!==2)throw Error("Mã đề rút gọn không hợp lệ.");const dict=parts[0].split(",");if(dict.length>500)throw Error("Mã đề quá lớn.");return "v2~"+dict.map(resolveAlias).join(",")+"~"+parts[1]}
+function decodeShortQuestion(code){const p=code.split(".");if(p.length<2||p.length>3)throw Error("Mã câu không hợp lệ.");const f=resolveAlias(p[0]),id=p[1],v=p[2];if(!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu không hợp lệ.");return {file:f==="pilot"?null:f,id,lesson:f==="pilot"?"boyle-khoi12":null,v:v??null}}
+function link(q){let u=new URL("b.html",location.href);u.search="";u.hash="c="+aliasFor(q.fileId||"pilot")+"."+q.id+(q.variant!==undefined?"."+q.variant:"");return u.href}
+function lessonShareName(qs){let labels=[...new Set(qs.map(q=>{let f=files.get(q.fileId);return f?[f.subject,f.grade.replace(/^Lớp\s*/i,""),displayLesson(f)].join(" · "):"Bài tập luyện tập"}))];return labels.length===1?labels[0]:"Bài tập tổng hợp"}
+function shareText(url,title,detail){return "LỚP HỌC THẦY MINH\n"+title+(detail?"\n"+detail:"")+"\n"+url}
 
-function sharePanel(url,title,msg){
- $("shareTitle").textContent=title;$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
+function sharePanel(url,title,msg,detail=""){
+ $("shareTitle").textContent=title;$("shareMessage").value=shareText(url,title,detail);$("shareBox").hidden=false;$("shareUrl").value=url;$("openStudent").href=url;$("shareStatus").textContent=msg;
  let target=$("qr");target.replaceChildren();
  try{if(window.QRCode&&new TextEncoder().encode(url).length<=2400)new window.QRCode(target,{text:url,width:url.length>700?560:300,height:url.length>700?560:300,correctLevel:window.QRCode.CorrectLevel.L});else el("p","Link dài hoặc không tải được bộ tạo QR. Hãy sao chép link gửi Zalo.",target)}catch{el("p","Không tạo được QR; sử dụng link.",target)}
  $("shareBox").scrollIntoView({block:"start",behavior:"smooth"});
 }
-function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),"Gửi câu đang chiếu","Học sinh mở đúng câu và số liệu đang chiếu.")}
+function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),lessonShareName([q])+" · "+partName(q.kind)+" · Câu "+navigationInfo(queue,pos).partNumber,"Học sinh mở đúng câu và số liệu đang chiếu.",labelType(q.kind))}
 function shareExam(){
- try{C.encodeExam(queue);$("examSettingsCount").textContent=queue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examMinutes").value=queue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
+ try{C.encodeExam(queue);$("examSettingsCount").textContent=queue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examTitle").value=lessonShareName(queue).slice(0,100);$("examMinutes").value=queue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
-$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL("exam-v24.html",location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash="de="+token+"&"+new URLSearchParams({m:String(m),title,mode:$("onlineReviewMode").value}).toString();$("examSettings").close();sharePanel(u.href,"Gửi cả đề · "+queue.length+" câu",m+" phút · Hết giờ tự nộp. Khách chỉ xem tổng điểm.")}
+$("examForm").onsubmit=e=>{e.preventDefault();try{let token=C.encodeExam(queue),u=new URL("b.html",location.href),m=Number($("examMinutes").value),title=$("examTitle").value.trim()||"Bài luyện tập";if(!Number.isInteger(m)||m<1||m>180)throw Error("Thời gian phải từ 1 đến 180 phút.");u.search="";u.hash="d="+shortenExam(token)+"&"+new URLSearchParams({m:String(m),t:title,r:$("onlineReviewMode").value==="practice"?"p":"e"}).toString();$("examSettings").close();sharePanel(u.href,title,"Hết giờ tự nộp. Khách chỉ xem tổng điểm.",queue.length+" câu · "+m+" phút · "+($("onlineReviewMode").value==="practice"?"Luyện tập":"Kiểm tra"))}
 catch(e){alert(e.message)}};
 $("share").onclick=share;$("shareExam").onclick=shareExam;
+$("copyMessage").onclick=async()=>{try{await navigator.clipboard.writeText($("shareMessage").value);$("shareStatus").textContent="Đã sao chép tên bài và link gửi Zalo."}catch{$("shareMessage").focus();$("shareMessage").select();$("shareStatus").textContent="Nhấn Ctrl+C để sao chép tin nhắn."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
 function examStorageKey(){return "lhm-exam-v2:"+examToken+"|"+duration+"|"+examTitle+(reviewMode==="practice"?"|practice":"")}
 function saveExam(){if(!examMode||!examToken)return;try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos,startedAt,deadline,finishedAt,studentInfo}))}catch{}}
@@ -246,6 +262,8 @@ $("copyReport").onclick=()=>{};$("downloadReport").onclick=()=>{};
 $("studentToc").onclick=()=>$("toc").click();
 async function shared(p){
  let hp=new URLSearchParams(location.hash.slice(1)),token=hp.get("de"),file=p.get("file"),id=p.get("q"),lesson=p.get("lesson");
+ if(hp.has("c")){const q=decodeShortQuestion(hp.get("c"));file=q.file;id=q.id;lesson=q.lesson;p=new URLSearchParams();if(q.v!==null)p.set("v",q.v)}
+ if(hp.has("d")){token=expandExam(hp.get("d"));hp.set("title",hp.get("t")||"Bài luyện tập");hp.set("mode",hp.get("r")==="p"?"practice":"exam")}
  if(!token&&!file&&!lesson&&!id)return false;studentMode();document.body.classList.add("loadingShared");$("progress").textContent="Đang tải đề…";$("question").textContent="Đang đọc câu hỏi từ ngân hàng. Vui lòng chờ.";
  if(token){let entries=C.decodeExam(token),loaded=[];$("progress").textContent="Đang tải đề "+entries.length+" câu…";
    const groups=new Map();for(const entry of entries){let f=entry.fileId||"pilot";if(!groups.has(f))groups.set(f,[]);groups.get(f).push(entry)}
@@ -325,4 +343,4 @@ canvas.onpointerup=endInk;canvas.onpointercancel=endInk;window.addEventListener(
 
 
 $("treeSearch").oninput=treeRender;
-(async()=>{try{let r=await fetch("bank-manifest.json?build=24",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("exam-v24.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
+(async()=>{try{let r=await fetch("bank-manifest.json?build=25",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||hp.has("c")||hp.has("d")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("b.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
