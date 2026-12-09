@@ -6,12 +6,31 @@ function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined
 function error(s){$("error").textContent=s||""}
 function typeset(nodes){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(nodes).catch(()=>{});else if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise(nodes)).catch(()=>{})}
 function readImage(f,name){if(!f)return null;let p=name.trim().replace(/\\/g,"/");let base=f.path.split("/");base.pop();let resolve=(parts)=>{let a=[];for(let v of parts){if(v==="..")a.pop();else if(v&&v!==".")a.push(v)}return a.join("/")};let candidates=[p,resolve([...base,...p.split("/")])];for(let n of [...candidates])if(!/\.[a-z]+$/i.test(n))candidates.push(n+".png",n+".jpg",n+".jpeg");for(let x of candidates)if(manifest.images[x])return manifest.images[x];return null}
+function renderTexList(inner,env,root,f,depth){
+ const box=el("div",undefined,root);box.className="texList";
+ let parts=[],start=0,label=null,brace=0,level=0,math="";
+ for(let i=0;i<inner.length;i++){
+  if(inner[i]==="\\"){
+   let e=/^\\(begin|end)\s*\{([^{}]+)\}/.exec(inner.slice(i));if(e){level+=e[1]==="begin"?1:-1;i+=e[0].length-1;continue}
+   if(inner.startsWith("\\(",i)||inner.startsWith("\\[",i)){math=inner[i+1]==="("?"\\)":"\\]";i++;continue}
+   if(math&&math!=="$"&&math!=="$$"&&inner.startsWith(math,i)){math="";i++;continue}
+   let it=/^\\(?:itemch|itemchoice|item)(?![A-Za-z])/.exec(inner.slice(i));
+   if(it&&!brace&&!level&&!math){if(inner.slice(start,i).trim())parts.push({text:inner.slice(start,i),label});let p=i+it[0].length,o=C.group(inner,p,"[","]");label=o?o.value:"";start=o?o.end:p;i=start-1;continue}
+   i++;continue
+  }
+  if(inner[i]==="$"){let d=inner[i+1]==="$"?"$$":"$";if(!math)math=d;else if(math===d)math="";i+=d.length-1;continue}
+  if(inner[i]==="{")brace++;else if(inner[i]==="}")brace=Math.max(0,brace-1)
+ }
+ if(inner.slice(start).trim())parts.push({text:inner.slice(start),label});
+ let n=0;for(let p of parts){let row=el("div",undefined,box);row.className="texListRow";if(p.label!==null){let mark=el("span",undefined,row);mark.className="texListLabel";if(p.label)render(p.label,mark,f,depth+1);else mark.textContent=env==="itemchoice"?String.fromCharCode(97+n)+")":env==="enumerate"?String(n+1)+".":"•";n++}let body=el("div",undefined,row);body.className="texListBody";render(p.text.trim(),body,f,depth+1)}
+}
+
 function render(s,root,f,depth=0){
   if(depth>12){el("pre",s,root);return}
-  s=String(s||"");let i=0;const add=t=>{if(t)el("span",t,root).className="textext"};
+  s=String(s||"");let i=0;const add=t=>{if(!t)return;let lines=t.split(/(\n[ \t]*\n+|\n[ \t]*(?=(?:[a-d]\s*[.)]|[1-9]\d*\s*\)|Bước\s+\d+|Kết luận\s*:|Nhận xét\s*:|Áp dụng\s*:)))/i);for(let j=0;j<lines.length;j++){if(j%2){el("br",undefined,root);if(/\n[ \t]*\n/.test(lines[j]))el("br",undefined,root)}else if(lines[j])el("span",lines[j],root).className="textext"}};const display=t=>{let d=el("div",t,root);d.className="texmath texDisplay"};
   while(i<s.length){
-    if(s[i]==="$"){let delim=s[i+1]==="$"?"$$":"$",end=s.indexOf(delim,i+delim.length);if(end>=0){el("span",s.slice(i,end+delim.length),root).className="texmath";i=end+delim.length;continue}}
-    if(s.startsWith("\\(",i)||s.startsWith("\\[",i)){let close=s[i+1]==="("?"\\)":"\\]",end=s.indexOf(close,i+2);if(end>=0){el("span",s.slice(i,end+2),root).className="texmath";i=end+2;continue}}
+    if(s[i]==="$"){let delim=s[i+1]==="$"?"$$":"$",end=s.indexOf(delim,i+delim.length);if(end>=0){if(delim==="$$")display(s.slice(i,end+delim.length));else el("span",s.slice(i,end+delim.length),root).className="texmath";i=end+delim.length;continue}}
+    if(s.startsWith("\\(",i)||s.startsWith("\\[",i)){let close=s[i+1]==="("?"\\)":"\\]",end=s.indexOf(close,i+2);if(end>=0){if(s[i+1]==="[")display(s.slice(i,end+2));else el("span",s.slice(i,end+2),root).className="texmath";i=end+2;continue}}
     if(s[i]!=="\\"){let j=i+1;while(j<s.length&&s[j]!=="\\"&&s[j]!=="$")j++;add(s.slice(i,j));i=j;continue}
     let m=/^\\([A-Za-z]+|.)/.exec(s.slice(i));if(!m){add(s[i++]);continue}
     let cmd=m[1],end=i+m[0].length,opt=C.group(s,end,"[","]");if(opt)end=opt.end;
@@ -27,8 +46,8 @@ function render(s,root,f,depth=0){
           }else{let d=el("div","Hình TikZ chưa được xuất bản. Cần biên dịch hình trước khi giao bài.",root);d.className="warning missingFigure";}
         }
         else if(["tabular","tabularx","array"].includes(env)){let spec=C.group(inner,0);if(spec){let table=el("table",undefined,root);table.className="texTable";let text=inner.slice(spec.end).replace(/\\hline\b/g,"");for(let line of text.split(/\\\\(?:\[[^\]]*\])?/)){if(!line.trim())continue;let tr=el("tr",undefined,table);for(let cell of line.split("&"))render(cell,el("td",undefined,tr),f,depth+1)}}else el("pre",inner,root).className="texraw"}
-        else if(["center","flushleft","flushright","itemchoice","itemize","enumerate","multicols"].includes(env)){let b=el("div",undefined,root);render(inner,b,f,depth+1)}
-        else if(["align","align*","equation","equation*","gather","gather*"].includes(env))el("span","\\["+ (env.startsWith("align")?"\\begin{aligned}"+inner+"\\end{aligned}":inner)+"\\]",root).className="texmath";
+        else if(["itemchoice","itemize","enumerate"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
+        else if(["align","align*","equation","equation*","gather","gather*","gathered","multline","multline*"].includes(env)){const w=/^align/.test(env)?"\\begin{aligned}"+inner+"\\end{aligned}":/^gather|^multline/.test(env)?"\\begin{gathered}"+inner+"\\end{gathered}":inner;display("\\["+w+"\\]")}
         else{let d=el("details",undefined,root);el("summary","Khối LaTeX: "+env,d);el("pre",s.slice(i,j+stop.length),d).className="texraw"}
         i=j+stop.length;continue;
       }
@@ -37,7 +56,11 @@ function render(s,root,f,depth=0){
     if(cmd==="includegraphics"&&arg){let url=readImage(f,arg.value);if(url){let im=el("img",undefined,root);im.className="diagram";im.src=url;im.alt="Hình từ ngân hàng đề";im.onerror=()=>im.replaceWith(el("span","Không tải được hình: "+arg.value))}else el("div","Thiếu hình nguồn: "+arg.value,root).className="warning";i=arg.end;continue}
     if(cmd==="resizebox"&&arg){let b=C.group(s,arg.end),c=b&&C.group(s,b.end);if(c){render(c.value,root,f,depth+1);i=c.end;continue}}
     if(["textbf","textit","emph","underline","text","mathrm","boxed"].includes(cmd)&&arg){let b=el(cmd==="textbf"?"strong":cmd==="textit"||cmd==="emph"?"em":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
-    if(cmd==="item"||cmd==="\\"||cmd==="par"){el("br",undefined,root);if(cmd==="item")add("• ");i=end;continue}
+    if(["item","itemch","itemchoice","\\","par","newline","linebreak","smallskip","medskip","bigskip"].includes(cmd)){el("br",undefined,root);if(["item","itemch","itemchoice"].includes(cmd))add(opt?opt.value+" ":"• ");i=end;continue}
+    if(cmd==="dangbt"&&arg){i=arg.end;continue}
+    if(cmd==="textcolor"&&arg){let b=C.group(s,arg.end);if(b){let span=el("span",undefined,root),color=arg.value.trim();if(/^(red|blue|green|black|gray|purple|orange|brown)$/.test(color))span.style.color=color;render(b.value,span,f,depth+1);i=b.end;continue}}
+    if(cmd==="color"&&arg){i=arg.end;continue}
+    if(["True","bfseries","itshape","rmfamily","allowbreak","protect"].includes(cmd)){i=end;continue}
     if(["noindent","centering","displaystyle","small","footnotesize","quad","qquad","!"," ",",",";"].includes(cmd)){add(" ");i=end;continue}
     if(["%","&","_","#","{","}","$"].includes(cmd)){add(cmd);i=end;continue}
     add(m[0]);i=end;
@@ -375,4 +398,4 @@ canvas.onpointerup=endInk;canvas.onpointercancel=endInk;window.addEventListener(
 
 
 $("treeSearch").oninput=treeRender;
-(async()=>{try{let r=await fetch("bank-manifest.json?build=26",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();refreshAdminUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||hp.has("c")||hp.has("d")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("b.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
+(async()=>{try{let r=await fetch("bank-manifest.json?build=28",{cache:"no-cache"});if(!r.ok)throw Error("Không tải được danh mục ngân hàng.");manifest=await r.json();for(const f of [...(manifest.archive||[]),...manifest.files])files.set(f.id,f);$("bankCount").textContent=manifest.files.length+" tệp LaTeX · "+Object.keys(manifest.images).length+" ảnh nguồn";treeRender();$("loadStatus").textContent="Chọn tệp đề để xem các câu. Có thể tìm tên bài ở ô bên trái.";await verifyVip();syncVipUI();refreshAdminUI();if(await shared(new URLSearchParams(location.search)))return;}catch(e){error(e.message);$("loadStatus").textContent=e.message;const p=new URLSearchParams(location.search),hp=new URLSearchParams(location.hash.slice(1));if(hp.has("de")||hp.has("c")||hp.has("d")||p.has("q")||p.has("file")||p.has("lesson")){studentMode();document.body.classList.remove("loadingShared");document.body.classList.add("sharedFailed");$("progress").textContent="Không tải được đề";let box=$("question");box.replaceChildren();el("h3","Không mở được đề bài",box);el("p",e.message,box);let retry=el("button","Tải lại bằng phiên bản mới",box);retry.onclick=()=>{let u=new URL("b.html",location.href);u.search=location.search;u.searchParams.set("reload",String(Date.now()));u.hash=location.hash;location.replace(u.href)};el("p","Nếu vẫn lỗi, hãy gửi lại link đầy đủ cho giáo viên.",box)}}})();
