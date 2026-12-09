@@ -395,7 +395,7 @@ function sharePanel(url,title,msg,detail="",excerpt=""){
 }
 function share(){let q=queue[pos];if(!q)return;sharePanel(link(q),questionShareTitle(q),"Học sinh mở đúng câu và số liệu đang chiếu.",labelType(q.kind),questionExcerpt(q))}
 function shareExam(){
- try{C.encodeExam(queue);$("examSettingsCount").textContent=queue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examTitle").value=lessonShareName(queue).slice(0,100);$("examMinutes").value=queue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("examSettings").showModal()}
+ try{C.encodeExam(queue);$("examSettingsCount").textContent=queue.length+" câu · Giữ nguyên thứ tự và số liệu";$("examTitle").value=lessonShareName(queue).slice(0,100);$("examMinutes").value=queue.some(q=>files.get(q.fileId)?.subject==="Toán")?90:45;$("onlineReviewMode").value="exam";$("examSettings").showModal()}
  catch(e){error(e.message);alert(e.message)}
 }
 $("cancelSettings").onclick=()=>$("examSettings").close();
@@ -405,6 +405,9 @@ $("closeShare").onclick=()=>{$("shareBox").hidden=true;$("slideScroll").scrollTo
 $("copyMessage").onclick=async()=>{try{await navigator.clipboard.writeText($("shareMessage").value);$("shareStatus").textContent="Đã sao chép tên bài và link gửi Zalo."}catch{$("shareMessage").focus();$("shareMessage").select();$("shareStatus").textContent="Nhấn Ctrl+C để sao chép tin nhắn."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("shareUrl").value);$("shareStatus").textContent="Đã sao chép link."}catch{$("shareUrl").focus();$("shareUrl").select();$("shareStatus").textContent="Nhấn Ctrl+C hoặc giữ để sao chép."}};
 function examStorageKey(){return "lhm-exam-v2:"+examToken+"|"+duration+"|"+examTitle+(reviewMode==="practice"?"|practice":"")}
+function examDeviceLockKey(){return "lhm-exam-device-lock-v1:"+examToken}
+function readDeviceLock(){try{const x=JSON.parse(localStorage.getItem(examDeviceLockKey())||"null");return x&&x.lock&&typeof x.lock.reason==="string"&&Number.isFinite(x.lock.at)?x:null}catch{return null}}
+function saveDeviceLock(){try{localStorage.setItem(examDeviceLockKey(),JSON.stringify({lock:examLock,studentInfo,startedAt,answers}))}catch{}}
 function saveExam(){if(!examMode||!examToken)return;try{localStorage.setItem(examStorageKey(),JSON.stringify({answers,submitted,pos,startedAt,deadline,finishedAt,studentInfo,examLock}))}catch{}}
 function updateExamProgress(){if(!examMode)return;let nav=navigationInfo(queue,pos),n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(nav.rank+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length+(nav.mixed?" · Số gốc "+(pos+1):"");}
 let pilotPromise;
@@ -448,34 +451,33 @@ function guardShrunk(b,m,typing=false){
  (m.sh>0&&b.sh>0&&m.sh<b.sh*.80)));
 }
 function inspectGuardWindow(){
- if(!strictExamActive()||!guardMobile())return;
+ if(!strictExamActive())return;
  const now=Date.now(),m=guardMetrics(),typing=guardTyping();
  if(guardBaseline&&m.angle!==guardBaseline.angle){
   guardBaseline={...guardBaseline,angle:m.angle,w:guardBaseline.h,h:guardBaseline.w,vw:guardBaseline.vh,vh:guardBaseline.vw,sw:guardBaseline.sh,sh:guardBaseline.sw};guardRotationAt=now;guardSuspiciousAt=0;return;
  }
  if(now-guardRotationAt<1500)return;
- const bad=guardSmallWindow(m,typing)||guardShrunk(guardBaseline,m,typing);
- if(bad){if(!guardSuspiciousAt)guardSuspiciousAt=now;else if(now-guardSuspiciousAt>=700)lockExam("Phát hiện vùng màn hình bị thu nhỏ bất thường (nghi chia đôi màn hình hoặc cửa sổ nổi)");return}
+ const bad=(guardMobile()&&guardSmallWindow(m,typing))||guardShrunk(guardBaseline,m,typing)||(!guardMobile()&&guardBaseline&&((m.ow>0&&guardBaseline.ow>0&&m.ow<guardBaseline.ow*.92)||(m.oh>0&&guardBaseline.oh>0&&m.oh<guardBaseline.oh*.92)));
+ if(bad){if(!guardSuspiciousAt)guardSuspiciousAt=now;else if(now-guardSuspiciousAt>=250)lockExam("Phát hiện vùng màn hình bị thu nhỏ bất thường (nghi chia đôi màn hình hoặc cửa sổ nổi)");return}
  guardSuspiciousAt=0;
  if(!guardBaseline)guardBaseline=m;
  else if(!typing&&m.w>=guardBaseline.w&&m.h>=guardBaseline.h)guardBaseline=m;
 }
-function scheduleGuardWindow(){if(!strictExamActive())return;inspectGuardWindow();clearTimeout(guardResizeTimer);guardResizeTimer=setTimeout(inspectGuardWindow,850)}
+function scheduleGuardWindow(){if(!strictExamActive())return;inspectGuardWindow();clearTimeout(guardResizeTimer);guardResizeTimer=setTimeout(inspectGuardWindow,300)}
 window.addEventListener("resize",scheduleGuardWindow);
 window.visualViewport?.addEventListener("resize",scheduleGuardWindow);
 window.addEventListener("orientationchange",scheduleGuardWindow);
-window.addEventListener("blur",()=>{if(!strictExamActive())return;clearTimeout(guardBlurTimer);guardBlurTimer=setTimeout(()=>{if(strictExamActive()&&!document.hasFocus())lockExam("Mất tiêu điểm màn hình làm bài (có thể do cửa sổ nổi hoặc ứng dụng phủ)")},900)});
-window.addEventListener("focus",()=>clearTimeout(guardBlurTimer));
+window.addEventListener("blur",()=>{if(strictExamActive())lockExam("Rời hoặc mất tiêu điểm màn hình làm bài (có thể do cửa sổ nổi hoặc ứng dụng phủ)")});
 document.addEventListener("fullscreenchange",()=>{if(!strictExamActive())return;if(document.fullscreenElement)guardFullscreen=true;else if(guardFullscreen)lockExam("Thoát chế độ toàn màn hình")});
 document.addEventListener("contextmenu",e=>{if(strictExamActive())e.preventDefault()});
 document.addEventListener("copy",e=>{if(strictExamActive())e.preventDefault()});
 document.addEventListener("cut",e=>{if(strictExamActive())e.preventDefault()});
 document.addEventListener("paste",e=>{if(strictExamActive())e.preventDefault()});
 
-function strictExamActive(){return student&&examMode&&reviewMode==="exam"&&!!startedAt&&!submitted&&!examLock}
+function strictExamActive(){return student&&examMode&&!!startedAt&&!submitted&&!examLock}
 function lockExam(reason,render=true){
  if(!strictExamActive())return;
- examLock={reason,at:Date.now()};finishedAt=examLock.at;submitted=true;saveExam();
+ examLock={reason,at:Date.now()};finishedAt=examLock.at;submitted=true;saveDeviceLock();saveExam();
  if(render)showLockedExam();
 }
 function showLockedExam(){
@@ -498,8 +500,10 @@ function showLockedExam(){
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)lockExam("Rời tab hoặc chuyển ứng dụng",false);else if(examLock)showLockedExam()});
 window.addEventListener("pagehide",()=>lockExam("Thoát hoặc tải lại trang",false));
+document.addEventListener("freeze",()=>lockExam("Trang làm bài bị chuyển sang nền",false));
+window.addEventListener("hashchange",()=>lockExam("Thay đổi đường link trong khi làm bài"));
 window.addEventListener("pageshow",()=>{if(examLock)showLockedExam()});
-window.addEventListener("storage",e=>{if(strictExamActive()&&e.key===examStorageKey()&&e.newValue){try{const v=JSON.parse(e.newValue);if(v.examLock){examLock=v.examLock;submitted=true;finishedAt=v.finishedAt;showLockedExam()}}catch{}}});
+window.addEventListener("storage",e=>{if(!strictExamActive())return;if(e.key===examDeviceLockKey()){const v=readDeviceLock();if(v){examLock=v.lock;submitted=true;finishedAt=examLock.at;saveExam();showLockedExam()}}else if(e.key===examStorageKey()&&e.newValue){try{const v=JSON.parse(e.newValue);if(v.examLock){examLock=v.examLock;submitted=true;finishedAt=v.finishedAt;saveDeviceLock();showLockedExam()}}catch{}}});
 function summary(){
  if(examLock){showLockedExam();return}if(!submitted)return;leaveProjection();vipReview=false;stopClock();closeInk();resetInk();
  for(const id of ["tocDialog","mediaDialog","reportDialog"])if($(id).open)$(id).close();
@@ -520,7 +524,7 @@ function summary(){
 }
 function finishExam(auto=false){if(examLock||submitted||!startedAt||!queue.length)return;submitted=true;finishedAt=auto?Math.min(Date.now(),deadline):Date.now();document.body.classList.add("submitted");saveExam();summary()}
 $("returnScore").onclick=summary;
-$("submitExam").onclick=()=>{if(submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;if(confirm("Nộp bài? Đã trả lời "+n+"/"+queue.length+" câu. Sau khi nộp sẽ hiện phiếu kết quả."))finishExam(false)};
+$("submitExam").onclick=()=>{if(submitted)return;let n=queue.filter(q=>C.complete(q,answers[key(q)])).length;const d=document.createElement("dialog");el("h2","Xác nhận nộp bài",d);el("p","Đã trả lời "+n+"/"+queue.length+" câu. Sau khi nộp sẽ hiện phiếu kết quả.",d);const back=el("button","Tiếp tục làm",d),ok=el("button","Nộp bài",d);back.onclick=()=>d.close();ok.onclick=()=>{d.close();finishExam(false)};d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal()};
 $("reportBtn").onclick=()=>{};$("closeReport").onclick=()=>$("reportDialog").close();
 $("copyReport").onclick=()=>{};$("downloadReport").onclick=()=>{};
 $("studentToc").onclick=()=>$("toc").click();
@@ -537,14 +541,15 @@ async function shared(p){
    // Load each source once, then reconstruct the exact original order.
    for(let i=0;i<entries.length;i+=12){loaded.push(...await Promise.all(entries.slice(i,i+12).map(e=>getSharedQuestion(e.fileId,e.id,e.variant))));$("question").textContent="Đã tải "+loaded.length+"/"+entries.length+" câu."}document.body.classList.remove("loadingShared");
    examMode=true;reviewMode=hp.get("mode")==="practice"?"practice":"exam";examToken=token;queue=loaded;pos=navigationOrder(queue)[0]??0;answers={};checkedState={};submitted=false;duration=Number(hp.get("m")||45);if(!Number.isInteger(duration)||duration<1||duration>180)throw Error("Thời gian đề không hợp lệ.");examTitle=(hp.get("title")||"Bài luyện tập").slice(0,100);startedAt=0;deadline=0;finishedAt=0;studentInfo={name:"",cls:""};
-   try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0));startedAt=Number(old.startedAt)||0;deadline=startedAt?startedAt+duration*60000:0;finishedAt=Number(old.finishedAt)||0;studentInfo=old.studentInfo||studentInfo;examLock=reviewMode==="exam"&&old.examLock&&typeof old.examLock.reason==="string"&&Number.isFinite(old.examLock.at)?old.examLock:null}}catch{}
+   try{let old=JSON.parse(localStorage.getItem(examStorageKey())||"null");if(old&&typeof old.answers==="object"&&old.answers){answers=old.answers;submitted=old.submitted===true;pos=Math.max(0,Math.min(queue.length-1,Number.isInteger(old.pos)?old.pos:0));startedAt=Number(old.startedAt)||0;deadline=startedAt?startedAt+duration*60000:0;finishedAt=Number(old.finishedAt)||0;studentInfo=old.studentInfo||studentInfo;examLock=old.examLock&&typeof old.examLock.reason==="string"&&Number.isFinite(old.examLock.at)?old.examLock:null}}catch{}
+   const priorLock=readDeviceLock();if(priorLock){examLock=priorLock.lock;startedAt=startedAt||priorLock.startedAt||examLock.at;finishedAt=examLock.at;submitted=true;studentInfo=priorLock.studentInfo||studentInfo;answers=priorLock.answers||answers}else if(examLock){saveDeviceLock()}
    document.body.classList.add("examStudent");document.body.classList.toggle("submitted",submitted);if(submitted)for(const q of queue)checkedState[key(q)]=C.score(q,answers[key(q)]);
-   if(startedAt){if(examLock){submitted=true;showLockedExam()}else if(submitted)summary();else if(reviewMode==="exam"){lockExam("Mở lại trang khi bài kiểm tra chưa nộp")}else{show();startClock()}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+(reviewMode==="exam"?"Không rời tab, chia đôi màn hình, dùng cửa sổ nổi hoặc AI phủ, tải lại trang. Dấu hiệu vi phạm sẽ khóa bài.":"Luyện tập · chỉ xem tổng điểm đối với khách");$("presentView").hidden=true;$("startDialog").showModal()}return true;
+   if(startedAt){if(examLock){submitted=true;showLockedExam()}else if(submitted)summary();else{lockExam("Mở lại trang khi bài kiểm tra chưa nộp")}}else{$("startTitle").textContent=examTitle;$("startInfo").textContent=queue.length+" câu · "+duration+" phút · "+"Không rời tab, chia đôi màn hình, dùng cửa sổ nổi hoặc AI phủ, tải lại trang. Dấu hiệu vi phạm sẽ khóa bài.";$("presentView").hidden=true;$("startDialog").showModal()}return true;
  }
  if(!id||(!file&&lesson!=="boyle-khoi12"))throw Error("Link bài tập không hợp lệ.");
  queue=[await getSharedQuestion(file,id,p.get("v"))];if(queue.length!==1)throw Error("Link một câu không hợp lệ.");examToken="";deadline=0;document.body.classList.remove("examStudent","submitted");document.body.classList.remove("loadingShared");pos=0;answers={};checkedState={};examMode=false;submitted=false;startedAt=0;finishedAt=0;reviewMode="practice";examTitle=questionShareTitle(queue[0]);studentInfo={name:"",cls:""};$("startTitle").textContent=examTitle;$("startInfo").textContent="1 câu · Luyện tập không giới hạn thời gian";$("presentView").hidden=true;$("startDialog").showModal();return true;
 }
-$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode&&reviewMode==="exam"){if(guardMobile()&&guardSmallWindow(guardMetrics())){alert("Hãy tắt chia đôi màn hình hoặc cửa sổ nổi, mở trình duyệt toàn màn hình rồi bắt đầu.");return}try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock();if(strictExamActive()){guardBaseline=guardMetrics();guardSuspiciousAt=0;guardRotationAt=0;guardFullscreen=!!document.fullscreenElement;if(guardMobile()&&document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{if(strictExamActive()){guardFullscreen=true;inspectGuardWindow()}}).catch(()=>{})}}};
+$("startDialog").addEventListener("cancel",e=>e.preventDefault());$("startForm").onsubmit=e=>{e.preventDefault();let name=$("studentName").value.trim(),cls=$("studentClass").value.trim();if(!name||!cls)return;studentInfo={name,cls};if(examMode){if(guardMobile()&&guardSmallWindow(guardMetrics(),guardTyping())){alert("Hãy tắt chia đôi màn hình hoặc cửa sổ nổi, mở trình duyệt toàn màn hình rồi bắt đầu.");return}try{localStorage.setItem("lhm-lock-test","1");localStorage.removeItem("lhm-lock-test")}catch{alert("Trình duyệt không hỗ trợ lưu trạng thái khóa. Hãy mở bằng trình duyệt thường.");return}}startedAt=Date.now();deadline=examMode?startedAt+duration*60000:0;saveExam();$("startDialog").close();$("presentView").hidden=false;show();startClock();if(strictExamActive()){guardBaseline=guardMetrics();guardSuspiciousAt=0;guardRotationAt=0;guardFullscreen=!!document.fullscreenElement;if(document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{if(strictExamActive()){guardFullscreen=true;guardBaseline=guardMetrics();guardSuspiciousAt=0;inspectGuardWindow()}}).catch(()=>{})}}};
 const mobileToolsToggle=$("mobileToolsToggle");
 function closeMobileTools(){ $("presentView").classList.remove("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded","false");}
 mobileToolsToggle.onclick=()=>{let on=$("presentView").classList.toggle("mobileToolsOpen");mobileToolsToggle.setAttribute("aria-expanded",String(on))};
