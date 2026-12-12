@@ -419,3 +419,7 @@ body:not(.student):not(.presenting)>header .headerActions{min-width:0;max-width:
 
 /* V82 GitHub navigation */
 .adminGithubBank:not([hidden]){display:grid;gap:5px;margin:8px 0 10px}.adminGithubBank a:not([hidden]){display:block;padding:7px 8px;border:1px solid #9bb9d3;border-radius:6px;background:#edf5ff;color:#154c7b;font-size:12px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.adminGithubBank a:first-child{background:#153d61;color:#fff}.adminGithubBank a:hover{text-decoration:underline}.adminGithubBank[hidden],.adminGithubBank a[hidden]{display:none!important}
+
+/* V83: TeX source soft line breaks are spaces; render() emits explicit breaks for paragraphs and labeled steps. */
+.textext{white-space:normal;overflow-wrap:anywhere}
+#editPreview>b:first-child{display:block;margin-bottom:8px}
