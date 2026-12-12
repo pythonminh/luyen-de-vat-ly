@@ -423,3 +423,6 @@ body:not(.student):not(.presenting)>header .headerActions{min-width:0;max-width:
 /* V83: TeX source soft line breaks are spaces; render() emits explicit breaks for paragraphs and labeled steps. */
 .textext{white-space:normal;overflow-wrap:anywhere}
 #editPreview>b:first-child{display:block;margin-bottom:8px}
+
+/* V84 video production prompt */
+.videoPromptDialog{width:min(900px,94vw);max-height:90dvh;overflow:auto;box-sizing:border-box}.videoPromptDialog textarea{display:block;width:100%;box-sizing:border-box;min-height:220px;resize:vertical;font:13px/1.5 monospace;margin:8px 0}.videoGroupOptions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;padding:10px;background:#edf5ff;border-radius:8px}.videoGroupOptions input[type=number]{width:5em;max-width:100%}.videoPromptDialog .actions{flex-wrap:wrap}.videoPromptDialog [role=status]{overflow-wrap:anywhere}
