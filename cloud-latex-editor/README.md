@@ -10,3 +10,7 @@ Worker độc lập, không thay thế Worker VIP và không cần D1.
 API kiểm tra ADMIN, chỉ cho ghi .tex trong ngan-hang/, đối chiếu SHA và đúng một khối, giữ bản snapshot cũ cho link học sinh, không force push. Ghi main và gh-pages là hai bước riêng; nếu publish lỗi, giao diện báo main đã lưu. Không ghi thử dữ liệu thật trong quá trình cài đặt.
 
 Nếu subdomain khác, sửa latexWorker trong bank-app-v59.js. Không thay đổi Worker VIP đang chạy.
+
+## V69 AI
+
+Deploy lại Worker; đặt Secret GEMINI_API_KEY và biến GEMINI_MODEL là ID model Gemini hỗ trợ generateContent mà tài khoản có quyền sử dụng. /health báo version 69, aiReady. AI chỉ tạo bản nháp, giáo viên phải áp dụng, xem trước và xác nhận ghi. Chỉ gửi khối câu được chọn và yêu cầu biên tập tới Gemini; không gửi token GitHub hoặc dữ liệu học sinh.
