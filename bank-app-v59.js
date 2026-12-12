@@ -142,10 +142,10 @@ function treeRender(){
  for(const [name,value] of entries){if(value instanceof Map){let d=el("details",undefined,parent);d.open=!!term;let s=el("summary",undefined,d);el("span",name,s);el("small",String(count(value)),s);draw(value,d,depth+1)}else{let b=el("button",displayFile(value),parent);b.title=value.path;b.dataset.file=value.id;b.onclick=()=>{setBankDrawer(false);openFile(value)}}}}
  draw(map,host,0);if(!host.children.length)el("p","Không có tệp phù hợp.",host);
 }
-function setBankDrawer(open){document.body.classList.toggle("bankDrawer",open);$("mobileBank").setAttribute("aria-expanded",String(open));$("bankBackdrop").hidden=!open}
+function setBankDrawer(open){open=!!open&&matchMedia("(max-width:960px)").matches&&!student;document.body.classList.toggle("bankDrawer",open);$("mobileBank").setAttribute("aria-expanded",String(open));$("bankBackdrop").hidden=!open}
 $("mobileBank").onclick=()=>setBankDrawer(!document.body.classList.contains("bankDrawer"));
 $("browseBank").onclick=()=>setBankDrawer(true);$("closeBank").onclick=()=>setBankDrawer(false);$("bankBackdrop").onclick=()=>setBankDrawer(false);
-window.matchMedia("(max-width:800px)").addEventListener("change",()=>setBankDrawer(false));
+window.matchMedia("(max-width:960px)").addEventListener("change",()=>setBankDrawer(false));
 const loadingFiles=new Map();
 async function getFile(f){
  if(cache.has(f.id))return cache.get(f.id);
@@ -160,7 +160,7 @@ function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!row
 async function openFile(f){
  let seq=++loadSeq;bankMode();active=f;for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
  $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("documentSource").hidden=true;setRows([]);
- try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){$("documentSource").hidden=false;$("documentSource").textContent="Tệp này không có câu hỏi tương tác. Nội dung LaTeX gốc được quản lý tại ADMIN."}}
+ try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){const dest=$("documentSource");dest.hidden=false;dest.replaceChildren();if(role(f)==="Lý thuyết"||role(f)==="Phương pháp"){const content=C.clean(data.raw).replace(/\\input\s*\{[^{}]*\}/g,"").trim();const placeholder=/Chưa soạn|Các ý kiến thức cốt lõi của bài/i.test(content);if(placeholder)el("p","Tệp nguồn đang là mẫu, chưa có nội dung hoàn chỉnh. Không tự sinh lý thuyết.",dest).className="warning";if(content)render(content,el("div",undefined,dest),f);else el("p","Tệp nguồn chưa có nội dung.",dest);const details=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",details);el("pre",data.raw,details);typeset([dest])}else{dest.textContent="Tệp này không có câu hỏi tương tác.";if(data.raw.trim()){const d=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",d);el("pre",data.raw,d)}}}}
  catch(e){if(seq===loadSeq){$("loadStatus").textContent=e.message;error(e.message)}}
 }
 $("loadLesson").onclick=async()=>{if(!active)return;let seq=++loadSeq;let same=manifest.files.filter(f=>lessonKey(f)===lessonKey(active)&&role(f)==="Bài tập");$("loadStatus").textContent="Đang đọc "+same.length+" tệp…";let data=await Promise.allSettled(same.map(getFile));if(seq!==loadSeq)return;let list=data.filter(x=>x.status==="fulfilled").flatMap(x=>x.value.rows);let seen=new Set();list=list.filter(q=>{let k=q.text+"|"+JSON.stringify(q.options)+"|"+q.answer;if(seen.has(k))return false;seen.add(k);return true});setRows(list);$("documentSource").hidden=true;$("lessonTitle").textContent=displayLesson(active);$("loadStatus").textContent=list.length+" câu sau khi loại trùng nội dung chính xác · "+data.filter(x=>x.status==="rejected").length+" tệp không đọc được."};
@@ -438,7 +438,7 @@ $("reveal").onclick=()=>reveal(false);$("solution").onclick=()=>allowReview()?re
 
 $("variant").onclick=()=>{if(!queue[pos])return;let q=C.variant(queue[pos],Math.floor(Math.random()*100000));if(!q)return;queue[pos]=q;show()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{error("Dùng F11 để toàn màn hình.")}};
-$("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:800px)").matches)setBankDrawer(true)}};
+$("back").onclick=bankMode;$("home").onclick=()=>{if(student)location.href=location.pathname;else{bankMode();if(matchMedia("(max-width:960px)").matches)setBankDrawer(true)}};
 let projectionOwnFullscreen=false,projectionEntering=false,focusTimer=null;
 function updateFocusBar(){const now=Date.now();$("focusReal").textContent=new Date(now).toLocaleTimeString("vi-VN",{hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"});$("focusElapsed").textContent=C.formatTime(startedAt?Math.max(0,Math.floor(((finishedAt||now)-startedAt)/1000)):0);$("focusRemainBox").hidden=!examMode||!deadline;$("focusRemain").textContent=C.formatTime(deadline?C.remaining(deadline,finishedAt||now):0);$("focusRemainBox").classList.toggle("urgent",examMode&&deadline>0&&!submitted&&C.remaining(deadline,now)<=60);$("focusCount").textContent=$("slideCounter").textContent;$("focusPrev").disabled=$("prev").disabled;$("focusNext").disabled=$("next").disabled}
 $("focusPrev").onclick=()=>moveQuestion(-1);$("focusNext").onclick=()=>moveQuestion(1);$("focusPen").onclick=()=> $("pen").click();
@@ -940,3 +940,11 @@ async function installLHM(){
 $("installApp").onclick=installLHM;$("installVipApp").onclick=installLHM;
 window.addEventListener("appinstalled",()=>{installPrompt=null;installHint("Đã cài ứng dụng. Mở biểu tượng trên màn hình chính.")});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("lhm-sw.js",{scope:"./"}).catch(()=>{})}
+
+/* V66 teacher viewport controls; student exam lock logic is unchanged. */
+(function(){
+ const b=$("bankFullscreen");if(!b)return;
+ function update(){b.textContent=document.fullscreenElement?"⛶ Thoát toàn màn hình":"⛶ Toàn màn hình";b.setAttribute("aria-pressed",String(!!document.fullscreenElement))}
+ b.onclick=async()=>{if(student||isSharedRoute())return;try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{error("Trình duyệt chưa hỗ trợ toàn màn hình. Trên máy tính có thể dùng F11.")}}catch{error("Không bật được toàn màn hình. Hãy thử F11 trên máy tính.")}};
+ document.addEventListener("fullscreenchange",update);update();
+})();

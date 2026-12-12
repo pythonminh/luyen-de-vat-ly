@@ -1,0 +1,56 @@
+/* V66 — fluid viewport, scoped teacher layout, touch-friendly studio. */
+html{width:100%;min-width:0}
+body:not(.student):not(.presenting):not(.sharedBoot){width:100%;max-width:none;min-width:0;min-height:100vh;min-height:100dvh}
+body:not(.student):not(.presenting):not(.sharedBoot)>main{width:100%;max-width:none;min-width:0;margin:0;display:grid;grid-template-columns:clamp(220px,17vw,350px) minmax(0,1fr);gap:clamp(8px,1vw,18px);padding:clamp(8px,1vw,18px);align-items:start}
+body:not(.student):not(.presenting):not(.sharedBoot) #workspace{width:100%;max-width:none;min-width:0;margin:0;padding:clamp(10px,1.2vw,22px);min-height:calc(100dvh - 130px)}
+body:not(.student):not(.presenting):not(.sharedBoot) #sidebar{width:100%;min-width:0;max-width:none;max-height:calc(100dvh - 28px);overflow:auto;position:sticky;top:10px}
+body:not(.student):not(.presenting)>header{padding:clamp(8px,1vw,18px) clamp(10px,1.2vw,24px);width:100%;gap:10px}
+body:not(.student):not(.presenting)>header strong{font-size:clamp(17px,1.2vw,24px)}
+body:not(.student):not(.presenting)>header small{font-size:clamp(11px,.8vw,14px)}
+body:not(.student):not(.presenting)>header .headerActions{flex-wrap:wrap;gap:6px}
+#catalogView,#questionList,#filters,#matrixPanel,#matrix,#fileActions,#documentSource{min-width:0;max-width:100%}
+#catalogView #lessonTitle{font-size:clamp(20px,1.65vw,30px);overflow-wrap:anywhere}
+#catalogView #documentSource{font:clamp(15px,1.15vw,19px)/1.6 system-ui,sans-serif;white-space:normal;overflow:auto;max-height:none}
+#catalogView #documentSource pre{font:13px/1.5 monospace;max-height:50vh}
+#catalogView #documentSource details{margin-top:12px}
+#catalogView .qcard,#catalogView .preview{min-width:0;max-width:100%}
+#catalogView img,#catalogView svg,#documentSource img,#documentSource svg{max-width:100%;height:auto}
+#catalogView .texDisplay,#catalogView mjx-container[display="true"],#documentSource mjx-container[display="true"]{max-width:100%;overflow-x:auto}
+#catalogView .actions>*{min-width:0;max-width:100%}
+#catalogView select{min-width:0}
+#bankFullscreen{white-space:normal}
+body.student #bankFullscreen{display:none!important}
+@media(min-width:961px){body:not(.student):not(.presenting):not(.sharedBoot) #sidebar{display:block}body:not(.student):not(.presenting)>header #mobileBank,body:not(.student):not(.presenting) #closeBank,body:not(.student):not(.presenting) #browseBank,body:not(.student):not(.presenting) #bankBackdrop{display:none!important}}
+@media(min-width:1500px){#catalogView #questionList{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#questionList>p.muted,#questionList>button{grid-column:1/-1}}
+@media(max-width:960px){body:not(.student):not(.presenting):not(.sharedBoot)>main{display:block;width:100%;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+body:not(.student):not(.presenting):not(.sharedBoot) #sidebar{display:none}
+body.bankDrawer:not(.student):not(.presenting):not(.sharedBoot) #sidebar{display:block;position:fixed;z-index:101;inset:0 auto 0 0;width:min(90vw,390px);height:100dvh;max-height:none;border-radius:0;padding:14px;overflow:auto;overscroll-behavior:contain;box-shadow:4px 0 25px #17253644}
+body.bankDrawer:not(.student):not(.presenting) #bankBackdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:100;background:#17253677;border:0;border-radius:0;padding:0}
+body:not(.student):not(.presenting) #mobileBank,body:not(.student):not(.presenting) #closeBank,body:not(.student):not(.presenting) #browseBank{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+body:not(.student):not(.presenting) #browseBank{width:100%;margin:5px 0}
+body:not(.student):not(.presenting):not(.sharedBoot) #workspace{min-height:calc(100dvh - 160px)}
+#catalogView .actions button{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:600px){body:not(.student):not(.presenting)>header strong{font-size:clamp(13px,3.9vw,17px)}body:not(.student):not(.presenting)>header .headerActions{grid-template-columns:repeat(2,minmax(0,1fr))}#filters{grid-template-columns:repeat(2,minmax(0,1fr))}#filters select{font-size:14px}#catalogView .actions button{min-height:40px}#catalogView #questionList{grid-template-columns:minmax(0,1fr)}}
+.st-dialog[open]{box-sizing:border-box;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:clamp(8px,1vw,16px);border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto;gap:4px}
+.st-dialog .st-head,.st-dialog .st-filter,.st-dialog .st-actions{flex:0 0 auto;min-width:0}
+.st-head-buttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+.st-dialog .st-grid{flex:1 0 auto;min-height:0;grid-template-columns:minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,.9fr);align-items:stretch}
+.st-dialog .st-grid>section{min-width:0;padding:clamp(8px,.8vw,14px)}
+.st-dialog .st-scroll{height:clamp(240px,calc(100dvh - 350px),75dvh);max-width:100%;min-width:0}
+.st-dialog #st-chosen{height:clamp(120px,24dvh,450px)}
+.st-dialog .st-filter>select{width:auto;min-width:0;flex:0 1 auto;max-width:100%}
+.st-dialog #st-lesson{flex:1 1 240px;min-width:0}
+.st-dialog #st-search{flex:1 1 180px;width:auto;min-width:0}
+.st-dialog .st-actions{position:sticky;bottom:0;background:#f6f8fb;padding:7px 0 max(7px,env(safe-area-inset-bottom));z-index:3}
+.st-dialog .st-actions button{flex:1 1 auto;font-size:clamp(12px,.9vw,15px);min-height:40px;white-space:normal}
+.st-dialog .st-filter button,.st-dialog .st-tabs button,.st-head-buttons button{min-height:38px;font-size:13px}
+.st-dialog #st-matrix table{table-layout:fixed;width:100%}
+.st-dialog #st-matrix input{width:100%;min-width:0;max-width:100%}
+.st-dialog #st-tex{max-height:none;overflow-wrap:anywhere}
+.st-dialog #st-preview mjx-container[display="true"],.st-subdialog mjx-container[display="true"]{max-width:100%;overflow-x:auto}
+.st-dialog img,.st-subdialog img{max-width:100%;height:auto}
+.st-subdialog{max-width:calc(100% - 12px);min-width:0}
+@media(max-width:1200px) and (min-width:761px){.st-dialog .st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-dialog .st-grid>section:last-child{grid-column:1/-1}.st-dialog .st-scroll{height:clamp(240px,45dvh,500px)}.st-dialog #st-chosen{height:22dvh}}
+@media(max-width:760px){.st-dialog[open]{padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}.st-dialog .st-head{align-items:flex-start;flex-wrap:wrap}.st-dialog .st-head b{font-size:15px}.st-head-buttons{flex-wrap:nowrap}.st-dialog .st-filter>select{flex:1 1 110px;font-size:14px}.st-dialog #st-lesson{flex:1 1 100%}.st-dialog .st-grid{grid-template-columns:minmax(0,1fr);gap:8px}.st-dialog .st-scroll{height:clamp(180px,34dvh,340px)}.st-dialog #st-chosen{height:22dvh}.st-dialog .st-actions{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.st-dialog .st-actions button{min-width:0;font-size:12px;padding:7px}.st-dialog #st-search{font-size:16px}.st-dialog .st-grid>section{padding:8px}.st-dialog #st-list{min-width:480px}.st-dialog .st-scroll{overflow:auto}.st-subdialog{width:calc(100% - 12px);padding:10px}.st-dialog #st-title{font-size:16px}}
+@media print{.st-dialog[open]{display:none!important}}
