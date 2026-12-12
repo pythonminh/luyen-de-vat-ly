@@ -413,3 +413,6 @@ body:not(.student):not(.presenting)>header .headerActions{min-width:0;max-width:
 #vipRecoverStatus:not(:empty){display:block;padding:8px;background:#e5f3ff;color:#174e87;border-radius:6px;line-height:1.4;min-width:0;overflow-wrap:anywhere}#vipRecoverStatus.bad{background:#fff0e9;color:#9b2929}#vipRecoverShortcut{display:block;width:100%;margin:5px 0;background:#175c9f;color:white}#vipRecoverCreate:disabled{opacity:.75;cursor:wait}
 
 #vipRecoverPanel label{display:block;font-weight:600;margin:6px 0}#vipRecoverPanel input{width:100%;min-width:0}#vipRecoverToggle{background:#fff2c7;color:#78520b}
+
+/* V80 inline teacher solution editor */
+.quickSolutionEditor{flex:1 0 100%;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid #a9c1d8;border-radius:8px;background:#f7fbff;margin-top:8px}.quickSolutionEditor textarea{display:block;width:100%;box-sizing:border-box;min-height:160px;resize:vertical;font:14px/1.5 monospace;margin:8px 0;padding:10px}.quickSolutionPreview,.adminSolutionPreview:not([hidden]){flex-basis:100%;min-width:0;overflow-wrap:anywhere}.quickSolutionEditor [role=status]{white-space:normal;margin:8px 0 0}
