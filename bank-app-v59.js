@@ -1007,7 +1007,55 @@ function solutionReplace(raw,solution){let masked=raw.replace(/(^|[^\\])(?:\\\\)
 function adminDraft(){if(!directEdit?.selected)throw Error("Đọc và chọn câu gốc trên main trước.");return (adminEditMode==="solution"||adminEditMode==="ai-solution")?solutionReplace(directEdit.selected.raw,$("solutionOnlyText").value.trim()):$("editText").value.trim()}
 function validateAdminDraft(original,draft){const p=splitAdminBlock(original),q=splitAdminBlock(draft);if(p.sourceId!==q.sourceId)throw Error("Không thay đổi ID nguồn.");if(!["replace","ai-structure"].includes(adminEditMode)&&p.kind!==q.kind)throw Error("Không đổi loại câu ở chế độ này.");if(q.kind!=="TL"&&!q.gradable)throw Error("Đáp án chưa hợp lệ.");if(!q.solution.trim())throw Error("Thiếu lời giải.");if(q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error(q.issues.join(" · "));return q}
 function setupAdminMode(){if(!$("adminMode"))return;const b=directEdit?.selected;const sol=adminEditMode==="solution"||adminEditMode==="ai-solution";$("adminMode").textContent=adminModeLabels[adminEditMode]||"Sửa câu hỏi";$("solutionOnlyPanel").hidden=!sol;$("editText").parentElement.hidden=sol;$("adminAiPanel").hidden=!adminEditMode.startsWith("ai-");$("adminAiRun").disabled=!b||adminAiBusy;$("copyAiPrompt").disabled=!b;$("adminAiApply").disabled=true;$("adminAiOutput").value="";$("directPreview").disabled=!b;if(b&&sol){try{$("solutionOnlyText").value=splitAdminBlock(b.raw).solution}catch{$("solutionOnlyText").value=""}}else $("solutionOnlyText").value=""}
-async function openAdminQuestion(q,mode,card){if(student||!q)return;if(!canEdit()){openAdminLogin();return}if(mode==="view"&&card){if(!await verifyEditorAdmin())return;const p=card.querySelector(".adminSolutionPreview");if(!p)return;p.hidden=!p.hidden;if(p.hidden)return;p.replaceChildren();el("h4","Lời giải nguồn · ADMIN",p);el("b","Đáp án: "+(C.answer(q)||"Tự luận / chưa có"),p);if(q.solution)render(q.solution,p,files.get(q.fileId));else el("p","Chưa có lời giải nguồn.",p);if(q.issues?.length)el("p",q.issues.join(" · "),p).className="warning";typeset([p]);return}
+/* V80: inline ADMIN solution editor; save to Worker without opening a dialog. */
+let quickSolutionBusy=false;
+function openQuickSolution(q,card){
+ if(!canEdit()||student||isSharedRoute()||!q?.fileId||!card)return;
+ const old=card.querySelector(".quickSolutionEditor");if(old){old.hidden=false;old.querySelector("textarea")?.focus();return}
+ const f=files.get(q.fileId);if(!f){error("Không có tệp nguồn.");return}
+ const p=el("div",undefined,card.querySelector(".adminQuestionTools")||card);p.className="quickSolutionEditor";
+ el("strong","Sửa nhanh lời giải · ADMIN",p);
+ el("p","Chỉ sửa phần lời giải LaTeX; giữ nguyên đề, đáp án và ID.",p).className="muted";
+ const input=el("textarea",undefined,p);input.rows=10;input.spellcheck=false;input.value=q.solution||"";input.setAttribute("aria-label","Nội dung lời giải LaTeX");
+ const actions=el("div",undefined,p);actions.className="actions";
+ const save=el("button","💾 Lưu lời giải ngay",actions);save.type="button";save.className="primary";
+ const preview=el("button","Xem trước",actions);preview.type="button";
+ const cancel=el("button","Đóng",actions);cancel.type="button";
+ const status=el("p","Sửa trực tiếp rồi bấm Lưu lời giải ngay.",p);status.setAttribute("role","status");
+ const result=el("div",undefined,p);result.className="quickSolutionPreview";result.hidden=true;
+ let done=false;const initial=input.value;
+ function draftFor(raw){const a=splitAdminBlock(raw),d=solutionReplace(raw,input.value.trim()),b=splitAdminBlock(d);
+  if(!b.solution.trim()||a.kind!==b.kind||a.sourceId!==b.sourceId||a.text!==b.text||a.answer!==b.answer||JSON.stringify(a.options)!==JSON.stringify(b.options)||b.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error("Lời giải chưa hợp lệ hoặc làm thay đổi câu hỏi/đáp án.");
+  return d}
+ preview.onclick=()=>{try{if(!canEdit())throw Error("Phiên ADMIN đã hết hạn.");const b=splitAdminBlock(draftFor(q.raw));result.replaceChildren();render(b.solution,result,f);result.hidden=false;typeset([result]);status.textContent="Đã xem trước lời giải; chưa ghi GitHub."}catch(e){status.textContent=e.message}};
+ cancel.onclick=()=>{if(quickSolutionBusy)return;if(!done&&input.value!==initial&&!confirm("Đóng bản nháp chưa lưu?"))return;p.remove()};
+ save.onclick=async()=>{
+  if(quickSolutionBusy||directBusy||done)return;if(!canEdit()){status.textContent="Phiên ADMIN hết hạn. Bản nháp còn ở đây; đăng nhập lại rồi lưu.";openAdminLogin();return}
+  if(input.value.trim()===initial.trim()){status.textContent="Lời giải chưa thay đổi; không cần ghi lại.";return}
+  let draft;try{draft=draftFor(q.raw)}catch(e){status.textContent=e.message;return}
+  quickSolutionBusy=true;save.disabled=true;input.disabled=true;cancel.disabled=true;preview.disabled=true;
+  const g=adminGeneration;rememberBankReturn(q);status.textContent="Đang đối chiếu nguồn main và xác thực Worker…";
+  try{
+   const source=await editorRequest("read",{path:f.path});
+   if(g!==adminGeneration||!canEdit())throw Error("Phiên ADMIN đã thay đổi.");
+   if(!source.sha||!Array.isArray(source.blocks))throw Error("Worker không trả nguồn hợp lệ.");
+   const matches=source.blocks.filter(b=>norm(b.raw).trim()===norm(q.raw).trim());
+   if(matches.length!==1)throw Error("Câu trên main đã đổi hoặc trùng. Hãy sao chép bản nháp rồi tải lại ngân hàng, không ghi đè.");
+   draft=draftFor(matches[0].raw);
+   status.textContent="Đang lưu lời giải và đồng bộ ngân hàng…";
+   const r=await editorRequest("update",{path:f.path,sha:source.sha,original:matches[0].raw,draft,sync:true,mode:"solution",allowKindChange:false});
+   if(!/^[a-f0-9]{40}$/i.test(r.mainCommit||""))throw Error("Chưa nhận được commit; kiểm tra nguồn trước khi thử lại.");
+   done=true;recordBankSaved(f.path,draft,r.mainCommit,r.published,r.pagesCommit);
+   if(!r.published){status.textContent="Đã lưu main nhưng chưa đồng bộ: "+(r.publishError||"chưa thực hiện")+". Không lưu lại lần nữa.";return}
+   status.textContent="Đã lưu GitHub và đồng bộ.";
+   if(g===adminGeneration&&canEdit())await refreshAtEdited();
+  }catch(e){status.textContent="Chưa xác nhận lưu: "+e.message+" · Bản nháp vẫn còn."}
+  finally{quickSolutionBusy=false;save.disabled=done;input.disabled=done;cancel.disabled=false;preview.disabled=done}
+ };
+ const v=card.querySelector(".adminSolutionPreview");if(v)v.hidden=true;
+ input.focus();p.scrollIntoView({block:"nearest"});
+}
+async function openAdminQuestion(q,mode,card){if(student||!q)return;if(!canEdit()){openAdminLogin();return}if(mode==="solution"&&card){openQuickSolution(q,card);return}if(mode==="view"&&card){if(!await verifyEditorAdmin())return;const p=card.querySelector(".adminSolutionPreview");if(!p)return;p.hidden=!p.hidden;if(p.hidden)return;p.replaceChildren();el("h4","Lời giải nguồn · ADMIN",p);el("b","Đáp án: "+(C.answer(q)||"Tự luận / chưa có"),p);if(q.solution)render(q.solution,p,files.get(q.fileId));else el("p","Chưa có lời giải nguồn.",p);if(q.issues?.length)el("p",q.issues.join(" · "),p).className="warning";const edit=el("button","✎ Sửa & lưu lời giải",p);edit.onclick=()=>openQuickSolution(q,card);typeset([p]);return}
  const pending=q.teacherDraft?q:null;adminEditMode=mode==="view"?"question":mode;rememberBankReturn(q);await editQuestionOnline(pending?pending.teacherDraft.original:q);if(!$("latexEditor").open||!editContext)return;setupAdminMode();await loadDirect();if(pending&&directEdit?.selected&&norm(directEdit.selected.raw).trim()===norm(pending.teacherDraft.source).trim()){$("editText").value=pending.raw;directStatus("Đã khôi phục bản đang chiếu. Bấm Lưu GitHub để cập nhật chính thức.")}}
 $("adminAiRun").onclick=async()=>{if(!canEdit()||!directEdit?.selected||adminAiBusy)return;const d=directEdit,mode=adminEditMode;adminAiBusy=true;$("adminAiRun").disabled=true;$("adminAiApply").disabled=true;directStatus("Đang yêu cầu AI tạo bản nháp, chưa ghi GitHub...");try{const payload={path:d.ctx.f.path,sha:d.sha,original:d.selected.raw,mode,targetKind:$("adminTargetKind").value,instruction:$("adminAiInstruction").value.trim()};const r=await runConfiguredGemini(d,payload);if(d!==directEdit||mode!==adminEditMode)return;$("adminAiOutput").value=r.draft;$("adminAiApply").disabled=false;directStatus("AI đã trả bản nháp. Đọc kỹ đáp án, số liệu, hình vẽ và lời giải trước khi áp dụng.");}catch(e){directStatus("AI chưa chạy được: "+e.message)}finally{adminAiBusy=false;$("adminAiRun").disabled=!directEdit?.selected}};
 function applyReviewedAI(){if(!canEdit()||student||adminAiBusy||directBusy)throw Error("ADMIN chưa sẵn sàng.");if(!directEdit?.selected)throw Error("Chưa chọn câu.");let draft=normalizeLatexOptions($("adminAiOutput").value);draft=validateGenerated(directEdit.selected.raw,draft,adminEditMode,$("adminTargetKind").value);$("adminAiOutput").value=draft;const q=validateAdminDraft(directEdit.selected.raw,draft);if(adminEditMode==="ai-solution")$("solutionOnlyText").value=q.solution;else $("editText").value=draft;previewAdmin();return true}
