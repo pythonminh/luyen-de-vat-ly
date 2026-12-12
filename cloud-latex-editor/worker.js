@@ -1,0 +1,178 @@
+const BankCore=(function makeCore(){
+  "use strict";
+  function clean(s){return s.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))).replace(/\r\n/g,"\n")}
+  function skip(s,i){while(/\s/.test(s[i]||"")&&i<s.length)i++;return i}
+  function group(s,i,open="{",close="}"){i=skip(s,i);if(s[i]!==open)return null;let d=1;for(let j=i+1;j<s.length;j++){if(s[j]==="\\"){if(s[j+1]===open||s[j+1]===close||s[j+1]==="\\"){j++;continue}}if(s[j]===open)d++;if(s[j]===close&&!--d)return {value:s.slice(i+1,j),end:j+1,start:i}}return null}
+  function command(s,name,from=0){let re=new RegExp("\\\\"+name+"(?![A-Za-z])","g");re.lastIndex=from;let m=re.exec(s);if(!m)return null;let end=skip(s,re.lastIndex),opt=group(s,end,"[","]");if(opt)end=skip(s,opt.end);return {start:m.index,end,name}}
+  function take(s,c,n){let out=[],end=c.end;for(let i=0;i<n;i++){let a=group(s,end);if(!a)break;out.push(a.value);end=a.end}return {args:out,end}}
+  function parse(raw){
+    let rows=[],lastEnd=0,dang="Chưa phân dạng";const masked=raw.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))+" ".repeat(m.length-m.indexOf("%")));const re=/\\begin\s*\{(ex|bt)\}([\s\S]*?)\\end\s*\{\1\}/g;let m;
+    while((m=re.exec(masked))){
+      const prefix=raw.slice(lastEnd,m.index),before=clean(prefix);const original=raw.slice(m.index,re.lastIndex);const rawBody=original.replace(/^\\begin\s*\{(?:ex|bt)\}/,"").replace(/\\end\s*\{(?:ex|bt)\}$/,"");lastEnd=re.lastIndex;
+      let c,off=0;while((c=command(before,"dangbt",off))){let a=take(before,c,1);if(a.args.length)dang=a.args[0].trim();off=Math.max(c.end,a.end,c.start+1)}
+      let body=clean(rawBody).trim();let id=(rawBody.match(/%\s*ID:\s*([^\r\n]+)/i)||prefix.match(/%\s*ID:\s*([^\r\n]+)[\s\S]*$/i)||[])[1]?.trim()||"";
+      let level=(rawBody.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||prefix.match(/%\s*Mức:\s*(NB|TH|VDC|VD)\b/i)||[])[1]?.toUpperCase()||"";
+      const lead=group(body,0,"[","]");if(lead)body=body.slice(lead.end).trim();
+      let sol="",issue=[];const sc=command(body,"loigiai");
+      if(sc){let a=take(body,sc,1);if(a.args.length){sol=a.args[0];body=body.slice(0,sc.start)+body.slice(a.end)}else issue.push("Lời giải thiếu dấu ngoặc")}
+      const cmds=["choiceTF","choice","shortans"].map(x=>command(body,x)).filter(Boolean).sort((a,b)=>a.start-b.start);
+      let kind="TL",options=[],answer="",valid=false;
+      if(cmds.length){let c=cmds[0],n=c.name==="shortans"?1:4,a=take(body,c,n);kind={choice:"TN",choiceTF:"DS",shortans:"TLN"}[c.name];
+        if(kind==="TLN"){answer=(a.args[0]||"").trim().replace(/^\$|\$$/g,"").trim();valid=!!answer}
+        else{options=a.args.map(t=>({correct:/\\True(?![A-Za-z])/.test(t),text:t.replace(/\\True(?![A-Za-z])/g,"").trim()}));valid=options.length===4&&options.every(o=>o.text)&& (kind==="DS"||options.filter(o=>o.correct).length===1)}
+        body=body.slice(0,c.start)+body.slice(a.end);if(!valid)issue.push("Thiếu hoặc sai cấu trúc đáp án");if(cmds.length>1){valid=false;issue.push("Nhiều lệnh đáp án trong một câu")}
+      }
+      if(!body.trim()){valid=false;issue.push("Thiếu đề bài")}
+      if(/\\begin\s*\{(?:tikzpicture|axis|pspicture)\}/.test(body+sol))issue.push("TikZ cần biên dịch SVG");
+      if(/\\(?:tkzTabInit|tkzTabVar|begin\s*\{tabular|begin\s*\{tabularx)/.test(body+sol))issue.push("Bảng LaTeX cần kiểm tra hiển thị");
+      if(!sol.trim())issue.push("Chưa có lời giải nguồn");
+      rows.push({id:String(rows.length+1),sourceId:id,kind,level,dang,text:body.trim(),options,answer,solution:sol,gradable:valid,issues:issue,raw:original,sourceStart:m.index,sourceEnd:re.lastIndex,lineStart:raw.slice(0,m.index).split('\n').length,lineEnd:raw.slice(0,re.lastIndex).split('\n').length});
+    }
+    return rows;
+  }
+  function number(s){let t=String(s??"").trim().replace(/\{,\}/g,",").replace(",",".");return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):null}
+  function score(q,a){if(!q.gradable)return null;if(q.kind==="TN")return Number.isInteger(a)&&!!q.options[a]?.correct?1:0;if(q.kind==="DS"){let n=q.options.filter((o,i)=>a?.[i]===o.correct).length;return [0,.1,.25,.5,1][n]}let x=number(a),y=number(q.answer);return x!==null&&y!==null?Number(Math.abs(x-y)<1e-9):Number(!!String(a??"").trim()&&String(a).trim()===q.answer.trim())}
+  function answer(q){return q.kind==="TN"?q.options.map((o,i)=>o.correct?"ABCD"[i]:"").filter(Boolean).join(", "):q.kind==="DS"?q.options.map(o=>o.correct?"Đ":"S").join(" – "):q.answer}
+  function variant(q,n){
+    if(q.sourceId!=="L12C2B9-57-TLN"&&q.id!=="L12C2B9-57-TLN")return null;
+    if(!/^\d{1,5}$/.test(String(n)))return null;n=Number(n);
+    const V=4+(n%5),d=.2+(Math.floor(n/5)%5)*.1,N=V*10,p=Number((N*d/V).toFixed(2)),fmt=x=>Number(x.toFixed(2)).toString().replace(".",",");
+    return {...q,variant:n,text:`Một quả bóng có thể tích khi căng là $${V}\\,\\ell$. Mỗi lần bơm đưa vào bóng $${fmt(d)}\\,\\ell$ không khí ở áp suất $1\\,\\text{atm}$. Ban đầu bóng không có không khí. Coi nhiệt độ không đổi. Sau $${N}$ lần bơm, áp suất khí trong bóng là bao nhiêu atm?`,answer:fmt(p),solution:`Áp dụng định luật Boyle: $p_0n\\Delta V=pV$. Suy ra $p=\\dfrac{1\\cdot ${N}\\cdot ${fmt(d)}}{${V}}=${fmt(p)}\\,\\text{atm}$.`,gradable:true,issues:[]}
+  }
+  
+const MAX_EXAM_QUESTIONS=500,MAX_EXAM_TOKEN=8000;
+function encodeExam(qs){
+ if(!Array.isArray(qs)||!qs.length||qs.length>MAX_EXAM_QUESTIONS)throw Error("Mỗi đề hỗ trợ từ 1 đến "+MAX_EXAM_QUESTIONS+" câu.");
+ let dict=[],items=[],seen=new Set(),run=null;
+ const flush=()=>{if(run){items.push(run.f.toString(36)+"."+run.start.toString(36)+(run.end!==run.start?"-"+run.end.toString(36):""));run=null}};
+ for(const q of qs){
+  let f=q.fileId||"pilot",id=String(q.id),v=q.variant===undefined?"":String(q.variant);
+  if(!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f)||!(/^[1-9]\d{0,5}$/.test(id)||/^L12C2B9-[\w-]+$/.test(id))||v&&!/^\d{1,5}$/.test(v))throw Error("Câu không có ID chia sẻ hợp lệ.");
+  let k=f+":"+id+":"+v;if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);
+  let i=dict.indexOf(f);if(i<0){i=dict.length;dict.push(f)}
+  if(/^[1-9]\d{0,5}$/.test(id)&&!v){
+   let n=Number(id);if(run&&run.f===i&&n===run.end+1)run.end=n;else{flush();run={f:i,start:n,end:n}};continue;
+  }
+  flush();let code=/^[1-9]\d{0,5}$/.test(id)?Number(id).toString(36):"!"+id;
+  items.push(i.toString(36)+"."+code+(v?"."+Number(v).toString(36):""));
+ }
+ flush();let token="v2~"+dict.join(",")+"~"+items.join(",");
+ if(token.length>MAX_EXAM_TOKEN)throw Error("Link tĩnh quá dài. Hãy dùng ADMIN để tạo link ngắn cho toàn bộ đề.");
+ return token;
+}
+function decodeExam(token){
+ if(typeof token!=="string"||!token||token.length>MAX_EXAM_TOKEN)throw Error("Link đề không hợp lệ.");
+ let parts=token.split("~"),v2=parts.length===3&&parts[0]==="v2";if(!v2&&parts.length!==2)throw Error("Link đề không hợp lệ.");
+ let dict=parts[v2?1:0].split(","),items=parts[v2?2:1].split(",");
+ if(!dict.length||dict.length>MAX_EXAM_QUESTIONS||new Set(dict).size!==dict.length||dict.some(f=>!/^(?:pilot|[0-9a-f]{16}-[0-9a-f]{8})$/.test(f))||!items.length||items.length>MAX_EXAM_QUESTIONS)throw Error("Link đề không hợp lệ.");
+ let seen=new Set(),out=[];
+ const append=(f,id,v)=>{if(out.length>=MAX_EXAM_QUESTIONS)throw Error("Đề vượt quá "+MAX_EXAM_QUESTIONS+" câu.");let k=f+":"+id+":"+(v??"");if(seen.has(k))throw Error("Đề có câu trùng.");seen.add(k);out.push({fileId:f==="pilot"?null:f,id,variant:v})};
+ for(const item of items){
+  let [idx,id,v,...rest]=item.split(".");if(rest.length||!/^[0-9a-z]{1,2}$/.test(idx)||!dict[parseInt(idx,36)])throw Error("Mã câu không hợp lệ.");
+  let f=dict[parseInt(idx,36)];
+  if(!v2){if(!(/^[1-9]\d{0,5}$/.test(id||"")||/^L12C2B9-[\w-]+$/.test(id||""))||(v!==undefined&&!/^\d{1,5}$/.test(v)))throw Error("Mã câu không hợp lệ.");append(f,id,v);continue}
+  if(v!==undefined&&(!/^[0-9a-z]{1,4}$/.test(v)||parseInt(v,36)>99999))throw Error("Mã biến thể không hợp lệ.");
+  let variant=v===undefined?undefined:String(parseInt(v,36));
+  if(/^!L12C2B9-[\w-]+$/.test(id||"")){append(f,id.slice(1),variant);continue}
+  if(!/^[0-9a-z]{1,4}(?:-[0-9a-z]{1,4})?$/.test(id||""))throw Error("Mã câu không hợp lệ.");
+  let [first,last]=id.split("-"),lo=parseInt(first,36),hi=last===undefined?lo:parseInt(last,36);
+  if(lo<1||hi>999999||hi<lo||hi-lo+1>MAX_EXAM_QUESTIONS-out.length||last!==undefined&&v!==undefined)throw Error("Khoảng câu không hợp lệ.");
+  for(let n=lo;n<=hi;n++)append(f,String(n),variant);
+ }
+ return out;
+}
+function complete(q,a){if(q.kind==="TN")return Number.isInteger(a)&&a>=0&&a<q.options.length;if(q.kind==="DS")return q.options.length===4&&q.options.every((_,i)=>typeof a?.[i]==="boolean");return typeof a==="string"&&!!a.trim()}
+
+
+function examReport(qs,answers,key){
+ let rows=qs.map((q,i)=>{let a=answers[key(q)],done=complete(q,a),score=q.gradable?scoreQuestion(q,a):null;
+ return {number:i+1,kind:q.kind,id:q.sourceId||q.id,done,score,status:!done?"Chưa hoàn thành":score===null?"Tự luận / tự đối chiếu":score===1?"Đúng":score===0?"Sai":"Đúng một phần",given:q.kind==="TN"?(Number.isInteger(a)?"ABCD"[a]||"":""):q.kind==="DS"?q.options.map((_,j)=>typeof a?.[j]==="boolean"?(a[j]?"Đ":"S"):"–").join(" "):String(a??""),expected:q.gradable?answer(q):""};
+ });let auto=rows.filter(r=>r.score!==null),total=auto.reduce((s,r)=>s+r.score,0);
+ return {rows,total:rows.length,done:rows.filter(r=>r.done).length,correct:auto.filter(r=>r.score===1&&r.done).length,wrong:auto.filter(r=>r.score===0&&r.done).length,partial:auto.filter(r=>r.score>0&&r.score<1).length,ungraded:rows.length-auto.length,auto:auto.length,points:auto.length?total/auto.length*10:null};
+}
+function scoreQuestion(q,a){return score(q,a)}
+function remaining(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000))}
+function formatTime(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+return {clean,group,command,take,parse,score,answer,variant,encodeExam,decodeExam,complete,examReport,remaining,formatTime};
+})();
+
+
+const C=BankCore,ORIGIN="https://pythonminh.github.io",REPO="pythonminh/luyen-de-vat-ly",API="https://api.github.com/repos/"+REPO;
+const norm=s=>String(s??"").replace(/\r\n/g,"\n");
+const pathOK=p=>typeof p==="string"&&p.length<1000&&p.startsWith("ngan-hang/")&&p.endsWith(".tex")&&!p.split("/").some(x=>!x||x==="."||x==="..")&&!/[\u0000-\u001f\\]/.test(p);
+const encPath=p=>p.split("/").map(encodeURIComponent).join("/");
+function splitBlocks(raw){
+ // Scan actual opening/closing environments, excluding comments. A malformed open
+ // block is discarded rather than allowed to absorb the next question.
+ const masked=raw.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))+" ".repeat(m.length-m.indexOf("%")));
+ const re=/\\(begin|end)\s*\{(ex|bt)\}/g;let m,open=null,out=[],bad=0;
+ while((m=re.exec(masked))){
+  if(m[1]==="begin"){if(open)bad++;open={start:m.index,env:m[2]};continue}
+  if(!open||open.env!==m[2]){bad++;open=null;continue}
+  const text=raw.slice(open.start,re.lastIndex),parsed=C.parse(text);if(parsed.length===1&&parsed[0].raw===text)out.push({...parsed[0],raw:text,start:open.start,end:re.lastIndex,line:raw.slice(0,open.start).split("\n").length});else bad++;open=null
+ }
+ if(open)bad++;return {blocks:out,bad}
+}
+function matching(list,original){const matches=list.filter(b=>norm(b.raw)===norm(original));return matches.length===1?matches[0]:null}
+function splice(raw,target,draft){
+ const current=splitBlocks(raw).blocks;const b=matching(current,target.raw);if(!b)throw Error("Câu đã thay đổi hoặc bị trùng trên main. Đọc lại nguồn, không ghi đè.");
+ return raw.slice(0,b.start)+draft+raw.slice(b.end)
+}
+function b64decode(s){const bytes=Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0));return new TextDecoder("utf-8",{fatal:true}).decode(bytes)}
+function b64encode(s){const b=new TextEncoder().encode(s);let t="";for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(t)}
+async function publish(gh,path,raw,mainCommit){
+ // Publish a new content-addressed snapshot, never replace or delete old file IDs.
+ const head=await gh("/git/ref/heads/gh-pages"),parent=head.object.sha,commit=await gh("/git/commits/"+parent);
+ const manifestFile=await gh("/contents/bank-manifest.json?ref="+encodeURIComponent(parent));
+ if(manifestFile.encoding!=="base64")throw Error("Manifest quá lớn hoặc không đọc được.");
+ const manifest=JSON.parse(b64decode(manifestFile.content));if(!Array.isArray(manifest.files))throw Error("Manifest không hợp lệ.");
+ const entries=manifest.files.filter(f=>f.path===path);if(entries.length!==1)throw Error("Không tìm được một tệp đang công bố duy nhất.");
+ const old=entries[0],sha=await gh("/git/blobs","POST",{content:b64encode(raw),encoding:"base64"}),newId=sha.sha.slice(0,16)+"-"+old.id.slice(-8);
+ if(old.sha===sha.sha)return {unchanged:true};
+ const archive=Array.isArray(manifest.archive)?manifest.archive:[];if(!archive.some(x=>x.id===old.id))archive.push(old);
+ manifest.archive=archive.filter(x=>x.id!==newId);manifest.files=manifest.files.map(f=>f.id===old.id?{...f,id:newId,sha:sha.sha,size:new TextEncoder().encode(raw).length,sourceCommit:mainCommit}:f);
+ // Retain existing cached figures only for unchanged, uniquely matching question blocks.
+ // Changed questions render their own current LaTeX rather than stale images.
+ const prior=await gh("/contents/bank-src/"+old.sha+".tex?ref="+encodeURIComponent(parent));
+ if(prior.encoding==="base64"){
+  const p=C.parse(norm(b64decode(prior.content))),n=C.parse(norm(raw));
+  for(const q of n){const found=p.filter(x=>x.raw===q.raw);if(found.length!==1||n.filter(x=>x.raw===q.raw).length!==1)continue;for(const kind of ["questionFigures","solutionFigures"]){const map=manifest[kind];if(map&&map[old.id+":"+found[0].id])map[newId+":"+q.id]=map[old.id+":"+found[0].id]}}
+ }
+ const manifestBlob=await gh("/git/blobs","POST",{content:b64encode(JSON.stringify(manifest)),encoding:"base64"});
+ const tree=await gh("/git/trees","POST",{base_tree:commit.tree.sha,tree:[{path:"bank-src/"+sha.sha+".tex",mode:"100644",type:"blob",sha:sha.sha},{path:"bank-manifest.json",mode:"100644",type:"blob",sha:manifestBlob.sha}]});
+ const next=await gh("/git/commits","POST",{message:"Publish updated LaTeX question snapshot (preserve old links)",tree:tree.sha,parents:[parent]});
+ // Non-force ref update rejects divergent concurrent publication.
+ await gh("/git/refs/heads/gh-pages","PATCH",{sha:next.sha,force:false});return {sha:next.sha}
+}
+
+function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json;charset=utf-8","Cache-Control":"no-store","Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Vary":"Origin","X-Content-Type-Options":"nosniff"}})}
+async function authorized(req,env){const a=req.headers.get("Authorization")||"",secret=env.ADMIN_SECRET||"";if(secret.length<24||a.length>512||!a.startsWith("Bearer "))return false;const hash=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));const x=await hash(a.slice(7)),y=await hash(secret);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
+function client(env){return async function gh(path,method="GET",body){const r=await fetch(API+path,{method,redirect:"error",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+env.GITHUB_TOKEN,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"LHM-LaTeX-Editor",...(body===undefined?{}:{"Content-Type":"application/json"})},...(body===undefined?{}:{body:JSON.stringify(body)})});let j;try{j=await r.json()}catch{throw Error("GitHub không trả JSON.")}if(!r.ok)throw Error("GitHub HTTP "+r.status);return j}}
+async function getSource(gh,path){const r=await gh("/contents/"+encPath(path)+"?ref=main");if(r.encoding!=="base64"||!/^[a-f0-9]{40}$/.test(r.sha||""))throw Error("Tệp không hỗ trợ đọc.");return {raw:b64decode(r.content),sha:r.sha}}
+function verifyDraft(original,draft){if(typeof original!=="string"||typeof draft!=="string"||original.length>200000||draft.length>200000)throw Error("Khối câu vượt giới hạn.");const a=splitBlocks(norm(original)),b=splitBlocks(norm(draft).trim());if(a.bad||b.bad||a.blocks.length!==1||b.blocks.length!==1||a.blocks[0].raw!==norm(original).trim()||b.blocks[0].raw!==norm(draft).trim())throw Error("Chỉ sửa một khối ex/bt đầy đủ.");const p=a.blocks[0],q=b.blocks[0];if(p.kind!==q.kind||p.sourceId!==q.sourceId)throw Error("Không được đổi loại câu hoặc ID nguồn.");if(q.kind!=="TL"&&!q.gradable)throw Error("Cấu trúc đáp án chưa hợp lệ.");if(!q.solution.trim()||q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error("Thiếu lời giải hoặc lỗi cấu trúc.");if(norm(original).trim()===norm(draft).trim())throw Error("Code chưa thay đổi.");return q.raw}
+export default {async fetch(req,env){
+ const url=new URL(req.url),origin=req.headers.get("Origin");
+ if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
+ if(req.method==="OPTIONS")return reply({});
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:68,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24});
+ if(req.method!=="POST"||!["/api/editor/read","/api/editor/update"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
+ if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
+ if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
+ try{
+  if(Number(req.headers.get("Content-Length")||0)>600000)return reply({error:"Yêu cầu quá lớn."},413);
+  const body=await req.text();if(body.length>600000)return reply({error:"Yêu cầu quá lớn."},413);
+  const x=JSON.parse(body);if(!pathOK(x.path))return reply({error:"Chỉ cho phép tệp .tex trong ngan-hang."},400);
+  const gh=client(env),latest=await getSource(gh,x.path),raw=norm(latest.raw);
+  if(url.pathname.endsWith("/read")){const parsed=splitBlocks(raw);return reply({sha:latest.sha,blocks:parsed.blocks.map((q,i)=>({index:i,raw:q.raw,line:q.line,kind:q.kind,sourceId:q.sourceId,text:q.text})),bad:parsed.bad})}
+  if(x.sha!==latest.sha)return reply({error:"Nguồn main đã thay đổi. Đọc lại, không ghi đè."},409);
+  const draft=verifyDraft(x.original,x.draft),match=matching(splitBlocks(raw).blocks,x.original);
+  if(!match)return reply({error:"Không tìm thấy đúng một khối gốc."},409);
+  const replacement=splice(raw,match,draft),finalText=latest.raw.includes("\r\n")&&!latest.raw.replace(/\r\n/g,"").includes("\n")?replacement.replace(/\n/g,"\r\n"):replacement;
+  const saved=await gh("/contents/"+encPath(x.path),"PUT",{message:"Update LaTeX question via LHM ADMIN",content:b64encode(finalText),sha:latest.sha,branch:"main"});
+  const mainCommit=saved.commit.sha;
+  if(x.sync!==true)return reply({mainCommit,published:false});
+  try{const p=await publish(gh,x.path,finalText,mainCommit);return reply({mainCommit,published:true,pagesCommit:p.sha||null,unchanged:!!p.unchanged})}
+  catch(e){return reply({mainCommit,published:false,publishError:e.message})}
+ }catch(e){return reply({error:String(e.message||"Không thực hiện được.").slice(0,300)},400)}
+}};
