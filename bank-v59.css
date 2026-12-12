@@ -416,3 +416,6 @@ body:not(.student):not(.presenting)>header .headerActions{min-width:0;max-width:
 
 /* V80 inline teacher solution editor */
 .quickSolutionEditor{flex:1 0 100%;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid #a9c1d8;border-radius:8px;background:#f7fbff;margin-top:8px}.quickSolutionEditor textarea{display:block;width:100%;box-sizing:border-box;min-height:160px;resize:vertical;font:14px/1.5 monospace;margin:8px 0;padding:10px}.quickSolutionPreview,.adminSolutionPreview:not([hidden]){flex-basis:100%;min-width:0;overflow-wrap:anywhere}.quickSolutionEditor [role=status]{white-space:normal;margin:8px 0 0}
+
+/* V82 GitHub navigation */
+.adminGithubBank:not([hidden]){display:grid;gap:5px;margin:8px 0 10px}.adminGithubBank a:not([hidden]){display:block;padding:7px 8px;border:1px solid #9bb9d3;border-radius:6px;background:#edf5ff;color:#154c7b;font-size:12px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.adminGithubBank a:first-child{background:#153d61;color:#fff}.adminGithubBank a:hover{text-decoration:underline}.adminGithubBank[hidden],.adminGithubBank a[hidden]{display:none!important}
