@@ -158,7 +158,7 @@ async function getFile(f){
 function bankMode(){leaveProjection();refreshAdminUI();document.body.classList.remove("publicFinished");$("guestScore").hidden=true;stopClock();closeInk();setBankDrawer(false);student=false;document.body.classList.remove("student","presenting");$("catalogView").hidden=false;$("presentView").hidden=true;$("shareBox").hidden=true;error("")}
 function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!rows.length;let d=$("dang");d.replaceChildren(new Option("Mọi dạng bài",""));for(const x of [...new Set(rows.map(q=>q.dang))])d.add(new Option(x,x));$("questionSearch").value="";$("kind").value="";$("level").value="";$("validOnly").checked=false;filter()}
 async function openFile(f){
- let seq=++loadSeq;bankMode();bankLessonAll=false;active=f;for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
+ let seq=++loadSeq;bankMode();bankLessonAll=false;active=f;refreshGithubBankLinks();for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
  $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("documentSource").hidden=true;setRows([]);
  try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){const dest=$("documentSource");dest.hidden=false;dest.replaceChildren();if(role(f)==="Lý thuyết"||role(f)==="Phương pháp"){const content=C.clean(data.raw).replace(/\\input\s*\{[^{}]*\}/g,"").trim();const placeholder=/Chưa soạn|Các ý kiến thức cốt lõi của bài/i.test(content);if(placeholder)el("p","Tệp nguồn đang là mẫu, chưa có nội dung hoàn chỉnh. Không tự sinh lý thuyết.",dest).className="warning";if(content)render(content,el("div",undefined,dest),f);else el("p","Tệp nguồn chưa có nội dung.",dest);const details=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",details);el("pre",data.raw,details);typeset([dest])}else{dest.textContent="Tệp này không có câu hỏi tương tác.";if(data.raw.trim()){const d=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",d);el("pre",data.raw,d)}}}}
  catch(e){if(seq===loadSeq){$("loadStatus").textContent=e.message;error(e.message)}}
@@ -390,13 +390,26 @@ $("vipLinkForm").onsubmit=async e=>{e.preventDefault();let b=$("vipLoginSubmit")
 // ADMIN secret stays in memory; GitHub writes require native GitHub permissions.
 let editorAdminSecret="",editorAdminUntil=0,editContext=null,adminGeneration=0;
 const canEdit=()=>!student&&!!editorAdminSecret&&Date.now()<editorAdminUntil;
-function refreshAdminUI(){const on=canEdit();$("adminHome").textContent=on?"ADMIN · Đã đăng nhập":"ADMIN · Đăng nhập";$("adminSlide").textContent=on?"ADMIN":"ADMIN · Đăng nhập";$("adminSlide").hidden=student;$("adminLogout").hidden=!on;$("editLatex").hidden=!on||!queue[pos]?.fileId;document.body.classList.toggle("adminEditing",on);for(const b of document.querySelectorAll(".adminEditCard"))b.hidden=!on}
+function refreshAdminUI(){const on=canEdit();refreshGithubBankLinks();$("adminHome").textContent=on?"ADMIN · Đã đăng nhập":"ADMIN · Đăng nhập";$("adminSlide").textContent=on?"ADMIN":"ADMIN · Đăng nhập";$("adminSlide").hidden=student;$("adminLogout").hidden=!on;$("editLatex").hidden=!on||!queue[pos]?.fileId;document.body.classList.toggle("adminEditing",on);for(const b of document.querySelectorAll(".adminEditCard"))b.hidden=!on}
 function clearEditorAdmin(){adminGeneration++;editorAdminSecret="";editorAdminUntil=0;editContext=null;$("editText").value="";$("adminPassword").value="";if($("latexEditor").open)$("latexEditor").close();refreshAdminUI()}
 function openAdminLogin(){if(student)return;if(editorAdminSecret&&!canEdit())clearEditorAdmin();$("adminPassword").value="";$("adminStatus").textContent=canEdit()?"ADMIN đang hoạt động trong tab này.":"Dùng khóa ADMIN_SECRET đã đặt tại Cloudflare.";$("adminLoginDialog").showModal()}
 $("adminHome").onclick=openAdminLogin;$("adminSlide").onclick=openAdminLogin;$("closeAdminLogin").onclick=()=>$("adminLoginDialog").close();
 $("adminLogout").onclick=()=>{clearEditorAdmin();$("adminLoginDialog").close()};
 $("adminLoginForm").onsubmit=async e=>{e.preventDefault();if(student)return;const b=$("adminLoginSubmit"),secret=$("adminPassword").value;if(b.disabled)return;b.disabled=true;$("adminStatus").textContent="Đang xác thực…";const g=++adminGeneration;try{const r=await vipApi("/api/admin/list",undefined,secret);if(!Array.isArray(r.codes))throw Error("Phản hồi ADMIN không hợp lệ");if(g!==adminGeneration||student)return;editorAdminSecret=secret;editorAdminUntil=Date.now()+30*60000;$("adminPassword").value="";$("adminLoginDialog").close();refreshAdminUI()}catch(e){if(g===adminGeneration)$("adminStatus").textContent=e.message}finally{b.disabled=false}};
 async function verifyEditorAdmin(){if(!canEdit()){clearEditorAdmin();openAdminLogin();return false}const secret=editorAdminSecret,g=adminGeneration;try{const r=await vipApi("/api/admin/list",undefined,secret);if(g!==adminGeneration||!canEdit())return false;if(!Array.isArray(r.codes))throw Error("Chưa xác thực ADMIN");editorAdminUntil=Date.now()+30*60000;return true}catch(e){if(g===adminGeneration){clearEditorAdmin();error(e.message)}return false}}
+/* V82: teacher navigation to the authoritative GitHub source. */
+function refreshGithubBankLinks(){
+ const box=$("adminGithubBank"),file=$("adminGithubFile"),folder=$("adminGithubFolder");
+ if(!box||!file||!folder)return;
+ const allowed=canEdit()&&!isSharedRoute();
+ box.hidden=!allowed;file.hidden=true;folder.hidden=true;
+ file.removeAttribute("href");folder.removeAttribute("href");
+ if(!allowed||!active)return;
+ try{const path=encodedSourcePath(active),base="https://github.com/pythonminh/luyen-de-vat-ly/";
+ file.href=base+"blob/main/"+path;folder.href=base+"tree/main/"+path.slice(0,path.lastIndexOf("/"));
+ file.hidden=false;folder.hidden=false;
+ }catch{}
+}
 function encodedSourcePath(f){if(typeof f.path!=="string"||!f.path.startsWith("ngan-hang/")||!f.path.endsWith(".tex")||f.path.split("/").some(p=>!p||p===".."||p==="."))throw Error("Đường dẫn tệp không hợp lệ");return f.path.split("/").map(encodeURIComponent).join("/")}
 function locateOriginal(raw,original){const norm=s=>s.replace(/\r\n/g,"\n");const source=norm(raw),block=norm(original.raw);const first=source.indexOf(block);if(first<0||source.indexOf(block,first+block.length)>=0)return null;const matches=C.parse(source).filter(q=>q.raw===block);if(matches.length!==1)return null;return matches[0]}
 function githubSourceURL(path,ref="main"){return "https://github.com/pythonminh/luyen-de-vat-ly/blob/"+ref+"/"+path}
