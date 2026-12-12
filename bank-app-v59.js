@@ -1154,7 +1154,7 @@ $("adminAiOutput").oninput=()=>{$("adminAiApply").disabled=!directEdit?.selected
 let geminiPending=null,geminiSequence=0;
 const geminiFrame=$("geminiVaultFrame"),geminiOrigin="https://pythonminh.github.io";
 function geminiPost(m){geminiFrame.contentWindow?.postMessage(m,"*")}
-function geminiSettings(){if(!canEdit()){openAdminLogin();return}if(!geminiFrame.getAttribute("src"))geminiFrame.setAttribute("src","gemini-v72.html");$("geminiPanel").hidden=false}
+function geminiSettings(){if(!canEdit()){openAdminLogin();return}if(!geminiFrame.getAttribute("src"))geminiFrame.setAttribute("src","gemini-v72.html?v=81");$("geminiPanel").hidden=false}
 $("geminiConfigure").onclick=geminiSettings;
 $("geminiHide").onclick=()=>{$("geminiPanel").hidden=true};
 $("geminiMode").onchange=()=>{if($("geminiMode").value==="direct")geminiSettings()};
