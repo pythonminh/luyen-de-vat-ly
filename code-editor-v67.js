@@ -25,8 +25,46 @@ function select(i){selected=blocks[i]||null;$("original").value=selected?.raw||"
 function updateSave(){$("save").disabled=busy||!selected||!$("confirm").checked||!$("token").value.trim()||mainSaved!==null}
 function showSource(raw){source=norm(raw);let r=splitBlocks(source);blocks=r.blocks;$("blocks").replaceChildren(new Option("Chọn câu đúng theo nội dung và dòng",""));blocks.forEach((b,i)=>$("blocks").add(new Option(label(b,i),String(i))));$("blocks").disabled=!blocks.length;const exact=matching(blocks,ctx.original);if(exact){const i=blocks.indexOf(exact);$("blocks").value=String(i);select(i);if(ctx.draft&&ctx.draft!==ctx.original){$("draft").value=ctx.draft;$("validation").textContent="Đã đưa bản nháp vào đúng khối nguồn; hãy kiểm tra trước khi lưu."}}else{select(-1);status("Bản đã xuất bản khác main hoặc chứa khối bị gộp. Chọn đúng từng câu từ nguồn main; bản nháp trước vẫn có ở phía trên.")}return r}
 async function load(){if(busy)return;try{status("Đang đọc nguồn main...");const r=await fetch(rawBase+encPath(ctx.path),{cache:"no-store"});if(!r.ok)throw Error("Không đọc được main (HTTP "+r.status+")");const x=showSource(await r.text());if(matching(blocks,ctx.original))status("Đã đối chiếu đúng khối trên main. "+blocks.length+" câu; "+x.bad+" khối lỗi.");else status("Không tự khớp bản cũ. Nguồn main có "+blocks.length+" khối hợp lệ, "+x.bad+" khối lỗi. Hãy chọn câu theo nội dung/dòng.")}catch(e){status(e.message)}}
+
+/* Normalize option labels without touching mathematical content or solution. */
+function normalizeLatexOptions(raw){
+ const source=String(raw??"").trim();
+ const masked=source.replace(/(^|[^\\])(?:\\\\)*%[^\r\n]*/g,m=>m.slice(0,m.indexOf("%"))+" ".repeat(m.length-m.indexOf("%")));
+ const opens=[...masked.matchAll(/\\begin\s*\{(?:ex|bt)\}/g)],ends=[...masked.matchAll(/\\end\s*\{(?:ex|bt)\}/g)];
+ if(opens.length!==1||ends.length!==1)throw Error("Chỉ chuẩn hóa một câu ex/bt đầy đủ.");
+ const sol=C.command(masked,"loigiai"),head=sol?masked.slice(0,sol.start):masked;
+ const commands=[...head.matchAll(/\\(?:choiceTF|choice|shortans)(?![A-Za-z])/g)];
+ if(commands.length>1)throw Error("Một câu chỉ được có một lệnh đáp án.");
+ if(!commands.length)return source;
+ const name=commands[0][0].slice(1),cmd=C.command(head,name);
+ if(name==="shortans")return source;
+ let cursor=cmd.end,edits=[];
+ for(let i=0;i<4;i++){
+  const arg=C.group(head,cursor);if(!arg)throw Error("Cần đủ 4 phương án hoặc 4 ý.");
+  cursor=arg.end;
+  const t=source.slice(arg.start+1,arg.end-1);
+  const prefix=/^(\s*)(\\True(?![A-Za-z])\s*)?([A-Da-d])\s*[.)]\s*/.exec(t);
+  if(prefix&&prefix[3].toUpperCase()==="ABCD"[i]){
+   const rest=t.slice(prefix[0].length),afterTrue=/^\\True(?![A-Za-z])\s*/.exec(rest);
+   const newText=prefix[1]+(prefix[2]||afterTrue?"\\True ":"")+(afterTrue?rest.slice(afterTrue[0].length):rest);
+   edits.push({start:arg.start+1,end:arg.end-1,value:newText})
+  }
+ }
+ if(C.group(head,cursor))throw Error("Có hơn 4 phương án. Kiểm tra lại cấu trúc.");
+ let out=source;for(const x of edits.reverse())out=out.slice(0,x.start)+x.value+out.slice(x.end);
+ return out
+}
+function validateStrictQuestion(raw){
+ const q=C.parse(raw)[0];if(!q)throw Error("Không đọc được câu hỏi.");
+ if(q.kind==="TN"||q.kind==="DS"){
+  for(let i=0;i<q.options.length;i++)if(/^[A-Da-d]\s*[.)]\s*/.test(q.options[i].text))throw Error("Còn nhãn A/B/C/D hoặc a/b/c/d viết tay. Bỏ nhãn trong phương án trước khi lưu.");
+ }
+ if(q.kind==="TLN"){const ans=String(q.answer||"").trim();if(!/^-?(?:\d+(?:,\d+)?|,\d+)$/.test(ans)||ans.length>4)throw Error("TLN cần đáp án số tối đa 4 ký tự, dấu phẩy thập phân, không đơn vị. Câu trả lời dạng tập hợp/chữ nên chuyển tự luận.");}
+ return q
+}
+
 function check(){
- if(!selected)throw Error("Chọn câu trước.");const draft=$("draft").value.trim(),r=splitBlocks(draft);if(r.bad||r.blocks.length!==1||r.blocks[0].raw.trim()!==draft)throw Error("Chỉ được nhập một khối ex hoặc bt đầy đủ, không chứa câu khác.");const q=r.blocks[0];if(q.kind!==selected.kind&&!ctx.allowKindChange)throw Error("Không đổi loại câu trong lần sửa này.");if(q.sourceId!==selected.sourceId)throw Error("Không thay ID nguồn của câu.");if(q.kind!=="TL"&&!q.gradable)throw Error("Cấu trúc đáp án không hợp lệ.");if(!q.solution.trim())throw Error("Thiếu lời giải.");if(q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error(q.issues.join(" · "));return {draft,q}
+ if(!selected)throw Error("Chọn câu trước.");let draft=$("draft").value.trim();if(ctx.mode&&!["solution","ai-solution"].includes(ctx.mode)){draft=normalizeLatexOptions(draft);validateStrictQuestion(draft);$("draft").value=draft}const r=splitBlocks(draft);if(r.bad||r.blocks.length!==1||r.blocks[0].raw.trim()!==draft)throw Error("Chỉ được nhập một khối ex hoặc bt đầy đủ, không chứa câu khác.");const q=r.blocks[0];if(q.kind!==selected.kind&&!ctx.allowKindChange)throw Error("Không đổi loại câu trong lần sửa này.");if(q.sourceId!==selected.sourceId)throw Error("Không thay ID nguồn của câu.");if(q.kind!=="TL"&&!q.gradable)throw Error("Cấu trúc đáp án không hợp lệ.");if(!q.solution.trim())throw Error("Thiếu lời giải.");if(q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error(q.issues.join(" · "));return {draft,q}
 }
 function splice(raw,target,draft){
  const current=splitBlocks(raw).blocks;const b=matching(current,target.raw);if(!b)throw Error("Câu đã thay đổi hoặc bị trùng trên main. Đọc lại nguồn, không ghi đè.");
@@ -75,10 +113,10 @@ async function save(){
   $("commit").href=r.commit.html_url||"https://github.com/"+repo+"/commit/"+mainSaved;$("commit").hidden=false;result("Đã ghi main: "+mainSaved.slice(0,10)+".");
   let publishedOK=false;if($("sync").checked){try{const pub=await publish(finalText,mainSaved);publishedOK=true;result("Đã ghi main và "+(pub.unchanged?"bản học sinh đã trùng nguồn.":"đồng bộ ngân hàng gh-pages: "+pub.sha.slice(0,10)+". Link cũ giữ nguyên.")+" Tải lại trang để xem bản mới.")}catch(e){result("Đã ghi main: "+mainSaved.slice(0,10)+". Chưa đồng bộ gh-pages: "+e.message+". Không ghi lại main; cần đồng bộ ngân hàng riêng.")}}
   else result("Đã ghi main: "+mainSaved.slice(0,10)+". Bản học sinh chưa cập nhật vì chưa chọn đồng bộ.");
-  try{const s=JSON.parse(sessionStorage.getItem("lhm-bank-return-v70")||"null");if(s){let h=2166136261,t=String(checked.draft).replace(/\r\n/g,"\n").trim();for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);s.saved={path:ctx.path,fp:(h>>>0).toString(16)+":"+t.length,commit:mainSaved,published:publishedOK};s.at=Date.now();sessionStorage.setItem("lhm-bank-return-v70",JSON.stringify(s))}}catch{}sessionStorage.removeItem("lhm-code-draft-v1");$("backAfterSave").hidden=false;
+  try{const s=JSON.parse(sessionStorage.getItem("lhm-bank-return-v70")||"null");if(s){let h=2166136261,t=String(checked.draft).replace(/\r\n/g,"\n").trim();for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);s.saved={path:ctx.path,fp:(h>>>0).toString(16)+":"+t.length,commit:mainSaved,published:publishedOK};s.at=Date.now();sessionStorage.setItem("lhm-bank-return-v70",JSON.stringify(s))}}catch{}sessionStorage.removeItem("lhm-code-draft-v1");$("backAfterSave").hidden=false;if($("autoReturn").checked&&publishedOK)location.assign("./?v=75-ai-save&resume=1");
  }catch(e){result("Chưa ghi được: "+e.message+" Hãy đọc lại nguồn nếu có xung đột.")}finally{clearSecret();busy=false;$("load").disabled=!!mainSaved;$("blocks").disabled=!!mainSaved;$("draft").disabled=!!mainSaved;updateSave()}
 }
 try{ctx=JSON.parse(sessionStorage.getItem("lhm-code-draft-v1")||"null");if(!ctx||!pathOK(ctx.path)||typeof ctx.original!=="string"||typeof ctx.draft!=="string")throw Error("Chưa có bản nháp. Mở câu hỏi từ ngân hàng, bấm Cập nhật code.");$("path").textContent=ctx.path;$("incoming").textContent=ctx.draft;
- $("load").onclick=load;$("blocks").onchange=()=>select($("blocks").value===""?-1:Number($("blocks").value));$("draft").oninput=()=>{$("confirm").checked=false;$("validation").textContent="";updateSave()};$("confirm").onchange=updateSave;$("token").oninput=updateSave;$("validate").onclick=()=>{try{let {q}=check();$("validation").textContent="Cấu trúc hợp lệ. "+(q.gradable?"Đáp án: "+C.answer(q):"Tự luận")+" · Chưa biên dịch TeX."}catch(e){$("validation").textContent=e.message}};$("reset").onclick=()=>select(blocks.indexOf(selected));$("useIncoming").onclick=()=>{if(selected&&norm(selected.raw)===norm(ctx.original)){$("draft").value=ctx.draft;$("confirm").checked=false;updateSave()}};$("save").onclick=save;load();
+ $("load").onclick=load;$("blocks").onchange=()=>select($("blocks").value===""?-1:Number($("blocks").value));$("draft").oninput=()=>{$("confirm").checked=false;$("validation").textContent="";updateSave()};$("confirm").onchange=updateSave;$("token").oninput=updateSave;$("validate").onclick=()=>{try{let {q}=check();$("validation").textContent="Cấu trúc hợp lệ. "+(q.gradable?"Đáp án: "+C.answer(q):"Tự luận")+" · Chưa biên dịch TeX."}catch(e){$("validation").textContent=e.message}};$("reset").onclick=()=>select(blocks.indexOf(selected));$("useIncoming").onclick=()=>{if(selected&&norm(selected.raw)===norm(ctx.original)){$("draft").value=ctx.draft;$("confirm").checked=false;updateSave()}};$("save").onclick=save;load().then(()=>{if(ctx.quick&&selected){try{check();$("validation").textContent="Đã kiểm tra cấu trúc bản nháp; xác nhận nội dung và nhập token để lưu.";document.getElementById("save").scrollIntoView({block:"center"})}catch(e){$("validation").textContent=e.message}}});
 }catch(e){status(e.message);$("load").disabled=true}
 })();
