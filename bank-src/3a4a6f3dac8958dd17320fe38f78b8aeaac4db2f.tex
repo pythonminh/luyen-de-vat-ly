@@ -1,0 +1,234 @@
+% Môn: Toán 10
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài:  Mệnh đề · Mệnh đề chứa biến
+% Số câu: 0
+% App đọc file này trực tiếp — sửa rồi Commit trên GitHub
+% Ghi nguồn từng câu: \nguon{SGK} hoặc \nguon{2 SBT VL 12 KNTT} trong
+
+
+%%%=============EX_1=============%%%
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+% Mức: TH
+	Trong các câu sau, câu nào \textbf{không phải} là mệnh đề chứa biến?
+	\choice
+		{$x^2-2x-3=0$}
+		{$3n+2\vdots 5$}
+		{\True Số $1$ có một ước duy nhất là chính nó}
+		{$x-5y=10$}
+	\loigiai{
+		Mệnh đề chứa biến là một câu khẳng định mà trong đó có chứa biến số, và tính đúng sai của nó phụ thuộc vào giá trị của biến số đó.
+		Xét các phương án:
+		Phương án A:  Đây là một mệnh đề chứa biến $x$. Tính đúng sai của nó phụ thuộc vào giá trị của $x$.
+		Phương án B:  Đây là một mệnh đề chứa biến $n$. Tính đúng sai của nó phụ thuộc vào giá trị của $n$.
+		Phương án C:  Đây là một câu khẳng định cụ thể, không chứa biến. Tính đúng sai của nó không phụ thuộc vào bất kỳ biến nào (câu này là một mệnh đề đúng).
+		Phương án D:  Đây là một mệnh đề chứa hai biến $x, y$. Tính đúng sai của nó phụ thuộc vào giá trị của $x$ và $y$.
+		Vậy, câu không phải là mệnh đề chứa biến là phương án C.
+		}
+\end{ex}
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x^2 - 5x + 6 = 0$". Mệnh đề nào sau đây là đúng?
+\choice
+{\True $P(2)$ là mệnh đề đúng.}
+{$P(1)$ là mệnh đề đúng.}
+{$P(0)$ là mệnh đề đúng.}
+{$P(4)$ là mệnh đề đúng.}
+	\loigiai{
+		Ta có
+		\[
+			x^2-5x+6=0
+			\Leftrightarrow (x-2)(x-3)=0
+			\Leftrightarrow
+			\left[\begin{aligned}
+				x&=2\\
+				x&=3.
+			\end{aligned}\right.
+		\]
+		Vậy $P(2)$ là mệnh đề đúng.
+	}
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x$ là số nguyên tố". Hãy xác định tập hợp $A$ gồm các giá trị của $x \in \{1, 2, 3, 4, 5, 6\}$ để $P(x)$ là mệnh đề đúng.
+\shortans{$A = \{2, 3, 5\}$}
+\loigiai{Mệnh đề $P(x)$: "$x$ là số nguyên tố".
+Ta xét từng giá trị của $x$ trong tập hợp $\{1, 2, 3, 4, 5, 6\}$:
+\begin{itemize}
+    \item Với $x=1$: $1$ không phải là số nguyên tố.
+    \item Với $x=2$: $2$ là số nguyên tố.
+    \item Với $x=3$: $3$ là số nguyên tố.
+    \item Với $x=4$: $4$ không phải là số nguyên tố ($4 = 2 \times 2$).
+    \item Với $x=5$: $5$ là số nguyên tố.
+    \item Với $x=6$: $6$ không phải là số nguyên tố ($6 = 2 \times 3$).
+\end{itemize}
+Vậy, các giá trị của $x$ để $P(x)$ là mệnh đề đúng là $2, 3, 5$.
+Tập hợp $A = \{2, 3, 5\}$.}
+\end{ex}
+\begin{ex}
+	Cho mệnh đề chứa biến $Q(n)$: "$n^2-1$ chia hết cho $4$", với $n\in\mathbb{Z}$.
+	\choiceTF
+	{\True $Q(3)$ là mệnh đề đúng.}
+	{$Q(2)$ là mệnh đề đúng.}
+	{$Q(4)$ là mệnh đề đúng.}
+	{$Q(5)$ là mệnh đề sai.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Ta có $3^2-1=8$ chia hết cho $4$. Khẳng định đúng.
+			\itemch Ta có $2^2-1=3$ không chia hết cho $4$. Khẳng định sai.
+			\itemch Ta có $4^2-1=15$ không chia hết cho $4$. Khẳng định sai.
+			\itemch Ta có $5^2-1=24$ chia hết cho $4$, nên $Q(5)$ đúng. Khẳng định đã cho sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x^2 - 3x + 2 < 0$".
+a) Xác định tập hợp tất cả các số nguyên $x$ để $P(x)$ là mệnh đề đúng.
+b) Mệnh đề $P(0)$ là đúng hay sai?
+	\loigiai{a) Ta có
+		\[
+			x^2-3x+2<0\Leftrightarrow (x-1)(x-2)<0
+			\Leftrightarrow 1<x<2.
+		\]
+		Vì $x$ là số nguyên nên không có giá trị nào thỏa mãn.
+		Vậy tập hợp các giá trị cần tìm là $\varnothing$.
+
+		b) Với $x=0$, ta có $0^2-3\cdot 0+2=2>0$.
+		Do đó bất đẳng thức $2<0$ sai, nên mệnh đề $P(0)$ sai.}
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $A(n)$: "$n^2 + n + 1$ là số nguyên tố", với $n$ là số tự nhiên.
+a) Mệnh đề $A(1)$ là đúng hay sai?
+b) Mệnh đề $A(2)$ là đúng hay sai?
+c) Tìm một giá trị của $n$ để $A(n)$ là mệnh đề sai.
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x^2 - 9 = 0$".
+a) Tìm tập hợp các giá trị của $x \in \mathbb{R}$ để $P(x)$ là mệnh đề đúng.
+b) Mệnh đề $P(3)$ là đúng hay sai?
+\shortans{a) $S = \{-3, 3\}$; b) Đúng}
+\loigiai{Mệnh đề $P(x)$: "$x^2 - 9 = 0$".
+
+a) Để $P(x)$ là mệnh đề đúng, ta cần giải phương trình $x^2 - 9 = 0$.
+$x^2 = 9$
+$x = \sqrt{9}$ hoặc $x = -\sqrt{9}$
+$x = 3$ hoặc $x = -3$.
+Vậy, tập hợp các giá trị của $x \in \mathbb{R}$ để $P(x)$ là mệnh đề đúng là $S = \{-3, 3\}$.
+
+b) Mệnh đề $P(3)$:
+Thay $x=3$ vào mệnh đề $P(x)$, ta được $3^2 - 9 = 0 \Leftrightarrow 9 - 9 = 0 \Leftrightarrow 0 = 0$.
+Đây là một mệnh đề đúng.
+Vậy, mệnh đề $P(3)$ là đúng.}
+\end{ex}
+
+\begin{ex}
+Cho mệnh đề chứa biến $Q(y)$: "$y$ là ước của $12$".
+a) Xác định tập hợp $A$ gồm các giá trị của $y \in \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$ để $Q(y)$ là mệnh đề đúng.
+b) Mệnh đề $Q(5)$ là đúng hay sai?
+\shortans{a) $A = \{1, 2, 3, 4, 6, 12\}$; b) Sai}
+\loigiai{Mệnh đề $Q(y)$: "$y$ là ước của $12$".
+
+a) Để $Q(y)$ là mệnh đề đúng, $y$ phải là một số chia hết cho $12$ mà không có số dư.
+Ta xét các giá trị của $y$ trong tập hợp $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\}$:
+\begin{itemize}
+    \item $12 \div 1 = 12$ (không dư) $\Rightarrow 1$ là ước của $12$.
+    \item $12 \div 2 = 6$ (không dư) $\Rightarrow 2$ là ước của $12$.
+    \item $12 \div 3 = 4$ (không dư) $\Rightarrow 3$ là ước của $12$.
+    \item $12 \div 4 = 3$ (không dư) $\Rightarrow 4$ là ước của $12$.
+    \item $12 \div 5$ (có dư) $\Rightarrow 5$ không là ước của $12$.
+    \item $12 \div 6 = 2$ (không dư) $\Rightarrow 6$ là ước của $12$.
+    \item $12 \div 7$ (có dư) $\Rightarrow 7$ không là ước của $12$.
+    \item $12 \div 8$ (có dư) $\Rightarrow 8$ không là ước của $12$.
+    \item $12 \div 9$ (có dư) $\Rightarrow 9$ không là ước của $12$.
+    \item $12 \div 10$ (có dư) $\Rightarrow 10$ không là ước của $12$.
+    \item $12 \div 11$ (có dư) $\Rightarrow 11$ không là ước của $12$.
+    \item $12 \div 12 = 1$ (không dư) $\Rightarrow 12$ là ước của $12$.
+\end{itemize}
+Vậy, tập hợp $A$ gồm các giá trị của $y$ để $Q(y)$ là mệnh đề đúng là $A = \{1, 2, 3, 4, 6, 12\}$.
+
+b) Mệnh đề $Q(5)$:
+$Q(5)$ là mệnh đề "$5$ là ước của $12$".
+Vì $12$ không chia hết cho $5$ (có số dư), nên $5$ không phải là ước của $12$.
+Vậy, mệnh đề $Q(5)$ là sai.}
+\end{ex}
+
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x^2 + 1 > 2x$".
+a) Mệnh đề $P(0)$ là đúng hay sai?
+b) Mệnh đề $P(1)$ là đúng hay sai?
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $M(k)$: "$k^2 + k$ là số chẵn", với $k$ là số nguyên.
+a) Mệnh đề $M(3)$ là đúng hay sai?
+b) Mệnh đề $M(4)$ là đúng hay sai?
+
+
+\loigiai{
+
+a) Với $k = 3$, ta có $M(3)$: "$3^2 + 3$ là số chẵn".
+Ta tính: $3^2 + 3 = 9 + 3 = 12$.
+Vì ex2$ là số chẵn nên mệnh đề $M(3)$ là $\textbf{đúng}$.
+
+b) Với $k = 4$, ta có $M(4)$: "$4^2 + 4$ là số chẵn".
+Ta tính: $4^2 + 4 = 16 + 4 = 20$.
+Vì $20$ là số chẵn nên mệnh đề $M(4)$ là $\textbf{đúng}$.}
+\end{ex}
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Xét các phát biểu sau về mệnh đề chứa biến $P(x)$: "$x^2 - 5x + 6 = 0$".
+\choiceTF
+{Mệnh đề $P(2)$ là mệnh đề đúng.}
+{Mệnh đề $P(3)$ là mệnh đề sai.}
+{Tập hợp các giá trị của $x$ để $P(x)$ là mệnh đề đúng là $\{2; 3\}$.}
+{Mệnh đề "$ \exists x \in \mathbb{R}, P(x)$" là mệnh đề sai.}
+\loigiai{
+a) Đúng. Thay $x=2$ vào $x^2 - 5x + 6 = 0$, ta được $2^2 - 5(2) + 6 = 4 - 10 + 6 = 0$. Vậy $P(2)$ là mệnh đề đúng.
+b) Sai. Thay $x=3$ vào $x^2 - 5x + 6 = 0$, ta được $3^2 - 5(3) + 6 = 9 - 15 + 6 = 0$. Vậy $P(3)$ là mệnh đề đúng.
+c) Đúng. Phương trình $x^2 - 5x + 6 = 0$ có hai nghiệm là $x=2$ và $x=3$. Do đó, tập hợp các giá trị của $x$ để $P(x)$ là mệnh đề đúng là $\{2; 3\}$.
+d) Sai. Mệnh đề "$ \exists x \in \mathbb{R}, P(x)$" có nghĩa là "Tồn tại số thực $x$ sao cho $x^2 - 5x + 6 = 0$". Vì phương trình có nghiệm thực ($x=2$ hoặc $x=3$), nên mệnh đề này là đúng.
+}
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $Q(n)$: "$n+1$ là số chẵn", với $n$ là số tự nhiên. Tìm số giá trị của $n$ trong tập hợp $\{1, 2, 3, 4, 5\}$ để $Q(n)$ là mệnh đề đúng.
+\shortans{2}
+\loigiai{Để $Q(n)$ là mệnh đề đúng, $n+1$ phải là số chẵn.
+Nếu $n=1$, $n+1=2$ (chẵn).
+Nếu $n=2$, $n+1=3$ (lẻ).
+Nếu $n=3$, $n+1=4$ (chẵn).
+Nếu $n=4$, $n+1=5$ (lẻ).
+Nếu $n=5$, $n+1=6$ (chẵn).
+Các giá trị của $n$ làm cho $Q(n)$ đúng là $n=1, 3, 5$.
+Vậy có 3 giá trị của $n$ trong tập hợp đã cho để $Q(n)$ là mệnh đề đúng.}
+\end{ex}
+
+\dangbt{Mệnh đề chứa biến}
+\begin{ex}
+Cho mệnh đề chứa biến $P(x)$: "$x^2 - 3x + 2 = 0$" với $x \in \mathbb{R}$.
+a) Tìm các giá trị của $x$ để $P(x)$ là mệnh đề đúng.
+b) Tìm các giá trị của $x$ để $P(x)$ là mệnh đề sai.
+\loigiai{
+a) Mệnh đề $P(x)$ là đúng khi $x^2 - 3x + 2 = 0$.
+Giải phương trình bậc hai: $x^2 - 3x + 2 = 0$.
+Ta có $\Delta = (-3)^2 - 4(1)(2) = 9 - 8 = 1$.
+Các nghiệm của phương trình là $x_1 = \frac{-(-3) + \sqrt{1}}{2(1)} = \frac{3+1}{2} = 2$ và $x_2 = \frac{-(-3) - \sqrt{1}}{2(1)} = \frac{3-1}{2} = 1$.
+Vậy, các giá trị của $x$ để $P(x)$ là mệnh đề đúng là $x=1$ hoặc $x=2$.
+
+b) Mệnh đề $P(x)$ là sai khi $x^2 - 3x + 2 \neq 0$.
+Dựa trên kết quả câu a), phương trình $x^2 - 3x + 2 = 0$ có nghiệm là $x=1$ và $x=2$.
+Do đó, $x^2 - 3x + 2 \neq 0$ khi $x \neq 1$ và $x \neq 2$.
+Vậy, các giá trị của $x$ để $P(x)$ là mệnh đề sai là $x \in \mathbb{R} \setminus \{1; 2\}$.
+}
+\end{ex}
