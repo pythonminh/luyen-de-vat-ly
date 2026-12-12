@@ -172,7 +172,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:76,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:76,diagnostic:"76.1",ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
  if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
