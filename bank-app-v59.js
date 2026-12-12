@@ -170,7 +170,7 @@ function filter(){
  let term=$("questionSearch").value.toLocaleLowerCase("vi").trim();filtered=rows.filter(q=>(!term||[q.text,q.sourceId,q.dang].join(" ").toLocaleLowerCase("vi").includes(term))&&(!$("kind").value||q.kind===$("kind").value)&&(!$("level").value||q.level===$("level").value)&&(!$("dang").value||q.dang===$("dang").value)&&(!$("validOnly").checked||q.gradable));
  filtered=catalogGroupSort(filtered);const groupCounts=new Map(),kindCounts=new Map();for(const q of filtered){const d=catalogGroupName(q),k=JSON.stringify([d,q.kind]);groupCounts.set(d,(groupCounts.get(d)||0)+1);kindCounts.set(k,(kindCounts.get(k)||0)+1)}
  let box=$("questionList");box.replaceChildren();if(!rows.length)return;el("p",filtered.length+" / "+rows.length+" câu phù hợp",box).className="muted";
- let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+Math.max(50,shown===0?bankRestoreLimit:0));for(const [i,q] of batch.entries()){const prevQ=filtered[shown+i-1],d=catalogGroupName(q),newGroup=!prevQ||catalogGroupName(prevQ)!==d;if(newGroup){const heading=el("h3","Dạng: "+d+" · "+groupCounts.get(d)+" câu",box);heading.className="catalogGroupHeading"}if(newGroup||prevQ.kind!==q.kind){const heading=el("h4",({TN:"I. Trắc nghiệm",DS:"II. Đúng / Sai",TLN:"III. Trả lời ngắn",TL:"IV. Tự luận"}[q.kind]||q.kind)+" · "+kindCounts.get(JSON.stringify([d,q.kind]))+" câu",box);heading.className="catalogKindHeading"}let card=el("div",undefined,box);card.className="qcard";card.dataset.questionKey=key(q);let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>{if(ck.checked)picked.add(key(q));else picked.delete(key(q));updatePickedCount()};label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));addQuestionFigure(q,prev);if(q.options.length){let opts=el("div",undefined,prev);opts.className="catalogOptions "+(q.kind==="DS"?"catalogTF":"");q.options.forEach((o,i)=>{let row=el("div",undefined,opts);row.className="catalogOption";el("strong",q.kind==="DS"?"abcd"[i]+")":"ABCD"[i]+".",row);let body=el("div",undefined,row);render(o.text,body,files.get(q.fileId))})}if(!q.gradable||visibleIssues(q).length)el("div",visibleIssues(q).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);const copyBtn=el("button","Sao chép link",buttons);copyBtn.className="quickCopy";copyBtn.onclick=()=>quickCopyQuestion(q,copyBtn);el("button","QR / Gửi link",buttons).onclick=()=>{begin([q]);share()};if(q.fileId){const admin=el("div",undefined,card);admin.className="adminEditCard adminQuestionTools";admin.hidden=!canEdit();for(const [label,mode] of [["Xem lời giải","view"],["Sửa lời giải","solution"],["AI viết lại lời giải","ai-solution"],["Sửa câu hỏi","question"],["Thay thế câu","replace"],["AI chuẩn hóa cấu trúc","ai-structure"]]){const b=el("button",label,admin);b.onclick=()=>openAdminQuestion(q,mode,card)}const sol=el("div",undefined,admin);sol.className="adminSolutionPreview";sol.hidden=true;}}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();bankRestoreLimit=0;updatePickedCount();refreshRandom();
+ let shown=0;const addMore=()=>{let batch=filtered.slice(shown,shown+Math.max(50,shown===0?bankRestoreLimit:0));for(const [i,q] of batch.entries()){const prevQ=filtered[shown+i-1],d=catalogGroupName(q),newGroup=!prevQ||catalogGroupName(prevQ)!==d;if(newGroup){const heading=el("h3","Dạng: "+d+" · "+groupCounts.get(d)+" câu",box);heading.className="catalogGroupHeading"}if(newGroup||prevQ.kind!==q.kind){const heading=el("h4",({TN:"I. Trắc nghiệm",DS:"II. Đúng / Sai",TLN:"III. Trả lời ngắn",TL:"IV. Tự luận"}[q.kind]||q.kind)+" · "+kindCounts.get(JSON.stringify([d,q.kind]))+" câu",box);heading.className="catalogKindHeading"}let card=el("div",undefined,box);card.className="qcard";card.dataset.questionKey=key(q);let label=el("label",undefined,card),ck=el("input",undefined,label);ck.type="checkbox";ck.checked=picked.has(key(q));ck.onchange=()=>{if(ck.checked)picked.add(key(q));else picked.delete(key(q));updatePickedCount()};label.append(" "+(q.sourceId||"Câu "+q.id)+" · "+q.kind+" · "+(q.level||"Chưa gán mức"));el("div",q.dang,card).className="meta";let prev=el("div",undefined,card);prev.className="preview";render(q.text,prev,files.get(q.fileId));addQuestionFigure(q,prev);if(q.options.length){let opts=el("div",undefined,prev);opts.className="catalogOptions "+(q.kind==="DS"?"catalogTF":"");q.options.forEach((o,i)=>{let row=el("div",undefined,opts);row.className="catalogOption";el("strong",q.kind==="DS"?"abcd"[i]+")":"ABCD"[i]+".",row);let body=el("div",undefined,row);render(o.text,body,files.get(q.fileId))})}if(!q.gradable||visibleIssues(q).length)el("div",visibleIssues(q).join(" · ")||"Tự luận / chưa chấm tự động",card).className="warning";let buttons=el("div",undefined,card);buttons.className="actions";el("button","Chiếu ngay",buttons).onclick=()=>begin([q]);const copyBtn=el("button","Sao chép link",buttons);copyBtn.className="quickCopy";copyBtn.onclick=()=>quickCopyQuestion(q,copyBtn);el("button","QR / Gửi link",buttons).onclick=()=>{begin([q]);share()};if(q.fileId){const admin=el("div",undefined,card);admin.className="adminEditCard adminQuestionTools";admin.hidden=!canEdit();for(const [label,mode] of [["Xem lời giải","view"],["Sửa lời giải","solution"],["AI viết lại lời giải","ai-solution"],["Sửa câu hỏi","question"],["Thay thế câu","replace"],["AI chuẩn hóa cấu trúc","ai-structure"]]){const b=el("button",label,admin);b.onclick=()=>openAdminQuestion(q,mode,card)}if($("videoPromptDialog")){const v=el("button","🎬 Tạo video",admin);v.type="button";v.onclick=()=>openVideoPrompt([q])}const sol=el("div",undefined,admin);sol.className="adminSolutionPreview";sol.hidden=true;}}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();bankRestoreLimit=0;updatePickedCount();refreshRandom();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
 let randomRun=null,lastRandom=null;
@@ -181,7 +181,7 @@ function startRandom(pool,n){if(!Number.isInteger(n)||n<1||n>pool.length){error(
 $("randomStart").onclick=()=>startRandom(randomPool(),Number($("randomCount").value));$("randomAgain").onclick=()=>{if(!student&&randomRun){let {pool,n}=randomRun;startRandom(pool,n)}};
 function begin(qs){randomRun=null;$("randomAgain").hidden=true;if(!qs.length){error("Chưa có câu để chiếu.");return}queue=orderedQuestions(qs);pos=0;answers={};checkedState={};examMode=false;submitted=false;examToken="";startedAt=Date.now();finishedAt=0;deadline=0;document.body.classList.remove("publicFinished");$("guestScore").hidden=true;stopClock();document.body.classList.remove("examStudent","submitted");$("catalogView").hidden=true;$("presentView").hidden=false;document.body.classList.add("presenting");setBankDrawer(false);error("");show();window.scrollTo(0,0)}
 function pickedQuestions(){return rows.filter(q=>picked.has(key(q)))}
-function updatePickedCount(){const n=pickedQuestions().length;$("pickedCount").textContent="Đã chọn "+n+" câu";$("sharePicked").textContent="Gửi các câu đã chọn ("+n+")";$("sharePicked").disabled=!n;$("selected").disabled=!n;$("clearPicked").disabled=!n;$("pickFiltered").disabled=!filtered.length}
+function updatePickedCount(){const n=pickedQuestions().length;$("pickedCount").textContent="Đã chọn "+n+" câu";$("sharePicked").textContent="Gửi các câu đã chọn ("+n+")";$("sharePicked").disabled=!n;$("selected").disabled=!n;$("clearPicked").disabled=!n;$("pickFiltered").disabled=!filtered.length;refreshVideoButtons()}
 $("practice").onclick=()=>begin(filtered);$("selected").onclick=()=>begin(pickedQuestions());
 $("pickFiltered").onclick=()=>{for(const q of filtered)picked.add(key(q));filter()};
 $("clearPicked").onclick=()=>{picked.clear();filter()};
@@ -390,8 +390,8 @@ $("vipLinkForm").onsubmit=async e=>{e.preventDefault();let b=$("vipLoginSubmit")
 // ADMIN secret stays in memory; GitHub writes require native GitHub permissions.
 let editorAdminSecret="",editorAdminUntil=0,editContext=null,adminGeneration=0;
 const canEdit=()=>!student&&!!editorAdminSecret&&Date.now()<editorAdminUntil;
-function refreshAdminUI(){const on=canEdit();refreshGithubBankLinks();$("adminHome").textContent=on?"ADMIN · Đã đăng nhập":"ADMIN · Đăng nhập";$("adminSlide").textContent=on?"ADMIN":"ADMIN · Đăng nhập";$("adminSlide").hidden=student;$("adminLogout").hidden=!on;$("editLatex").hidden=!on||!queue[pos]?.fileId;document.body.classList.toggle("adminEditing",on);for(const b of document.querySelectorAll(".adminEditCard"))b.hidden=!on}
-function clearEditorAdmin(){adminGeneration++;editorAdminSecret="";editorAdminUntil=0;editContext=null;$("editText").value="";$("adminPassword").value="";if($("latexEditor").open)$("latexEditor").close();refreshAdminUI()}
+function refreshAdminUI(){const on=canEdit();refreshGithubBankLinks();refreshVideoButtons();$("adminHome").textContent=on?"ADMIN · Đã đăng nhập":"ADMIN · Đăng nhập";$("adminSlide").textContent=on?"ADMIN":"ADMIN · Đăng nhập";$("adminSlide").hidden=student;$("adminLogout").hidden=!on;$("editLatex").hidden=!on||!queue[pos]?.fileId;document.body.classList.toggle("adminEditing",on);for(const b of document.querySelectorAll(".adminEditCard"))b.hidden=!on}
+function clearEditorAdmin(){adminGeneration++;editorAdminSecret="";editorAdminUntil=0;editContext=null;$("editText").value="";$("adminPassword").value="";if($("latexEditor").open)$("latexEditor").close();if($("videoPromptDialog")?.open)$("videoPromptDialog").close();if($("videoPromptText"))$("videoPromptText").value="";refreshAdminUI()}
 function openAdminLogin(){if(student)return;if(editorAdminSecret&&!canEdit())clearEditorAdmin();$("adminPassword").value="";$("adminStatus").textContent=canEdit()?"ADMIN đang hoạt động trong tab này.":"Dùng khóa ADMIN_SECRET đã đặt tại Cloudflare.";$("adminLoginDialog").showModal()}
 $("adminHome").onclick=openAdminLogin;$("adminSlide").onclick=openAdminLogin;$("closeAdminLogin").onclick=()=>$("adminLoginDialog").close();
 $("adminLogout").onclick=()=>{clearEditorAdmin();$("adminLoginDialog").close()};
@@ -1252,3 +1252,70 @@ function validateStrictQuestion(raw){
 }
 
 $("checkSaveWorker").onclick=async()=>{if(!canEdit())return;const p=$("saveWorkerStatus");p.textContent="Đang kiểm tra Worker lưu GitHub…";try{const r=await fetch(latexWorker+"/health",{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("HTTP "+r.status);const v=await r.json();if(!v.ready)throw Error("Thiếu secret hoặc cấu hình");if(Number(v.version)<76){p.textContent="Worker đã phản hồi nhưng cần deploy mã V76 để tự mở lại bản vừa lưu.";return}if(editContext){const x=await editorRequest("read",{path:editContext.f.path});if(!x.sha)throw Error("Worker không trả SHA nguồn.");p.textContent="Worker đã xác thực ADMIN và đọc GitHub thành công. Quyền ghi sẽ được xác minh khi lưu."}else p.textContent="Worker sẵn sàng (V"+v.version+"). Quyền ghi sẽ được xác minh khi lưu."}catch(e){p.textContent="Chưa xác nhận Worker sẵn sàng: "+e.message}};
+
+
+/* V84: ADMIN video production brief, not a video rendering service. */
+let videoQuestions=[];
+function videoAllowed(){return canEdit()&&!student&&!isSharedRoute()}
+function refreshVideoButtons(){
+ const a=$("videoPicked"),b=$("videoCurrent");
+ if(a){a.hidden=!videoAllowed();a.disabled=!pickedQuestions().length}
+ if(b){b.hidden=!videoAllowed()||!queue[pos];b.disabled=!queue[pos]}
+}
+function videoParts(qs,limit,byKind){
+ const parts=[];
+ for(let i=0;i<qs.length;i++){
+  const q=qs[i],p=parts[parts.length-1];
+  if(!p||p.items.length>=limit||(byKind&&p.kind!==q.kind))parts.push({kind:q.kind,items:[],start:i+1});
+  parts[parts.length-1].items.push(q);
+ }
+ return parts;
+}
+function makeVideoPrompt(qs,limit,byKind,lookup){
+ const labels={TN:"Trắc nghiệm nhiều lựa chọn",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"};
+ const parts=videoParts(qs,limit,byKind);
+ const topic=[...new Set(qs.map(q=>{const f=lookup(q.fileId);return [f?.subject,f?.grade,f?.lesson,q.dang].filter(Boolean).join(" · ")}))].join(" | ");
+ const mode=qs.length===1?"[CHẾ ĐỘ 1 CÂU] (Câu "+(qs[0].id||"1")+"):\n- Xuất 1 video giải chuyên sâu duy nhất câu này (HD 720p30, .mp4).\n- Không cần Intro dài: vào thẳng bài trong 3–5 giây (hoặc mở đầu trực tiếp vào đề bài), dành thời gian phân tích sâu thí nghiệm, bản chất quá trình, công thức và mẹo tránh bẫy; kết thúc bằng Outro ngắn chốt đáp án + Zalo.":"[CHẾ ĐỘ NHIỀU CÂU] (Từ câu 1 đến câu "+qs.length+" trong danh sách dưới đây, chia thành "+parts.length+" phần):\n- Chia thành các video riêng, xuất lần lượt từng phần (HD 720p30, .mp4).\n"+parts.map((p,i)=>"- Phần "+(i+1)+": Câu "+p.start+"–"+(p.start+p.items.length-1)+(byKind?" · "+(labels[p.kind]||p.kind):"")).join("\n")+"\n- Có Intro giới thiệu danh sách các câu trong phần và Outro tổng kết bảng đáp án của phần đó.";
+ const rules=[
+ "Hãy tạo video bài giảng giải chi tiết câu hỏi/đề thi đính kèm theo chuẩn của Lớp Học Thầy Minh:",
+ "0. Chế độ xuất video:\n"+mode,
+ "1. Thương hiệu & Giao diện hình ảnh:\n- Giao diện bảng tối hiện đại (Slate Chalkboard), chữ Inter sắc nét, công thức toán/lí hiển thị chuẩn.\n- Mọi phân cảnh đều có header thương hiệu: \"LỚP HỌC THẦY MINH\" và \"Zalo: 0946111107\", tên chủ đề và số thứ tự câu.\n- Kiểm tra kỹ mọi khung hình trước khi xuất để đảm bảo không bị đè chữ, lệch khung hay tràn viền.",
+ "2. Nội dung & Hình minh họa từng câu:\n- Mỗi câu bắt buộc có hình vẽ thí nghiệm, sơ đồ quá trình vật lí hoặc đồ thị trực quan ở khung bên phải (nhiệt lượng kế, xi-lanh pít-tông, đồ thị p-V / p-T / V-T, mô hình phân tử, sơ đồ bơm khí...). Với câu Toán, dùng hình học, trục số, đồ thị hoặc sơ đồ tư duy phù hợp, không bịa thí nghiệm.\n- Lời giải và hình vẽ phải nhấn mạnh quá trình biến đổi, lý thuyết nền tảng, tính chất, định lý/định luật, công thức gốc và cách đổi đơn vị chuẩn.\n- Trắc nghiệm nhiều lựa chọn: làm nổi bật đáp án đúng theo đúng nhịp giảng.\n- Đúng / Sai: bật sáng thẻ ĐÚNG (xanh) / SAI (đỏ) lần lượt theo từng ý a), b), c), d).\n- Trả lời ngắn: trình bày từng bước biến đổi công thức và khung \"Đáp án ghi phiếu\" nổi bật.\n- Tự luận: giải từng ý, kết luận rõ ràng.",
+ "3. Giọng đọc thuyết minh (Voice-over):\n- Giọng nam tiếng Việt (thầy Minh), ấm áp, vui tươi, chậm rãi, rõ ràng và tương tác tự nhiên với học sinh.\n- Đọc chuẩn công thức, đơn vị và số liệu theo văn nói tiếng Việt, đồng bộ khớp thời lượng với hiệu ứng trên màn hình.",
+ "4. Kiểm tra nguồn:\n- Giữ nguyên dữ kiện đề và hình nguồn; kiểm tra lại đáp án, đơn vị, số liệu và lời giải. Nếu phát hiện mâu thuẫn, báo giáo viên duyệt trước khi xuất. Không tự bịa hình hoặc dữ kiện thiếu.\n- Nếu công cụ chưa hỗ trợ xuất MP4, trả storyboard, lời thoại, công thức và mã dựng video rõ ràng; không báo đã xuất video khi chưa có tệp.",
+ "CHỦ ĐỀ: "+(topic||"Theo câu hỏi nguồn")
+ ];
+ const source=parts.map((p,i)=>"=== PHẦN "+(i+1)+" ===\n"+p.items.map((q,j)=>{
+  const f=lookup(q.fileId),n=qs.length===1?(q.id||"1"):p.start+j;
+  const opts=(q.options||[]).map((o,k)=>(q.kind==="DS"?"abcd":"ABCD")[k]+") "+o.text).join("\n");
+  const a=q.kind==="TN"?(q.options||[]).map((o,k)=>o.correct?"ABCD"[k]:"").filter(Boolean).join(", "):q.kind==="DS"?(q.options||[]).map((o,k)=>"abcd"[k]+": "+(o.correct?"ĐÚNG":"SAI")).join("; "):q.answer;
+  const head="CÂU "+n+" · "+(labels[q.kind]||q.kind)+" · ID nguồn: "+(q.sourceId||q.id||"không có")+"\nTệp nguồn: "+(f?.path||"không có");
+  const content="Đề bài:\n"+(q.text||"")+(opts?"\n"+opts:"")+"\nĐáp án nguồn: "+(a||"Tự luận / chưa có đáp án")+"\nLời giải nguồn:\n"+(q.solution||"Chưa có lời giải; cần giải và kiểm tra.");
+  return head+"\n"+content+(q.variant===undefined&&q.raw?"\nLaTeX gốc (bao gồm TikZ nếu có):\n"+q.raw:"");
+ }).join("\n\n")).join("\n\n");
+ return rules.join("\n\n")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
+}
+function rebuildVideoPrompt(){
+ if(!videoAllowed()||!videoQuestions.length)return;
+ const n=videoQuestions.length,from=Math.max(1,Math.min(n,Math.trunc(Number($("videoFrom").value)||1))),to=Math.max(from,Math.min(n,Math.trunc(Number($("videoTo").value)||n)));
+ const qs=videoQuestions.slice(from-1,to),limit=Math.max(1,Math.min(100,Math.trunc(Number($("videoPartSize").value)||10))),byKind=$("videoByKind").checked;
+ $("videoFrom").value=from;$("videoTo").value=to;
+ $("videoPromptText").value=makeVideoPrompt(qs,limit,byKind,id=>files.get(id));
+ $("videoPromptStatus").textContent=qs.length+" câu · "+videoParts(qs,limit,byKind).length+" video dự kiến · Chưa dựng MP4.";
+}
+function openVideoPrompt(qs){
+ if(!videoAllowed()||!qs.length||!$("videoPromptDialog"))return;
+ videoQuestions=qs.slice();const n=qs.length;
+ $("videoFrom").max=n;$("videoTo").max=n;$("videoFrom").value=1;$("videoTo").value=n;
+ $("videoGroupOptions").hidden=n===1;$("videoPartSize").value=10;$("videoByKind").checked=true;
+ rebuildVideoPrompt();$("videoPromptDialog").showModal();
+}
+if($("videoPromptDialog")){
+ $("videoPicked").onclick=()=>openVideoPrompt(orderedQuestions(pickedQuestions()));
+ $("videoCurrent").onclick=()=>{if(queue[pos])openVideoPrompt([queue[pos]])};
+ for(const id of ["videoFrom","videoTo","videoPartSize","videoByKind"])$(id).onchange=rebuildVideoPrompt;
+ $("videoPromptClose").onclick=()=>$("videoPromptDialog").close();
+ $("videoPromptDialog").addEventListener("close",()=>{videoQuestions=[];$("videoPromptText").value=""});
+ $("videoCopy").onclick=async()=>{if(!videoAllowed())return;try{await navigator.clipboard.writeText($("videoPromptText").value);$("videoPromptStatus").textContent="Đã sao chép lệnh và dữ liệu câu hỏi. Dán vào công cụ tạo video."}catch{$("videoPromptText").focus();$("videoPromptText").select();$("videoPromptStatus").textContent="Hãy nhấn Ctrl+C để sao chép."}};
+ $("videoDownload").onclick=()=>{if(!videoAllowed())return;const u=URL.createObjectURL(new Blob([$ ("videoPromptText").value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="LHM-lenh-tao-video.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+}
