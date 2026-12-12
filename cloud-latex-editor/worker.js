@@ -129,7 +129,7 @@ async function publish(gh,path,raw,mainCommit){
  const manifest=JSON.parse(b64decode(manifestFile.content));if(!Array.isArray(manifest.files))throw Error("Manifest không hợp lệ.");
  const entries=manifest.files.filter(f=>f.path===path);if(entries.length!==1)throw Error("Không tìm được một tệp đang công bố duy nhất.");
  const old=entries[0],sha=await gh("/git/blobs","POST",{content:b64encode(raw),encoding:"base64"}),newId=sha.sha.slice(0,16)+"-"+old.id.slice(-8);
- if(old.sha===sha.sha)return {unchanged:true};
+ if(old.sha===sha.sha&&old.sourceCommit===mainCommit)return {unchanged:true,sha:parent};
  const archive=Array.isArray(manifest.archive)?manifest.archive:[];if(!archive.some(x=>x.id===old.id))archive.push(old);
  manifest.archive=archive.filter(x=>x.id!==newId);manifest.files=manifest.files.map(f=>f.id===old.id?{...f,id:newId,sha:sha.sha,size:new TextEncoder().encode(raw).length,sourceCommit:mainCommit}:f);
  // Retain existing cached figures only for unchanged, uniquely matching question blocks.
@@ -172,7 +172,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:69,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:76,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
  if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
