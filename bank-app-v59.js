@@ -1173,7 +1173,26 @@ $("geminiHide").onclick=()=>{$("geminiPanel").hidden=true};
 $("geminiMode").onchange=()=>{if($("geminiMode").value==="direct")geminiSettings()};
 function directGemini(payload){return new Promise((resolve,reject)=>{if(!canEdit())return reject(Error("Đăng nhập ADMIN trước."));if(!geminiFrame.getAttribute("src")){geminiSettings();return reject(Error("Nhập Gemini key, chọn model rồi bấm AI tạo bản nháp."))}if(geminiPending)return reject(Error("Gemini đang xử lý một yêu cầu."));const id=++geminiSequence;geminiPending={id,resolve,reject,timer:setTimeout(()=>{if(geminiPending?.id===id){geminiPending=null;geminiPost({type:"cancel",id});reject(Error("Gemini quá thời gian chờ."))}},120000)};geminiPost({type:"generate",id,payload:{original:payload.original,mode:payload.mode,targetKind:payload.targetKind,instruction:payload.instruction}})})}
 function validateGenerated(original,draft,mode,target){if(typeof draft!=="string"||draft.length>200000)throw Error("Bản nháp AI không hợp lệ.");if(mode==="ai-solution"){const t=draft.trim(),cmd=C.command(t,"loigiai"),g=cmd&&cmd.start===0?C.group(t,cmd.end):null;if(g&&t.slice(g.end).trim()==="")draft=solutionReplace(original,g.value.trim());}else draft=reflowLatexProse(normalizeLatexOptions(draft));const q=validateAdminDraft(original,draft);const p=splitAdminBlock(mode==="ai-solution"?original:normalizeLatexOptions(original));if(mode==="ai-solution"&&(q.kind!==p.kind||q.text!==p.text||q.answer!==p.answer||JSON.stringify(q.options)!==JSON.stringify(p.options)))throw Error("AI đã đổi đề hoặc đáp án; bản nháp bị từ chối.");if(mode==="ai-structure")validateStrictQuestion(draft);if(mode==="ai-structure"&&q.kind!==(target==="GIU"?p.kind:target))throw Error("AI trả sai loại câu yêu cầu.");if(/\\(?:write18|write|openout|read|input|include|catcode|csname|usepackage|documentclass|directlua|special|immediate|loop)\b/i.test(C.clean(draft)))throw Error("Bản nháp chứa lệnh TeX ngoài phạm vi câu hỏi.");return draft}
-async function runConfiguredGemini(d,payload){const useWorker=$("geminiMode").value==="worker";if(useWorker&&!d.worker)throw Error("Worker chưa kết nối. Chọn Gemini trực tiếp và thêm key.");const r=useWorker?await editorRequest("ai",payload):await directGemini(payload);return {draft:r.draft}}
+async function runConfiguredGemini(d,payload){
+ if($("geminiMode").value!=="worker"){const r=await directGemini(payload);return {draft:r.draft}}
+ $("geminiState").textContent="Đang kiểm tra Gemini trên Cloudflare…";
+ try{
+ const health=await fetch(latexWorker+"/health",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+ if(!health.ok)throw Error("Health HTTP "+health.status);
+ const h=await health.json();if(!h.ready)throw Error("Worker chưa đủ cấu hình ADMIN/GitHub.");if(!h.aiReady)throw Error("Worker thiếu GEMINI_API_KEY hoặc GEMINI_MODEL.");
+ $("geminiState").textContent="Cloudflare Gemini đã có cấu hình · Đang xác thực nguồn.";
+ const fresh=await editorRequest("read",{path:payload.path});
+ if(d!==directEdit||!canEdit()||d.selected?.raw!==payload.original)throw Error("Phiên sửa hoặc câu đang chọn đã thay đổi.");
+ if(!fresh.sha||!Array.isArray(fresh.blocks))throw Error("Worker trả nguồn không hợp lệ.");
+ const same=fresh.blocks.filter(q=>norm(q.raw).trim()===norm(payload.original).trim());
+ if(same.length!==1)throw Error("Câu nguồn đã thay đổi hoặc bị trùng. Đọc lại câu nguồn trước khi tạo lời giải.");
+ d.worker=true;d.sha=fresh.sha;d.workerError="";payload.sha=fresh.sha;
+ $("editorBackend").textContent="Cloudflare đã xác thực và đối chiếu nguồn.";
+ const r=await editorRequest("ai",payload);
+ $("geminiState").textContent="Gemini trên Cloudflare đã phản hồi.";
+ return {draft:r.draft}
+ }catch(e){$("geminiState").textContent="Cloudflare: "+e.message;throw e}
+}
 window.addEventListener("message",ev=>{if(ev.source!==geminiFrame.contentWindow||ev.origin!=="null"||!ev.data||typeof ev.data!=="object")return;const m=ev.data;if(m.type==="ready"){$("geminiState").textContent="Bảng Gemini sẵn sàng · Nhập key và tải model.";return}if(m.type==="state"){$("geminiState").textContent=String(m.text||"").slice(0,250);return}if(m.type==="progress"&&geminiPending?.id===m.id){directStatus(String(m.text||"").slice(0,250));return}if(m.type==="result"&&geminiPending?.id===m.id){const p=geminiPending;clearTimeout(p.timer);geminiPending=null;if(!canEdit())p.reject(Error("Phiên ADMIN hết hạn."));else if(m.ok)p.resolve({draft:m.draft});else p.reject(Error(String(m.error||"Gemini không trả kết quả.").slice(0,300)))}});
 function forgetGemini(){if(geminiPending){clearTimeout(geminiPending.timer);geminiPending.reject(Error("Đã đóng phiên Gemini."));geminiPending=null}geminiPost({type:"clear"});geminiFrame.removeAttribute("src");geminiFrame.src="about:blank";geminiFrame.removeAttribute("src");$("geminiPanel").hidden=true;$("geminiState").textContent="Chưa cấu hình Gemini."}
 $("adminLogout").addEventListener("click",forgetGemini);
