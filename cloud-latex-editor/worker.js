@@ -153,7 +153,14 @@ async function getSource(gh,path){const r=await gh("/contents/"+encPath(path)+"?
 function verifyDraft(original,draft,allowKindChange=false){if(typeof original!=="string"||typeof draft!=="string"||original.length>200000||draft.length>200000)throw Error("Khối câu vượt giới hạn.");const a=splitBlocks(norm(original)),b=splitBlocks(norm(draft).trim());if(a.bad||b.bad||a.blocks.length!==1||b.blocks.length!==1||a.blocks[0].raw!==norm(original).trim()||b.blocks[0].raw!==norm(draft).trim())throw Error("Chỉ sửa một khối ex/bt đầy đủ.");const p=a.blocks[0],q=b.blocks[0];if((!allowKindChange&&p.kind!==q.kind)||p.sourceId!==q.sourceId)throw Error("Không được đổi loại câu hoặc ID nguồn.");if(q.kind!=="TL"&&!q.gradable)throw Error("Cấu trúc đáp án chưa hợp lệ.");if(!q.solution.trim()||q.issues.some(x=>/Thiếu|Nhiều lệnh|thiếu dấu/.test(x)))throw Error("Thiếu lời giải hoặc lỗi cấu trúc.");if(norm(original).trim()===norm(draft).trim())throw Error("Code chưa thay đổi.");return q.raw}
 
 function sameQuestion(a,b){const p=C.parse(norm(a))[0],q=C.parse(norm(b))[0];return !!p&&!!q&&p.kind===q.kind&&p.text===q.text&&p.answer===q.answer&&JSON.stringify(p.options)===JSON.stringify(q.options)}
-function safeDraft(s){const stripped=C.clean(s);if(/\\(?:write18|write|openout|read|input|include|catcode|csname|usepackage|documentclass|def|newcommand|renewcommand|directlua|special|immediate|loop)\b/i.test(stripped))throw Error("Bản nháp có lệnh TeX ngoài phạm vi câu hỏi.");return s}
+function safeDraft(s){
+ const stripped=C.clean(s);
+ // Permit simple numeric TikZ parameters only. Do not permit general TeX macro definitions.
+ const checked=stripped.replace(/\\begin\s*\{tikzpicture\}[\s\S]*?\\end\s*\{tikzpicture\}/g,block=>block.replace(/\\def\s*\\[A-Za-z]+\s*\{\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*(?:cm|mm|pt|em|ex))?\s*\}/g,""));
+ const bad=checked.match(/\\(?:write18|write|openout|openin|read|input|include|catcode|csname|usepackage|documentclass|def|gdef|edef|xdef|let|futurelet|newcommand|renewcommand|providecommand|directlua|special|immediate|loop|scantokens|everyjob|endinput|filecontents|ShellEscape)(?![A-Za-z@])/i);
+ if(bad)throw Error("Bản nháp có lệnh TeX ngoài phạm vi câu hỏi: "+bad[0]+". Chỉ cho phép khai báo số đơn giản bằng \\def trong tikzpicture.");
+ return s
+}
 async function generateDraft(env,x,original){
  if(!env.GEMINI_API_KEY||!env.GEMINI_MODEL)throw Error("Chưa cấu hình GEMINI_API_KEY và GEMINI_MODEL trên Worker.");
  if(!/^gemini-[a-z0-9.-]{1,80}$/.test(env.GEMINI_MODEL))throw Error("GEMINI_MODEL không hợp lệ.");
@@ -172,7 +179,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:76,diagnostic:"76.1",ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:77,diagnostic:"77.0-tikz-numeric-def",ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
  if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
