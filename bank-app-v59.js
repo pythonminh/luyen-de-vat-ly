@@ -1309,6 +1309,8 @@ function videoParts(qs,limit,byKind){
  }
  return parts;
 }
+const videoTeacherReference="assets/thay-minh-reference.webp";
+function teacherReferenceRules(style){return "## NHÂN VẬT CỐ ĐỊNH – THẦY MINH (BẮT BUỘC)\nẢnh tham chiếu: thay-minh-reference.webp\nĐường dẫn ảnh: https://pythonminh.github.io/luyen-de-vat-ly/assets/thay-minh-reference.webp\nƯu tiên sử dụng trực tiếp tệp ảnh chân dung được đính kèm trong Gemini làm reference chính; nếu chỉ có đường dẫn, hãy mở ảnh khi công cụ hỗ trợ. Nếu không đọc được ảnh, yêu cầu đính kèm tệp, không tự thay bằng gương mặt ngẫu nhiên.\nĐây là ảnh do giáo viên cung cấp để xây dựng nhân vật Thầy Minh. Giữ nhất quán khuôn mặt, tóc đen ngắn, hình dáng mắt, mũi, miệng và tông da của ảnh; ưu tiên áo sơ mi sáng màu có sọc mảnh. Giữ cùng một thiết kế nhân vật trong mọi cảnh, cả mở đầu và Outro nếu có nhân vật. Chỉ cách điệu theo phong cách đã chọn, không đổi người, không tự làm trẻ hoặc già đi, không thay đổi các đặc điểm nhận diện. Không tự nhận giọng tổng hợp là giọng thật của thầy.\n"+(style==="story"?"V100: vẽ phiên bản truyện tranh màu nhận ra từ ảnh, giữ mẫu nhân vật cố định, không dùng phim người thật.":style==="fast"?"V102: cách điệu 2D đơn giản, giữ cùng gương mặt và tóc trong mọi khung.":"V99: nhân vật giáo viên chân thực bám sát ảnh tham chiếu; cảnh mô phỏng khoa học vẫn ưu tiên độ chính xác.")+"\n\n"}
 function makeVideoPrompt(qs,limit,byKind,lookup,style="lecture"){
  const labels={TN:"Trắc nghiệm nhiều lựa chọn",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"};
  const parts=videoParts(qs,limit,byKind);
@@ -1323,9 +1325,9 @@ function makeVideoPrompt(qs,limit,byKind,lookup,style="lecture"){
   const content="Đề bài:\n"+(q.text||"")+(opts?"\n"+opts:"")+"\nĐáp án nguồn: "+(a||"Tự luận / chưa có đáp án")+"\nLời giải nguồn:\n"+(q.solution||"Chưa có lời giải; cần giải và kiểm tra.");
   return head+"\n"+content+(q.variant===undefined&&q.raw?"\nLaTeX gốc (bao gồm TikZ nếu có):\n"+q.raw:"");
  }).join("\n\n")).join("\n\n");
- if(style==="fast")return videoFastRules+"\nCHẾ ĐỘ XUẤT: "+mode.replace("Tạo một video chuyên sâu","Tạo một video 2D gọn theo độ khó")+"\nCHỦ ĐỀ: "+(topic||"Theo câu hỏi nguồn")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
- if(style==="story")return videoStoryRules+"\nCHẾ ĐỘ XUẤT: "+mode.replace("Tạo một video chuyên sâu","Tạo một video truyện tranh động theo độ khó")+"\nCHỦ ĐỀ: "+(topic||"Theo câu hỏi nguồn")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
- return rules.join("\n\n")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
+ if(style==="fast")return teacherReferenceRules(style)+videoFastRules+"\nCHẾ ĐỘ XUẤT: "+mode.replace("Tạo một video chuyên sâu","Tạo một video 2D gọn theo độ khó")+"\nCHỦ ĐỀ: "+(topic||"Theo câu hỏi nguồn")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
+ if(style==="story")return teacherReferenceRules(style)+videoStoryRules+"\nCHẾ ĐỘ XUẤT: "+mode.replace("Tạo một video chuyên sâu","Tạo một video truyện tranh động theo độ khó")+"\nCHỦ ĐỀ: "+(topic||"Theo câu hỏi nguồn")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
+ return teacherReferenceRules(style)+rules.join("\n\n")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
 }
 function rebuildVideoPrompt(){
  if(!videoAllowed()||!videoQuestions.length)return;
@@ -1347,9 +1349,13 @@ if($("videoPromptDialog")){
  $("videoPicked").onclick=()=>openVideoPrompt(orderedQuestions(pickedQuestions()));
  $("videoCurrent").onclick=()=>{if(queue[pos])openVideoPrompt([queue[pos]])};
  for(const id of ["videoFrom","videoTo","videoPartSize","videoByKind","videoStyle"])$(id).onchange=rebuildVideoPrompt;
+ if($("videoTeacherPreview")){$("videoTeacherPreview").src=videoTeacherReference;$("videoTeacherPreview").onerror=()=>{$("videoTeacherReferenceStatus").textContent="Chưa tải được ảnh. Hãy mở liên kết ảnh hoặc dùng ảnh gốc."}}
+ if($("videoTeacherView"))$("videoTeacherView").onclick=()=>{if(videoAllowed())window.open(videoTeacherReference,"_blank","noopener,noreferrer")};
+ if($("videoTeacherDownload"))$("videoTeacherDownload").onclick=()=>{if(!videoAllowed())return;const a=document.createElement("a");a.href=videoTeacherReference;a.download="thay-minh-reference.webp";document.body.append(a);a.click();a.remove();$("videoTeacherReferenceStatus").textContent="Ảnh đã được yêu cầu tải xuống; chọn tệp này trong Gemini."};
+ if($("videoTeacherCopy"))$("videoTeacherCopy").onclick=async()=>{if(!videoAllowed())return;try{if(!navigator.clipboard?.write||typeof ClipboardItem!=="function")throw Error("Clipboard ảnh không hỗ trợ");const img=$("videoTeacherPreview");if(!img.complete||!img.naturalWidth)throw Error("Ảnh chưa tải");const canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext("2d").drawImage(img,0,0);await navigator.clipboard.write([new ClipboardItem({"image/png":new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Không tạo được ảnh PNG")),"image/png"))})]);$("videoTeacherReferenceStatus").textContent="Đã sao chép ảnh. Dán ảnh vào Gemini trước, rồi sao chép lệnh và dán tiếp."}catch{$("videoTeacherReferenceStatus").textContent="Không sao chép được ảnh trên trình duyệt này. Dùng nút Tải ảnh Thầy Minh."}};
  $("videoPromptClose").onclick=()=>$("videoPromptDialog").close();
  $("videoPromptDialog").addEventListener("close",()=>{videoQuestions=[];$("videoPromptText").value=""});
- $("videoCopy").onclick=async()=>{if(!videoAllowed())return;try{await navigator.clipboard.writeText($("videoPromptText").value);$("videoPromptStatus").textContent="Đã sao chép lệnh và dữ liệu câu hỏi. Mở Gemini, chọn công cụ tạo video nếu có, rồi dán lệnh."}catch{$("videoPromptText").focus();$("videoPromptText").select();$("videoPromptStatus").textContent="Hãy nhấn Ctrl+C để sao chép."}};
+ $("videoCopy").onclick=async()=>{if(!videoAllowed())return;try{await navigator.clipboard.writeText($("videoPromptText").value);$("videoPromptStatus").textContent="Đã sao chép lệnh + đề + lời giải + hướng dẫn ảnh cố định. Trong Gemini, đính kèm ảnh Thầy Minh rồi dán lệnh."}catch{$("videoPromptText").focus();$("videoPromptText").select();$("videoPromptStatus").textContent="Hãy nhấn Ctrl+C để sao chép."}};
  if($("videoGemini"))$("videoGemini").onclick=()=>{if(!videoAllowed())return;window.open("https://gemini.google.com/app","_blank","noopener,noreferrer")};
  $("videoDownload").onclick=()=>{if(!videoAllowed())return;const u=URL.createObjectURL(new Blob([$ ("videoPromptText").value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=$("videoStyle").value==="fast"?"LHM-video-2D-nhanh-V102.txt":$("videoStyle").value==="story"?"LHM-truyen-tranh-V100.txt":"LHM-lenh-tao-video-V99.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 }
