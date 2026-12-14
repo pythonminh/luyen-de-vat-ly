@@ -1,0 +1,24 @@
+/* V96: compact, accessible question actions; no changes to question content. */
+#questionList .qcard{padding:12px;border-radius:9px;min-width:0}
+#questionList .qcard>.meta{font-size:12px;margin:3px 0}
+#questionList .qcard>.preview{margin:8px 0 10px}
+#questionList .qShareToolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+#questionList .qShareToolbar>button{min-width:0;min-height:36px;padding:6px 5px;font-size:clamp(11px,1vw,13px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;border-radius:6px}
+#questionList .qShareToolbar>button:first-child{background:#155a9c;border-color:#155a9c;color:white;font-weight:650}
+#questionList .adminQuestionTools:not([hidden]){display:block;padding:6px;margin-top:6px;border:1px solid #dbe5ef;border-radius:7px;background:#f6f9fd}
+#questionList .qAdminToolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:start}
+#questionList .qAdminToolbar>button,#questionList .qAdminMenu>summary{box-sizing:border-box;width:100%;min-width:0;min-height:36px;padding:6px 4px;border:1px solid #c6d6e5;background:white;color:#16466e;border-radius:6px;font:600 clamp(11px,1vw,13px)/1.25 system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center;gap:3px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#questionList .qAdminMenu>summary{list-style:none}
+#questionList .qAdminMenu>summary::-webkit-details-marker{display:none}
+#questionList .qAdminMenu>summary::after{content:"▾";font-size:10px;flex-shrink:0}
+#questionList .qAdminMenu[open]>summary::after{content:"▴"}
+#questionList .qAdminToolbar>.lv-single{background:#e5f0fc;color:#124c86;border-color:#9dbce0}
+#questionList .qAdminMenu[open]{grid-column:1/-1}
+#questionList .qAdminMenuBody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+#questionList .qAdminMenuBody>button{width:100%;min-width:0;min-height:38px;padding:6px;font-size:12px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;background:#fff;color:#16466e;border:1px solid #c6d6e5;border-radius:6px}
+#questionList .qAdminToolbar button:hover,#questionList .qAdminMenu summary:hover,#questionList .qAdminMenuBody button:hover{border-color:#155a9c;background:#e5f0fc}
+#questionList .qAdminToolbar button:focus-visible,#questionList .qAdminMenu summary:focus-visible,#questionList .qShareToolbar button:focus-visible{outline:2px solid #155a9c;outline-offset:2px}
+#questionList .adminSolutionPreview:not([hidden]),#questionList .quickSolutionEditor:not([hidden]){margin-top:7px;width:100%;box-sizing:border-box;min-width:0}
+@media(max-width:1000px){#questionList .qAdminToolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#questionList .qcard{padding:9px}#questionList .qShareToolbar>button,#questionList .qAdminToolbar>button,#questionList .qAdminMenu>summary,#questionList .qAdminMenuBody>button{font-size:12px;min-height:44px}#questionList .qAdminMenuBody{grid-template-columns:minmax(0,1fr)}}
+body.student #questionList .adminQuestionTools,#questionList .adminQuestionTools[hidden]{display:none!important}
