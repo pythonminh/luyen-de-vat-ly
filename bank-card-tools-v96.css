@@ -22,3 +22,11 @@
 @media(max-width:1000px){#questionList .qAdminToolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#questionList .qcard{padding:9px}#questionList .qShareToolbar>button,#questionList .qAdminToolbar>button,#questionList .qAdminMenu>summary,#questionList .qAdminMenuBody>button{font-size:12px;min-height:44px}#questionList .qAdminMenuBody{grid-template-columns:minmax(0,1fr)}}
 body.student #questionList .adminQuestionTools,#questionList .adminQuestionTools[hidden]{display:none!important}
+
+/* V97: difficulty stars are presentation only; canonical level codes remain unchanged. */
+.lhmQuestionHeading{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.lhmDifficultyBadge{display:inline-flex;align-items:center;gap:5px;max-width:100%;font:600 12px/1.35 system-ui,sans-serif;white-space:nowrap;color:#375371;border:1px solid #d7e2ee;background:#f7faff;padding:3px 7px;border-radius:5px;vertical-align:middle}
+.lhmDifficultyStars{font-size:15px;line-height:1;letter-spacing:1px;color:#a35c06;font-weight:700}
+.lhmDifficultyUnset{color:#607184;font-weight:400;background:transparent;border-color:#e3e9f0}
+#levelAdminDialog .lhmDifficultySelect{width:100%;max-width:100%;min-width:0;font-size:13px}
+#levelAdminDialog .lhmDifficultyPreview{margin-top:5px}
