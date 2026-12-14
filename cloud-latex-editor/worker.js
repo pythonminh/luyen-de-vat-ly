@@ -137,7 +137,7 @@ async function publish(gh,path,raw,mainCommit){
  const prior=await gh("/contents/bank-src/"+old.sha+".tex?ref="+encodeURIComponent(parent));
  if(prior.encoding==="base64"){
   const p=C.parse(norm(b64decode(prior.content))),n=C.parse(norm(raw));
-  for(const q of n){const figKey=s=>C.clean(s).replace(/\s+/g," ").trim();const found=p.filter(x=>figKey(x.raw)===figKey(q.raw));if(found.length!==1||n.filter(x=>figKey(x.raw)===figKey(q.raw)).length!==1)continue;for(const kind of ["questionFigures","solutionFigures"]){const map=manifest[kind];if(map&&map[old.id+":"+found[0].id])map[newId+":"+q.id]=map[old.id+":"+found[0].id]}}
+  for(const q of n){const figKey=s=>s.replace(/(^|[^\\])(?:\\\\)*%[ \t]*Mức:[ \t]*(NB|TH|VDC|VD)\b[ \t]*(?:\r?\n)?/gi,(m,lead)=>lead).trim();const found=p.filter(x=>figKey(x.raw)===figKey(q.raw));if(found.length!==1||n.filter(x=>figKey(x.raw)===figKey(q.raw)).length!==1)continue;for(const kind of ["questionFigures","solutionFigures"]){const map=manifest[kind];if(map&&map[old.id+":"+found[0].id])map[newId+":"+q.id]=map[old.id+":"+found[0].id]}}
  }
  const manifestBlob=await gh("/git/blobs","POST",{content:b64encode(JSON.stringify(manifest)),encoding:"base64"});
  const tree=await gh("/git/trees","POST",{base_tree:commit.tree.sha,tree:[{path:"bank-src/"+sha.sha+".tex",mode:"100644",type:"blob",sha:sha.sha},{path:"bank-manifest.json",mode:"100644",type:"blob",sha:manifestBlob.sha}]});

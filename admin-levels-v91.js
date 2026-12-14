@@ -35,7 +35,7 @@ d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADM
 <div class="lv-controls"><button id="lvAll" type="button">Duyệt tất cả đề xuất hợp lệ</button><button id="lvNone" type="button">Bỏ duyệt tất cả</button><button id="lvPrev" type="button">‹ Trước</button><span id="lvPage"></span><button id="lvNext" type="button">Sau ›</button></div>
 <div class="lv-table"><table><thead><tr><th>Duyệt</th><th>Câu / tệp</th><th>Mức cũ</th><th>AI / chỉnh tay</th><th>Lý do / trạng thái</th></tr></thead><tbody id="lvRows"></tbody></table></div>
 <div class="lv-controls"><button id="lvSave" class="primary" type="button" disabled>💾 Lưu các câu đã duyệt vào GitHub</button><button id="lvRefresh" type="button">Làm mới ngân hàng</button></div><p class="lv-note" id="lvSaveNote">Chưa có thay đổi. Mỗi tệp lưu theo lô trên Worker V91; link đề cũ được bảo toàn.</p>`;
-let list=[],scan=[],scanIndex=0,scope="selected",policy={missing:true,preserve:true},busy=false,stopped=false,page=0,single=null,skip=0,scanErrors=[],gen=0,health=null,framePending=null,seq=0;
+let list=[],seenQuestions=new Set(),scan=[],scanIndex=0,scope="selected",policy={missing:true,preserve:true},busy=false,stopped=false,page=0,single=null,skip=0,scanErrors=[],gen=0,health=null,framePending=null,seq=0;
 const say=t=>{$l("Status").textContent=t};
 function access(){if(!allowed()||gen!==adminGeneration)throw Error("Phiên ADMIN đã thay đổi hoặc hết hạn.")}
 function eligible(x){return x.state==="ready"&&L.includes(x.level)&&x.level!==x.old}
@@ -50,7 +50,7 @@ function show(){
   const tr=el("tr",undefined,host),cell=()=>el("td",undefined,tr);
   const check=el("input",undefined,cell());check.type="checkbox";check.checked=x.approved;check.disabled=busy||!eligible(x);check.onchange=()=>{x.approved=check.checked;show()};
   const idcell=cell();el("strong",x.q.sourceId||"Câu "+x.q.id,idcell);el("div",x.f.name+" · "+displayLesson(x.f),idcell).title=x.f.path;
-  const details=el("details",undefined,idcell);el("summary","Xem đề, hình mã TikZ và lời giải",details);const preview=el("div",undefined,details);preview.className="lv-preview";render(x.q.text,preview,x.f);for(let i=0;i<x.q.options.length;i++){const o=x.q.options[i];const line=el("div",undefined,preview);el("strong",(x.q.kind==="DS"?"abcd"[i]:"ABCD"[i])+". "+(o.correct?"✓ ":""),line);render(o.text,line,x.f)}if(x.q.answer)el("p","Đáp án: "+x.q.answer,preview);if(x.q.solution){el("strong","Lời giải",preview);render(x.q.solution,preview,x.f)}details.ontoggle=()=>{if(details.open)typeset([preview])};
+  const details=el("details",undefined,idcell);el("summary","Xem đề, hình mã TikZ và lời giải",details);const preview=el("div",undefined,details);preview.className="lv-preview";let rendered=false;details.ontoggle=()=>{if(!details.open||rendered)return;rendered=true;render(x.q.text,preview,x.f);addQuestionFigure(x.q,preview);for(let i=0;i<x.q.options.length;i++){const o=x.q.options[i];const line=el("div",undefined,preview);el("strong",(x.q.kind==="DS"?"abcd"[i]:"ABCD"[i])+". "+(o.correct?"✓ ":""),line);render(o.text,line,x.f)}if(x.q.answer)el("p","Đáp án: "+x.q.answer,preview);if(x.q.solution){el("strong","Lời giải",preview);render(x.q.solution,preview,x.f)}typeset([preview])};
   el("span",x.old||"—",cell());
   const select=el("select",undefined,cell());select.add(new Option("Chờ / cần duyệt",""));for(const l of L)select.add(new Option(l,l));select.value=x.level||"";select.disabled=busy||["saved","sync","pending","running"].includes(x.state);select.onchange=()=>{x.level=select.value;x.approved=false;if(L.includes(x.level)){x.state="ready";x.reason="Giáo viên chỉnh tay"}else{x.state="review";x.reason="Cần xem lại"}show()};
   const reason=cell();el("div",x.reason||({pending:"Chờ AI",running:"Đang xử lý",ready:"Đề xuất",review:"Cần xem lại",error:"Lỗi",saved:"Đã lưu và đồng bộ",sync:"Đã lưu main; chưa đồng bộ"}[x.state]||x.state),reason);if(x.state==="saved"||x.state==="sync"){const a=el("a","Commit GitHub",reason);a.href="https://github.com/pythonminh/luyen-de-vat-ly/commit/"+x.commit;a.target="_blank";a.rel="noopener"}
@@ -58,9 +58,9 @@ function show(){
 }
 function append(q,f){
  if(!q?.raw||!f||!f.path?.startsWith("ngan-hang/")||q.variant!==undefined)return;
- if(list.some(x=>x.f.path===f.path&&x.q.id===q.id))return;
+ const k=f.path+"\u001f"+q.id;if(seenQuestions.has(k))return;seenQuestions.add(k);
  if(q.level&&(policy.missing||policy.preserve)){skip++;return}
- const external=/\\includegraphics\b/.test(q.raw),oversize=q.raw.length>44000;
+ const external=/\\includegraphics\b/.test(q.raw),oversize=JSON.stringify({id:"1000000",raw:q.raw}).length>43000;
  list.push({id:String(list.length+1),q,f,old:q.level||"",level:"",reason:external?"Có ảnh ngoài LaTeX; cần giáo viên xem hình trước khi gán.":oversize?"Câu vượt giới hạn AI; gán thủ công.":"",state:external||oversize?"review":"pending",approved:false});
 }
 async function inspectHealth(){
@@ -89,7 +89,7 @@ async function process(){
   while(!stopped){
    access();const todo=list.filter(x=>x.state==="pending");if(!todo.length)break;
    const batch=[];let size=0;
-   for(const x of todo){if(batch.length===20||size+x.q.raw.length>44000)break;batch.push(x);size+=x.q.raw.length}
+   for(const x of todo){const cost=JSON.stringify({id:x.id,raw:x.q.raw}).length+1;if(batch.length===20||size+cost>44000)break;batch.push(x);size+=cost}
    if(!batch.length)throw Error("Không tạo được lô AI.");
    batch.forEach(x=>x.state="running");show();say(`Đang phân loại ${batch.length} câu · ${list.filter(x=>x.state==="pending").length} câu còn chờ`);
    const items=batch.map(x=>({id:x.id,raw:x.q.raw}));
@@ -109,7 +109,7 @@ async function process(){
 async function start(){
  if(busy||!allowed())return;if(list.some(x=>x.state!=="saved"&&x.state!=="sync")&&!confirm("Bỏ bản nháp phân loại hiện tại và tạo lượt mới?"))return;
  gen=adminGeneration;scope=$l("Scope").value;policy={missing:$l("Missing").checked,preserve:$l("Preserve").checked};
- list=[];scan=[];scanIndex=0;scanErrors=[];skip=0;page=0;
+ list=[];seenQuestions.clear();scan=[];scanIndex=0;scanErrors=[];skip=0;page=0;
  try{
   if(!manifest?.files)throw Error("Ngân hàng chưa tải xong.");
   if(["single","selected","filtered"].includes(scope)){
@@ -148,7 +148,7 @@ async function save(){
      const source=await editorRequest("read",{path:x.f.path});access();
      const resp=await fetch("https://api.github.com/repos/pythonminh/luyen-de-vat-ly/git/blobs/"+encodeURIComponent(source.sha),{cache:"no-store",headers:{Accept:"application/vnd.github.raw+json"}});
      if(!resp.ok)throw Error("Không kiểm tra được nhãn trên main.");
-     const raw=await resp.text(),matches=C.parse(normRaw(raw)).filter(q=>normRaw(q.raw)===normRaw(x.q.raw));
+     let raw=await resp.text();if(/^\s*\{/.test(raw)){try{const j=JSON.parse(raw);if(j.encoding==="base64")raw=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))}catch{}}const matches=C.parse(normRaw(raw)).filter(q=>normRaw(q.raw)===normRaw(x.q.raw));
      if(matches.length!==1)throw Error("Nguồn đã đổi hoặc trùng.");
      if(matches[0].level&&(policy.missing||policy.preserve))throw Error("Nguồn đã có mức độ, giữ nguyên.");
      const {old,draft}=legacySafe(x,source);access();
@@ -177,7 +177,7 @@ async function save(){
 }
 function open(q=null){
  if(!allowed()){if(!student)openAdminLogin();return}
- if(!busy&&gen!==adminGeneration){list=[];scan=[];scanIndex=0;skip=0;page=0;gen=adminGeneration;single=null;$l("Scope").value="selected";$l("Missing").checked=$l("Preserve").checked=true}
+ if(!busy&&gen!==adminGeneration){list=[];seenQuestions.clear();scan=[];scanIndex=0;skip=0;page=0;gen=adminGeneration;single=null;$l("Scope").value="selected";$l("Missing").checked=$l("Preserve").checked=true}
  if(q&&!busy){single=q;$l("Scope").value="single"}else if(!q&&!busy){single=null;$l("Scope").value="selected"}
  if(!d.open)d.showModal();show();inspectHealth();
 }
@@ -203,5 +203,5 @@ function addCardButtons(){
 new MutationObserver(addCardButtons).observe($("questionList"),{childList:true,subtree:true});
 new MutationObserver(()=>{button.hidden=!allowed();addCardButtons();if(!allowed()&&d.open){stopped=true;d.close()}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 button.hidden=!allowed();addCardButtons();
-setInterval(()=>{if(gen&&(!allowed()||gen!==adminGeneration)){stopped=true;if(framePending){clearTimeout(framePending.timer);framePending.reject(Error("Đã hết phiên ADMIN."));framePending=null}$l("Frame").contentWindow?.postMessage({type:"clear"},"*");$l("Frame").removeAttribute("src");$l("Vault").hidden=true;if(d.open)d.close();if(!busy){list=[];scan=[];scanIndex=0;gen=0;show()}}},3000);
+setInterval(()=>{if(gen&&(!allowed()||gen!==adminGeneration)){stopped=true;if(framePending){clearTimeout(framePending.timer);framePending.reject(Error("Đã hết phiên ADMIN."));framePending=null}$l("Frame").contentWindow?.postMessage({type:"clear"},"*");$l("Frame").removeAttribute("src");$l("Vault").hidden=true;if(d.open)d.close();if(!busy){list=[];seenQuestions.clear();scan=[];scanIndex=0;gen=0;show()}}},3000);
 })();
