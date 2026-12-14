@@ -33,9 +33,9 @@ function scopeFiles(scope,a,list){
 }
 const button=el("button","✨ AI gán mức độ",undefined);button.id="levelAdminOpen";button.type="button";button.className="primary";$("loadStatus").after(button);
 const d=document.createElement("dialog");d.id="levelAdminDialog";document.body.append(d);
-d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V94</h2><button id="lvClose" type="button">✕ Đóng</button></div>
+d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V95</h2><button id="lvClose" type="button">✕ Đóng</button></div>
 <div class="lv-controls"><label>Phạm vi <select id="lvScope"><option value="single">Một câu (chọn đúng 1)</option><option value="selected" selected>Các câu đã tích chọn</option><option value="filtered">Tất cả câu đang lọc</option><option value="lesson">Toàn bộ bài học</option><option value="chapter">Toàn bộ chương</option><option value="all">Toàn bộ ngân hàng đề</option></select></label><label><input id="lvMissing" type="checkbox" checked> Chỉ câu chưa có mức</label><label><input id="lvPreserve" type="checkbox" checked> Giữ mức cũ/đã duyệt</label></div>
-<div class="lv-controls"><button id="lvPickAll" type="button" class="primary">☑ Chọn tất cả câu đang lọc</button><button id="lvPickNone" type="button">Bỏ chọn câu nguồn</button><span id="lvSourceCount"></span></div><div class="lv-controls"><label>AI <select id="lvMode"><option value="worker">Gemini máy chủ (Worker V91)</option><option value="direct">Gemini trực tiếp (API key ADMIN)</option></select></label><button id="lvKeys" type="button">🔑 Cấu hình Gemini</button><button id="lvHealth" type="button">Kiểm tra Worker</button><span id="lvHealthText" role="status"></span></div>
+<div class="lv-controls"><button id="lvPickAll" type="button" class="primary">☑ Chọn tất cả câu đang lọc</button><button id="lvPickNone" type="button">Bỏ chọn câu nguồn</button><span id="lvSourceCount"></span></div><div class="lv-controls"><label>AI <select id="lvMode"><option value="worker">Gemini máy chủ (Worker V91)</option><option value="direct">Gemini trực tiếp (API key ADMIN)</option></select></label><button id="lvUseWorker" type="button" aria-pressed="true">Dùng AI máy chủ</button><button id="lvUseDirect" type="button" aria-pressed="false">Dùng Gemini API key</button><button id="lvKeys" type="button">🔑 Cấu hình Gemini</button><button id="lvHealth" type="button">Kiểm tra Worker</button><span id="lvHealthText" role="status"></span></div>
 <div id="lvVault" hidden><iframe id="lvFrame" title="Gemini phân loại" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
 <p class="lv-note">AI chỉ đề xuất. NB · TH · VD · VDC; câu thiếu hình/dữ kiện cần giáo viên xem. Nhãn cũ được coi là đã duyệt. Chỉ khi bỏ cả hai ô bảo toàn mới cho phép sửa nhãn cũ. Không sửa đề, đáp án, TikZ hoặc lời giải.</p>
 <div class="lv-controls"><label>Số câu/lượt <select id="lvBatch"><option>1</option><option selected>2</option><option>5</option><option>10</option><option>20</option></select></label><button id="lvStart" class="primary" type="button">AI phân loại</button><button id="lvStop" type="button" disabled>⏹ Hủy lượt AI</button><button id="lvResume" type="button" disabled>Tiếp tục</button><button id="lvRetry" type="button" disabled>Thử lại câu lỗi</button></div>
@@ -43,7 +43,7 @@ d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADM
 <div class="lv-controls"><button id="lvAll" type="button">☑ Chọn tất cả kết quả hợp lệ</button><button id="lvNone" type="button">Bỏ duyệt tất cả</button><button id="lvPrev" type="button">‹ Trước</button><span id="lvPage"></span><button id="lvNext" type="button">Sau ›</button></div>
 <div class="lv-table"><table><thead><tr><th><label><input id="lvCheckAll" type="checkbox"> Tất cả</label></th><th>Câu / tệp</th><th>Mức cũ</th><th>AI / chỉnh tay</th><th>Lý do / trạng thái</th></tr></thead><tbody id="lvRows"></tbody></table></div>
 <div class="lv-controls"><button id="lvSave" class="primary" type="button" disabled>💾 Lưu các câu đã duyệt vào GitHub</button><button id="lvRefresh" type="button">Làm mới ngân hàng</button></div><p class="lv-note" id="lvSaveNote">Chưa có thay đổi. Mỗi tệp lưu theo lô trên Worker V91; link đề cũ được bảo toàn.</p>`;
-let list=[],seenQuestions=new Set(),scan=[],scanIndex=0,scope="selected",policy={missing:true,preserve:true},busy=false,stopped=false,page=0,single=null,skip=0,scanErrors=[],gen=0,health=null,framePending=null,seq=0,aiController=null,aiStart=0,saving=false,starting=false,autoApprove=false;
+let list=[],seenQuestions=new Set(),scan=[],scanIndex=0,scope="selected",policy={missing:true,preserve:true},busy=false,stopped=false,page=0,single=null,skip=0,scanErrors=[],gen=0,health=null,framePending=null,seq=0,aiController=null,aiStart=0,saving=false,starting=false,autoApprove=false,frameReady=false,geminiConfigured=false;
 const say=t=>{$l("Status").textContent=t};
 function access(){if(!allowed()||gen!==adminGeneration)throw Error("Phiên ADMIN đã thay đổi hoặc hết hạn.")}
 function eligible(x){return x.state==="ready"&&L.includes(x.level)&&x.level!==x.old}
@@ -51,7 +51,7 @@ function show(){
  const done=list.filter(x=>["ready","review","saved","sync"].includes(x.state)).length,approved=list.filter(x=>x.approved&&eligible(x)).length,ready=list.filter(eligible).length;
  $l("Progress").max=Math.max(1,list.length);$l("Progress").value=done;$l("Progress").title=`Đã xử lý ${done}/${list.length} · ${list.filter(x=>x.state==="error").length} lỗi`;
  $l("Start").disabled=busy||starting;$l("Stop").disabled=!busy||saving;$l("Resume").disabled=busy||!(scanIndex<scan.length||list.some(x=>x.state==="pending"));$l("Retry").disabled=busy||!list.some(x=>x.state==="error");$l("Save").disabled=busy||!approved;
- for(const id of ["Scope","Missing","Preserve","Mode","Batch","PickAll","PickNone"])$l(id).disabled=busy||starting;$l("All").disabled=saving;$l("None").disabled=saving;$l("CheckAll").disabled=saving;$l("CheckAll").checked=autoApprove||(ready>0&&approved===ready);$l("CheckAll").indeterminate=!autoApprove&&approved>0&&approved<ready;$l("SourceCount").textContent=`Nguồn: ${rows.filter(q=>picked.has(key(q))).length} đã chọn / ${filtered.length} đang lọc`;
+ for(const id of ["Scope","Missing","Preserve","Mode","Batch","PickAll","PickNone","UseWorker","UseDirect","Keys"])$l(id).disabled=busy||starting;$l("UseWorker").setAttribute("aria-pressed",String($l("Mode").value==="worker"));$l("UseDirect").setAttribute("aria-pressed",String($l("Mode").value==="direct"));$l("UseWorker").classList.toggle("primary",$l("Mode").value==="worker");$l("UseDirect").classList.toggle("primary",$l("Mode").value==="direct");$l("All").disabled=saving;$l("None").disabled=saving;$l("CheckAll").disabled=saving;$l("CheckAll").checked=autoApprove||(ready>0&&approved===ready);$l("CheckAll").indeterminate=!autoApprove&&approved>0&&approved<ready;$l("SourceCount").textContent=`Nguồn: ${rows.filter(q=>picked.has(key(q))).length} đã chọn / ${filtered.length} đang lọc`;
  const max=Math.max(1,Math.ceil(list.length/limit));page=Math.min(page,max-1);$l("Page").textContent=`Trang ${page+1}/${max} · ${list.length} câu · duyệt ${approved} · bỏ qua ${skip}`;$l("Prev").disabled=page===0;$l("Next").disabled=page>=max-1;
  const host=$l("Rows");host.replaceChildren();
  for(const x of list.slice(page*limit,(page+1)*limit)){
@@ -74,15 +74,33 @@ function append(q,f){
 async function inspectHealth(){
  try{const r=await fetch(latexWorker+"/health",{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("HTTP "+r.status);health=await r.json();$l("HealthText").textContent=health.levelClassification?"Worker V"+health.version+" · "+(health.aiReady?"Đã cấu hình AI (chưa thử sinh nội dung)":"Thiếu cấu hình AI"):"Worker V"+health.version+" · chưa có API phân loại V91; dùng Gemini trực tiếp.";return health}catch(e){health=null;$l("HealthText").textContent="Không kiểm tra được Worker: "+e.message;return null}
 }
-function configFrame(){if(!allowed())return;$l("Vault").hidden=!$l("Vault").hidden;if(!$l("Frame").getAttribute("src"))$l("Frame").src="gemini-levels-v91.html?v=92"}
+function configFrame(){if(!allowed()||busy||starting)return;$l("Mode").value="direct";ensureGeminiFrame();show();say("Chọn API key, tải danh sách model và chọn model Gemini.")}
+function ensureGeminiFrame(){
+ $l("Vault").hidden=false;
+ if(!$l("Frame").getAttribute("src")){frameReady=false;geminiConfigured=false;$l("Frame").src="gemini-levels-v91.html?v=95-ai"}
+}
+function selectMode(mode){
+ if(!allowed()||busy||starting)return;
+ $l("Mode").value=mode;
+ if(mode==="direct"){ensureGeminiFrame();say(geminiConfigured?"Gemini trực tiếp đã cấu hình. Có thể phân loại.":"Nhập/chọn key và tải model Gemini trước khi phân loại.")}
+ else{$l("Vault").hidden=true;say("Đã chọn AI máy chủ. Có thể kiểm tra Worker.")}
+ show();
+}
+function requireDirectConfig(){
+ if($l("Mode").value!=="direct"||frameReady&&geminiConfigured)return true;
+ ensureGeminiFrame();say("Gemini trực tiếp chưa sẵn sàng: thêm/chọn key, tải model và chọn model rồi bấm AI phân loại hoặc Tiếp tục.");return false;
+}
 function direct(items){return new Promise((resolve,reject)=>{
- const f=$l("Frame");if(!f.getAttribute("src")){configFrame();reject(Error("Nhập Gemini API key, tải và chọn model rồi thử lại."));return}
+ const f=$l("Frame");if(!frameReady||!geminiConfigured){ensureGeminiFrame();reject(Error("Nhập Gemini API key, tải và chọn model rồi thử lại."));return}
  if(framePending){reject(Error("Gemini đang bận."));return}
  const id=++seq,timer=setTimeout(()=>{if(framePending?.id===id){framePending=null;f.contentWindow?.postMessage({type:"cancel",id},"*");reject(Error("Gemini quá thời gian chờ."))}},55000);
  framePending={id,timer,resolve,reject};f.contentWindow?.postMessage({type:"generate",id,payload:{mode:"ai-levels",original:JSON.stringify(items),targetKind:"GIU",instruction:""}},"*");
 })}
 window.addEventListener("message",e=>{
- if(e.source!==$l("Frame").contentWindow||e.origin!=="null"||!framePending||e.data?.id!==framePending.id||e.data.type!=="result")return;
+ if(e.source!==$l("Frame").contentWindow||e.origin!=="null"||!e.data||!allowed()||gen!==adminGeneration)return;
+ if(e.data.type==="ready"){frameReady=true;return}
+ if(e.data.type==="config"){geminiConfigured=e.data.configured===true;frameReady=true;return}
+ if(!framePending||e.data.id!==framePending.id||e.data.type!=="result")return;
  const p=framePending;framePending=null;clearTimeout(p.timer);if(!allowed()||gen!==adminGeneration)p.reject(Error("Phiên ADMIN hết hạn."));else if(e.data.ok)p.resolve(e.data.draft);else p.reject(Error(String(e.data.error||"Gemini lỗi").slice(0,300)));
 });
 async function workerClassify(items){
@@ -110,7 +128,7 @@ async function classifyWithRetry(items){
  }
 }
 async function process(){
- if(busy)return;busy=true;stopped=false;show();
+ if(busy||starting||!allowed()||!requireDirectConfig())return;busy=true;stopped=false;show();
  try{
   access();
   while(scanIndex<scan.length&&!stopped){
@@ -138,7 +156,7 @@ async function process(){
  finally{busy=false;show()}
 }
 async function start(){
- if(busy||starting||!allowed())return;if(list.some(x=>x.state!=="saved"&&x.state!=="sync")&&!confirm("Bỏ bản nháp phân loại hiện tại và tạo lượt mới?"))return;
+ if(busy||starting||!allowed()||!requireDirectConfig())return;if(list.some(x=>x.state!=="saved"&&x.state!=="sync")&&!confirm("Bỏ bản nháp phân loại hiện tại và tạo lượt mới?"))return;
  gen=adminGeneration;scope=$l("Scope").value;policy={missing:$l("Missing").checked,preserve:$l("Preserve").checked};
  list=[];seenQuestions.clear();scan=[];scanIndex=0;scanErrors=[];skip=0;page=0;autoApprove=false;starting=true;show();
  try{
@@ -150,7 +168,7 @@ async function start(){
    sel.forEach(q=>append(q,files.get(q.fileId)));
   }else{scan=scopeFiles(scope,active,manifest.files)}
   if(!list.length&&!scan.length){say("Không có câu phù hợp; "+skip+" câu có mức được bảo toàn.");show();return}
-  if($l("Mode").value==="worker"){await inspectHealth();if(!health?.levelClassification||!health.aiReady){$l("Mode").value="direct";say("Worker chưa có AI V91. Nhập key Gemini trực tiếp và bấm Tiếp tục.");if(!$l("Frame").getAttribute("src"))configFrame();show();return}}
+  if($l("Mode").value==="worker"){await inspectHealth();if(!health?.levelClassification||!health.aiReady){$l("Mode").value="direct";say("Worker chưa có AI V91. Nhập key Gemini trực tiếp và bấm Tiếp tục.");ensureGeminiFrame();show();return}}
   $l("Vault").hidden=true;starting=false;await process();
  }catch(e){say(e.message)}finally{starting=false;show()}
 }
@@ -217,9 +235,9 @@ $l("Scope").onchange=()=>{single=null};
 $l("Start").onclick=start;$l("Stop").onclick=cancelAI;
 $l("PickAll").onclick=()=>{if(!allowed()||busy)return;for(const q of filtered)picked.add(key(q));single=null;$l("Scope").value="filtered";filter();show();say("Đã chọn "+filtered.length+" câu theo bộ lọc. Bấm AI phân loại.")};
 $l("PickNone").onclick=()=>{if(!allowed()||busy)return;picked.clear();single=null;$l("Scope").value="selected";filter();show()};
-$l("Resume").onclick=process;$l("Retry").onclick=()=>{list.filter(x=>x.state==="error").forEach(x=>{x.state="pending";x.reason=""});process()};
+$l("Resume").onclick=process;$l("Retry").onclick=()=>{if(!requireDirectConfig())return;list.filter(x=>x.state==="error").forEach(x=>{x.state="pending";x.reason=""});process()};
 $l("Keys").onclick=configFrame;$l("Health").onclick=inspectHealth;
-$l("Mode").onchange=()=>{if($l("Mode").value==="direct"&&!$l("Frame").getAttribute("src"))configFrame()};
+$l("Mode").onchange=()=>selectMode($l("Mode").value);$l("UseWorker").onclick=()=>selectMode("worker");$l("UseDirect").onclick=()=>selectMode("direct");
 $l("Prev").onclick=()=>{page--;show()};$l("Next").onclick=()=>{page++;show()};
 function approveAll(value){if(saving||!allowed())return;autoApprove=value;list.forEach(x=>{x.approved=value&&eligible(x)});show()}
 $l("All").onclick=()=>approveAll(true);$l("None").onclick=()=>approveAll(false);$l("CheckAll").onchange=()=>approveAll($l("CheckAll").checked);
@@ -237,5 +255,5 @@ function addCardButtons(){
 new MutationObserver(addCardButtons).observe($("questionList"),{childList:true,subtree:true});
 new MutationObserver(()=>{button.hidden=!allowed();addCardButtons();if(!allowed()&&d.open){stopped=true;d.close()}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 button.hidden=!allowed();addCardButtons();
-setInterval(()=>{if(gen&&(!allowed()||gen!==adminGeneration)){stopped=true;aiController?.abort("session");if(framePending){clearTimeout(framePending.timer);framePending.reject(Error("Đã hết phiên ADMIN."));framePending=null}$l("Frame").contentWindow?.postMessage({type:"clear"},"*");$l("Frame").removeAttribute("src");$l("Vault").hidden=true;if(d.open)d.close();if(!busy){list=[];seenQuestions.clear();scan=[];scanIndex=0;gen=0;show()}}},3000);
+setInterval(()=>{if(gen&&(!allowed()||gen!==adminGeneration)){stopped=true;aiController?.abort("session");if(framePending){clearTimeout(framePending.timer);framePending.reject(Error("Đã hết phiên ADMIN."));framePending=null}$l("Frame").contentWindow?.postMessage({type:"clear"},"*");$l("Frame").removeAttribute("src");frameReady=false;geminiConfigured=false;$l("Vault").hidden=true;if(d.open)d.close();if(!busy){list=[];seenQuestions.clear();scan=[];scanIndex=0;gen=0;show()}}},3000);
 })();
