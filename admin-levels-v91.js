@@ -40,8 +40,8 @@ const say=t=>{$l("Status").textContent=t};
 function access(){if(!allowed()||gen!==adminGeneration)throw Error("Phiên ADMIN đã thay đổi hoặc hết hạn.")}
 function eligible(x){return x.state==="ready"&&L.includes(x.level)&&x.level!==x.old}
 function show(){
- const done=list.filter(x=>!["pending","running"].includes(x.state)).length,approved=list.filter(x=>x.approved&&eligible(x)).length,ready=list.filter(eligible).length;
- $l("Progress").max=Math.max(1,list.length);$l("Progress").value=done;
+ const done=list.filter(x=>["ready","review","saved","sync"].includes(x.state)).length,approved=list.filter(x=>x.approved&&eligible(x)).length,ready=list.filter(eligible).length;
+ $l("Progress").max=Math.max(1,list.length);$l("Progress").value=done;$l("Progress").title=`Đã xử lý ${done}/${list.length} · ${list.filter(x=>x.state==="error").length} lỗi`;
  $l("Start").disabled=busy||starting;$l("Stop").disabled=!busy||saving;$l("Resume").disabled=busy||!(scanIndex<scan.length||list.some(x=>x.state==="pending"));$l("Retry").disabled=busy||!list.some(x=>x.state==="error");$l("Save").disabled=busy||!approved;
  for(const id of ["Scope","Missing","Preserve","Mode","Batch","PickAll","PickNone"])$l(id).disabled=busy||starting;$l("All").disabled=saving;$l("None").disabled=saving;$l("CheckAll").disabled=saving;$l("CheckAll").checked=autoApprove||(ready>0&&approved===ready);$l("CheckAll").indeterminate=!autoApprove&&approved>0&&approved<ready;$l("SourceCount").textContent=`Nguồn: ${rows.filter(q=>picked.has(key(q))).length} đã chọn / ${filtered.length} đang lọc`;
  const max=Math.max(1,Math.ceil(list.length/limit));page=Math.min(page,max-1);$l("Page").textContent=`Trang ${page+1}/${max} · ${list.length} câu · duyệt ${approved} · bỏ qua ${skip}`;$l("Prev").disabled=page===0;$l("Next").disabled=page>=max-1;
@@ -64,7 +64,7 @@ function append(q,f){
  list.push({id:String(list.length+1),q,f,old:q.level||"",level:"",reason:external?"Có ảnh ngoài LaTeX; cần giáo viên xem hình trước khi gán.":oversize?"Câu vượt giới hạn AI; gán thủ công.":"",state:external||oversize?"review":"pending",approved:false});
 }
 async function inspectHealth(){
- try{const r=await fetch(latexWorker+"/health",{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("HTTP "+r.status);health=await r.json();$l("HealthText").textContent=health.levelClassification?"Worker V"+health.version+" · "+(health.aiReady?"AI sẵn sàng":"Thiếu cấu hình AI"):"Worker V"+health.version+" · chưa có API phân loại V91; dùng Gemini trực tiếp.";return health}catch(e){health=null;$l("HealthText").textContent="Không kiểm tra được Worker: "+e.message;return null}
+ try{const r=await fetch(latexWorker+"/health",{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("HTTP "+r.status);health=await r.json();$l("HealthText").textContent=health.levelClassification?"Worker V"+health.version+" · "+(health.aiReady?"Đã cấu hình AI (chưa thử sinh nội dung)":"Thiếu cấu hình AI"):"Worker V"+health.version+" · chưa có API phân loại V91; dùng Gemini trực tiếp.";return health}catch(e){health=null;$l("HealthText").textContent="Không kiểm tra được Worker: "+e.message;return null}
 }
 function configFrame(){if(!allowed())return;$l("Vault").hidden=!$l("Vault").hidden;if(!$l("Frame").getAttribute("src"))$l("Frame").src="gemini-levels-v91.html?v=92"}
 function direct(items){return new Promise((resolve,reject)=>{
@@ -83,6 +83,24 @@ async function workerClassify(items){
 }
 function cancelAI(){if(saving)return;stopped=true;aiController?.abort("cancel");if(framePending){const p=framePending;framePending=null;clearTimeout(p.timer);$l("Frame").contentWindow?.postMessage({type:"cancel",id:p.id},"*");p.reject(Error("Đã hủy lượt AI"))}say("Đã yêu cầu hủy. Giữ nguyên các kết quả đã có.")}
 setInterval(()=>{$l("Elapsed").textContent=aiStart?`Đang chờ Gemini: ${Math.floor((Date.now()-aiStart)/1000)} giây / tối đa 55 giây`:""},1000);
+function retryableAI(e){return /\bHTTP\s+(502|503|504)\b/i.test(String(e?.message||e))}
+async function classifyWithRetry(items){
+ for(let attempt=0;attempt<3;attempt++){
+  access();if(stopped)throw Error("Đã hủy lượt AI");
+  aiStart=Date.now();
+  try{
+   if($l("Mode").value==="direct")return await direct(items);
+   if(!health?.levelClassification||!health?.aiReady)throw Error("Worker chưa hỗ trợ AI V91 hoặc thiếu key; chọn Gemini trực tiếp.");
+   return await workerClassify(items);
+  }catch(e){
+   if(stopped||!retryableAI(e)||attempt===2)throw e;
+   aiStart=0;$l("Elapsed").textContent="";
+   const delay=attempt===0?3000:7000;
+   say(`Gemini tạm quá tải · thử lại ${attempt+1}/2 sau ${delay/1000} giây · giữ nguyên kết quả đã có.`);
+   for(let elapsed=0;elapsed<delay;elapsed+=250){if(stopped)throw Error("Đã hủy lượt AI");await new Promise(resolve=>setTimeout(resolve,250))}
+  }
+ }
+}
 async function process(){
  if(busy)return;busy=true;stopped=false;show();
  try{
@@ -100,11 +118,10 @@ async function process(){
    batch.forEach(x=>x.state="running");aiStart=Date.now();show();say(`Đang phân loại ${batch.length} câu · ${list.filter(x=>x.state==="pending").length} câu còn chờ`);
    const items=batch.map(x=>({id:x.id,raw:x.q.raw}));
    try{
-    let result;
-    if($l("Mode").value==="direct"){result=await direct(items)}else{if(!health?.levelClassification||!health?.aiReady)throw Error("Worker chưa hỗ trợ AI V91 hoặc thiếu key; chọn Gemini trực tiếp.");result=await workerClassify(items)}
+    const result=await classifyWithRetry(items);
     access();const map=parseResult(items,result);
     for(const x of batch){const a=map.get(x.id);x.level=L.includes(a.level)?a.level:"";x.reason=a.reason.slice(0,300);x.state=x.level?"ready":"review";x.approved=autoApprove&&eligible(x)}
-   }catch(e){const cancelled=stopped;for(const x of batch){x.state=cancelled?"pending":"error";x.reason=cancelled?"Đã hủy, có thể tiếp tục":e.message;x.approved=false}stopped=true;say(cancelled?"Đã hủy lượt AI. Kết quả trước đó vẫn còn.":"Dừng tại lô lỗi: "+e.message+" · Sửa cấu hình rồi bấm Thử lại.")}finally{aiStart=0;$l("Elapsed").textContent=""}
+   }catch(e){const cancelled=stopped;for(const x of batch){x.state=cancelled?"pending":"error";x.reason=cancelled?"Đã hủy, có thể tiếp tục":e.message;x.approved=false}stopped=true;say(cancelled?"Đã hủy lượt AI. Kết quả trước đó vẫn còn.":retryableAI(e)?"Gemini vẫn quá tải sau 2 lần tự thử lại. Giữ nguyên câu chờ và kết quả đã có. Đổi model Flash/Flash-Lite khả dụng hoặc bấm Thử lại câu lỗi.":"Dừng tại lô lỗi: "+e.message+" · Kiểm tra cấu hình hoặc chọn model khác rồi bấm Thử lại.")}finally{aiStart=0;$l("Elapsed").textContent=""}
    show();
   }
   if(!stopped)say(`Hoàn tất xem trước · ${list.length} câu · ${skip} đã bảo toàn · ${scanErrors.length} tệp không đọc được. Chọn duyệt rồi lưu.`);
