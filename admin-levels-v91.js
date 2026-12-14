@@ -33,7 +33,7 @@ function scopeFiles(scope,a,list){
 }
 const button=el("button","✨ AI gán mức độ",undefined);button.id="levelAdminOpen";button.type="button";button.className="primary";$("loadStatus").after(button);
 const d=document.createElement("dialog");d.id="levelAdminDialog";document.body.append(d);
-d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V97</h2><button id="lvClose" type="button">✕ Đóng</button></div>
+d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V98</h2><button id="lvClose" type="button">✕ Đóng</button></div>
 <div class="lv-controls"><label>Phạm vi <select id="lvScope"><option value="single">Một câu (chọn đúng 1)</option><option value="selected" selected>Các câu đã tích chọn</option><option value="filtered">Tất cả câu đang lọc</option><option value="lesson">Toàn bộ bài học</option><option value="chapter">Toàn bộ chương</option><option value="all">Toàn bộ ngân hàng đề</option></select></label><label><input id="lvMissing" type="checkbox" checked> Chỉ câu chưa có mức</label><label><input id="lvPreserve" type="checkbox" checked> Giữ mức cũ/đã duyệt</label></div>
 <div class="lv-controls"><button id="lvPickAll" type="button" class="primary">☑ Chọn tất cả câu đang lọc</button><button id="lvPickNone" type="button">Bỏ chọn câu nguồn</button><span id="lvSourceCount"></span></div><div class="lv-controls"><label>AI <select id="lvMode"><option value="worker">Gemini máy chủ (Worker V91)</option><option value="direct">Gemini trực tiếp (API key ADMIN)</option></select></label><button id="lvUseWorker" type="button" aria-pressed="true">Dùng AI máy chủ</button><button id="lvUseDirect" type="button" aria-pressed="false">Dùng Gemini API key</button><button id="lvKeys" type="button">🔑 Cấu hình Gemini</button><button id="lvHealth" type="button">Kiểm tra Worker</button><span id="lvHealthText" role="status"></span></div>
 <div id="lvVault" hidden><iframe id="lvFrame" title="Gemini phân loại" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
@@ -78,7 +78,7 @@ async function inspectHealth(){
 function configFrame(){if(!allowed()||busy||starting)return;$l("Mode").value="direct";ensureGeminiFrame();show();say("Chọn API key, tải danh sách model và chọn model Gemini.")}
 function ensureGeminiFrame(){
  $l("Vault").hidden=false;
- if(!$l("Frame").getAttribute("src")){frameReady=false;geminiConfigured=false;$l("Frame").src="gemini-levels-v91.html?v=95-ai"}
+ if(!$l("Frame").getAttribute("src")){frameReady=false;geminiConfigured=false;$l("Frame").src="gemini-levels-v91.html?v=98-vault"}
 }
 function selectMode(mode){
  if(!allowed()||busy||starting)return;
