@@ -175,7 +175,7 @@ const view=el("button","Xem lời giải",toolbar);view.type="button";view.class
 function groupMenu(label,items,cls){const menu=el("details",undefined,toolbar);menu.className="qAdminMenu "+cls;const summary=el("summary",label,menu);const body=el("div",undefined,menu);body.className="qAdminMenuBody";menu.addEventListener("toggle",()=>{if(menu.open)for(const other of toolbar.querySelectorAll("details[open]"))if(other!==menu)other.open=false});for(const item of items){const b=el("button",item[0],body);b.type="button";b.onclick=()=>{menu.open=false;item[1]()}}return menu}
 groupMenu("Chỉnh sửa", [["Sửa lời giải",()=>openAdminQuestion(q,"solution",card)],["Sửa câu hỏi",()=>openAdminQuestion(q,"question",card)],["Thay thế câu",()=>openAdminQuestion(q,"replace",card)]],"qAdminEditMenu");
 const aiItems=[["AI viết lại lời giải",()=>openAdminQuestion(q,"ai-solution",card)],["AI chuẩn hóa cấu trúc",()=>openAdminQuestion(q,"ai-structure",card)]];
-if($("videoPromptDialog"))aiItems.push(["Tạo video",()=>openVideoPrompt([q])]);
+if($("videoPromptDialog"))aiItems.push(["Tạo video bài giảng",()=>openVideoPrompt([q],"lecture")],["AI tạo phim truyện",()=>openVideoPrompt([q],"story")]);
 groupMenu("AI khác",aiItems,"qAdminAiMenu");const sol=el("div",undefined,admin);sol.className="adminSolutionPreview";sol.hidden=true;}}shown+=batch.length;if(shown<filtered.length){let more=el("button","Xem thêm "+Math.min(50,filtered.length-shown)+" câu",box);more.onclick=()=>{more.remove();addMore()}}typeset([box])};addMore();bankRestoreLimit=0;updatePickedCount();refreshRandom();
 }
 for(const id of ["questionSearch","kind","level","dang","validOnly"])$(id).addEventListener(id==="questionSearch"?"input":"change",filter);
@@ -1292,6 +1292,7 @@ $("checkSaveWorker").onclick=async()=>{if(!canEdit())return;const p=$("saveWorke
 
 /* V87: ADMIN prompt for Gemini video generation; website does not render video. */
 let videoQuestions=[];
+const videoStoryRules="# PROMPT PHIM TRUYỆN GIÁO DỤC V100 – LỚP HỌC THẦY MINH\n\nCHẾ ĐỘ ĐIỆN ẢNH KỂ CHUYỆN: biến câu hỏi Toán/Vật lí thành phim ngắn có nhân vật, tình huống, diễn biến, cao trào trí tuệ và kết thúc giải quyết vấn đề. Đây là yêu cầu ưu tiên về cách kể chuyện so với bố cục bài giảng thông thường bên dưới; vẫn giữ nguyên toàn bộ yêu cầu chính xác khoa học, đề nguồn, lời giải, Casio, tổng kết và thương hiệu của V99.\n\n## Kịch bản phim ngắn\n- Tự chọn bối cảnh và nhân vật hư cấu phù hợp bài: học sinh, giáo viên, kỹ sư, nhà nghiên cứu hoặc người trong đời sống. Giữ nhất quán ngoại hình, trang phục, giọng nói, đạo cụ, ánh sáng và không gian. Không tự nhận là người thật hoặc dùng hình ảnh/giọng nói thật chưa được phép.\n- Mở đầu 3–5 giây bằng tình huống hấp dẫn liên quan trực tiếp đề; ví dụ một thí nghiệm cần dự đoán, một vật chuyển động cần giải thích, một thiết kế cần tính toán. Không thêm dữ kiện làm thay đổi bài toán.\n- Hồi 1 – Nêu vấn đề: nhân vật đặt câu hỏi, đưa nguyên văn đề cùng hình và đủ phương án lên lớp văn bản riêng. Học sinh hiểu nhiệm vụ cần giải.\n- Hồi 2 – Khám phá: nhân vật trao đổi bằng hội thoại tự nhiên, quan sát hiện tượng, đặt giả thuyết, phát hiện điểm mấu chốt, kiểm tra bằng mô hình khoa học, đồ thị hoặc hình học chính xác. Mâu thuẫn chỉ là vấn đề kiến thức, không dựng nguy hiểm hay hành động sai để câu khách.\n- Hồi 3 – Giải quyết: nhân vật dẫn dắt phép tính từng bước, công thức, thay số, đơn vị, bấm máy đúng khi cần. Kết quả giải quyết tình huống mở đầu. Không dùng tình tiết hư cấu thay cho lập luận toán học.\n- Kết phim: chốt đáp án, kiến thức và phương pháp. Bắt buộc có màn hình tĩnh đồng thời đề nguyên văn đầy đủ + lời giải hoàn chỉnh + hình gốc nếu có, tối thiểu 3 giây sau khi hiện đủ nội dung, riêng Đúng/Sai tối thiểu 5 giây, rồi mới Outro thương hiệu. Câu quá dài ưu tiên khả năng đọc, thêm khung chi tiết trước khung tổng hợp.\n- Câu Đúng/Sai: biến từng ý a–d thành một lượt tranh luận/kiểm chứng riêng, giữ nguyên nhận định, phân tích ít nhất 5 giây mỗi ý, kết luận đúng/sai rõ ràng. Không tiết lộ trước đáp án chưa giải.\n- Nhiều câu: mỗi câu là một phân cảnh hoặc tập ngắn riêng theo thứ tự nguồn; chỉ dùng chung nhân vật/bối cảnh nếu hợp lý. Không gộp dữ kiện của các câu.\n\n## Hình ảnh, hội thoại và kỹ thuật dựng\n- Phim người thật theo phong cách cinematic live-action photorealistic, nhân vật tự nhiên, môi trường chân thực; không phải video slide nối tiếp. Cảnh hư cấu/mô phỏng AI phải được nhận biết là minh họa.\n- Có cảnh toàn, trung, cận, góc qua vai, chuyển cảnh có chủ đích. Ưu tiên cảm xúc tò mò, bất ngờ khi hiểu bài; tránh diễn xuất cường điệu, chuyển động thừa, nhạc lấn lời.\n- Hội thoại tiếng Việt tự nhiên, nhân vật nói luân phiên, giọng giáo viên nam dẫn dắt; không nhép môi sai nếu có thể kiểm soát. Có phụ đề đúng chính tả; không che công thức hoặc dữ kiện. Không kéo dài hội thoại vô ích.\n- Dựng công thức, bảng, chữ, LCD Casio bằng lớp đồ họa/văn bản riêng, không nhờ mô hình sinh video tự vẽ chữ số. Giữ chính xác hình nguồn và đáp án.\n- Chuẩn bị bảng phân cảnh gồm thời lượng, bối cảnh, nhân vật, góc máy, hành động, hội thoại, công thức/đồ họa, âm thanh, kiểm tra tính đúng. Nếu công cụ chỉ sinh được clip ngắn, chia clip có điểm nối nhất quán và cung cấp hướng dẫn ghép thành một phim hoàn chỉnh; không tuyên bố đã có MP4 nếu chưa xuất được.\n- Ưu tiên Full HD 16:9. Thời lượng linh hoạt theo độ khó; không ép ngắn làm mất lời giải. Giữ dòng thương hiệu nhỏ suốt phim và Outro riêng.\n\n";
 function videoAllowed(){return canEdit()&&!student&&!isSharedRoute()}
 function refreshVideoButtons(){
  const a=$("videoPicked"),b=$("videoCurrent");
@@ -1307,7 +1308,7 @@ function videoParts(qs,limit,byKind){
  }
  return parts;
 }
-function makeVideoPrompt(qs,limit,byKind,lookup){
+function makeVideoPrompt(qs,limit,byKind,lookup,style="lecture"){
  const labels={TN:"Trắc nghiệm nhiều lựa chọn",DS:"Đúng / Sai",TLN:"Trả lời ngắn",TL:"Tự luận"};
  const parts=videoParts(qs,limit,byKind);
  const topic=[...new Set(qs.map(q=>{const f=lookup(q.fileId);return [f?.subject,f?.grade,f?.lesson,q.dang].filter(Boolean).join(" · ")}))].join(" | ");
@@ -1321,19 +1322,20 @@ function makeVideoPrompt(qs,limit,byKind,lookup){
   const content="Đề bài:\n"+(q.text||"")+(opts?"\n"+opts:"")+"\nĐáp án nguồn: "+(a||"Tự luận / chưa có đáp án")+"\nLời giải nguồn:\n"+(q.solution||"Chưa có lời giải; cần giải và kiểm tra.");
   return head+"\n"+content+(q.variant===undefined&&q.raw?"\nLaTeX gốc (bao gồm TikZ nếu có):\n"+q.raw:"");
  }).join("\n\n")).join("\n\n");
- return rules.join("\n\n")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
+ return (style==="story"?videoStoryRules+"\n":"")+rules.join("\n\n")+"\n\nDỮ LIỆU CÂU HỎI:\n"+source;
 }
 function rebuildVideoPrompt(){
  if(!videoAllowed()||!videoQuestions.length)return;
  const n=videoQuestions.length,from=Math.max(1,Math.min(n,Math.trunc(Number($("videoFrom").value)||1))),to=Math.max(from,Math.min(n,Math.trunc(Number($("videoTo").value)||n)));
  const qs=videoQuestions.slice(from-1,to),limit=Math.max(1,Math.min(100,Math.trunc(Number($("videoPartSize").value)||10))),byKind=$("videoByKind").checked;
  $("videoFrom").value=from;$("videoTo").value=to;
- $("videoPromptText").value=makeVideoPrompt(qs,limit,byKind,id=>files.get(id));
- $("videoPromptStatus").textContent=qs.length+" câu · "+videoParts(qs,limit,byKind).length+" video dự kiến · Prompt V99 · Tổng hợp đề + lời giải cuối câu · Chưa dựng MP4.";
+ const style=$("videoStyle").value==="story"?"story":"lecture";
+ $("videoPromptText").value=makeVideoPrompt(qs,limit,byKind,id=>files.get(id),style);
+ $("videoPromptStatus").textContent=qs.length+" câu · "+videoParts(qs,limit,byKind).length+" video dự kiến · "+(style==="story"?"Phim truyện V100":"Bài giảng V99")+" · Tổng hợp đề + lời giải cuối câu · Chưa dựng MP4.";
 }
-function openVideoPrompt(qs){
+function openVideoPrompt(qs,style="lecture"){
  if(!videoAllowed()||!qs.length||!$("videoPromptDialog"))return;
- videoQuestions=qs.slice();const n=qs.length;
+ videoQuestions=qs.slice();$("videoStyle").value=style==="story"?"story":"lecture";const n=qs.length;
  $("videoFrom").max=n;$("videoTo").max=n;$("videoFrom").value=1;$("videoTo").value=n;
  $("videoGroupOptions").hidden=n===1;$("videoPartSize").value=10;$("videoByKind").checked=true;
  rebuildVideoPrompt();$("videoPromptDialog").showModal();
@@ -1341,10 +1343,10 @@ function openVideoPrompt(qs){
 if($("videoPromptDialog")){
  $("videoPicked").onclick=()=>openVideoPrompt(orderedQuestions(pickedQuestions()));
  $("videoCurrent").onclick=()=>{if(queue[pos])openVideoPrompt([queue[pos]])};
- for(const id of ["videoFrom","videoTo","videoPartSize","videoByKind"])$(id).onchange=rebuildVideoPrompt;
+ for(const id of ["videoFrom","videoTo","videoPartSize","videoByKind","videoStyle"])$(id).onchange=rebuildVideoPrompt;
  $("videoPromptClose").onclick=()=>$("videoPromptDialog").close();
  $("videoPromptDialog").addEventListener("close",()=>{videoQuestions=[];$("videoPromptText").value=""});
  $("videoCopy").onclick=async()=>{if(!videoAllowed())return;try{await navigator.clipboard.writeText($("videoPromptText").value);$("videoPromptStatus").textContent="Đã sao chép lệnh và dữ liệu câu hỏi. Mở Gemini, chọn công cụ tạo video nếu có, rồi dán lệnh."}catch{$("videoPromptText").focus();$("videoPromptText").select();$("videoPromptStatus").textContent="Hãy nhấn Ctrl+C để sao chép."}};
  if($("videoGemini"))$("videoGemini").onclick=()=>{if(!videoAllowed())return;window.open("https://gemini.google.com/app","_blank","noopener,noreferrer")};
- $("videoDownload").onclick=()=>{if(!videoAllowed())return;const u=URL.createObjectURL(new Blob([$ ("videoPromptText").value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="LHM-lenh-tao-video.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $("videoDownload").onclick=()=>{if(!videoAllowed())return;const u=URL.createObjectURL(new Blob([$ ("videoPromptText").value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=$("videoStyle").value==="story"?"LHM-lenh-phim-truyen-V100.txt":"LHM-lenh-tao-video-V99.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 }
