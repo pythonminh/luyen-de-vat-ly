@@ -3,6 +3,14 @@
 const L=["NB","TH","VD","VDC"],limit=30;
 const $l=id=>document.getElementById("lv"+id),allowed=()=>canEdit()&&!student&&!isSharedRoute();
 const normRaw=s=>String(s).replace(/\r\n/g,"\n");
+// Compare only indentation on otherwise empty lines; preserve actual LaTeX.
+const sourceKey=s=>normRaw(s).replace(/^[ \t]+$/gm,"");
+function resolveLevelSource(blocks,original){
+ if(!Array.isArray(blocks))throw Error("Worker không trả danh sách câu nguồn.");
+ const matches=blocks.filter(b=>typeof b.raw==="string"&&sourceKey(b.raw)===sourceKey(original));
+ if(matches.length!==1)throw Error(matches.length?"Câu nguồn trùng; cần kiểm tra thủ công.":"Nội dung câu nguồn đã đổi; làm mới ngân hàng trước khi duyệt lại.");
+ return matches[0].raw;
+}
 function draftLevel(raw,level){
  if(!L.includes(level))throw Error("Mức không hợp lệ.");
  const m=[...raw.matchAll(/(^|[^\\])(?:\\\\)*%[ \t]*Mức:[ \t]*(NB|TH|VDC|VD)\b/gi)];
@@ -25,7 +33,7 @@ function scopeFiles(scope,a,list){
 }
 const button=el("button","✨ AI gán mức độ",undefined);button.id="levelAdminOpen";button.type="button";button.className="primary";$("loadStatus").after(button);
 const d=document.createElement("dialog");d.id="levelAdminDialog";document.body.append(d);
-d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V92</h2><button id="lvClose" type="button">✕ Đóng</button></div>
+d.innerHTML=`<div class="lv-controls"><h2>✨ AI phân loại mức độ · ADMIN V94</h2><button id="lvClose" type="button">✕ Đóng</button></div>
 <div class="lv-controls"><label>Phạm vi <select id="lvScope"><option value="single">Một câu (chọn đúng 1)</option><option value="selected" selected>Các câu đã tích chọn</option><option value="filtered">Tất cả câu đang lọc</option><option value="lesson">Toàn bộ bài học</option><option value="chapter">Toàn bộ chương</option><option value="all">Toàn bộ ngân hàng đề</option></select></label><label><input id="lvMissing" type="checkbox" checked> Chỉ câu chưa có mức</label><label><input id="lvPreserve" type="checkbox" checked> Giữ mức cũ/đã duyệt</label></div>
 <div class="lv-controls"><button id="lvPickAll" type="button" class="primary">☑ Chọn tất cả câu đang lọc</button><button id="lvPickNone" type="button">Bỏ chọn câu nguồn</button><span id="lvSourceCount"></span></div><div class="lv-controls"><label>AI <select id="lvMode"><option value="worker">Gemini máy chủ (Worker V91)</option><option value="direct">Gemini trực tiếp (API key ADMIN)</option></select></label><button id="lvKeys" type="button">🔑 Cấu hình Gemini</button><button id="lvHealth" type="button">Kiểm tra Worker</button><span id="lvHealthText" role="status"></span></div>
 <div id="lvVault" hidden><iframe id="lvFrame" title="Gemini phân loại" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
@@ -186,9 +194,9 @@ async function save(){
      while(i<items.length&&batch.length<100){const x=items[i],n=x.q.raw.length;if(batch.length&&size+n>180000)break;batch.push(x);size+=n;i++}
      try{
       const source=await editorRequest("read",{path});access();
-      const r=await editorRequest("save-levels",{path,sha:source.sha,changes:batch.map(x=>({original:x.q.raw,level:x.level})),missing:policy.missing,preserve:policy.preserve});
-      if(r.count!==batch.length)throw Error("Số câu ghi khác số duyệt; đọc lại nguồn.");
-      batch.forEach(x=>mark(x,r));
+      const changes=[],valid=[],used=new Set();
+      for(const x of batch){try{const original=resolveLevelSource(source.blocks,x.q.raw);if(used.has(original))throw Error("Câu nguồn đã được chọn trùng.");used.add(original);changes.push({original,level:x.level});valid.push(x)}catch(e){x.reason="Chưa lưu: "+e.message;fail++}}
+      if(valid.length){try{const r=await editorRequest("save-levels",{path,sha:source.sha,changes,missing:policy.missing,preserve:policy.preserve});if(r.count!==valid.length)throw Error("Số câu ghi khác số duyệt; đọc lại nguồn.");valid.forEach(x=>mark(x,r))}catch(e){valid.forEach(x=>{x.reason="Chưa xác nhận lưu: "+e.message});fail+=valid.length}}
      }catch(e){batch.forEach(x=>{x.reason="Chưa xác nhận lưu: "+e.message});fail+=batch.length}
      show();$l("SaveNote").textContent=`Đã lưu ${saved} · chưa đồng bộ ${unsynced} · lỗi ${fail}`;
     }if(stopped)break;
