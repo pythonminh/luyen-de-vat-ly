@@ -1,0 +1,1006 @@
+
+\hspace*{6cm}
+\begin{minipage}[b]{0.5\textwidth}
+
+		\begin{itemize}
+			\item Chuyển động ném ngang
+			\item Đồ thị quỹ đạo ném
+			\item Các công thức của chuyển động ném ngang
+			\item Chuyển động ném xiên
+			
+		\end{itemize}
+
+	
+\end{minipage}
+%=============================
+\subsection{Chuyển động ném ngang}
+\subsubsection{Mô tả chuyển động ném ngang}
+
+
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.6\textwidth}
+		\begin{quote}
+			Để đơn giản hoá quá trình khảo sát, chuyển động ném ngang được phân tích thành hai thành phần vuông góc với nhau trên trục $\mathrm{O} x$ nằm ngang và trục $\mathrm{O} y$ thẳng đứng. Quan sát các vị trí liên tiếp của viên bi vàng và hình chiếu của các vị trí này trên hai trục vuông góc $\mathrm{O} x$ và $\mathrm{O} y$ như Hình \ref{fig:bai9}, ta thấy:
+		\end{quote}
+		- Quỹ đạo của viên bi vàng có dạng đường cong.
+		
+		\begin{enumerate}
+			
+			\item Trên trục $\mathrm{O} x$ : hình chiếu vị trí của viên bi vàng di chuyển được những quãng đường như nhau sau những khoảng thời gian bằng nhau. Do đó trên phương này, viên bi vàng chuyển động thẳng đều.
+			
+			\item Trên trục $\mathrm{O} y$ : hình chiếu vị trí của viên bi vàng hoàn toàn trùng với vị trí của viên bi đỏ trong Hình \ref{fig:bai-9} Do đó trên phương này, viên bi vàng chuyển động thẳng nhanh dần đều.
+			
+		\end{enumerate}	
+		
+		
+		
+		
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+		
+		
+		\centering
+		\includegraphics[width=0.6\linewidth]{"picture/bài 9.1"}
+		\caption{hai viên bi đỏ và vàng cùng chuyển động}
+		\label{fig:bai-9}
+		
+		\includegraphics[width=0.7\linewidth]{picture/bai9}
+		\caption{chuyển động ném ngang viên bi}
+		\label{fig:bai9}
+		
+		
+		%		\begin{tikzpicture}
+			%			% Draw coordinate axes
+			%			\draw[thick,->] (0,0) -- (6,0) node[anchor=north west] {$x$};
+			%			\draw[thick,->] (0,5) -- (0,-0.5) node[anchor=north east] {$y$};
+			%			
+			%			% Draw grid
+			%			\foreach \x in {0,1,...,5} {
+				%				\foreach \y in {0,1,...,5} {
+					%					\draw[gray, dashed] (\x,0) -- (\x,5);
+					%					\draw[gray, dashed] (0,\y) -- (6,\y);
+					%				}
+				%			}
+			%			
+			%			% Add yellow circles for objects
+			%			\foreach \i in {-5,-4,-3,-2,-1,0} {
+				%				\foreach \j in {0,...,\i} {
+					%					\fill[yellow] (\j,5-\i) circle (4pt);
+					%				}
+				%			}
+			%			
+			%			% Green arrow for gravity
+			%			\draw[thick,->,green] (0.3,4.7) -- (0.3,3.7) node[midway,right] {$\vec{g}$};
+			%			
+			%			% Labels
+			%			\node[anchor=north west] at (0,5) {$O$};
+			%			\node[anchor=north] at (6,0) {$x_{\text{max}}$};
+			%			\draw[<->] (-0.3,5) -- (-0.3,0) node[midway, left] {$h$};
+			%			
+			%		\end{tikzpicture}
+	\end{minipage}
+\end{figure}
+
+\subsubsection{Giải thích chuyển động ném ngang}
+Chọn hệ trục toạ độ $\mathrm{O} x y$ như Hình \ref{fig:bai9} và gốc thời gian lúc thả vật, phân tích trên từng trục cho thấy:
+
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.5\textwidth}
+		\begin{quote}
+			
+			Trên trục $O x$ 
+			
+			- Gia tốc: $a_{x}=0$ nên vật chuyển động thẳng đều trên $\mathrm{O} x$.
+			
+			- Vận tốc: $v_{x}=v_{0}$ là hằng số.
+			
+			- Phương trình chuyển động: $$x=v_{0} \cdot t$$.
+			
+			
+			
+		\end{quote}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+		
+		
+		Trên trục $\mathrm{O} y$ 
+		
+		- Gia tốc: $a_{y}=g$ là hằng số nên vật chuyển động nhanh dẩn đều trên $\mathrm{O} y$ (do vectơ hình chiếu vận tốc $\overrightarrow{\mathbf{v}}_{y}$ và gia tốc $\overrightarrow{\mathbf{g}}$ luôn cùng chiểu).
+		
+		- Vận tốc: $v_{y}=g \cdot t$.
+		
+		- Phương trình chuyển động: $$y=\frac{1}{2} g \cdot t^{2}$$
+		
+	\end{minipage}
+\end{figure}
+
+\begin{enumerate}
+	
+	
+	\item  Dạng của quỹ đạo: phương trình quỹ đạo của vật có dạng:
+	
+	
+	\begin{equation}
+		y=\frac{1}{2}.g.\frac{x^2}{v_{0}^{2}}
+	\end{equation}
+	
+	
+	Như vậy, quỹ đạo của vật là một nhánh của đường parabol.
+	
+	\item Thời gian rơi của vật
+	
+	
+	\begin{equation}
+		t=\sqrt{\frac{2 h}{g}} 
+	\end{equation}
+	
+	\item  Tầm xa: khoảng cách xa nhất (theo phương ngang) so với vị trí ném được xác định:
+	
+	\begin{equation}
+		L=x_{\max }=v_{0} \cdot t=v_{0} \cdot \sqrt{\frac{2 h}{g}} 
+	\end{equation}
+	
+	
+	
+\end{enumerate}
+
+
+%=============================
+\subsection{Chuyển động ném xiên}
+( tham khảo sách )
+
+Chuyển động rơi tự do:Vật chỉ chịu tác dụng của trọng lực.
+		Chuyển động theo phương thẳng đứng, chiều từ trên xuống.
+		\begin{itemize}
+			
+			\item  Gia tốc là gia tốc trọng trường $g$.
+			\item  Vận tốc tại thời điểm $t$ là: $v_{rt} = gt$
+			
+		\end{itemize}
+
+ Chuyển động ném ngang:
+	 Vật được ném theo phương ngang với vận tốc ban đầu $v_0$.
+	 Chuyển động được phân tích thành 2 thành phần:
+	 	\begin{itemize}
+		\item  Theo phương ngang: Chuyển động thẳng đều với vận tốc $v_x = v_0$.
+		\item  Theo phương thẳng đứng: Chuyển động rơi tự do với gia tốc $g$.
+		\item  Vận tốc tại thời điểm $t$ được tính bằng cách tổng hợp hai thành phần vận tốc:
+		\item  Vận tốc theo phương ngang: $v_x = v_0$
+		\item  Vận tốc theo phương thẳng đứng: $v_y = gt$
+		\item  Vận tốc tổng hợp: $v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + (gt)^2}$
+				\end{itemize}
+			
+			 
+	So sánh vận tốc:
+	Rõ ràng, vận tốc của vật ném ngang ($v = \sqrt{v_0^2 + (gt)^2}$) luôn lớn hơn vận tốc của vật rơi tự do ($v_{rt} = gt$) tại cùng một thời điểm $t$, vì nó có thêm thành phần vận tốc theo phương ngang $v_0$.
+	 Kết luận:
+	Tốc độ chuyển động của vật ném ngang **không bằng** tốc độ của vật rơi tự do từ cùng một độ cao trong cùng khoảng thời gian. Vận tốc ném ngang luôn lớn hơn do có thêm thành phần vận tốc ban đầu theo phương ngang.
+	
+	Tuy nhiên, có một điểm chung giữa hai chuyển động này là **thời gian rơi**. Thời gian để vật chạm đất trong chuyển động ném ngang bằng thời gian để vật rơi tự do từ cùng một độ cao. Điều này là do thành phần chuyển động theo phương thẳng đứng của vật ném ngang chính là chuyển động rơi tự do.
+	
+
+\setcounter{vd}{0}
+\begin{vd}
+	Một vật được ném ngang từ đỉnh của một tòa nhà cao $h=80$ m với vận tốc ban đầu $v_0=10$ m/s. Bỏ qua sức cản không khí. Hãy xác định:
+	\begin{enumerate}
+		\item Thời gian vật chạm đất.
+		\item Tầm xa của vật.
+		\item Vận tốc của vật khi chạm đất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Thời gian vật chạm đất là: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.80}{10}} = 4 \mathrm{~s}$.
+			\item Tầm xa của vật là: $L = v_0t = 10.4 = 40 \mathrm{~m}$.
+			\item Vận tốc của vật khi chạm đất là: $v = \sqrt{v_0^2 + (gt)^2} = \sqrt{10^2 + (10.4)^2} = 41,2 \mathrm{~m/s}$.
+		\end{enumerate}
+	}
+\end{vd}
+%=====================
+
+%%%==============Vidu1==============%%%
+\begin{vd}
+	Từ một vách đá cao 10 m so với mặt nước biển, một bạn ném ngang một hòn đá nhỏ với tốc độ $5\mathrm{m} / s$. Bỏ qua lực cản của không khí và lấy $g=9,8\mathrm{m} / s^2$.
+	\begin{enumerate}
+		\item Lập phương trình chuyển động của hòn đá.
+		\item Xác định tọa độ của hòn đá sau 1 giây.
+		\item Xác định vị trí và tốc độ của hòn đá ngay trước khi hòn đá chạm mặt nước biển. 
+	\end{enumerate}
+	\loigiai{Chọn hệ trục tọa độ Oxy như hình vẽ, gốc O tại vị trí ném, chiều dương Ox hướng theo chiều ném, chiều dương Oy hướng xuống.
+		
+	
+		
+		Các phương trình chuyển động của hòn đá là:
+		\begin{itemize}
+			\item Theo phương Ox: $x = v_0t = 5t$
+			\item Theo phương Oy: $y = \frac{1}{2}gt^2 = 4,9t^2$
+		\end{itemize}
+		\begin{enumerate}
+			\item Sau 1 giây, tọa độ của hòn đá là:
+			$x = 5.1 = 5 \mathrm{~m}$
+			$y = 4,9.1^2 = 4,9 \mathrm{~m}$
+			\item Ngay trước khi hòn đá chạm mặt nước biển: $y = h = 10 \mathrm{~m}$
+			$\Rightarrow 4,9t^2 = 10 \Rightarrow t = 1,43 \mathrm{~s}$
+			Tọa độ của hòn đá là:
+			$x = 5.1,43 = 7,15 \mathrm{~m}$
+			$y = 10 \mathrm{~m}$
+			Tốc độ của hòn đá là: $v = \sqrt{v_x^2 + v_y^2}$
+			Mà $v_x = v_0 = 5 \mathrm{~m/s}$; $v_y = gt = 9,8.1,43 = 14 \mathrm{~m/s}$
+			Nên $v = \sqrt{5^2 + 14^2} = 14,9 \mathrm{~m/s}$.
+		\end{enumerate}
+	}
+\end{vd}
+%%%==============HetVidu1==============%%%
+
+
+\baitap
+
+%%%==============Bai_BT1==============%%%
+\subsubsection{Trắc nghiệm}
+\Opensolutionfile{ansex}[Ansbook/TNLy10Bai9]
+\Opensolutionfile{ans}[Ans/TNLy10Bai9]
+\setcounter{ex}{0}
+\dongkeex
+%\hienthiloigiaiex
+%%%==============Cau_EX1==============%%%
+\begin{dang}
+	{ Thời gian rơi}
+	
+	$$ t = \sqrt{\frac{2h}{g}} $$
+	
+	Trong đó:
+	
+	* \( t \): Thời gian rơi của vật (s)
+	* \( h \): Độ cao nơi ném vật (m)
+	* \( g \): Gia tốc trọng trường (\( m/s^2 \))
+\end{dang}
+
+%%%=============EX_1=============%%%
+\begin{ex}[H]
+	Một vật được ném ngang từ độ cao với \( h = 20m \) và \( g = 10 \, m/s^2 \). Hỏi vật rơi mất bao nhiêu giây để chạm đất? 
+	\choice
+	{1 giây}
+	{\True 2 giây}
+	{3 giây}
+	{4 giây}
+	\loigiai{Thời gian rơi chỉ phụ thuộc vào chiều cao và gia tốc trọng trường. Dùng công thức \( t = \sqrt{\frac{2h}{g}} \), với \( h = 20m \) và \( g = 10 \, m/s^2 \), ta có \( t = 2s \)}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_2=============%%%
+\begin{ex}[H]
+	Một vật được ném ngang từ độ cao \( 10 \mathrm{m} \) so với mặt đất với vận tốc ban đầu \( 5 \mathrm{m/s} \). Lấy \( g = 10 \, \mathrm{m/s^2} \). Bỏ qua sức cản không khí. Thời gian vật chuyển động cho đến khi chạm đất là:
+	\choice
+	{ 1 s}
+	{\True \( \sqrt{2} \) s}
+	{ 2 s}
+	{ \( 2\sqrt{2} \) s}
+	\loigiai{
+		- Thời gian vật rơi tự do: \( t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 10}{10}} = \sqrt{2} \, (s) \).
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_3=============%%%
+\begin{ex}[H]
+	Vật chuyển động ném ngang từ độ cao \( h \) và vận tốc ban đầu \( v_0 \). Gọi \( g \) là gia tốc trọng trường nơi ném vật. Thời gian rơi đến khi chạm đất là
+	\choice
+	{\True \( t = \sqrt{\frac{2h}{g}} \)}
+	{ \( t = \sqrt{\frac{h}{2g}} \)}
+	{ \( t = \sqrt{\frac{h}{g}} \)}
+	{ \( t = \sqrt{2hg} \)}
+	\loigiai{
+		Ta có: 
+		\( h = \frac{1}{2}gt^2 \)
+		\( \Rightarrow t = \sqrt{\frac{2h}{g}} \)
+	}
+\end{ex}
+%%%=============================%%%
+
+\begin{dang}{ Tầm xa của vật}
+	
+	$$ L = v_0 t = v_0 \sqrt{\frac{2h}{g}} $$
+	
+	Trong đó:
+	
+\begin{itemize}
+	\item  \( L \): Tầm xa của vật (m)
+	\item  \( v_0 \): Vận tốc ban đầu theo phương ngang (m/s)
+	\item  \( t \): Thời gian rơi của vật (s)
+	\item  \( h \): Độ cao nơi ném vật (m)
+	\item  \( g \): Gia tốc trọng trường (\( m/s^2 \))
+\end{itemize}
+
+\end{dang}
+
+%%%=============EX_4=============%%%
+\begin{ex}[H]
+	Một viên bi được ném theo phương ngang với vận tốc \( 2 \, \mathrm{m/s} \) từ độ cao 5 m so với mặt đất. Lấy \( g = 10 \, \mathrm{m/s^2} \). Tầm ném xa của viên bi là
+	\choice
+	{ \( 2,82 \, \mathrm{m} \)}
+	{\True 2 m}
+	{ \( 1,41 \, \mathrm{m} \)}
+	{1 m}
+	\loigiai{Tầm ném xa của viên bi là:
+		$$ L = v_0 \sqrt{\frac{2h}{g}} = 2 \cdot \sqrt{\frac{2 \cdot 5}{10}} = 2 \, \mathrm{m}. $$
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_5=============%%%
+\begin{ex}[H]
+	Tầm xa \( L \) của vật chuyển động ném ngang từ độ cao \( h \) và vận tốc ban đầu \( v_0 \) được xác định bằng biểu thức
+	\choice
+	{ \( L = x_{\max} = v_0 \sqrt{2gh} \)}
+	{ \( L = x_{\max} = v_0 \sqrt{\frac{h}{g}} \)}
+	{\True \( L = x_{\max} = v_0 \sqrt{\frac{2h}{g}} \)}
+	{ \( L = x_{\max} = v_0 \frac{h}{2g} \)}
+	\loigiai{Tầm xa của vật chuyển động ném ngang được tính theo công thức: 
+		$$ L = v_0 \sqrt{\frac{2h}{g}} $$
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_6=============%%%
+\begin{ex}[K]
+	Một vật có khối lượng \( M \), được ném ngang với vận tốc ban đầu \( V \) ở độ cao \( h \). Bỏ qua sức cản không khí. Tầm bay xa của vật phụ thuộc vào
+	\choice
+	{ \( M \) và \( v \)}
+	{ \( M \) và \( h \)}
+	{\True \( V \) và \( h \)}
+	{ \( M, V \) và \( h \)}
+	\loigiai{Tầm bay xa của vật ném ngang được tính theo công thức 
+		$$ L = v_0 \sqrt{\frac{2h}{g}}. $$ 
+		Do đó, tầm xa phụ thuộc vào vận tốc ném và độ cao.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_7=============%%%
+\begin{ex}[K]
+	Để tăng tầm xa của vật ném theo phương ngang với sức cản không khí không đáng kể thì biện pháp nào sau đây có hiệu quả nhất?
+	\choice
+	{Giảm khối lượng vật ném}
+	{Tăng độ cao điểm ném}
+	{Giảm độ cao điểm ném}
+	{\True Tăng vận tốc ném}
+	\loigiai{
+		Ta có:
+		$$ L = v_0 \sqrt{\frac{2h}{g}} $$ 
+		Do đó, để tăng tầm xa của vật ném ngang, biện pháp hiệu quả nhất là tăng vận tốc ném.
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_8=============%%%
+\begin{ex}[SBT-KNTT]
+	Một vật được ném từ độ cao \( H \) với vận tốc ban đầu \( v_0 \) theo phương nằm ngang. Nếu bỏ qua sức cản của không khí thì tầm xa \( L \)
+	\choice
+	{\True tăng 2 lần khi \( v_0 \) tăng 2 lần}
+	{tăng 2 lần khi \( H \) tăng 2 lần}
+	{giảm 2 lần khi \( H \) giảm 4 lần}
+	{giảm 2 lần khi \( v_0 \) giảm 4 lần}
+	\loigiai{Tầm xa 
+		$$ L = v_0 \sqrt{\frac{2H}{g}} $$
+		Vậy nếu tăng \( v_0 \) lên 2 lần thì tầm xa \( L \) tăng 4 lần.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_9=============%%%
+\begin{ex}[SBT-KNTT]
+	Một vật được ném từ độ cao H với vận tốc ban đầu $v_0$ theo phương nằm ngang. Nếu bỏ qua sức cản của không khí thì tầm xa $L$
+	\choice
+	{\True tăng 4 lần khi $v_0$ tăng 2 lần}
+	{tăng 2 lần khi $H$ tăng 2 lần}
+	{giảm 2 lần khi $H$ giảm 4 lần}
+	{giảm 2 lần khi $v_0$ giảm 4 lần}
+	\loigiai{Ta có:
+		$L = v_0\sqrt{\frac{2h}{g}}$
+		Do đó, khi $v_0$ tăng 2 lần thì tầm xa tăng 4 lần.
+	}
+\end{ex}
+%%%=============================%%%
+
+\begin{dang}{ Vận tốc của vật}
+	
+	Vật ném ngang khi chạm đất có vận tốc gồm 2 thành phần:
+	
+	\begin{itemize}
+		\item  Vận tốc theo phương ngang: $v_x = v_0$
+		\item  Vận tốc theo phương thẳng đứng: $v_y = gt$
+	\end{itemize}
+	
+
+	
+	Vận tốc khi chạm đất: 
+	$$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + (gt)^2} $$
+	
+\end{dang}
+
+%%%=============EX_10=============%%%
+\begin{ex}[H]
+	Một vật được ném theo phương ngang với vận tốc $\overrightarrow{v_0}$ từ độ cao $h$ so với mặt đất. Chọn hệ trục toạ độ Oxy sao cho gốc 0 trùng với vị trí ném, Ox theo phương vận tốc ban đầu, Oy hướng thẳng đứng xuống dưới, gốc thời gian là lúc ném. Độ lớn vận tốc của vật tại thời điểm $t$ xác định bằng biểu thức
+	\choice
+	{$v=v_0+g t$}
+	{\True $v=\sqrt{v_0^2+g^2t^2}$}
+	{$v=\sqrt{v_0+g t}$}
+	{$v=g t$}
+	\loigiai{
+		$v_x = v_0$
+		
+		$v_y = gt$
+		
+		$v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + g^2t^2}$
+	}
+\end{ex}
+%%%=============================%%%
+
+\begin{dang}{Phương trình quỹ đạo}
+	
+	Phương trình quỹ đạo của chuyển động ném ngang có dạng:
+	$$ y = \frac{g}{2v_0^2}x^2 $$
+	
+	Trong đó:
+	
+	* $x$: Tọa độ theo phương ngang của vật (m)
+	* $y$: Tọa độ theo phương thẳng đứng của vật (m)
+	* $v_0$: Vận tốc ban đầu theo phương ngang (m/s)
+	* $g$: Gia tốc trọng trường ($m/s^2$)
+\end{dang}
+	%%%=============EX_11=============%%%
+	\begin{ex}[V]
+		Một vật được ném theo phương ngang với vận tốc ban đầu $v_0=30\mathrm{~m} / s$ ở độ cao $h=$ 80 m so với mặt đất. Bỏ qua sức cản của không khí lấy $g=10\mathrm{~m} / s^2$. Phương trình quỹ đạo có dạng
+		\choice
+		{\True $y=\dfrac{x^2}{90}$}
+		{$y=\dfrac{x^2}{120}$}
+		{$y=\dfrac{x^2}{180}$}
+		{$y=\dfrac{x^2}{150}$}
+		\loigiai{Ta có:
+			$x = v_0t$ và $y = \frac{1}{2}gt^2$
+			$\Rightarrow t = \frac{x}{v_0}$
+			Thay vào biểu thức của $y$ ta được:
+			$y = \frac{1}{2}g(\frac{x}{v_0})^2 = \frac{gx^2}{2v_0^2} = \frac{10.x^2}{2.30^2} = \frac{x^2}{90}$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_12=============%%%
+	\begin{ex}[V]
+		Phương trình quỹ đạo của một vật được ném theo phương nằm ngang có dạng $y=\dfrac{x^2}{10}$. Biết $g=9,8\mathrm{~m} / s^2$. Vận tốc ban đầu của vật là
+		\choice
+		{\True $7\mathrm{~m} / s$}
+		{$5\mathrm{~m} / s$}
+		{$2,5\mathrm{~m} / s$}
+		{$4,9\mathrm{~m} / s$}
+		\loigiai{Ta có:
+			$x = v_0t$ và $y = \frac{1}{2}gt^2$
+			$\Rightarrow t = \frac{x}{v_0}$
+			Thay vào biểu thức của $y$ ta được:
+			$y = \frac{1}{2}g(\frac{x}{v_0})^2 = \frac{gx^2}{2v_0^2}$
+			Mà $y=\dfrac{x^2}{10}$
+			Nên $\frac{gx^2}{2v_0^2} = \dfrac{x^2}{10}$
+			$\Rightarrow v_0 = \sqrt{\frac{10g}{2}} = \sqrt{\frac{10.9,8}{2}} = 7 \mathrm{~m/s}$.
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+
+
+\begin{dang}{Các kiến thức tổng hợp về chuyển động ném ngang}
+\end{dang}
+
+%%%=============EX_13=============%%%
+\begin{ex}[N]
+	Bi A có trọng lượng lớn gấp đôi bi B. Cùng một lúc tại một mái nhà ở cùng độ cao, bi A được thả còn bi $B$ được ném theo phương ngang với tốc độ lớn. Bỏ qua sức cản không khí. Hãy cho biết câu nào sau đây đúng?
+	\choice
+	{A chạm đất trước}
+	{A chạm đất sau}
+	{\True Cả hai chạm đất cùng lúc}
+	{Chưa đủ thông tin trả lời}
+	\loigiai{Thời gian rơi của vật bị ném ngang chỉ phụ thuộc vào độ cao, không phụ thuộc vào khối lượng hay vận tốc ném ngang của vật. Vì vậy, cả hai bi chạm đất cùng lúc.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_14=============%%%
+\begin{ex}[N]
+	Khi vật được ném theo phương ngang thì trên phương $Ox$
+	\choice
+	{\True vật chuyển động thẳng đều}
+	{vật chuyển động nhậnh dần đều}
+	{vật có gia tốc $a=g$}
+	{phương trình chuyển động $x=v_0 t+\dfrac{g t^2}{2}$}
+	\loigiai{Khi vật được ném theo phương ngang thì trên phương Ox vật chuyển động thẳng đều với vận tốc bằng vận tốc ném.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_15=============%%%
+\begin{ex}[N]
+	Một vật ném theo phương ngang. Khi đang chuyển động sẽ chịu tác dụng của các lực.
+	\choice
+	{lực ném và trọng lực}
+	{\True lực cản của không khí và trọng lực}
+	{lực ném và lực ma sát}
+	{trọng lực và phản lực đàn hồi}
+	\loigiai{Một vật ném theo phương ngang sẽ chịu tác dụng của trọng lực và lực cản của không khí.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_16=============%%%
+\begin{ex}[N]
+	Một vật ném theo phương ngang. Khi đang chuyển động sẽ chịu tác dụng của các lực:
+	\choice
+	{lực ném và trọng lực}
+	{\True lực cản của không khí và trọng lực}
+	{lực ném và lực ma sát}
+	{trọng lực và phản lực đàn hồi}
+	\loigiai{Một vật ném theo phương ngang sẽ chịu tác dụng của trọng lực và lực cản của không khí.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_17=============%%%
+\begin{ex}[N]
+	Trong chuyển động ném ngang, gia tốc của vật tại một vị trí bất kì luôn có hướng theo
+	\choice
+	{phương ngang, cùng chiều chuyển động}
+	{phương ngang, ngược chiều chuyển động}
+	{\True phương thẳng đứng, chiều từ trên xuống}
+	{phương thẳng đứng, chiều từ dưới lên}
+	\loigiai{Trong chuyển động ném ngang, gia tốc của vật chính là gia tốc trọng trường, nên luôn có phương thẳng đứng, chiều từ trên xuống.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_18=============%%%
+\begin{ex}[K]
+	Đối với hai vật bị ném ngang thì vật nào có
+	\choice
+	{vận tốc ban đầu lớn hơn và khối lượng lớn hơn thì bay xa hơn}
+	{khối lượng lớn hơn thì bay xa hơn}
+	{khối lượng nhỏ hơn thì bay xa hơn}
+	{\True vận tốc ban đầu và độ cao ban đầu lớn hơn thì bay xa hơn}
+	\loigiai{Tầm xa của vật ném ngang được tính theo công thức $L = v_0\sqrt{\frac{2h}{g}}$. Như vậy, tầm xa phụ thuộc vào vận tốc ném và độ cao.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_19=============%%%
+\begin{ex}[K]
+	Từ một độ cao, ném đồng thời hai vật theo phương ngang với vận tốc khác nhau $v_1 >$ $v_2$
+	\choice
+	{Vật 1 sẽ rơi chạm đất trước vật 2}
+	{vật 1 sẽ rơi xa hơn vật 2}
+	{Cả hai vật chạm đất cùng lúc}
+	{\True Câu B và C đều đúng}
+	\loigiai{Hai vật ném ngang từ cùng một độ cao, vận tốc khác nhau, sẽ có tầm xa khác nhau, nhưng thời gian chạm đất là như nhau.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_20=============%%%
+\begin{ex}[V]
+	Một máy bay, bay với vận tốc không đổi $v_0$ theo phương ngang ở độ cao $h$ so với mặt đất và thả rơi một vật. Khi $h=1500\mathrm{~m}$. Xác định $v_0$ để quãng đường mà vật đi được theo phương ngang kể từ lúc thả ra cho đến khi chạm đất bằng 2000 m. Lấy $g=9,8\mathrm{~m} / s^2$.
+	\choice
+	{$v_0=114,33\mathrm{~m} / s$}
+	{$200\mathrm{~m} / s$}
+	{\True $113,4\mathrm{~m} / s$}
+	{$318\mathrm{~m} / s$}
+	\loigiai{Thời gian vật chạm đất:
+		$t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.1500}{9,8}} = 17,5 \mathrm{~s}$
+		Vận tốc ban đầu của vật là:
+		$v_0 = \frac{L}{t} = \frac{2000}{17,5} = 113,4 \mathrm{~m/s}$
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_21=============%%%
+\begin{ex}[H]
+	Một vật được ném ngang từ độ cao 100m với vận tốc ban đầu 10 m/s. Hỏi trong 2 giây đầu tiên, vật đã di chuyển được bao nhiêu mét theo phương ngang?
+	\choice
+	{10m}
+	{19.6m}
+	{\True 20m}
+	{21m}
+	\loigiai{Quãng đường di chuyển theo phương ngang là $s = v_0 t = 10 \cdot 2 = 20m$.}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_22=============%%%
+\begin{ex}[H]
+	Một vật được ném ngang từ độ cao 25m với vận tốc ban đầu là 5 m/s. Hỏi sau 1 giây, vật đã di chuyển được bao nhiêu mét theo phương ngang?
+	\choice
+	{3m}
+	{4m}
+	{\True 5m}
+	{6m}
+	\loigiai{Quá trình rơi của vật theo phương ngang không ảnh hưởng đến thời gian rơi. Vật đã di chuyển theo phương ngang với vận tốc $5 \, m/s$ trong 1 giây, do đó quãng đường là $s = v_0 t = 5 \times 1 = 5m$.}
+\end{ex}
+%%%=============================%%%
+
+\Closesolutionfile{ans}
+\Closesolutionfile{ansex}
+\begin{center}
+	\textbf{\textsf{BẢNG ĐÁP ÁN }}
+\end{center}
+\bangdapan{TNLy10Bai9}
+
+
+\subsection{Câu trả lời Đúng sai}
+\Opensolutionfile{ans}[Ans/Tam]
+\Opensolutionfile{ansbook}[Ansbook/TLNLy10bai9DungSai]
+%\LGexTF
+\tatloigiaibt
+
+%%%==============Cau_EX1==============%%%
+\begin{ex}
+	Một người đang chơi ở đỉnh tòa nhà cầm một vật có khối lượng $m$ ném theo phương ngang với tốc độ ban đầu là $20m/s$ xuống đất, bỏ qua lực cản của không khí. Cho $g = 10m/s^2$. Nếu chọn gốc $O$ là vị trí ném vật; trục $0x$ theo hướng vận tốc đầu; trục $0y$ thẳng đứng hướng xuống, gốc thời gian lúc ném.
+	\choiceTF[t]
+	{\True Độ lớn vận tốc của vật tăng dần theo thời gian}
+	{ \True Tầm ném xa tỉ lệ với vận tốc ban đầu và độ cao ban đầu}
+	{\True Chuyển động của vật xét trên trục $Ox$ có phương trình: $x = 20t$}
+	{Phương trình quỹ đạo của vật có dạng $y = -\dfrac{x^2}{80}$}
+	%Hình vẽ
+	\loigiai{
+	\begin{enumerate}
+		\item Độ lớn vận tốc:
+		- Độ lớn vận tốc của vật sẽ tăng dần theo thời gian do tác động của trọng lực. Vận tốc theo phương đứng sẽ được tính là:
+		\[
+		v_y = gt = 10t
+		\]
+		- Độ lớn vận tốc tổng hợp là:
+		\[
+		v = \sqrt{(20)^2 + (10t)^2}
+		\]
+		
+				\item Tầm ném xa:
+		- Tầm ném \(R\) tỉ lệ thuận với vận tốc ban đầu và độ cao ban đầu của vật. Công thức tính tầm ném là:
+		\[
+		R = \frac{v_0^2}{g}
+		\]
+		- Trong trường hợp này, \(v_0 = 20 m/s\) và \(g = 10 m/s^2\).
+		
+		
+	
+		- Vận tốc theo phương ngang (Ox) của vật là không đổi và bằng \(20 m/s\).
+		- Theo thời gian \(t\), quãng đường ngang \(x\) sẽ được tính bằng công thức:
+		\[
+		x = 20t
+		\]
+		
+		2. **Phương trình quỹ đạo:**
+		- Đối với chuyển động rơi tự do theo phương thẳng đứng (Oy), vật chịu tác động của trọng lực. Ta dùng công thức:
+		\[
+		y = h - \frac{1}{2}gt^2
+		\]
+		Với \(g = 10 m/s^2\), ta có:
+		\[
+		y = -5t^2
+		\]
+		
+		3. **Thay thế thời gian:**
+		- Để tìm phương trình quỹ đạo trong hệ trục tọa độ của vận tốc ngang, ta thay \(t\) bằng \(t = \frac{x}{20}\):
+		\[
+		y = -5\left(\frac{x}{20}\right)^2 = -\frac{x^2}{80}
+		\]
+		- Đây là phương trình quỹ đạo của vật.
+		
+
+	
+		
+	
+		
+	
+	\end{enumerate}
+	}
+\end{ex}
+%%%==============HetCau_EX1==============%%%
+
+%%%==============Cau_EX2==============%%%
+\begin{ex}
+	Một viên đạn được bắn theo phương nằm ngang từ một khẩu súng đặt ở độ cao $45,0m$ so với mặt đất. Vận tốc của viên đạn khi vừa ra khỏi nòng súng có độ lớn là $250m/s$. Lấy $g = 9,8m/s^2$.
+	\choiceTF[t]
+	{Viên đạn sau khi bay khỏi nóng súng chuyển động thẳng chậm dần đều}
+	{\True Thời gian từ lúc bắt đầu chuyển động đến khi chạm đất của viên đạn $3,03s$}
+	{Viên đạn rơi xuống đất cách điểm bắn theo phương nằm ngang 3125 m}
+	{\True Ngay trước khi chạm đất, vận tốc của viên đạn có độ lớn bằng $252m/s$}
+	%Hình vẽ
+	\loigiai{
+		\begin{enumerate}
+		\item Viên đạn sau khi bay khỏi nóng súng chuyển động thẳng chậm đều theo phương  ngang 
+			\item Thời gian từ lúc bắt đầu chuyển động đến khi chạm đất của viên đạn là: 
+		$t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.45}{9,8}} = 3,03 s$ 
+		\item 	Viên đạn rơi xuống đất cách điểm bắn theo phương nằm ngang một khoảng là: 
+		$L = v_0t = 250.3,03 = 757,5 m$ 
+		\item 	Ngay trước khi chạm đất, vận tốc của viên đạn có độ lớn là: \\
+		$v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + (gt)^2} = \sqrt{250^2 + (9,8.3,03)^2} = 252 m/s$
+			
+		\end{enumerate}
+		}
+\end{ex}
+%%%==============HetCau_EX2==============%%%
+%%%%==============Cau_EX3==============%%%
+\begin{ex}
+	Một chiếc máy bay muốn thả hàng tiếp tế cho những người leo núi đang bị cô lập. Máy bay đang bay ở độ cao 235 m so với vị trí đứng của những người leo núi với tốc độ $250km/h$ theo phương ngang. Lấy $g = 9,8m/s^2$ và bỏ qua lực cản của không khí
+	
+	\choiceTF[t]
+	{\True Người quan sát đứng trên núi nhìn thấy quỹ đạo của gói hàng là một phần của Parabol}
+	{Người quan sát đứng trên máy bay nhìn thấy quỹ đạo của vật là một đường thẳng đứng}
+	{Thời gian rơi của gói hàng là $4,9s$}
+	{Để người nhận được hàng tiếp tế, máy bay phải thả hàng cách người một khoảng 480,9 m.}
+	\loigiai{
+		\begin{enumerate}
+	
+	\item 	Người quan sát đứng trên núi nhìn thấy quỹ đạo của gói hàng là một phần của Parabol. 
+	\item 	Người quan sát đứng trên máy bay nhìn thấy quỹ đạo của vật là một đường thẳng đứng. 
+	\item 	Thời gian rơi của gói hàng là: 
+	$t = \sqrt{\frac{2h}{g}} =  6,93 s$ 
+	\item 	Để người nhận được hàng tiếp tế, máy bay phải thả hàng cách người một khoảng là: 
+	$L = v_0t = 250/3,6.6,93 = 481 m$
+		
+	\end{enumerate}
+	}
+\end{ex}
+%%%%==============HetCau_EX3==============%%%
+
+%%%==============Cau_EX4==============%%%
+\begin{ex}
+	Một viên đạn được bắn theo phương nằm ngang từ một khẩu súng đặt ở độ cao $45,0m$ so với mặt đất. Vận tốc của viên đạn khi vừa ra khỏi nòng súng có độ lớn là $250m/s$. Lấy $g = 9,8m/s^2$.
+	\choiceTF[t]
+	{Viên đạn sau khi bay khỏi nóng súng chuyển động thẳng chậm dần đều}
+	{\True Thời gian từ lúc bắt đầu chuyển động đến khi chạm đất của viên đạn $3,03s$}
+	{Viên đạn rơi xuống đất cách điểm bắn theo phương nằm ngang 3125 m}
+	{Ngay trước khi chạm đất, vận tốc của viên đạn có độ lớn bằng $252m/s$}
+	\loigiai{Thời gian từ lúc bắt đầu chuyển động đến khi chạm đất của viên đạn là: \\
+		$t = \sqrt{\frac{2h}{g}}  = 3,03 s$ \\
+		Viên đạn rơi xuống đất cách điểm bắn theo phương nằm ngang một khoảng là: \\
+		$L = v_0t = 250.3,03 = 757,5 m$ \\
+		Ngay trước khi chạm đất, vận tốc của viên đạn có độ lớn là: \\
+		$v = \sqrt{v_x^2+v_y^2} = 252 m/s$}
+\end{ex}
+%%%==============HetCau_EX4==============%%%
+
+\begin{ex}
+	Một vật được ném ngang từ độ cao $h=45$ m với vận tốc ban đầu $v_0=8$ m/s. Bỏ qua sức cản không khí. Hãy xác định:
+\choiceTF[t]
+{\True 	Thời gian vật chạm đất $3 \mathrm{~s}$}
+{phương trình chuyển động $ y=\frac{1}{t}t$}
+{ \True Tầm xa của vật.$L = v_0t = 8.3 = 24 \mathrm{~m}$}
+{	 Vận tốc của vật khi chạm đất $20,4 \mathrm{~m/s}$}
+	\loigiai{
+		\begin{enumerate}
+			\item Thời gian vật chạm đất là: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.45}{10}} = 3 \mathrm{~s}$
+			\item Tầm xa của vật là: $L = v_0t = 8.3 = 24 \mathrm{~m}$
+			\item Vận tốc của vật khi chạm đất là: $v = \sqrt{v_0^2 + (gt)^2} = \sqrt{8^2 + (10.3)^2} = 30,4 \mathrm{~m/s}$
+		\end{enumerate}
+	}
+\end{ex}
+
+
+\begin{ex}
+ Quả bóng A được thả rờ tự do, cùng lúc ném quả bóng B với tốc độ $15 \mathrm{~m} / \mathrm{s}$ theo phương ngang cùng độ cao $h=10 \mathrm{~m}$. Cho $g=10 \mathrm{~m} / \mathrm{s}^2$ thì:
+ \choiceTF[t]
+	{ Thời gian rơi theo phương thẳng đứng của quả bóng A nhỏ hơn thời gian của quả bóng B}
+	{Tốc độ chạm đất của hai quả bóng là như nhau}
+	{Thời gian rơi của quả bóng B là 1 s}
+	{\True Tầm ném xa của quả bóng B là $L=15 \sqrt{2} \mathrm{~m}$}
+	\loigiai{}
+	\end{ex}
+	
+\begin{ex}
+Một chiếc máy bay muốn thả hàng tiếp tế cho những người leo núi đang bị cô lập. Máy bay đang bay ở độ cao 235 m so với vị trí đứng của những người leo núi với tốc độ $250 \mathrm{~km} / \mathrm{h}$ theo phương ngang. Lấy $g=$ $9,8 \mathrm{~m} / \mathrm{s}^2$ và bỏ qua lực cản của không khí
+\choiceTF[t]
+	{\True Người quan sát đứng trên núi nhìn thấy quỹ đạo của gói hàng là một phần của Parabol}
+	{Người quan sát đứng trên máy bay nhìn thấy quỹ đạo của vật là một đường thẳng đứng}
+	{Thời gian rơi của gói hàng là $4,9 \mathrm{~s}$}
+	{\True Để người nhận được hàng tiếp tế, máy bay phải thả hàng cách người một khoảng 480,9 m}
+	\loigiai{}
+	\end{ex}
+	
+	
+	\begin{ex}[V] 
+			
+			Một máy bay đang bay theo phương ngang với vận tốc $v_0 = 200 m/s$ ở độ cao $h = 1000 m$ thì thả một gói hàng cứu trợ xuống một vùng bị thiên tai. Lấy $g = 10 m/s^2$. Bỏ qua sức cản của không khí.
+			\choiceTF
+				{\True Thời gian gói hàng rơi là: $t=14,14 s$}
+				{ Tầm bay xa của gói hàng là: $ 1828 m$}
+				{ Vận tốc theo phương ngang: $v_x=200 m/s$}
+				{ Vận tốc khi chạm đất: $v =  300 m/s$	}
+		\end{ex}
+		\loigiai{}
+\Closesolutionfile{ansbook}
+\Closesolutionfile{ans}
+
+\begin{center}
+	\textbf{\textsf{BẢNG ĐÁP ÁN ĐÚNG SAI Đ/S}}
+\end{center}
+
+\vspace*{-9pt}
+\begin{flushleft}
+	\begin{multicols}{4}
+		\input{Ansbook/TLNLy10bai9DungSai}
+	\end{multicols}
+\end{flushleft}
+
+\subsection{Câu trả lời ngắn}
+\hienthiloigiaibt
+\setcounter{bt}{0}
+\Opensolutionfile{ansbt}[Ans/TLNLy10bai9]
+%\tatloigiaibt
+\begin{dang}
+	{Thời gian rơi}
+	
+	$$ t = \sqrt{\frac{2h}{g}} $$
+	
+	Trong đó:
+	
+	* $t$: Thời gian rơi của vật (s)
+	* $h$: Độ cao nơi ném vật (m)
+	* $g$: Gia tốc trọng trường ($m/s^2$)
+\end{dang}
+	\begin{bt}[H]
+		Một hòn bi lăn dọc theo một cạnh của một mặt bàn hình chữ nhật nằm ngang cao $h=1,25\mathrm{m}$. Khi ra khỏi mép bàn, nó rơi xuống nền nhà tại điểm cách mép bàn 1  $L=1,5\mathrm{m}$ (theo phương ngang). Lấy $g=10\mathrm{m} / s^2$. Thời gian rơi của viên bi là bao nhiêu? 	
+		\shortans{ 0,5}
+		\loigiai{Thời gian rơi của viên bi là: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.1,25}{10}} = 0,5 \mathrm{~s}$.}
+	\end{bt}
+	%%%=============================%%%
+
+
+
+\begin{dang}
+	{Tầm xa}
+	
+	$$ L = v_0 t $$
+	
+	Trong đó:
+	
+	* $L$: Tầm xa của vật (m)
+	* $v_0$: Vận tốc ban đầu theo phương ngang (m/s)
+	* $t$: Thời gian rơi của vật (s)
+	
+\end{dang}
+	\begin{bt}[H]
+		Một quả bóng được ném theo phương ngang với vận tốc đầu $v_0=20\mathrm{m} / s$ từ độ cao 45 m và rơi xuống đất sau 3 giây. Hỏi tầm bay xa (theo phương ngang) của quả bóng bằng bao nhiêu? Lấy $g=10\mathrm{m} / s^2$ và bỏ qua sức cản của không khí. 
+		\shortans{ 60} 
+		\loigiai{}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{bt}[H]
+		Một vật được ném ngang từ độ cao $h=9\mathrm{m}$. Vận tốc ban đầu là $v_0$. Vật bay xa 18 m. Tính $v_0$. Lấy $g=10\mathrm{m} / s^2$. 
+		
+		\shortans{ 13,4}
+		\loigiai{Thời gian vật chạm đất là: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.9}{10}} = 1,34 \mathrm{~s}$
+			
+			Vận tốc ban đầu của vật là: $v_0 = \frac{L}{t} = \frac{18}{1,34} = 13,4 \mathrm{~m/s}$.}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{bt}[H]
+		Một vật được ném ngang từ độ cao $h = 10 m$ với vận tốc ban đầu $v_0 = 5 m/s$. Lấy $g = 10 m/s^2$. Tính tầm xa của vật.
+		\shortans{$L = 5\sqrt{2} \approx 7,07 m$}
+		\loigiai{
+			Thời gian rơi của vật: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.10}{10}} = \sqrt{2} s$
+			
+			Tầm xa của vật: $L = v_0t = 5\sqrt{2} \approx 7,07 m$
+		}
+	\end{bt}
+	%%%=============================%%%
+
+
+\begin{dang}
+	{Độ cao}
+	
+	$$ h = \frac{1}{2}gt^2 $$
+	
+	Trong đó:
+	
+	* $h$: Độ cao nơi ném vật (m)
+	* $g$: Gia tốc trọng trường ($m/s^2$)
+	* $t$: Thời gian rơi của vật (s)
+\end{dang}
+	\begin{bt}[H]
+		Một quả bóng được ném theo phương ngang với vận tốc đầu $v_0=20\mathrm{m} / s$ và rơi xuống đất sau 3 giây. Hỏi qủa bóng được ném từ độ cao nào? Lấy $g=10\mathrm{m} / s^2$ và bỏ qua sức cản của không khí. 	
+		\shortans{ 45}
+		\loigiai{Độ cao của quả bóng là: $h = \frac{1}{2}gt^2 = \frac{1}{2}.10.3^2 = 45 \mathrm{~m}$.}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{bt}[H]
+		Một vật được ném ngang từ một tòa nhà cao tầng với vận tốc ban đầu $v_0 = 15 m/s$. Vật chạm đất sau $3 s$. Lấy $g = 10 m/s^2$. Tính độ cao của tòa nhà.
+		\shortans{$h = 45 m$}
+		\loigiai{
+			Độ cao của tòa nhà chính là quãng đường vật rơi tự do trong $3 s$:
+			
+			$h = \frac{1}{2}gt^2 = \frac{1}{2}.10.3^2 = 45 m$
+		}
+	\end{bt}
+	%%%=============================%%%
+
+
+
+\begin{dang}
+	{Vận tốc khi rơi}
+	
+	Vật ném ngang khi chạm đất có vận tốc gồm 2 thành phần:
+	
+\begin{itemize}
+	\item  Vận tốc theo phương ngang: $v_x = v_0$
+	\item  Vận tốc theo phương thẳng đứng: $v_y = gt$
+\end{itemize}
+\begin{itemize}
+	\item  Vận tốc sau khi rơi 1 thời gian t:
+\end{itemize}
+$$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + (gt)^2} $$
+
+\begin{itemize}
+	\item  Vận tốc khi chạm đất:
+\end{itemize}
+$$ v = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + 2gh} $$
+
+
+\end{dang}
+	\begin{bt}[K]
+		Một vật được ném ngang từ độ cao $h = 80 m$ với vận tốc ban đầu $v_0 = 20 m/s$. Lấy $g = 10 m/s^2$. Tính vận tốc của vật sau $2 s$ kể từ lúc ném.
+		\shortans{$v = 28,3 m/s$}
+		\loigiai{
+			Vận tốc theo phương ngang: $v_x = v_0 = 20 m/s$
+			
+			Vận tốc theo phương thẳng đứng: $v_y = gt = 10.2 = 20 m/s$
+			
+			Vận tốc của vật: $v = \sqrt{v_x^2 + v_y^2} = \sqrt{20^2 + 20^2} = 28,3 m/s$
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{bt}[V]
+		Parkour là một phương thức huấn luyện sử dụng vận động bắt nguồn từ tập luyện kỹ năng tránh vật cản của quân đội và ngày càng được giới trẻ ưa mạo hiểm yêu thích. Người biểu diễn có thể di chuyển từ hai địa điểm theo cách hiệu quả nhất có thể. Parkour bao gồm các bài tập vượt chướng ngại vật, chạy, leo, đu, nhảy, lăn, chuyển động. Một diễn viên đóng thế, thực hiện một động tác nhảy từ tòa nhà A sang tòa nhà B. Biết rằng tòa nhà A cao hơn tòa nhà B 3 m và hai tòa nhà cách nhau 3,5 m.
+		\begin{enumerate}
+			
+			\item Hãy xác định vận tốc tối thiểu mà người này phải nhảy để thực hiện vai diễn được an toàn.
+			
+			\item  Khi đó vận tốc chạm tòa nhà B là bao nhiêu?
+			
+		\end{enumerate}
+		\shortans{4,47 m/s} \shortans{$8,87 \text{ m/s}$}
+		\loigiai{
+		 Bước 1: Sử dụng định luật bảo toàn năng lượng để tính vận tốc tối thiểu cần thiết. Cần tính chiều cao rơi (h = 3 m) và khoảng cách ngang (d = 3,5 m).
+			
+			Bước 2: Tính vận tốc tối thiểu (v) bằng công thức: 
+			\[ L = v_o\sqrt{\frac{2h}{g}} \]
+			với g = 9,81 m/s². 
+			\[ v_0 = 4,47 \text{ m/s} \]
+			
+			Bước 3: Tính vận tốc chạm tòa nhà B bằng công thức:
+			\[ v_f = \sqrt{v^2 + 2gh} \]
+			với v = 7,67 m/s và h = 3 m.
+			\[ v_f = \sqrt{(4,47)^2 + 2 \cdot 9,81 \cdot 3} \approx 8,87 \text{ m/s} \].
+			
+		}
+		
+	\end{bt}
+	%%%=============================%%%
+
+
+
+\begin{dang}
+	{Góc hợp bởi vận tốc và phương ngang khi chạm đất}
+	
+	$$ \tan \alpha = \frac{v_y}{v_x} = \frac{gt}{v_0}$$
+	
+	Trong đó:
+	
+	* $\alpha$: Góc hợp bởi vận tốc và phương ngang khi chạm đất.
+\end{dang}
+	\begin{bt}[V]
+		Một vật được ném ngang từ độ cao $h = 1,6 m$ với vận tốc ban đầu $v_0$. Khi chạm đất, vận tốc của vật hợp với phương ngang một góc $30^0$. Lấy $g = 10 m/s^2$. Tính vận tốc ban đầu $v_0$ của vật.
+		\shortans{$v_0 = 8\sqrt{3} \approx 13,86 m/s$}
+		\loigiai{
+			Gọi $v$ là vận tốc của vật khi chạm đất.
+			
+			Ta có: $\tan 30^0 = \frac{v_y}{v_x} = \frac{gt}{v_0} = \frac{g\sqrt{\frac{2h}{g}}}{v_0} = \frac{\sqrt{2gh}}{v_0}$
+			
+			$\Rightarrow v_0 = \frac{\sqrt{2gh}}{\tan 30^0} = \frac{\sqrt{2.10.1,6}}{\tan 30^0} = 8\sqrt{3} \approx 13,86 m/s$
+		}
+	\end{bt}
+	%%%=============================%%%
+
+%%%=============================%%%
+\Closesolutionfile{ansbt}
+
+\bangdapanSA{TLNLy10bai9}
