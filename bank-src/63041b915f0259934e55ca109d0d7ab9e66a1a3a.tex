@@ -1,0 +1,1367 @@
+
+%\hspace*{6cm}
+%\begin{minipage}[b]{0.5\textwidth}
+%	\begin{muctieubaihoc}
+%		\begin{itemize}
+%			\item Công thức, ý nghĩa và đơn vị của gia tốc rơi tự do
+%			\item Đồ thị vận tốc-thời gian
+%			\item Các công thức của chuyển động thẳng biến đổi đều áp dụng vào rơi tự do
+%		\end{itemize}
+%	\end{muctieubaihoc}
+%	
+%\end{minipage}
+%
+%\begin{hoatdongkienthuctrongtam}{\begin{}}{2}{3}
+%	Khi một vật chuyển động thẳng nhanh dần đều không vận tốc đầu với gia tốc $a$ không đổi thì độ dịch chuyển của vật tại thời điểm $t$ được xác định bằng biểu thức: \ref{dodichchuyen}
+%$$d=\frac{1}{2}.a.t^2$$
+%\end{hoatdongkienthuctrongtam}
+
+
+
+
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.6\textwidth}
+		\begin{quote}
+			Vào năm 2014, Cơ quan Hàng không và Vũ trụ Hoa Kỳ (NASA - National Aeronautics and Space Administration) đã thực hiện thí nghiệm thả rơi một quả bóng bowling và những sợi lông vũ trong phòng chân không từ cùng một độ cao. Kết quả cho thấy quả bóng bowling và những sợi lông vũ luôn chạm đất đổng thời như Hình \ref{quả cầu và lông vũ} Tại sao lại như vậy?
+		\end{quote}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+		
+		
+
+			\centering
+			\includegraphics{"picture/qua cầu và lông vũ"}
+	
+			
+			\caption{Quá trình rơi và chạm đất của quả bóng bowling và sợi lông vũ trong môi trường chân không.}
+			\label{quả cầu và lông vũ}
+	
+		
+	\end{minipage}
+\end{figure}
+
+
+
+
+\subsection{Sự rơi trong không khí và sự rơi tự do}
+
+
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.6\textwidth}
+		\begin{quote}
+			
+			\begin{enumerate}
+				\item  Sự rơi của các vật trong không khí: Trong không khí không phải bao giờ vật nặng cũng rơi nhanh hơn vật nhẹ.
+				\item  Sự rơi của các vật trong chân không (Sự rơi tự do): Sự rơi tự do là sự rơi dưới tác dụng của trọng lực.
+			\end{enumerate}
+			
+		\end{quote}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+			Tại một nơi nhắt định trên Trái Đắt và ở gằn mặt đắt, các vật đều rơi tự do với cùng một gia tốc $g$, nếu không đòi hỏi độ chính xác cao, ta có thể lắy $g=9,8$ $\mathrm{m} / \mathrm{s}^2$ hoặc $g \approx 10 \mathrm{~m} / \mathrm{s}^2$
+		
+	\end{minipage}
+\end{figure}
+
+
+
+
+\subsection{ Các công thức dùng trong sự rơi tự do của các vật}
+	 Những đặc điểm của chuyển động rơi tự do
+\begin{itemize}
+	\item  có phương thẳng đứng.
+	\item  có chiều từ trên xuống dưới.
+	\item  là chuyển động thẳng nhanh dần đều.
+	\item gia tốc rơi tự do là $g$
+\end{itemize}
+
+%-----------------------------
+\subsubsection{ độ dịch chuyển }
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.6\textwidth}
+		\begin{quote}
+		
+			
+			công thức tính đường đi 
+					\begin{equation}
+				d=\frac{1}{2} g t^2
+					\label{8:2}
+					\end{equation}
+					  (với d là đường đi và $\mathrm{t}$ là thời gian rơi.)
+		\end{quote}
+		
+	
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+
+		\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+			% Axes
+			\draw[->] (0,0) -- (5,0) node[below] {$t \, (\text{s})$};
+			\draw[->] (0,0) -- (0,4.5) node[left] {$d \, (\text{m})$};
+			
+			% Curve for free fall motion
+			\draw[red, thick, domain=0:4, samples=100] plot (\x, {0.25*\x*\x});
+			
+			% Dots on the curve
+			\foreach \t in {0,1,2,3,4} {
+				\filldraw[black] (\t, {0.25*\t*\t}) circle (1pt);
+			}
+			
+			% Ticks and labels on x-axis
+			\foreach \t in {1,2,3,4} {
+				\draw (\t,0.1) -- (\t,-0.1) node[below] {$\t$};
+			}
+			
+			% Ticks and labels on y-axis
+			\foreach \d in {1,2,3,4} {
+				\draw (0.1,\d) -- (-0.1,\d) node[left] {$\d$};
+			}
+				\draw[dashed, purple] (0,0) grid[xstep=1, ystep=1] (4,4);
+			% Label
+			\node at (2.5,-0.7) {Chuyển động rơi tự do};
+		\end{tikzpicture}
+		
+	\end{minipage}
+\end{figure}
+
+%-----------------------------
+\subsubsection{ vận tốc dịch chuyển }
+
+
+
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.6\textwidth}
+		\begin{quote}
+			+ Khi rơi không vận tốc đầu, có công thức tính vận tốc là
+			\begin{equation}
+				v=g.t
+			\end{equation}
+			  (với g là gia tốc rơi tự do) $\mathrm{t}$ là thời gian rơi.
+		\end{quote}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+		
+		\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+			% Axes
+			\draw[->] (0,0) -- (5,0) node[below] {$t \, (\text{s})$};
+			\draw[->] (0,0) -- (0,4.5) node[left] {$v \, (\text{m/s})$};
+			
+			% Line for free fall velocity
+			\draw[red, thick] (0,0) -- (4,4);
+			
+			% Dots on the line
+			\foreach \t in {1,2,3,4} {
+				\filldraw[black] (\t, \t) circle (1pt);
+			}
+			
+			% Ticks and labels on x-axis
+			\foreach \t in {1,2,3,4} {
+				\draw (\t,0.1) -- (\t,-0.1) node[below] {$\t$};
+			}
+			
+			% Ticks and labels on y-axis
+			\foreach \v in {1,2,3,4} {
+				\draw (0.1,\v) -- (-0.1,\v) node[left] {$\v$};
+			}
+				\draw[dashed, purple] (0,0) grid[xstep=1, ystep=1] (4,4);
+			% Label
+			\node at (2.5,-0.7) {Đồ thị vận tốc-thời gian của rơi tự do};
+		\end{tikzpicture}
+		
+	\end{minipage}
+\end{figure}
+
+%-------------------------
+\subsubsection{ Thời gian rơi }
+\begin{figure}[!ht]
+	\begin{minipage}[b]{0.5\textwidth}
+		\begin{quote}
+			\begin{equation}
+				t=\sqrt{\frac{2d}{g}}
+			\end{equation}
+		\end{quote}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.4\textwidth}
+		
+		
+		
+	\end{minipage}
+\end{figure}
+
+\begin{vd}
+	Một vật được thả rơi tự do từ độ cao $80$ m.Biết $g = 9.8 \, \text{m/s}^2$. Bỏ qua sức cản không khí. Hãy tính:
+	\begin{enumerate}[label=\alph*)]
+		\item Thời gian để vật chạm đất.
+		\item Vận tốc của vật ngay trước khi chạm đất.
+	\end{enumerate}
+
+\loigiai{
+	\begin{enumerate}[label=\alph*)]
+		\item Thời gian để vật chạm đất:
+		\begin{align*}
+			h &= \frac{1}{2} g t^2 \\
+			80 &= \frac{1}{2} \cdot 9.8 \cdot t^2 \\
+			t^2 &= \frac{80 \cdot 2}{9.8} \\
+			t^2 &= 16.33 \\
+			t &= \sqrt{16.33} \\
+			t &\approx 4.04 \text{ s}
+		\end{align*}
+		\item Vận tốc của vật ngay trước khi chạm đất:
+		\begin{align*}
+			v &= g t \\
+			v &= 9.8 \cdot 4.04 \\
+			v &\approx 39.6 \text{ m/s}
+		\end{align*}
+	\end{enumerate}
+}
+\end{vd}
+
+\begin{tikzpicture}[scale=0.6]
+	% Vẽ ô ly
+	
+	
+	% Vẽ trục tọa độ
+	\draw[thick,->] (0,0) -- (21,0) node[anchor=north west] {$t/10~s$};
+	\draw[thick,->] (0,0) -- (0,21) node[anchor=south east] {$d ~ (m)$};
+	
+	% Draw the grid
+	\draw[dashed, purple] (0,0) grid[xstep=1, ystep=1] (20,20);
+	
+	% Draw the graph
+	%	\draw[thick] (0,0) -- (2,6) -- (6,6) -- (8,0);
+	
+	% Add labels
+	\node[anchor=north] at (2,0) {2};
+	\node[anchor=north] at (4,0) {4};
+	\node[anchor=north] at (6,0) {6};
+	\node[anchor=north] at (8,0) {8};
+	\node[anchor=north] at (10,0) {10};
+	\node[anchor=north] at (12,0) {12};
+	\node[anchor=north] at (14,0) {14};
+	\node[anchor=north] at (16,0) {16};
+	\node[anchor=north] at (18,0) {18};
+	\node[anchor=north] at (20,0) {20};
+	
+	\node[anchor=east] at (0,2) {2};
+	\node[anchor=east] at (0,4) {4};
+	\node[anchor=east] at (0,6) {6};
+	\node[anchor=east] at (0,8) {8};
+	\node[anchor=east] at (0,10) {10};
+	\node[anchor=east] at (0,12) {12};
+	\node[anchor=east] at (0,14) {14};
+	\node[anchor=east] at (0,16) {16};
+	\node[anchor=east] at (0,18) {18};
+	\node[anchor=east] at (0,20) {20};
+	\node at (12,-2) {Đồ thị độ dịch chuyển d-t của rơi tự do};
+\end{tikzpicture}
+\baitap
+
+\subsubsection{Trắc nghiệm}
+\Opensolutionfile{ansex}[Ansbook/TNLy10Bai8]
+\Opensolutionfile{ans}[Ans/TNLy10Bai8]
+\setcounter{ex}{0}
+%\hienthiloigiaiex
+\tatloigiaiex
+
+
+
+	
+	\begin{dang}
+		{sự rơi tự do}
+		
+		\begin{itemize}
+			\item  Sự rơi tự do là sự rơi của một vật chỉ chịu tác dụng của trọng lực.
+			
+			\item Các đặc điểm của chuyển động rơi tự do
+			\begin{itemize}
+				\item  Sự rơi tự do là một chuyển động nhanh dần đều theo phương thẳng đứng hướng từ trên xuống.
+				\item  Ở một nơi trên Trái Đất và ở gần mặt đất các vật rơi tự do với cùng gia tốc g.
+				
+				\begin{itemize}
+					\item  Giá trị g thường lấy là $$9,8 m/s^2$$.
+					\item  Gia tốc g phụ thuộc vĩ độ địa lí, độ cao và cấu trúc địa chất nơi đó.
+				\end{itemize}
+			\end{itemize}
+		\end{itemize}
+		
+	\end{dang}
+	
+	%%%=============EX_1=============%%%
+	\begin{ex}[N]
+		Sự rơi tự do là
+		\choice
+		{một dạng chuyển động thẳng đều }
+		{chuyển động không chịu bất cứ lực tác dụng nào	}
+		{\True chuyển động dưới tác dụng của trọng lực}
+		{chuyển động khi bỏ qua mọi lực cản}
+		\loigiai{Sự rơi tự do là sự rơi của một vật chỉ chịu tác dụng của trọng lực.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_2=============%%%
+	\begin{ex}[N]
+		Rơi tự do có quỹ đạo là một đường
+		\choice
+		{\True thẳng}
+		{cong}
+		{tròn}
+		{zigzag}
+		\loigiai{Rơi tự do có quỹ đạo là một đường thẳng.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_3=============%%%
+	\begin{ex}[N]
+		Rơi tự do là một chuyển động
+		\choice
+		{thẳng đều}
+		{chậm dần đều}
+		{nhanh dần}
+		{\True nhanh dần đều}
+		\loigiai{Rơi tự do là một chuyển động nhanh dần đều với gia tốc là gia tốc trọng trường g.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_4=============%%%
+	\begin{ex}[N]
+		Một vật rơi trong không khí nhanh chậm khác nhau, nguyên nhân nào sau đây quyết định điều đó?
+		\choice
+		{Do các vật nặng nhẹ khác nhau}
+		{Do các vật to nhỏ khác nhau}
+		{\True Do lực cản của không khí lên các vật}
+		{Do các vật làm bằng chất liệu khác nhau}
+		\loigiai{Lực cản của không khí tác dụng lên các vật khác nhau là khác nhau, nên làm cho các vật rơi nhanh chậm khác nhau.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_5=============%%%
+	\begin{ex}[N]
+		Điều nào sau đây là sai khi nói về sự rơi của vật trong không khí?
+		\choice
+		{Trong không khí các vật rơi nhanh chậm khác nhau}
+		{Các vật rơi nhanh hay chậm không phải do chúng nặng nhẹ khác nhau}
+		{Các vật rơi nhanh hay chậm là do sức cản của không khí tác dụng lên các vật khác nhau là khác nhau}
+		{\True Vật nặng rơi nhanh hơn vật nhẹ}
+		\loigiai{Trong không khí, vật nặng không rơi nhanh hơn vật nhẹ. Các vật rơi nhanh chậm khác nhau là do lực cản của không khí.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_6=============%%%
+	\begin{ex}[H]
+		Thí nghiệm của Galilê ở tháp nghiêng Pida và ống Niutơn chứng tỏ
+		\choice
+		{mọi vật đều rơi theo phương thẳng đứng}
+		{rơi tự do là chuyển động nhậnh dần đều}
+		{\True các vật nặng, nhẹ đều rơi tự do như nhau}
+		{vật nặng rơi nhậnh hơn vật nhẹ}
+		\loigiai{Thí nghiệm của Galilê ở tháp nghiêng Pida và ống Niutơn chứng tỏ mọi vật đều rơi với cùng một gia tốc g, nên các vật nặng, nhẹ rơi như nhau.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_7=============%%%
+	\begin{ex}[H]
+		Chuyển động nào dưới đây không thể coi là chuyển động rơi tự do?
+		\choice
+		{Một viên đá nhỏ được thả rơi từ trên cao xuống mặt đất}
+		{Một cái lông chim rơi trong ống thuỷ tinh đặt thẳng đứng và đã được hút chân không}
+		{\True Một chiếc lá rụng đang rơi từ trên cây xuống đất}
+		{Một viên bi chì rơi trong ống thuỷ tinh đặt thẳng đứng và đã được hút chân không}
+		\loigiai{
+			Một chiếc lá rụng đang rơi từ trên cây xuống đất chịu tác dụng của lực cản không khí lớn nên không thể coi là chuyển động rơi tự do.
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_8=============%%%
+	\begin{ex}[H]
+		Chọn phát biểu sai
+		\choice
+		{khi rơi tự do tốc độ của vật tăng dần}
+		{Vật rơi tự do khi lực cản không khí rất nhỏ so với trọng lực}
+		{\True Vận động viên nhảy dù từ máy bay xuống mặt đất sẽ rơi tự do}
+		{Rơi tự do có quỹ đạo là đường thẳng}
+		\loigiai{Vận động viên nhảy dù từ máy bay xuống mặt đất sẽ chịu tác dụng của lực cản không khí lớn nên không thể coi là rơi tự do.}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_9=============%%%
+	\begin{ex}[K]
+		Chuyển động của vật nào dưới đây sẽ được coi là rơi tự do nếu được thả rơi?
+		\choice
+		{\True Một mẩu phấn}
+		{Một chiếc lá bàng}
+		{Một sợi chỉ}
+		{Một quyển sách}
+		\loigiai{
+			Một mẩu phấn khi được thả rơi sẽ chịu tác dụng của lực cản không khí nhỏ so với trọng lực nên có thể coi là rơi tự do.
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_10=============%%%
+	\begin{ex}[V]
+		Chuyển động nào sau đây được xem là rơi tự do?
+		\choice
+		{Một cánh hoa rơi}
+		{Một viên phấn rơi không vận tốc đầu từ mặt bàn}
+		{\True Một hòn sỏi được ném lên theo phương thẳng đứng}
+		{Một vận động viên nhảy dù}
+		\loigiai{
+			Một hòn sỏi được ném lên theo phương thẳng đứng, khi lên cao đến một độ cao nhất định thì rơi xuống. Quá trình rơi xuống này được xem là rơi tự do.
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	\begin{dang}
+		{Các phương trình }
+		Khi chọn gốc tọa độ o tại điểm rơi, chiều (+) hướng xuống; gốc thời gian lúc vật rơi.
+		
+		$$
+		\text { + Ta có: }\left\{\begin{array}{l}
+			y=h=\frac{1}{2} \mathrm{gt}^2 \\
+			\mathrm{v}=\mathrm{gt} \\
+			\mathrm{v}^2=2 \mathrm{gy}=2 \mathrm{gh}
+		\end{array}\right.
+		$$
+		
+	\end{dang}
+	
+	%%%=============EX_11=============%%%
+	\begin{ex}[N]
+		Một vật rơi tự do từ độ cao 80m xuống đất, $g=10 \, \text{m/s}^2$. Tính thời gian để vật rơi đến đất.
+		\choice
+		{2s}
+		{3s}
+		{\True 4s}
+		{5s}
+		\loigiai{
+			Áp dụng công thức $d=\frac{1}{2} g t^2 \Rightarrow t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 80}{10}} = 4 \, \text{s}$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_12=============%%%
+	\begin{ex}[B]
+		Một vật rơi tự do từ độ cao 80m xuống đất, $g=10 \, \text{m/s}^2$. Tính vận tốc lúc vừa chạm đất.
+		\choice
+		{\True 40 m/s}
+		{30m/s}
+		{20m/s}
+		{10m/s}
+		\loigiai{
+			Vì vật rơi tự do, $v_0 = 0 \, (\text{m/s}) \Rightarrow v = g t = 10 \times 4 = 40 \, \text{m/s}$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_13=============%%%
+	\begin{ex}[B]
+		Một vật rơi tự do từ độ cao 180m. Lấy $g = 10 \, \text{m/s}^2$. Tính thời gian vật rơi trong 80m cuối cùng.
+		\choice
+		{1s}
+		{2s}
+		{\True 4s}
+		{5s}
+		\loigiai{
+			Thời gian vật rơi hết độ cao 180m là: $t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 180}{10}} = 6 \, \text{s}$.
+			Thời gian vật rơi trong 100m đầu tiên là: $t_1 = \sqrt{\frac{2 \cdot 100}{10}} = 4.47 \, \text{s}$.
+			Thời gian vật rơi trong 80m cuối cùng là: $t_2 = t - t_1 = 6 - 4.47 = 1.53 \, \text{s} \approx 2 \, \text{s}$.
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_14=============%%%
+	\begin{ex}[K]
+		Một vật được thả rơi không vận tốc đầu khi vừa chạm đất có $v = 60 \, \text{m/s}, g = 10 \, \text{m/s}^2$. Xác định quãng đường rơi của vật, tính thời gian rơi của vật.
+		\choice
+		{\True 180m; 6s}
+		{170m; 10s}
+		{120m; 3s}
+		{110m; 5s}
+		\loigiai{
+			Thả rơi không vận tốc ban đầu nên $v_0 = 0 \, (\text{m/s})$
+			\begin{itemize}
+				\item Áp dụng công thức: $v^2 - v_0^2 = 2 g y \Rightarrow y = \dfrac{60^2 - 0^2}{2 \cdot 10} = 180 \, \text{m}$
+				\item Áp dụng công thức $v = g t \Rightarrow t = \dfrac{60}{10} = 6 \, \text{s}$
+			\end{itemize}
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_15=============%%%
+	\begin{ex}[V]
+		Một vật rơi tự do từ một vị trí. Biết trong 2s cuối cùng vật rơi được quãng đường 60m. Lấy $g = 10 \, \text{m/s}^2$. Tính thời gian rơi của vật.
+		\choice
+		{2s}
+		{3s}
+		{\True 4s}
+		{5s}
+		\loigiai{
+			Gọi t là thời gian vật rơi. Quãng đường vật rơi trong 2s cuối cùng là:
+			$$
+			60 = \frac{1}{2} g t^2 - \frac{1}{2} g (t-2)^2
+			$$
+			$$
+			\Leftrightarrow 60 = 5t^2 - 5(t^2 - 4t + 4)
+			$$
+			$$
+			\Leftrightarrow 20t = 80 \Rightarrow t = 4 \, \text{s}
+			$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_16=============%%%
+	\begin{ex}[T]
+		Một vật rơi tự do không vận tốc đầu từ độ cao $h$. Tỉ số giữa quãng đường vật rơi được trong giây cuối cùng và quãng đường vật rơi được trong toàn bộ thời gian là 7/16. Lấy $g = 10 \, \text{m/s}^2$. Tính độ cao $h$.
+		\choice
+		{70m}
+		{\True 80m}
+		{90m}
+		{100m}
+		\loigiai{
+			Gọi $t$ là thời gian vật rơi đến đất. Quãng đường vật rơi trong giây cuối cùng là:
+			$$
+			s_c = \frac{1}{2} g t^2 - \frac{1}{2} g (t-1)^2 = 5t - 5
+			$$
+			Quãng đường vật rơi trong toàn bộ thời gian là:
+			$$
+			s = \frac{1}{2} g t^2 = 5t^2
+			$$
+			Ta có: 
+			$$
+			\frac{s_c}{s} = \frac{7}{16} \Rightarrow \frac{5t - 5}{5t^2} = \frac{7}{16}
+			$$
+			$$
+			\Leftrightarrow 80t - 80 = 35t^2 \Rightarrow 35t^2 - 80t + 80 = 0
+			$$
+			$$
+			\Rightarrow t = 4 \, \text{s}
+			$$
+			Độ cao $h$ là:
+			$$
+			h = \frac{1}{2} g t^2 = \frac{1}{2} \cdot 10 \cdot 4^2 = 80 \, \text{m}
+			$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_17=============%%%
+	\begin{ex}[G]
+		Một vật được ném thẳng đứng lên cao từ mặt đất với vận tốc ban đầu $v_0 = 20 \, \text{m/s}$. Lấy $g = 10 \, \text{m/s}^2$. Tính quãng đường vật đi được từ lúc ném đến khi vật rơi trở lại mặt đất.
+		\choice
+		{5m}
+		{\True 10m}
+		{15m}
+		{20m}
+		\loigiai{
+			Chọn chiều dương hướng lên, gốc tọa độ tại mặt đất.
+			
+			Thời gian vật đi lên đến độ cao cực đại: 
+			$$
+			t = \frac{v_0}{g} = \frac{10}{10} = 1 \, \text{s}
+			$$
+			Quãng đường vật đi lên:
+			$$
+			h = \frac{v_0^2}{2g} = \frac{10^2}{2 \cdot 10} = 5 \, \text{m}
+			$$
+			Quãng đường vật đi được từ lúc ném đến khi vật rơi trở lại mặt đất:
+			$$
+			s = 2h = 10 \, \text{m}
+			$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	\begin{dang}{Quãng đường vật đi được}
+		Quãng đường vật đi được trong n giây cuối
+		\begin{itemize}
+			\item  Quãng đường vật đi trong t giây: $\mathrm{S}_{\mathrm{t}}=\frac{1}{2} \mathrm{gt}^2$
+			\item  Quãng đường vật đi trong $(\mathrm{t}-\mathrm{n})$ giây: $\mathrm{S}_{\mathrm{t}-\mathrm{n}}=\frac{1}{2}(\mathrm{t}-\mathrm{n})^2$
+			\item  Quãng đường vật đi trong n giây cuối: $\Delta \mathrm{S}=\mathrm{S}_{\mathrm{t}}-\mathrm{S}_{\mathrm{t}-\mathrm{n}}$
+		\end{itemize}
+		Quãng đường vật đi được trong giây thứ $n$.
+		\begin{itemize}
+			\item  Quãng đường vật đi trong n giây: $\mathrm{S}_{\mathrm{n}}=\frac{1}{2} \mathrm{gn}^2$
+			\item  Quãng đường vật đi trong $(\mathrm{n}-1)$ giây: $\mathrm{S}_{\mathrm{n}-1}=\frac{1}{2}(\mathrm{n}-1)^2$
+			\item  Quãng đường vật đi được trong giây thứ $n: \Delta S=S_n-S_{n-1}$
+		\end{itemize}
+		
+	\end{dang}
+	
+	%%%=============EX_18=============%%%
+	\begin{ex}[N]
+		Một vật rơi không vận tốc đầu từ đỉnh tòa nhà chung cư có độ cao 320 m xuống đất. Cho $g = 10\mathrm{~m} / s^2$. Tìm vận tốc lúc vừa chạm đất và thời gian của vật rơi.
+		\choice
+		{$60\mathrm{~m} / s; 6\mathrm{~s}$}
+		{$70\mathrm{~m} / s; 12\mathrm{~s}$}
+		{\True $80\mathrm{~m} / s; 8\mathrm{~s}$}
+		{$90\mathrm{~m} / s; 10\mathrm{~s}$}
+		\loigiai{	 $$h=\dfrac{1}{2} g.t ^2\Rightarrow t=\sqrt{\dfrac{2. h}{g}}=8\mathrm{~s}$$
+			+ Ta có $$v=\mathrm{gt}=10.8=80\mathrm{~m} / s$$}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_19=============%%%
+	\begin{ex}[B]
+		Một vật rơi không vận tốc đầu từ đỉnh tòa nhà chung cư có độ cao 320m xuống đất. Cho $g = 10\mathrm{~m} / s^2$. Tính quãng đường vật rơi được trong 2s đầu tiên và 2s cuối cùng.
+		\choice
+		{180m; 160m}
+		{170m; 160m}
+		{160m; 150m}
+		{\True 20m; 160m}
+		\loigiai{
+			+ Thời gian vật rơi đến đất: $$t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.320}{10}} = 8s$$
+			
+			+ Quãng đường vật rơi trong 2s đầu tiên: $$s_1 = \frac{1}{2}gt_1^2 = \frac{1}{2}.10.2^2 = 20 (m)$$
+			
+			+ Quãng đường vật rơi trong 6s đầu tiên: $$s_2 = \frac{1}{2}gt_2^2 = \frac{1}{2}.10.6^2 = 180 (m)$$
+			
+			+ Quãng đường vật rơi trong 2s cuối cùng: $$s_3 = h - s_2 = 320 - 180 = 140 (m)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_20=============%%%
+	\begin{ex}[K]
+		Một vật rơi tự do tại một địa điểm có độ cao 500m biết $g = 10\mathrm{m/s^2}$. Tính thời gian vật rơi hết quãng đường.
+		\choice
+		{8s}
+		{\True 10s}
+		{9s}
+		{7s}
+		\loigiai{
+			+ Áp dụng công thức: $$h = \frac{1}{2}gt^2$$ 
+			$$\Rightarrow t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.500}{10}} = 10 (s)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_21=============%%%
+	\begin{ex}[V]
+		Cho một vật rơi tự do từ độ cao h. Trong 2s cuối cùng trước khi chạm đất, vật rơi được quãng đường 60m. Tính thời gian rơi và độ cao h của vật lúc thả biết $g = 10 \mathrm{m/s^2}$.
+		\choice
+		{3s; 70m}
+		{5s; 75m}
+		{6s; 45m}
+		{\True 4s; 80m}
+		\loigiai{
+			+ Gọi $$t$$ là thời gian vật rơi cả quãng đường.
+			
+			+ Quãng đường vật rơi trong $$t$$ giây: $$s = \frac{1}{2}gt^2 = 5t^2$$
+			
+			+ Quãng đường vật rơi trong $$(t - 2)$$ giây đầu tiên: $$s_1 = \frac{1}{2}g(t-2)^2 = 5(t-2)^2$$
+			
+			+ Quãng đường vật rơi trong 2 giây cuối: $$s - s_1 = 60$$
+			$$\Leftrightarrow 5t^2 - 5(t-2)^2 = 60$$
+			$$\Leftrightarrow 20t - 20 = 60$$
+			$$\Rightarrow t = 4s$$
+			
+			+ Độ cao lúc thả vật: $$h = \frac{1}{2}gt^2 = \frac{1}{2}.10.4^2 = 80 (m)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_22=============%%%
+	\begin{ex}[T]
+		Cho một vật rơi tự do từ độ cao h. Biết rằng trong 2s cuối cùng vật rơi được quãng đường bằng quãng đường đi trong 5s đầu tiên, $g = 10\mathrm{m/s^2}$. Tìm độ cao lúc thả vật và thời gian vật rơi.
+		\choice
+		{\True 252,81m; 7,25s}
+		{249m; 7,52s}
+		{225m; 7,25m}
+		{522m; 7,52m}
+		\loigiai{
+			+ Gọi $$t$$ là thời gian vật rơi.
+			
+			+ Quãng đường vật rơi trong $$t$$ giây: $$s = \frac{1}{2}gt^2 = 5t^2$$
+			
+			+ Quãng đường vật rơi trong $$(t - 2)$$ giây: $$s_1 = \frac{1}{2}g(t-2)^2 = 5(t-2)^2$$
+			
+			+ Quãng đường vật rơi trong 2 giây cuối: $$s_c = s - s_1 = 5t^2 - 5(t-2)^2$$
+			
+			+ Quãng đường vật rơi trong 5s đầu tiên: $$s_5 = \frac{1}{2}g.5^2 = 125$$
+			
+			+ Theo bài ra ta có: $$s_c = s_5  \Leftrightarrow 5t^2 - 5(t-2)^2 = 125$$
+			Giải phương trình ta được: $$t = 7,25s$$
+			
+			+ Độ cao lúc thả vật: $$h = \frac{1}{2}gt^2 = \frac{1}{2}.10.7,25^2 \approx 252,81 (m)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_23=============%%%
+	\begin{ex}[C]
+		Cho một vật rơi tự do từ độ cao 800m biết $g = 10\mathrm{m/s^2}$. Tính thời gian vật rơi 80m đầu tiên.
+		\choice
+		{\True 4s}
+		{5s}
+		{6s}
+		{7s}
+		\loigiai{
+			+ Thời gian vật rơi 80m đầu tiên: $$t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2.80}{10}} = 4 (s)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	\begin{dang}
+		{xác định vị trí 2 vật gặp nhau được thả rơi với cùng thời điểm khác nhau.}
+		Phương pháp giải:
+		\begin{itemize}
+			\item  Chọn chiều dương hướng xuống, gốc toạ độ tại vị trí vật bắt đầu rở, gốc thời gian lúc bắt đầu rơi
+			\item PT chuyển động có dạng: $\mathrm{y}=\mathrm{y}_0+\frac{1}{2} \mathrm{~g}\left(\mathrm{t}-\mathrm{t}_0\right)^2$
+		\end{itemize}
+		\begin{enumerate}
+			\item 	Vật 1: $y=y_{01}+\frac{1}{2} \mathrm{gt}^2$
+			\item 	Vật 2: $\mathrm{y}_2=\mathrm{y}_{02}+\frac{1}{2} \mathrm{~g}\left(\mathrm{t}-\mathrm{t}_0\right)^2$
+		\end{enumerate}
+		
+		\begin{itemize}
+			\item  Hai vật gặp nhau khi : $\mathrm{y}_1=\mathrm{y}_2 \Rightarrow \mathrm{t}$
+			\item  Thay t vào $\mathrm{y}_1$ hoặc $\mathrm{y}_2$ để tìm vị trí gặp nhau.
+		\end{itemize}
+		
+	\end{dang}
+	
+	%%%=============EX_24=============%%%
+	\begin{ex}[N]
+		Ở một tầng tháp cách mặt đất 45m, một người thả rơi một vật. Một giây sau, người đó ném vật thứ hai xuống theo hướng thẳng đứng. Hai vật chạm đất cùng lúc. Tính vận tốc ném vật thứ hai. ($g = 10m/s^2$)
+		\choice
+		{15/3 m/s}
+		{\True 25/3 m/s}
+		{35/3 m/s}
+		{20/3 m/s}
+		\loigiai{
+			+ Chọn chiều dương là chiều hướng từ trên xuống dưới, gốc tọa độ tại vị trí vật thứ nhất, gốc thời gian là lúc vật thứ nhất rơi.
+			
+			+ Phương trình chuyển động chung: $$y = y_0 + v_0t + \frac{1}{2}gt^2$$
+			
+			+ Phương trình chuyển động vật thứ nhất: $$y_1 = \frac{1}{2}gt^2$$
+			
+			+ Phương trình chuyển động vật thứ hai: $$y_2 = v_0(t - 1) + \frac{1}{2}g(t-1)^2$$
+			
+			+ Vì chạm đất cùng một lúc nên khi $$y_1 = 45m$$ thì $$y_2 = 45m$$.
+			
+			+ Ta có: $$y_1 = 45 \Leftrightarrow \frac{1}{2}gt^2 = 45 \Rightarrow t = 3s$$
+			
+			+ Thay $$t = 3s$$ vào phương trình của vật 2: 
+			$$y_2 = 45 \Leftrightarrow v_0(3-1) + \frac{1}{2}.10.(3-1)^2 = 45$$
+			$$\Leftrightarrow 2v_0 + 20 = 45$$
+			$$\Rightarrow v_0 = \frac{25}{3} (m/s)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_25=============%%%
+	\begin{ex}[N]
+		Hai vật được ném thẳng đứng lên cao từ cùng một điểm với cùng vận tốc ban đầu $v_0 = 20 m/s$,  nhưng vật thứ hai ném sau vật thứ nhất 1s. Lấy $g = 10 m/s^2$. Tính khoảng cách giữa hai vật sau khi vật thứ nhất lên đến độ cao cực đại.
+		\choice
+		{5m}
+		{\True 10m}
+		{15m}
+		{20m}
+		\loigiai{
+			Chọn chiều dương hướng lên, gốc tọa độ tại vị trí ném.
+			
+			Thời gian vật thứ nhất lên đến độ cao cực đại: $$t_1 = \frac{v_0}{g} = \frac{20}{10} = 2s$$
+			
+			Độ cao cực đại của vật thứ nhất: $$h = \frac{v_0^2}{2g} = \frac{20^2}{2.10} = 20m$$
+			
+			Vị trí của vật thứ hai sau 1s (tức là khi vật thứ nhất lên đến độ cao cực đại): $$y_2 = v_0(t_1 - 1) - \frac{1}{2}g(t_1 - 1)^2 = 20(2-1) - 5(2-1)^2 = 15m$$
+			
+			Khoảng cách giữa hai vật: $$h - y_2 = 20 - 15 = 5m$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_26=============%%%
+	\begin{ex}[B]
+		Một viên bi A được thả rơi từ độ cao 30m. Cùng lúc đó, một viên bi B được bắn theo phương thẳng đứng từ dưới đất lên với vận tốc 25m/s tới va chạm vào bi A. Cho $g = 10m/s^2$. Bỏ qua sức cản không khí. Tính thời điểm và tọa độ 2 viên bi gặp nhau.
+		\choice
+		{\True 1,2s; 7,2m}
+		{2,1s; 22,05m}
+		{3,1s; 46,05m}
+		{1,3s; 8,45m}
+		\loigiai{
+			+ Chọn chiều dương là chiều hướng từ trên xuống dưới, gốc tọa độ tại vị trí viên bi A, gốc thời gian là lúc viên bi A rơi.
+			
+			+ Phương trình chuyển động chung: $$y = y_0 + v_0t + \frac{1}{2}gt^2$$
+			
+			+ Phương trình chuyển động vật A: $$y_A = \frac{1}{2}gt^2 = 5t^2$$
+			
+			+ Phương trình chuyển động vật B: $$y_B = -25t + \frac{1}{2}gt^2 = -25t + 5t^2$$
+			
+			+ Khi gặp nhau: $$y_A = y_B \Leftrightarrow 5t^2 = -25t + 5t^2  \Rightarrow t = 1,2s$$
+			
+			+ Tọa độ gặp nhau: $$y_A = 5t^2 = 5.1,2^2 = 7,2m$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_27=============%%%
+	\begin{ex}[B]
+		Một viên bi A được thả rơi từ độ cao 30m. Cùng lúc đó, một viên bi B được bắn theo phương thẳng đứng từ dưới đất lên với vận tốc 25m/s tới va chạm vào bi A. Cho $g = 10m/s^2$. Bỏ qua sức cản không khí. Vận tốc mỗi viên bi khi gặp nhau.
+		\choice
+		{-11m/s; 13m/s}
+		{-12m/s; 13m/s}
+		{-15m/s; 15m/s}
+		{\True -13m/s; 13m/s}
+		\loigiai{
+			+ Vận tốc của A: $$v_A = gt = 10.1,2 = 12 (m/s)$$
+			
+			+ Vận tốc của B: $$v_B = v_0 - gt = 25 - 10.1,2 = 13 (m/s)$$
+		}
+	\end{ex}
+	%%%=============================%%%
+	
+	%%%=============EX_28=============%%%
+	\begin{ex}[K]
+		Người ta thả rơi tự do hai vật A và B ở cùng một độ cao. Vật B được thả rơi sau vật A một thời gian là 0,1s. Hỏi sau bao lâu kể từ lúc thả vật A thì khoảng cách giữa chúng là 1m. Lấy $g = 10m/s^2$.
+		\choice
+		{1,04s}
+		{1,01s}
+		{\True 1,05s}
+		{1,03s}
+		\loigiai{
+			+ Chọn chiều dương là chiều hướng từ trên xuống dưới, gốc tọa độ tại vị trí viên bi A, gốc thời gian là lúc viên bi A rơi.
+			
+			+ Phương trình chuyển động chung: $$y = \frac{1}{2}gt^2$$
+			
+			+ Phương trình chuyển động vật A: $$y_A = \frac{1}{2}gt^2 = 5t^2$$
+			
+			+ Phương trình chuyển động vật B: $$y_B = \frac{1}{2}g(t - 0,1)^2 = 5(t - 0,1)^2$$
+			
+			+ Khoảng cách giữa hai viên bi là 1m nên $$|y_A - y_B| = 1$$
+			$$\Leftrightarrow |5t^2 - 5(t-0,1)^2| = 1$$
+			Giải phương trình ta được: $$t = 1,05s$$ (loại nghiệm âm)
+		}
+	\end{ex}
+	%%%=============================%%%
+
+\begin{dang}
+	{Vật rơi và bật lại}
+\end{dang}
+
+%%%=============EX_29=============%%%
+\begin{ex}[H]
+	Một quả bóng được thả rơi tự do từ độ cao 1,2 m. Sau khi chạm đất, quả bóng bật lên ở độ cao $0,80 \, \mathrm{m}$. Thời gian tiếp xúc giữa bóng và mặt đất là $0,16 \, \mathrm{s}$. Lấy $g=9,8 \, \mathrm{m/s^2}$. Bỏ qua sức cản của không khí.
+	\choice
+	{Tốc độ của quả bóng ngay trước khi chạm đất là: $4,85 \, \mathrm{m/s}$}
+	{Thời gian quả bóng rơi chạm đất lần đầu là $0,459 \, \mathrm{s}$}
+	{Tốc độ của quả bóng ngay khi bắt đầu bật lên là $3,28 \, \mathrm{m/s}$}
+	{Độ lớn gia tốc của quả bóng khi nó tiếp xúc với mặt đất là $2,05 \, \mathrm{m/s^2}$}
+	\loigiai{}
+\end{ex}
+%%%=============================%%%
+
+
+%%%=============EX_30=============%%%
+\begin{ex}[N]
+	Một vật rơi từ độ cao 100 m. Tính thời gian vật rơi đến mặt đất nếu $g = 9,8 \, \mathrm{m/s^2}$.
+	\choice
+	{Thời gian vật rơi là $4,52 \, \mathrm{s}$}
+	{Thời gian vật rơi là $5,05 \, \mathrm{s}$}
+	{Thời gian vật rơi là $10,20 \, \mathrm{s}$}
+	{\True Thời gian vật rơi là $4,52 \, \mathrm{s}$}
+	\loigiai{
+		Sử dụng công thức $y = \frac{1}{2} g t^2$, ta có:
+		$$ t = \sqrt{\frac{2y}{g}} = \sqrt{\frac{2 \cdot 100}{9,8}} = 4,52 \, \mathrm{s} $$
+	}
+\end{ex}
+%%%=============================%%%
+
+
+
+%%%=============EX_31=============%%%
+\begin{ex}[H]
+	Một vật được thả rơi từ độ cao 45 m. Khi chạm đất, vật bật lại với độ cao bằng 60% so với độ cao ban đầu. Tính tốc độ khi vật chạm đất.
+	\choice
+	{Tốc độ khi vật chạm đất là $29,7 \, \mathrm{m/s}$}
+	{Tốc độ khi vật chạm đất là $24,3 \, \mathrm{m/s}$}
+	{Tốc độ khi vật chạm đất là $19,5 \, \mathrm{m/s}$}
+	{\True Tốc độ khi vật chạm đất là $29,7 \, \mathrm{m/s}$}
+	\loigiai{
+		Áp dụng công thức tính vận tốc rơi tự do: $$ v = \sqrt{2 g h} $$
+		Với $h = 45 \, \mathrm{m}$ và $g = 9,8 \, \mathrm{m/s^2}$, ta có:
+		$$ v = \sqrt{2 \cdot 9,8 \cdot 45} = 29,7 \, \mathrm{m/s} $$.
+	}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_32=============%%%
+\begin{ex}[K]
+	Một hòn đá được thả rơi từ độ cao $h = 200 \, \mathrm{m}$ và sau khi chạm đất, nó bật lại đạt độ cao $h' = 120 \, \mathrm{m}$. Tính vận tốc của hòn đá ngay trước khi chạm đất và tốc độ khi nó bắt đầu bật lên.
+	\choice
+	{Vận tốc khi chạm đất là $62,6 \, \mathrm{m/s}$ và tốc độ khi bật lên là $48,6 \, \mathrm{m/s}$}
+	{Vận tốc khi chạm đất là $50,2 \, \mathrm{m/s}$ và tốc độ khi bật lên là $45,0 \, \mathrm{m/s}$}
+	{Vận tốc khi chạm đất là $70,0 \, \mathrm{m/s}$ và tốc độ khi bật lên là $60,0 \, \mathrm{m/s}$}
+	{\True Vận tốc khi chạm đất là $62,6 \, \mathrm{m/s}$ và tốc độ khi bật lên là $48,6 \, \mathrm{m/s}$}
+	\loigiai{
+		1. Tính vận tốc khi chạm đất: $$ v = \sqrt{2 g h} = \sqrt{2 \cdot 9,8 \cdot 200} = 62,6 \, \mathrm{m/s} $$.
+		2. Tính vận tốc khi bật lên (dựa vào độ cao bật lại): $$ v' = \sqrt{2 g h'} = \sqrt{2 \cdot 9,8 \cdot 120} = 48,6 \, \mathrm{m/s} $$.
+	}
+\end{ex}
+%%%=============================%%%
+
+
+
+
+%%%=============================%%%
+\Closesolutionfile{ans}
+\Closesolutionfile{ansex}
+\bangdapan{TNLy10Bai8}
+\subsection{Câu trả lời Đúng sai}
+\Opensolutionfile{ans}[Ans/Tam]
+\Opensolutionfile{ansbook}[Ansbook/TLNLy10bai8DungSai]
+%\LGexTF
+\tatloigiaiex
+%%%==============Cau_EX1==============%%%
+
+
+\begin{dang}
+	Rơi tự do
+\end{dang}
+
+
+
+%%%=============EX_1=============%%%
+\begin{ex}[N]
+	Em nhận xét thế nào về các nhận định sau?
+	\choiceTF[t]
+	{ \True Sự rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực}
+	{ \True Rơi tự do có phương rơi thẳng đứng, chiều rơi từ trên xuống dưới}
+	{Ở cùng một nơi trên Trái Đất, mọi vật rơi tự do với gia tốc khác nhau}
+	{Gia tốc rơi tự do không phụ thuộc vào vĩ độ địa lí và độ cao}
+	\loigiai{}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_2=============%%%
+\begin{ex}[N]
+	Một vật rơi không vận tốc đầu từ đỉnh tòa nhà chung cư có độ cao 320 m xuống đất. Cho $g=10 \, \mathrm{m/s^2}$.
+	\choiceTF[t]
+	{\True Vận tốc lúc vừa chạm đất là $80 \, \mathrm{m/s}$}
+	{Thời gian của vật rơi là 80 s}
+	{Quãng đường vật rơi được trong 6 s là 160 m}
+	{\True Quãng đường vật rơi được trong 6 s cuối cùng là 300 m}
+	\loigiai{}
+\end{ex}
+%%%=============================%%%
+
+%%%=============EX_3=============%%%
+\begin{ex}[N]
+	Một người thả rơi một hòn bi từ trên cao xuống đất và đo được thời gian rơi là $3,1 \, \mathrm{s}$. Bỏ qua sức cản không khí. Lấy $g=10 \, \mathrm{m/s^2}$.
+	\choiceTF[t]
+	{\True Độ cao của nơi thả hòn bi so với mặt đất là $48,05 \, \mathrm{m}$ }
+	{Vận tốc lúc hòn bi chạm đất là $31,5 \, \mathrm{m/s}$}
+	{\True Quãng đường vật rơi được trong 2 giây đầu là 20 m}
+	{\True Quãng đường vật rơi được trong giây thứ 2 là 15 m}
+	\loigiai{
+		\begin{enumerate}
+			\item Độ cao $y=h=\frac{1}{2} g t^2$
+			\item Vận tốc chạm đất $v=g \cdot t$
+			\item Quãng đường $y = \frac{1}{2} g t^2$
+			\item Quãng đường rơi trong giây thứ 2 là quãng đường đi được 2 giây - quãng đường đi được 1 giây
+		\end{enumerate}
+	}
+\end{ex}
+%%%=============================%%%
+
+
+
+
+
+
+\Closesolutionfile{ansbook}
+\Closesolutionfile{ans}
+
+\begin{center}
+	\textbf{\textsf{BẢNG ĐÁP ÁN ĐÚNG SAI Đ/S}}
+\end{center}
+
+\vspace*{-9pt}
+\begin{flushleft}
+	\begin{multicols}{4}
+		\input{Ansbook/TLNLy10bai8DungSai}
+	\end{multicols}
+\end{flushleft}
+
+\subsection{Câu trả lời ngắn}
+\hienthiloigiaibt
+\setcounter{bt}{0}
+\Opensolutionfile{ansbt}[Ans/TLNLy10bai8]
+%\tatloigiaibt
+\begin{dang}
+	{Dạng: Rơi tự do}
+		Áp dụng công thức tính độ cao vật rơi tự do: $h = \frac{1}{2} g t^2$.
+	\end{dang}
+	
+	%%%=============BT_1=============%%%
+	\begin{bt}[B]
+		Một vật rơi tự do từ độ cao $h$ và mất $2$ giây để chạm đất. Tìm độ cao $h$. Biết $g = 9.8 \, \text{m/s}^2$.
+		\shortans{19.6 m}
+		\loigiai{ 
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 2^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 4 \\
+				h &= 19.6 \text{ m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+
+	
+	%%%=============BT_2=============%%%
+	\begin{bt}[B]
+		Một vật rơi tự do từ một tòa nhà cao tầng và mất $3$ giây để chạm đất. Tìm độ cao của tòa nhà. Biết $g = 9.8 \, \text{m/s}^2$.
+		\shortans{44.1 m}
+		\loigiai{
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 3^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 9 \\
+				h &= 44.1 \text{ m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_3=============%%%
+	\begin{bt}[B]
+		Một quả táo rơi từ trên cây xuống đất mất $1.5$ giây. Tính độ cao của quả táo lúc ban đầu. Biết $g = 9.8 \, \text{m/s}^2$.
+		\shortans{11.025 m}
+		\loigiai{
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 1.5^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 2.25 \\
+				h &= 11.025 \text{ m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_4=============%%%
+	\begin{bt}[B]
+		Một viên đá rơi tự do từ một vách đá và chạm đất sau $4$ giây. Tìm độ cao của vách đá. Biết $g = 9.8 \, \text{m/s}^2$.
+		\shortans{78.4 m}
+		\loigiai{
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 4^2 \\
+				h &= \frac{1}{2} \cdot 9.8 \cdot 16 \\
+				h &= 78.4 \text{ m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_5=============%%%
+	\begin{bt}[B]
+		Ga-li-lê thả quả đạn hình cầu từ độ cao 56 m trên tháp nghiêng Pi-da xuống đất. Tính thời gian quả đạn rơi. Biết $g=9.81 \, \text{m/s}^2$
+		\shortans{3.38 s}
+		\loigiai{
+			\begin{align*}
+				t &= \sqrt{\frac{2h}{g}} \\
+				t &= \sqrt{\frac{2 \cdot 56}{9.81}} \\
+				t &\approx 3.38 \, \text{s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_6=============%%%
+	\begin{bt}[N]
+		Một quả bóng được thả rơi từ độ cao $45$ m. Tính Thời gian rơi.
+		\shortans{3.03 s}
+		\loigiai{ 
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				45 &= \frac{1}{2} \cdot 9.8 \cdot t^2 \\
+				t^2 &= \frac{45 \cdot 2}{9.8} \\
+				t^2 &= 9.18 \\
+				t &= \sqrt{9.18} \\
+				t &\approx 3.03 \text{ s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_7=============%%%
+	\begin{bt}[N]
+		Một vật được thả rơi từ độ cao $125$ m. Tính thời gian vật rơi đến khi chạm đất.
+		\shortans{5.05 s}
+		\loigiai{
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				125 &= \frac{1}{2} \cdot 9.8 \cdot t^2 \\
+				t^2 &= \frac{125 \cdot 2}{9.8} \\
+				t^2 &= 25.51 \\
+				t &= \sqrt{25.51} \\
+				t &\approx 5.05 \text{ s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_8=============%%%
+	\begin{bt}[N]
+		Một người thợ xây làm rơi một viên gạch từ độ cao $20$ m. Tính thời gian viên gạch rơi xuống đất.
+		\shortans{2.02 s}
+		\loigiai{
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				20 &= \frac{1}{2} \cdot 9.8 \cdot t^2 \\
+				t^2 &= \frac{20 \cdot 2}{9.8} \\
+				t^2 &= 4.08 \\
+				t &= \sqrt{4.08} \\
+				t &\approx 2.02 \text{ s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{dang}
+{	 Rơi tự do với vận tốc cuối}
+	\begin{enumerate}
+	\item 	Dùng công thức $v = g.t=g.\sqrt{\frac{2h}{g}}=\sqrt{2.h.g}$ để tính vận tốc từ độ cao thả vật của vật.
+	\item 	Dùng công thức $h=\frac{v^2}{2g}$ để tính độ cao từ vận tốc cuối của vật.
+		\end{enumerate}	
+	
+	\end{dang}
+	
+	%%%=============BT_9=============%%%
+	\begin{bt}[N]
+		Một vật rơi tự do và đạt vận tốc $20$ m/s trước khi chạm đất. Tính độ cao ban đầu mà vật được thả.
+		\shortans{20.4 m}
+		\loigiai{ 
+			\begin{align*}
+				h &= \frac{v^2}{2g} \\
+				h &= \frac{20^2}{2 \cdot 9.8} \\
+				h &= \frac{400}{19.6} \\
+				h &\approx 20.4 \text{ m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_10=============%%%
+	\begin{bt}[N]
+		Một vật rơi tự do từ một độ cao nhất định. Tính vận tốc của vật khi chạm đất, biết vật được thả rơi từ độ cao $50$ m.
+		\shortans{31.62 m/s}
+		\loigiai{
+			\begin{align*}
+				v &= \sqrt{2gh} \\
+				v &= \sqrt{2 \cdot 9.8 \cdot 50} \\
+				v &= \sqrt{980} \\
+				v &\approx 31.62 \text{ m/s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_11=============%%%
+	\begin{bt}[N]
+		Một quả dừa rơi tự do từ trên cây. Tính vận tốc của quả dừa khi chạm đất, biết quả dừa rơi từ độ cao $15$ m.
+		\shortans{17.29 m/s}
+		\loigiai{
+			\begin{align*}
+				v &= \sqrt{2gh} \\
+				v &= \sqrt{2 \cdot 9.8 \cdot 15} \\
+				v &= \sqrt{294} \\
+				v &\approx 17.29 \text{ m/s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+\begin{dang}{Tính chiều cao khi có tiếng vang}
+	
+
+	
+	Dạng bài tập này thường liên quan đến việc thả một vật từ một độ cao nhất định xuống một vực sâu hoặc giếng. Sau một khoảng thời gian, người thả vật nghe thấy tiếng vang của vật chạm đáy. Bài toán yêu cầu tính chiều cao của vực hoặc giếng, biết thêm các thông tin như thời gian nghe thấy tiếng vang, tốc độ truyền âm trong không khí và gia tốc trọng trường.
+	
+
+	
+	Ta có thể thiết lập hệ phương trình để giải quyết bài toán:
+	
+\begin{itemize}
+	\item  \textbf{Phương trình thời gian:} Tổng thời gian từ lúc thả vật đến lúc nghe thấy tiếng vang là tổng thời gian rơi và thời gian âm thanh truyền:
+
+$$t_1 + t_2 = t$$ (với t là tổng thời gian)
+
+
+	\item  \textbf{Phương trình rơi tự do:} Áp dụng công thức rơi tự do để tính độ cao $h$ và thời gian rơi $t_1$:
+
+$$h =  (1/2)gt_1^2$$
+
+	\item  \textbf{Phương trình truyền âm:} Tính thời gian truyền âm $t_2$ dựa trên độ cao $h$ và vận tốc truyền âm $v_a$:
+
+$$t_2 = h/v_a$$
+
+\end{itemize}
+	Kết hợp các phương trình trên, ta thường có một phương trình bậc hai với ẩn là $h$. Giải phương trình này để tìm ra chiều cao.
+	
+\end{dang}
+	
+	%%%=============BT_12=============%%%
+	\begin{bt}[B]
+		Thả một hòn đá từ độ cao $h=5$ xuống mặt đất, hòn đá rơi trong $0,5\mathrm{~s}$. Nếu thả hòn đá từ độ cao $h'$ xuống đất mất $1,5\mathrm{~s}$ thì $h'$ bằng bao nhiêu?
+		\shortans{45 m}
+		\loigiai{ 
+			\begin{align*}
+				h &= \frac{1}{2} g t^2 \\
+				\Rightarrow h' &= 9h = 9 \times 5 = 45 \, \text{m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+
+	
+	%%%=============BT_13=============%%%
+	\begin{bt}[K]
+		Thả một hòn đá từ mép một vách núi dựng đứng xuống vực sâu. Sau $3.96\mathrm{~s}$ từ lúc thả thì nghe thấy tiếng hòn đá chạm đáy vực sâu. Biết $g=9.8\mathrm{~m/s}^2$ và tốc độ truyền âm trong không khí là $330\mathrm{~m/s}$. Tìm chiều cao vách đá bờ vực đó.
+		\shortans{71 m}
+		\loigiai{
+			\begin{align*}
+				t_1 + t_2 &= 3.96 \\
+				t_1 &= \sqrt{\frac{2h}{g}} \\
+				t_2 &= \frac{h}{v_a} \\
+				\sqrt{\frac{2h}{9.8}} + \frac{h}{330} &= 3.96 \\
+				h &\approx 71 \, \text{m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	
+	%%%=============BT_14=============%%%
+	\begin{bt}[B]
+		Một người thả một viên đá xuống giếng và nghe thấy tiếng vang sau $4$ giây. Tính độ sâu của giếng, biết tốc độ truyền âm trong không khí là $340 \, \text{m/s}$ và $g = 9.8 \, \text{m/s}^2$.
+		\shortans{70.63 m}
+		\loigiai{
+			Gọi $t_1$ là thời gian viên đá rơi xuống giếng, $t_2$ là thời gian tiếng vang truyền lên.
+			
+			Ta có: $t_1 + t_2 = 4$
+			
+			Độ sâu của giếng là: $h = \frac{1}{2} g t_1^2$
+			
+			Thời gian tiếng vang truyền lên là: $t_2 = \frac{h}{v_a} = \frac{h}{340}$
+			
+			Thay vào phương trình tổng thời gian, ta có:
+			
+			$\sqrt{\frac{2h}{9.8}} + \frac{h}{340} = 4$
+			
+			Giải phương trình này, ta được $h \approx 70.63 \, \text{m}$.
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_15=============%%%
+	\begin{bt}[B]
+		Một người đứng trên một vách đá và thả một quả bóng xuống vực sâu. Sau $5$ giây, người đó nghe thấy tiếng quả bóng chạm đáy vực. Tính độ cao của vách đá, biết tốc độ truyền âm trong không khí là $330 \, \text{m/s}$ và $g = 9.8 \, \text{m/s}^2$.
+		\shortans{107.17 m}
+		\loigiai{
+			Gọi $t_1$ là thời gian quả bóng rơi xuống vực, $t_2$ là thời gian tiếng vang truyền lên.
+			
+			Ta có: $t_1 + t_2 = 5$
+			
+			Độ cao của vách đá là: $h = \frac{1}{2} g t_1^2$
+			
+			Thời gian tiếng vang truyền lên là: $t_2 = \frac{h}{v_a} = \frac{h}{330}$
+			
+			Thay vào phương trình tổng thời gian, ta có:
+			
+			$\sqrt{\frac{2h}{9.8}} + \frac{h}{330} = 5$
+			
+			Giải phương trình này, ta được $h \approx 107.17 \, \text{m}$.
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	%%%=============BT_16=============%%%
+	\begin{bt}[B]
+		Một vật rơi tự do từ một tòa nhà cao tầng. Một người quan sát đứng dưới đất nghe thấy tiếng vật chạm đất sau $6$ giây. Tính độ cao của tòa nhà, biết tốc độ truyền âm trong không khí là $340 \, \text{m/s}$ và $g = 9.8 \, \text{m/s}^2$.
+		\shortans{151.7 m}
+		\loigiai{
+			Gọi $t_1$ là thời gian vật rơi xuống đất, $t_2$ là thời gian tiếng vang truyền lên.
+			
+			Ta có: $t_1 + t_2 = 6$
+			
+			Độ cao của tòa nhà là: $h = \frac{1}{2} g t_1^2$
+			
+			Thời gian tiếng vang truyền lên là: $t_2 = \frac{h}{v_a} = \frac{h}{340}$
+			
+			Thay vào phương trình tổng thời gian, ta có:
+			
+			$\sqrt{\frac{2h}{9.8}} + \frac{h}{340} = 6$
+			
+			Giải phương trình này, ta được $h \approx 151.7 \, \text{m}$.
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+	\begin{dang}
+		{Dạng: Ném vọt (Chuyển động thẳng đứng)}
+		
+		Chia thời gian chuyển động thành 2 phần (thời gian lên và thời gian xuống) và tính tổng thời gian.
+		
+	\end{dang}
+	
+	%%%=============BT_17=============%%%
+	\begin{bt}[V]
+		Một trái banh được ném từ mặt đất thẳng đứng với vận tốc $20 \, \text{m/s}$. Thời gian từ lúc ném banh đến lúc chạm đất là bao nhiêu?
+		\shortans{4 s}
+		\loigiai{
+			\begin{align*}
+				t_1 &= \frac{v_0}{g} = \frac{20}{10} = 2 \, \text{s} \\
+				t_2 &= t_1 = 2 \, \text{s} \\
+				t &= t_1 + t_2 = 4 \, \text{s}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+	
+
+	
+	\begin{dang}
+	{Quãng đường đi trong giây thứ n}
+
+ Áp dụng công thức tính quãng đường rơi trong giây thứ $n$. Quãng đường vật rơi trong giây thứ $n$ là hiệu giữa độ cao vật rơi được trong giây thứ $n$ và giây thứ $n-1$.
+			
+			Công thức tính quãng đường đi trong giây thứ $n$ là:
+			\[
+			\Delta h_n = h_n - h_{n-1} = \frac{1}{2} g \left(n^2 - (n-1)^2 \right) = \frac{1}{2} g (2n-1)
+			\]
+		
+
+		\end{dang}
+
+	
+	%%%=============BT_18=============%%%
+	\begin{bt}[V]
+		Một vật rơi tự do từ độ cao $h$. Biết rằng trong giây cuối cùng vật rơi được 15 m. Độ cao nơi thả vật là bao nhiêu?
+		\shortans{20 m}
+		\loigiai{
+			\begin{align*}
+				h_1 &= \frac{1}{2} g (t-1)^2 \\
+				h_2 &= \frac{1}{2} g t^2 \\
+				\Delta h &= h_2 - h_1 = 15 \\
+				\Rightarrow 10t - 5 &= 15 \\
+				\Rightarrow t &= 2 \, \text{s} \\
+				h &= \frac{1}{2} g t^2 = 20 \, \text{m}
+			\end{align*}
+		}
+	\end{bt}
+	%%%=============================%%%
+
+\Closesolutionfile{ansbt}
+
+\bangdapanSA{TLNLy10bai8}
