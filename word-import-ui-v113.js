@@ -126,42 +126,42 @@ function aiRender(){
  for(const p of aiProposals){const d=el("div",undefined,root);d.className="aiProposal";const q=p.q;
  el("strong","Câu nguồn "+q.number+" · "+types[q.kind],d);
  el("p",p.applied?"Đã áp dụng":!aiFresh(p)?"Bản câu đã thay đổi; cần chạy lại.":p.r.status==="OK"?"Đề xuất: "+aiAnswer(q,p.r):"Cần kiểm tra thủ công",d);
- el("p",p.r.reason||"",d);
+ el("p",p.r.reason||"",d);if(p.r.model)el("small","Model: "+p.r.model,d);
  if(aiCanApply(p)){const b=el("button","Duyệt đáp án này",d);b.disabled=aiRunning;b.onclick=()=>{if(aiApply(p))aiAfterApply()}}
  const b=el("button","Mở câu",d);b.className="secondary";b.onclick=()=>{if(rows[p.i]===q)edit(p.i)};
  }
  $("aiApplyAll").disabled=aiRunning||!aiProposals.some(aiCanApply);$("bulkAIApply").disabled=$("aiApplyAll").disabled;
- $("aiStop").disabled=!aiRunning;
+ $("aiStop").disabled=!aiRunning;$("aiRetry").disabled=aiRunning;
 }
 async function runWordAI(){
  if(aiRunning||busy||importBusy||texMode)return;
  const secret=$("aiSecret").value||$("publishSecret").value;
  if(secret.length<24){$("aiStatus").textContent="Nhập ADMIN_SECRET hiện tại trong ô AI hoặc mục công bố. Không nhập Gemini key tại đây.";return}
- const scope=$("aiScope").value,selected=rows.map((q,i)=>({q,i})).filter(({q,i})=>aiEligible(q)&&(scope!=="one"||i===active)&&(scope!=="selected"||!bulkExcluded.has(q)));
+ const scope=$("aiScope").value,selected=rows.map((q,i)=>({q,i})).filter(({q,i})=>aiEligible(q)&&(scope!=="one"||i===active)&&(scope!=="selected"||!bulkExcluded.has(q))&&!aiProposals.some(p=>p.q===q&&aiCanApply(p)));
  if(!selected.length){$("aiStatus").textContent="Không có câu đủ cấu trúc và thiếu đáp án trong phạm vi này. Câu thiếu đề/ý cần sửa nguồn.";return}
  if(!confirm("Gửi nội dung "+selected.length+" câu và lời giải đến Gemini qua Worker để đề xuất đáp án? Không tự lưu GitHub."))return;
- aiRunning=true;aiStop=false;aiProposals=[];$("aiRun").disabled=true;aiRender();bulkRender();
- let processed=0,errors=0;const batchSize=Number($("aiBatch").value)||2;
+ aiRunning=true;aiStop=false;aiProposals=aiProposals.filter(p=>p.applied||aiCanApply(p));$("aiRun").disabled=true;aiRender();bulkRender();
+ let processed=0,errors=0;const batchSize=Number($("aiBatch").value)||1;
  try{
  for(let at=0;at<selected.length&&!aiStop;at+=batchSize){
  const group=selected.slice(at,at+batchSize).filter(x=>rows[x.i]===x.q&&aiEligible(x.q));if(!group.length)continue;
  const snapshots=group.map(({q,i})=>({q,i,snapshot:aiSnapshot(q)}));
  const items=group.map(({q,i})=>({id:String(i),kind:q.kind,stem:q.stem,options:q.options.map(o=>o.text),solution:q.solution||"",answer:q.answer||"",ds:q.ds||[]}));
  $("aiStatus").textContent="Gemini đang kiểm tra "+(processed+1)+"–"+(processed+group.length)+"/"+selected.length+" câu…";
- const controller=new AbortController();aiController=controller;const timeout=setTimeout(()=>controller.abort(),55000);
+ const controller=new AbortController();aiController=controller;const timeout=setTimeout(()=>controller.abort(),80000);
  try{
  const response=await fetch("https://lhm-latex-editor.lienminh102.workers.dev/api/editor/review-word",{method:"POST",redirect:"error",signal:controller.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+secret},body:JSON.stringify({items})});
  let j;try{j=await response.json()}catch{throw Error("Worker không trả JSON.")}
  if(!response.ok)throw Error(response.status===404?"Cần triển khai Worker V118.":j.error||"HTTP "+response.status);
  if(!Array.isArray(j.results)||j.results.length!==items.length)throw Error("AI trả thiếu kết quả.");
  for(const p of snapshots){const r=j.results.find(x=>x.id===String(p.i));if(!r)throw Error("Thiếu ID câu.");aiProposals.push({...p,r})}
- }catch(e){errors+=group.length;for(const p of snapshots)aiProposals.push({...p,r:{status:"REVIEW",reason:controller.signal.aborted?"Đã dừng hoặc quá 55 giây; có thể thử lại.":e.message}});if(/Worker V118|ADMIN không hợp lệ/.test(e.message))aiStop=true}
+ }catch(e){errors+=group.length;for(const p of snapshots)aiProposals.push({...p,r:{status:"REVIEW",reason:controller.signal.aborted?(aiStop?"Đã dừng theo yêu cầu.":"Quá 80 giây; có thể thử lại câu chưa có kết quả.") :e.message}});if(/Worker V118|ADMIN không hợp lệ|HTTP (?:401|403|402)/.test(e.message))aiStop=true}
  finally{clearTimeout(timeout);aiController=null}
- processed+=group.length;aiRender()
+ processed+=group.length;aiRender();if(!aiStop&&at+batchSize<selected.length)await new Promise(r=>setTimeout(r,700))
  }
  }finally{aiRunning=false;$("aiSecret").value="";$("aiRun").disabled=false;$("aiStatus").textContent="Đã xử lý "+processed+"/"+selected.length+" câu · "+aiProposals.filter(aiCanApply).length+" đề xuất chờ duyệt · "+errors+" lỗi gọi AI. Kiểm tra giải thích rồi duyệt; chưa ghi GitHub.";aiRender();bulkRender()}
 }
-$("aiRun").onclick=runWordAI;
+$("aiRun").onclick=runWordAI;$("aiRetry").onclick=runWordAI;
 $("aiStop").onclick=()=>{aiStop=true;aiController?.abort()};
 $("bulkAIApply").onclick=()=>$("aiApplyAll").click();
 $("aiApplyAll").onclick=()=>{const list=aiProposals.filter(aiCanApply);if(!list.length||!confirm("Áp dụng "+list.length+" đề xuất AI sau khi thầy đã kiểm tra?"))return;for(const p of list)aiApply(p);aiAfterApply()};
