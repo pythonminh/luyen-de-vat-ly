@@ -222,8 +222,14 @@ function planLevelEdits(raw,changes,missing,preserve){
 }
 
 /* V114: new immutable Word imports. Existing question paths are never overwritten. */
+function importLocation(x){
+ if(!x||typeof x!=="object"||!["Toán","Vật lý","Vật lí"].includes(x.subject)||!/^Lớp (10|11|12)$/.test(x.grade))throw Error("Môn hoặc lớp không hợp lệ.");
+ function name(v){if(typeof v!=="string")throw Error("Thiếu tên chương/bài.");v=v.trim().normalize("NFC");if(!v||v.length>100||!/^[\p{L}\p{N}][\p{L}\p{N} .(),–—-]*$/u.test(v)||v.endsWith("."))throw Error("Tên chương/bài không hợp lệ.");return v}
+ const chapter=name(x.chapter),lesson=name(x.lesson);
+ return {subject:x.subject,grade:x.grade,chapter,lesson,path:["ngan-hang",x.subject,x.grade,chapter,lesson,"de.tex"].join("/")};
+}
 function validateImport(x){
- if(!x||typeof x.raw!=="string"||x.raw.length>500000||typeof x.title!=="string"||!x.title.trim()||x.title.length>100||!/^([a-f0-9]{16})-([a-f0-9]{8})$/.test(x.destination||""))throw Error("Thông tin nhập đề không hợp lệ.");
+ if(!x||typeof x.raw!=="string"||x.raw.length>500000||typeof x.title!=="string"||!x.title.trim()||x.title.length>100||(!x.location&&!/^([a-f0-9]{16})-([a-f0-9]{8})$/.test(x.destination||"")))throw Error("Thông tin nhập đề không hợp lệ.");if(x.location)importLocation(x.location);
  const raw=norm(x.raw),split=splitBlocks(raw);if(split.bad||!split.blocks.length||split.blocks.length>500)throw Error("Cần 1–500 khối ex/bt hoàn chỉnh.");
  let outside="",at=0;for(const q of split.blocks){outside+=raw.slice(at,q.start);at=q.end;safeDraft(q.raw);const v=validateStrictQuestion(q.raw);if(!v.text.trim()||(v.kind!=="TL"&&!v.gradable))throw Error("Có câu thiếu đề hoặc đáp án.");const sol=C.command(q.raw,"loigiai");if(!sol||!C.group(q.raw,sol.end))throw Error("Mỗi câu cần khối loigiai (có thể rỗng).");}outside+=raw.slice(at);if(C.clean(outside).trim())throw Error("Có nội dung ngoài khối câu hỏi. Chuẩn hóa thành các khối ex/bt trước khi công bố.");
  if(!Array.isArray(x.images)||x.images.length>100)throw Error("Tối đa 100 hình.");const imgs=new Map();let bytes=0;
@@ -233,7 +239,7 @@ function validateImport(x){
 }
 async function importWord(gh,x){
  const v=validateImport(x),head=await gh("/git/ref/heads/gh-pages"),parent=head.object.sha,pc=await gh("/git/commits/"+parent),mf=await gh("/contents/bank-manifest.json?ref="+encodeURIComponent(parent));if(mf.encoding!=="base64")throw Error("Danh mục không đọc được.");
- const manifest=JSON.parse(b64decode(mf.content)),dest=manifest.files.find(f=>f.id===x.destination);if(!dest||!pathOK(dest.path)||!["Toán","Vật lý","Vật lí"].includes(dest.subject)||!/^Lớp (10|11|12)$/.test(dest.grade))throw Error("Bài đích không tồn tại hoặc đã đổi. Tải lại danh mục.");
+ const manifest=JSON.parse(b64decode(mf.content)),dest=x.location?importLocation(x.location):manifest.files.find(f=>f.id===x.destination);if(!dest||!pathOK(dest.path)||!["Toán","Vật lý","Vật lí"].includes(dest.subject)||!/^Lớp (10|11|12)$/.test(dest.grade))throw Error("Bài đích không tồn tại hoặc đã đổi. Tải lại danh mục.");
  const slug=x.title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45)||"de-word";
  const suffix=crypto.randomUUID().replace(/-/g,"").slice(0,16),name=slug+"-"+suffix+".tex",dir=dest.path.slice(0,dest.path.lastIndexOf("/")),path=dir+"/"+name,assetDir="word-"+suffix;
  const raw=v.raw.replace(/(\\includegraphics\*?\s*(?:\[[^\]]*\])?\s*\{)(images\/hinh-\d+\.[a-z]+)(\})/g,(_,a,b,c)=>a+assetDir+"/"+b+c);
@@ -255,7 +261,7 @@ export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:114,diagnostic:"114.0-word-import",wordImport:true,levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:115,diagnostic:"115.0-word-import-folders",wordImport:true,wordImportFolders:true,levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
  if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai","/api/editor/classify-levels","/api/editor/save-levels","/api/editor/import-word"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
