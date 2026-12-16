@@ -53,10 +53,32 @@ async function readWord(file){const original=new Uint8Array(await file.arrayBuff
  const cols=Math.max(1,...rs.map(x=>x.length));lines.push({text:token("\\begin{tabular}{"+"l".repeat(cols)+"}\n"+rs.map(row=>Array.from({length:cols},(_,i)=>decode(row[i]||"",tokens)).join(" & ")).join(" \\\\\n")+"\n\\end{tabular}"),marks:[]});w.add("Bảng Word: cần kiểm tra ô gộp và bảng đáp án.")}
  else if(n.localName!=="sectPr")w.add("Khối Word "+n.localName+" cần đối chiếu.")}
  return {lines,tokens,images,original,warnings:[...w],mathCount}}
+
+function explicitDS(solution){
+ const slots=Array.from({length:4},()=>new Set());
+ const re=/(?:^|[.;:\n]\s*|\bÝ\s+)(?:[Ýý]\s+)?([a-d](?:\s*,\s*[a-d])*)\s*\)?\s*(đúng|sai)(?=\s|[.:;,]|$)/giu;
+ for(const m of String(solution||"").matchAll(re))for(const label of m[1].toLowerCase().match(/[a-d]/g))slots["abcd".indexOf(label)].add(m[2].toLowerCase()==="đúng");
+ return slots.map(s=>s.size===1?[...s][0]:null);
+}
+function applyDSKey(rows,text){
+ const changes=[],used=new Set();
+ for(const line of String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+  const m=/^(?:Câu\s*)?(\d+)\s*[:.)-]?\s*([ĐDSđdsTFtf](?:[\s,;–-]*[ĐDSđdsTFtf]){3})$/u.exec(line);
+  if(!m)throw Error("Sai định dạng dòng: "+line+". Ví dụ: 29 Đ Đ Đ S");
+  const n=String(Number(m[1])),matches=rows.filter(q=>q.kind==="DS"&&String(Number(q.number))===n);
+  if(matches.length!==1||used.has(n))throw Error("Số câu "+n+" không duy nhất trong phần Đ/S hoặc bị lặp.");
+  if(matches[0].options.length!==4)throw Error("Câu "+n+" chưa đủ 4 ý.");
+  used.add(n);changes.push([matches[0],m[2].match(/[ĐDSđdsTFtf]/g).map(v=>/^[ĐDT]$/i.test(v))]);
+ }
+ if(!changes.length)throw Error("Chưa nhập bảng đáp án.");
+ return changes;
+}
+
 function parse(lines,tokens=[],assumeDS=false){let rows=[],warnings=[],head=[],part="",q=null,mode="stem",last=null,tail=false;const types={I:"TN",II:"DS",III:"TLN",IV:"TL","1":"TN","2":"DS","3":"TLN","4":"TL"},conv=t=>decode(t,tokens).trim(),append=(o,k,t)=>{if(t.trim())o[k]+=(o[k]?"\n":"")+conv(t)};
  function finish(){if(!q)return;if(!q.kind)q.kind=q.options.length?(q.options.every(o=>/[a-d]/.test(o.label))?"DS":"TN"):"TL";
  if(q.kind==="TN"){const a=q.options.map((o,i)=>o.mark?i:-1).filter(i=>i>=0);q.answer=/^[A-D]$/i.test(q.key)?q.key.toUpperCase():a.length===1?"ABCD"[a[0]]:"";if(q.key&&a.length===1&&q.answer!=="ABCD"[a[0]]){q.answer="";warnings.push("Câu "+q.number+": gạch chân và đáp án mâu thuẫn.")}}
  if(q.kind==="DS"){q.ds=q.options.map(o=>o.truth??(assumeDS?!!o.mark:null));const k=q.key.split(/[\s,;–-]+/).filter(Boolean);if(k.length===4&&k.every(x=>/^(Đ|D|S|Đúng|Sai|T|F)$/i.test(x)))q.ds=k.map(x=>/^(Đ|D|Đúng|T)$/i.test(x))}
+ if(q.kind==="DS"){const found=explicitDS(q.solution);q.ds=q.ds.map((v,i)=>{if(found[i]===null||found[i]===undefined)return v;if(v!==null&&v!==found[i]){warnings.push("Câu "+q.number+": đáp án và lời giải Đ/S mâu thuẫn ở ý "+"abcd"[i]);return null}return found[i]});}
  if(q.kind==="TLN")q.answer=q.key;rows.push(q);q=null}
  for(const line of lines){let t=line.text.trim();if(!t)continue;const p=/^PHẦN\s+(IV|III|II|I|[1-4])(?:\s|[.:–-]|$)/i.exec(t);if(p){finish();part=types[p[1].toUpperCase()];head.push(t);tail=false;continue}
  if(/^(?:BẢNG\s+ĐÁP\s+ÁN|ĐÁP ÁN TOÀN (?:ĐỀ|BÀI)|HƯỚNG DẪN CHẤM)\s*[:.]?$/i.test(t)){finish();tail=true;warnings.push("Bảng đáp án riêng: cần nhập/đối chiếu thủ công.");head.push(t);continue}if(tail){head.push(t);continue}
@@ -72,5 +94,5 @@ function validate(q){if(!q.stem.trim())return "Thiếu đề bài";if(q.kind==="
 function serialize(rows){const ks=["TN","DS","TLN","TL"],ts=["PHẦN I. Trắc nghiệm","PHẦN II. Đúng/Sai","PHẦN III. Trả lời ngắn","PHẦN IV. Tự luận"];return ks.map((k,i)=>{const a=rows.filter(q=>q.kind===k);return a.length?"% "+ts[i]+"\n"+a.map(q=>{let ans="";if(k==="TN"||k==="DS")ans=(k==="TN"?"\\choice":"\\choiceTF")+"\n"+q.options.map((o,j)=>"{"+((k==="TN"?q.answer==="ABCD"[j]:q.ds[j])?"\\True ":"")+o.text+"}").join("\n");if(k==="TLN")ans="\\shortans{"+q.answer.trim().replace(".",",")+"}";return "\\begin{ex}\n"+q.stem+"\n"+ans+"\n\\loigiai{"+q.solution+"}\n\\end{ex}"}).join("\n\n"):""}).filter(Boolean).join("\n\n")+"\n"}
 function zipStore(entries){const enc=new TextEncoder();let chunks=[],central=[],offset=0,table=Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0});function crc(b){let x=0xffffffff;for(const v of b)x=table[(x^v)&255]^(x>>>8);return (x^0xffffffff)>>>0}function buf(n){let a=new Uint8Array(n);return [a,new DataView(a.buffer)]}for(const [name,value] of entries){let n=enc.encode(name),b=typeof value==="string"?enc.encode(value):value,c=crc(b),[h,d]=buf(30);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,2048,true);d.setUint32(14,c,true);d.setUint32(18,b.length,true);d.setUint32(22,b.length,true);d.setUint16(26,n.length,true);chunks.push(h,n,b);let [z,v]=buf(46);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,2048,true);v.setUint32(16,c,true);v.setUint32(20,b.length,true);v.setUint32(24,b.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);central.push(z,n);offset+=h.length+n.length+b.length}let size=central.reduce((n,x)=>n+x.length,0),[e,d]=buf(22);d.setUint32(0,0x06054b50,true);d.setUint16(8,entries.length,true);d.setUint16(10,entries.length,true);d.setUint32(12,size,true);d.setUint32(16,offset,true);return new Blob([...chunks,...central,e],{type:"application/zip"})}
 
-return {archive,unzip,readWord,parse,validate,serialize,zipStore,decode}
+return {archive,unzip,readWord,parse,validate,serialize,zipStore,decode,explicitDS,applyDSKey}
 })();

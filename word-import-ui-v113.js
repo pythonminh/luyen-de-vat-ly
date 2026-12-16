@@ -5,14 +5,14 @@ let data=null,rows=[],source="",warnings=[],texMode=false,active=-1,urls=[],busy
 function el(tag,txt,p){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(p)p.append(e);return e}
 function status(t){$("status").textContent=t}
 function download(name,blob){const u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
-function clear(){for(const u of urls)URL.revokeObjectURL(u);urls=[];data=null;rows=[];source="";warnings=[];texMode=false;active=-1;$("source").value="";$("preview").replaceChildren();$("editor").replaceChildren();$("checkSource").checked=false;}
+function clear(){for(const u of urls)URL.revokeObjectURL(u);urls=[];data=null;rows=[];source="";warnings=[];texMode=false;active=-1;$("source").value="";$("preview").replaceChildren();$("editor").replaceChildren();$("checkSource").checked=false;$("checkSourceTop").checked=false;$("dsKey").value="";}
 function check(){
  const invalid=texMode?C.parse($("source").value).filter(q=>q.kind!=="TL"&&!q.gradable).length:rows.filter(q=>I.validate(q)).length;
  const counts={TN:0,DS:0,TLN:0,TL:0};for(const q of texMode?C.parse($("source").value):rows)counts[q.kind]=(counts[q.kind]||0)+1;
  $("counts").replaceChildren();for(const k of Object.keys(types)){const x=el("div",undefined,$("counts"));el("strong",String(counts[k]),x);el("span",types[k],x)}
  const total=Object.values(counts).reduce((a,b)=>a+b,0);
- const issues=texMode?[]:rows.flatMap((q,i)=>I.validate(q)?["Câu "+(i+1)+": "+I.validate(q)]:[]);
- $("issues").replaceChildren();for(const t of [...warnings,...issues])el("li",t,$("issues"));
+ const issues=texMode?[]:rows.flatMap((q,i)=>I.validate(q)?[{i,text:"Câu "+q.number+" · "+types[q.kind]+": "+I.validate(q)}]:[]);
+ $("issues").replaceChildren();for(const t of warnings)el("li",t,$("issues"));for(const x of issues){const li=el("li",undefined,$("issues"));const b=el("button",x.text,li);b.className="issueJump";b.onclick=()=>edit(x.i)}$("quickReview").hidden=texMode||!rows.length;$("nextIssue").disabled=!issues.length;$("dsKeyWrap").hidden=texMode||!rows.some(q=>q.kind==="DS");$("reviewTop").hidden=texMode||!data||!warnings.length;$("checkSourceTop").checked=$("checkSource").checked;$("saveHint").textContent=invalid?"Chưa thể công bố: "+invalid+" câu cần sửa. Nhấn Sửa câu tiếp theo hoặc nhập bảng Đ/S.":total&&warnings.length&&!texMode&&!$("checkSource").checked?"Đã đủ đáp án; xác nhận đối chiếu nguồn bên dưới để lưu.":total?"Đã đủ điều kiện cấu trúc; nhập tên và chọn vị trí lưu.":"Nhập đề trước khi lưu.";
  $("reviewWrap").hidden=texMode||!data||!warnings.length;const ok=total>0&&total<=500&&!invalid&&(texMode||!warnings.length||$("checkSource").checked);
  $("exportTex").disabled=!ok||!!data?.images.size;$("exportZip").disabled=!ok;$("summary").textContent=total+" câu · "+invalid+" câu cần sửa"+(data?" · "+data.mathCount+" công thức Word · "+data.images.size+" hình":"");
  if(!texMode)$("source").value=I.serialize(rows);
@@ -22,7 +22,7 @@ function preview(){for(const u of urls)URL.revokeObjectURL(u);urls=[];const p=$(
  let answer=texMode?C.answer(q):q.kind==="DS"?q.ds.map(v=>v===null?"?":v?"Đ":"S").join(" – "):q.answer;el("p","Đáp án: "+(answer||"Chưa xác nhận"),d).className="answer";
  if(q.solution){let sol=el("div",undefined,d);sol.className="solution";el("b","Lời giải",sol);renderText(q.solution,sol)}
  })}window.MathJax?.typesetPromise?.([p]).catch(()=>{});}
-function edit(i){active=i;const q=rows[i],p=$("editor");p.replaceChildren();if(!q)return;el("h3","Chỉnh câu "+(i+1),p);const label=(t)=>el("label",t,p);
+function edit(i){active=i;const q=rows[i],p=$("editor");p.replaceChildren();if(!q)return;el("h3","Chỉnh câu "+q.number+" · "+types[q.kind],p);const label=(t)=>el("label",t,p);
  let k=el("select",undefined,label("Loại câu"));for(const id of Object.keys(types)){let o=el("option",types[id],k);o.value=id}k.value=q.kind;k.onchange=()=>{q.kind=k.value;if(q.kind==="TN"||q.kind==="DS"){q.options=Array.from({length:4},(_,j)=>({label:(q.kind==="TN"?"ABCD":"abcd")[j],text:q.options[j]?.text||""}));q.answer="";q.ds=[null,null,null,null]}edit(i);check();preview()};
  const area=(title,val,cb)=>{let t=el("textarea",undefined,label(title));t.value=val;t.rows=3;t.oninput=()=>{cb(t.value);check()};return t};
  area("Đề bài (LaTeX)",q.stem,v=>q.stem=v);
@@ -34,7 +34,7 @@ function edit(i){active=i;const q=rows[i],p=$("editor");p.replaceChildren();if(!
  area("Lời giải (LaTeX)",q.solution,v=>q.solution=v);let b=el("button","Cập nhật xem trước",p);b.onclick=()=>{check();preview()};p.scrollIntoView({block:"nearest"});
 }
 async function load(file){if(!file||busy)return;busy=true;clear();status("Đang đọc "+file.name+"…");try{
- if(/\.docx$/i.test(file.name)){data=await I.readWord(file);const r=I.parse(data.lines,data.tokens,false);rows=r.rows;warnings=[...new Set([...data.warnings,...r.warnings])];$("original").textContent=data.lines.map(l=>I.decode(l.text,data.tokens)).join("\n");status("Đã đọc "+file.name+". Kiểm tra từng đáp án và nội dung nguồn.")}
+ if(/\.docx$/i.test(file.name)){data=await I.readWord(file);const r=I.parse(data.lines,data.tokens,false);rows=r.rows;warnings=[...new Set([...data.warnings,...r.warnings])];$("original").textContent=data.lines.map(l=>I.decode(l.text,data.tokens)).join("\n");if(!$("bankTitle").value.trim())$("bankTitle").value=file.name.replace(/\.docx$/i,"").replace(/_/g," ").slice(0,100);status("Đã đọc "+file.name+". Kiểm tra từng đáp án và nội dung nguồn.")}
  else if(/\.tex$/i.test(file.name)){if(file.size>2e6)throw Error("Tệp TeX tối đa 2 MB.");texMode=true;$("source").value=await file.text();$("original").textContent=$("source").value;status("Đã mở LaTeX. Chỉnh trực tiếp mã và bấm Xem trước.");}
  else throw Error("Chỉ hỗ trợ .docx hoặc .tex; hãy lưu Word .doc thành .docx.");
  $("source").readOnly=!texMode;check();preview();if(!texMode&&rows.length)edit(0);
@@ -43,7 +43,10 @@ $("file").onchange=e=>{load(e.target.files[0]);e.target.value=""};
 $("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("drag")};$("drop").ondragleave=()=>$("drop").classList.remove("drag");$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("drag");load(e.dataTransfer.files[0])};
 $("fromText").onclick=()=>{if(busy)return;const t=$("paste").value;if(!t.trim())return;clear();const r=I.parse(t.split(/\r?\n/).map(text=>({text,marks:[]})));rows=r.rows;warnings=r.warnings;data={images:new Map(),mathCount:0,lines:[],tokens:[]};$("original").textContent=t;$("source").readOnly=true;status("Đã đọc văn bản. Cần nhập đáp án thủ công nếu nguồn không ghi đáp án.");check();preview();if(rows.length)edit(0)};
 $("fromTex").onclick=()=>{if(busy)return;const t=$("paste").value;if(!t.trim())return;clear();texMode=true;$("source").readOnly=false;$("source").value=t;$("original").textContent=t;check();preview();status("Đã mở mã LaTeX.")};
-$("refresh").onclick=()=>{check();preview()};$("checkSource").onchange=check;$("source").oninput=()=>{if(texMode)check()};
+$("refresh").onclick=()=>{check();preview()};$("checkSource").onchange=check;$("checkSourceTop").onchange=()=>{$("checkSource").checked=$("checkSourceTop").checked;check()};
+$("nextIssue").onclick=()=>{const i=rows.findIndex(q=>I.validate(q));if(i>=0)edit(i)};
+$("applyDSKey").onclick=()=>{try{const changes=I.applyDSKey(rows,$("dsKey").value);const conflicts=changes.filter(([q,v])=>q.ds.some((a,i)=>typeof a==="boolean"&&a!==v[i]));if(conflicts.length&&!confirm("Bảng mới khác đáp án đã có ở "+conflicts.length+" câu. Thầy đã kiểm tra và muốn thay thế?"))return;for(const [q,v] of changes)q.ds=v;check();preview();if(active>=0)edit(active);$("keyStatus").textContent="Đã cập nhật "+changes.length+" câu Đ/S theo bảng thầy nhập. Kiểm tra trước khi công bố."}catch(e){$("keyStatus").textContent=e.message}};
+$("source").oninput=()=>{if(texMode)check()};
 $("exportTex").onclick=()=>{check();if(!$("exportTex").disabled)download("de.tex",new Blob([$("source").value],{type:"text/plain;charset=utf-8"}))};
 $("exportZip").onclick=()=>{check();if($("exportZip").disabled)return;const entries=[["de.tex",$("source").value],["DOI-CHIEU.txt",$("original").textContent],["GHI-CHU.txt","Kiểm tra nội dung, hình và đáp án trước khi đưa lên ngân hàng.\n"+warnings.join("\n")]];if(data?.original)entries.push(["word-goc.docx",data.original]);if(data?.images)entries.push(...data.images);download("de-chuan-hoa.zip",I.zipStore(entries))};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("source").value);status("Đã sao chép LaTeX. Đây là bản nháp cho đến khi xác nhận đủ đáp án.")}catch{$("source").focus();$("source").select()}};
