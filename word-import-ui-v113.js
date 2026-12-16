@@ -5,14 +5,14 @@ let data=null,rows=[],source="",warnings=[],texMode=false,active=-1,urls=[],busy
 function el(tag,txt,p){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(p)p.append(e);return e}
 function status(t){$("status").textContent=t}
 function download(name,blob){const u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
-function clear(){for(const u of urls)URL.revokeObjectURL(u);urls=[];data=null;rows=[];source="";warnings=[];texMode=false;active=-1;$("source").value="";$("preview").replaceChildren();$("editor").replaceChildren();$("checkSource").checked=false;$("checkSourceTop").checked=false;$("dsKey").value="";}
+function clear(){aiStop=true;aiController?.abort();aiProposals=[];aiRender();for(const u of urls)URL.revokeObjectURL(u);urls=[];data=null;rows=[];source="";warnings=[];texMode=false;active=-1;$("source").value="";$("preview").replaceChildren();$("editor").replaceChildren();$("checkSource").checked=false;$("checkSourceTop").checked=false;$("dsKey").value="";}
 function check(){
  const invalid=texMode?C.parse($("source").value).filter(q=>q.kind!=="TL"&&!q.gradable).length:rows.filter(q=>I.validate(q)).length;
  const counts={TN:0,DS:0,TLN:0,TL:0};for(const q of texMode?C.parse($("source").value):rows)counts[q.kind]=(counts[q.kind]||0)+1;
  $("counts").replaceChildren();for(const k of Object.keys(types)){const x=el("div",undefined,$("counts"));el("strong",String(counts[k]),x);el("span",types[k],x)}
  const total=Object.values(counts).reduce((a,b)=>a+b,0);
  const issues=texMode?[]:rows.flatMap((q,i)=>I.validate(q)?[{i,text:"Câu "+q.number+" · "+types[q.kind]+": "+I.validate(q)}]:[]);
- $("issues").replaceChildren();for(const t of warnings)el("li",t,$("issues"));for(const x of issues){const li=el("li",undefined,$("issues"));const b=el("button",x.text,li);b.className="issueJump";b.onclick=()=>edit(x.i)}$("quickReview").hidden=texMode||!rows.length;$("nextIssue").disabled=!issues.length;$("dsKeyWrap").hidden=texMode||!rows.some(q=>q.kind==="DS");$("reviewTop").hidden=texMode||!data||!warnings.length;$("checkSourceTop").checked=$("checkSource").checked;$("saveHint").textContent=invalid?"Chưa thể công bố: "+invalid+" câu cần sửa. Nhấn Sửa câu tiếp theo hoặc nhập bảng Đ/S.":total&&warnings.length&&!texMode&&!$("checkSource").checked?"Đã đủ đáp án; xác nhận đối chiếu nguồn bên dưới để lưu.":total?"Đã đủ điều kiện cấu trúc; nhập tên và chọn vị trí lưu.":"Nhập đề trước khi lưu.";
+ $("issues").replaceChildren();for(const t of warnings)el("li",t,$("issues"));for(const x of issues){const li=el("li",undefined,$("issues"));const b=el("button",x.text,li);b.className="issueJump";b.onclick=()=>edit(x.i)}$("quickReview").hidden=texMode||!rows.length;$("aiReview").hidden=texMode||!rows.length;$("nextIssue").disabled=!issues.length;$("dsKeyWrap").hidden=texMode||!rows.some(q=>q.kind==="DS");$("reviewTop").hidden=texMode||!data||!warnings.length;$("checkSourceTop").checked=$("checkSource").checked;$("saveHint").textContent=invalid?"Chưa thể công bố: "+invalid+" câu cần sửa. Dùng AI sửa đáp án, sửa câu tiếp theo hoặc nhập bảng Đ/S.":total&&warnings.length&&!texMode&&!$("checkSource").checked?"Đã đủ đáp án; xác nhận đối chiếu nguồn bên dưới để lưu.":total?"Đã đủ điều kiện cấu trúc; nhập tên và chọn vị trí lưu.":"Nhập đề trước khi lưu.";
  $("reviewWrap").hidden=texMode||!data||!warnings.length;const ok=total>0&&total<=500&&!invalid&&(texMode||!warnings.length||$("checkSource").checked);
  $("exportTex").disabled=!ok||!!data?.images.size;$("exportZip").disabled=!ok;$("summary").textContent=total+" câu · "+invalid+" câu cần sửa"+(data?" · "+data.mathCount+" công thức Word · "+data.images.size+" hình":"");
  if(!texMode)$("source").value=I.serialize(rows);
@@ -33,7 +33,7 @@ function edit(i){active=i;const q=rows[i],p=$("editor");p.replaceChildren();if(!
  }else if(q.kind==="TLN"){const a=el("input",undefined,label("Đáp án ghi phiếu"));a.value=q.answer;a.oninput=()=>{q.answer=a.value;check()}}
  area("Lời giải (LaTeX)",q.solution,v=>q.solution=v);let b=el("button","Cập nhật xem trước",p);b.onclick=()=>{check();preview()};p.scrollIntoView({block:"nearest"});
 }
-async function load(file){if(!file||busy)return;busy=true;clear();status("Đang đọc "+file.name+"…");try{
+async function load(file){if(!file||busy||aiRunning)return;busy=true;clear();status("Đang đọc "+file.name+"…");try{
  if(/\.docx$/i.test(file.name)){data=await I.readWord(file);const r=I.parse(data.lines,data.tokens,false);rows=r.rows;warnings=[...new Set([...data.warnings,...r.warnings])];$("original").textContent=data.lines.map(l=>I.decode(l.text,data.tokens)).join("\n");if(!$("bankTitle").value.trim())$("bankTitle").value=file.name.replace(/\.docx$/i,"").replace(/_/g," ").slice(0,100);status("Đã đọc "+file.name+". Kiểm tra từng đáp án và nội dung nguồn.")}
  else if(/\.tex$/i.test(file.name)){if(file.size>2e6)throw Error("Tệp TeX tối đa 2 MB.");texMode=true;$("source").value=await file.text();$("original").textContent=$("source").value;status("Đã mở LaTeX. Chỉnh trực tiếp mã và bấm Xem trước.");}
  else throw Error("Chỉ hỗ trợ .docx hoặc .tex; hãy lưu Word .doc thành .docx.");
@@ -41,8 +41,8 @@ async function load(file){if(!file||busy)return;busy=true;clear();status("Đang 
  }catch(e){status(e.message);check()}finally{busy=false}}
 $("file").onchange=e=>{load(e.target.files[0]);e.target.value=""};
 $("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("drag")};$("drop").ondragleave=()=>$("drop").classList.remove("drag");$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("drag");load(e.dataTransfer.files[0])};
-$("fromText").onclick=()=>{if(busy)return;const t=$("paste").value;if(!t.trim())return;clear();const r=I.parse(t.split(/\r?\n/).map(text=>({text,marks:[]})));rows=r.rows;warnings=r.warnings;data={images:new Map(),mathCount:0,lines:[],tokens:[]};$("original").textContent=t;$("source").readOnly=true;status("Đã đọc văn bản. Cần nhập đáp án thủ công nếu nguồn không ghi đáp án.");check();preview();if(rows.length)edit(0)};
-$("fromTex").onclick=()=>{if(busy)return;const t=$("paste").value;if(!t.trim())return;clear();texMode=true;$("source").readOnly=false;$("source").value=t;$("original").textContent=t;check();preview();status("Đã mở mã LaTeX.")};
+$("fromText").onclick=()=>{if(busy||aiRunning)return;const t=$("paste").value;if(!t.trim())return;clear();const r=I.parse(t.split(/\r?\n/).map(text=>({text,marks:[]})));rows=r.rows;warnings=r.warnings;data={images:new Map(),mathCount:0,lines:[],tokens:[]};$("original").textContent=t;$("source").readOnly=true;status("Đã đọc văn bản. Cần nhập đáp án thủ công nếu nguồn không ghi đáp án.");check();preview();if(rows.length)edit(0)};
+$("fromTex").onclick=()=>{if(busy||aiRunning)return;const t=$("paste").value;if(!t.trim())return;clear();texMode=true;$("source").readOnly=false;$("source").value=t;$("original").textContent=t;check();preview();status("Đã mở mã LaTeX.")};
 $("refresh").onclick=()=>{check();preview()};$("checkSource").onchange=check;$("checkSourceTop").onchange=()=>{$("checkSource").checked=$("checkSourceTop").checked;check()};
 $("nextIssue").onclick=()=>{const i=rows.findIndex(q=>I.validate(q));if(i>=0)edit(i)};
 $("applyDSKey").onclick=()=>{try{const changes=I.applyDSKey(rows,$("dsKey").value);const conflicts=changes.filter(([q,v])=>q.ds.some((a,i)=>typeof a==="boolean"&&a!==v[i]));if(conflicts.length&&!confirm("Bảng mới khác đáp án đã có ở "+conflicts.length+" câu. Thầy đã kiểm tra và muốn thay thế?"))return;for(const [q,v] of changes)q.ds=v;check();preview();if(active>=0)edit(active);$("keyStatus").textContent="Đã cập nhật "+changes.length+" câu Đ/S theo bảng thầy nhập. Kiểm tra trước khi công bố."}catch(e){$("keyStatus").textContent=e.message}};
@@ -52,6 +52,65 @@ $("exportZip").onclick=()=>{check();if($("exportZip").disabled)return;const entr
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("source").value);status("Đã sao chép LaTeX. Đây là bản nháp cho đến khi xác nhận đủ đáp án.")}catch{$("source").focus();$("source").select()}};
 
 let bankChoices=[],importBusy=false,workerFolders=false;
+
+let aiRunning=false,aiStop=false,aiProposals=[],aiController=null;
+const aiSnapshot=q=>JSON.stringify(q);
+function aiEligible(q){return !!q&&["TN","DS","TLN"].includes(q.kind)&&!!I.validate(q)&&q.stem.trim()&&(!["TN","DS"].includes(q.kind)||(q.options.length===4&&q.options.every((o,i)=>o.text.trim()&&o.label.toUpperCase()==="ABCD"[i])))}
+function aiAnswer(q,r){return q.kind==="DS"?(r.ds||[]).map(v=>v?"Đ":"S").join(" – "):r.answer||""}
+function aiFresh(p){return rows[p.i]===p.q&&aiSnapshot(p.q)===p.snapshot}
+function aiCanApply(p){
+ if(p.r.status!=="OK"||!aiFresh(p)||p.applied)return false;
+ const q=p.q,r=p.r;
+ if(q.kind==="DS"&&(!Array.isArray(r.ds)||r.ds.length!==4||r.ds.some(v=>typeof v!=="boolean")||q.ds.some((v,i)=>v!==null&&v!==r.ds[i])))return false;
+ if(q.kind!=="DS"&&(typeof r.answer!=="string"||(q.answer.trim()&&q.answer.trim().replace(".",",")!==r.answer)))return false;
+ return !I.validate({...q,...(q.kind==="DS"?{ds:r.ds}:{answer:r.answer})})
+}
+function aiApply(p){if(!aiCanApply(p))return false;const q=p.q;if(q.kind==="DS")q.ds=p.r.ds.slice();else q.answer=p.r.answer;p.applied=true;return true}
+function aiAfterApply(){ $("checkSource").checked=false;check();preview();if(active>=0&&rows[active])edit(active);aiRender()}
+function aiRender(){
+ const root=$("aiResults");root.replaceChildren();
+ for(const p of aiProposals){const d=el("div",undefined,root);d.className="aiProposal";const q=p.q;
+ el("strong","Câu nguồn "+q.number+" · "+types[q.kind],d);
+ el("p",p.applied?"Đã áp dụng":!aiFresh(p)?"Bản câu đã thay đổi; cần chạy lại.":p.r.status==="OK"?"Đề xuất: "+aiAnswer(q,p.r):"Cần kiểm tra thủ công",d);
+ el("p",p.r.reason||"",d);
+ if(aiCanApply(p)){const b=el("button","Duyệt đáp án này",d);b.disabled=aiRunning;b.onclick=()=>{if(aiApply(p))aiAfterApply()}}
+ const b=el("button","Mở câu",d);b.className="secondary";b.onclick=()=>{if(rows[p.i]===q)edit(p.i)};
+ }
+ $("aiApplyAll").disabled=aiRunning||!aiProposals.some(aiCanApply);
+ $("aiStop").disabled=!aiRunning;
+}
+async function runWordAI(){
+ if(aiRunning||busy||importBusy||texMode)return;
+ const secret=$("aiSecret").value||$("publishSecret").value;
+ if(secret.length<24){$("aiStatus").textContent="Nhập ADMIN_SECRET hiện tại trong ô AI hoặc mục công bố. Không nhập Gemini key tại đây.";return}
+ const scope=$("aiScope").value,selected=rows.map((q,i)=>({q,i})).filter(({q,i})=>aiEligible(q)&&(scope!=="one"||i===active));
+ if(!selected.length){$("aiStatus").textContent="Không có câu đủ cấu trúc và thiếu đáp án trong phạm vi này. Câu thiếu đề/ý cần sửa nguồn.";return}
+ if(!confirm("Gửi nội dung "+selected.length+" câu và lời giải đến Gemini qua Worker để đề xuất đáp án? Không tự lưu GitHub."))return;
+ aiRunning=true;aiStop=false;aiProposals=[];$("aiRun").disabled=true;aiRender();
+ let processed=0,errors=0;const batchSize=Number($("aiBatch").value)||2;
+ try{
+ for(let at=0;at<selected.length&&!aiStop;at+=batchSize){
+ const group=selected.slice(at,at+batchSize).filter(x=>rows[x.i]===x.q&&aiEligible(x.q));if(!group.length)continue;
+ const snapshots=group.map(({q,i})=>({q,i,snapshot:aiSnapshot(q)}));
+ const items=group.map(({q,i})=>({id:String(i),kind:q.kind,stem:q.stem,options:q.options.map(o=>o.text),solution:q.solution||"",answer:q.answer||"",ds:q.ds||[]}));
+ $("aiStatus").textContent="Gemini đang kiểm tra "+(processed+1)+"–"+(processed+group.length)+"/"+selected.length+" câu…";
+ const controller=new AbortController();aiController=controller;const timeout=setTimeout(()=>controller.abort(),55000);
+ try{
+ const response=await fetch("https://lhm-latex-editor.lienminh102.workers.dev/api/editor/review-word",{method:"POST",redirect:"error",signal:controller.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+secret},body:JSON.stringify({items})});
+ let j;try{j=await response.json()}catch{throw Error("Worker không trả JSON.")}
+ if(!response.ok)throw Error(response.status===404?"Cần triển khai Worker V118.":j.error||"HTTP "+response.status);
+ if(!Array.isArray(j.results)||j.results.length!==items.length)throw Error("AI trả thiếu kết quả.");
+ for(const p of snapshots){const r=j.results.find(x=>x.id===String(p.i));if(!r)throw Error("Thiếu ID câu.");aiProposals.push({...p,r})}
+ }catch(e){errors+=group.length;for(const p of snapshots)aiProposals.push({...p,r:{status:"REVIEW",reason:controller.signal.aborted?"Đã dừng hoặc quá 55 giây; có thể thử lại.":e.message}});if(/Worker V118|ADMIN không hợp lệ/.test(e.message))aiStop=true}
+ finally{clearTimeout(timeout);aiController=null}
+ processed+=group.length;aiRender()
+ }
+ }finally{aiRunning=false;$("aiSecret").value="";$("aiRun").disabled=false;$("aiStatus").textContent="Đã xử lý "+processed+"/"+selected.length+" câu · "+aiProposals.filter(aiCanApply).length+" đề xuất chờ duyệt · "+errors+" lỗi gọi AI. Kiểm tra giải thích rồi duyệt; chưa ghi GitHub.";aiRender()}
+}
+$("aiRun").onclick=runWordAI;
+$("aiStop").onclick=()=>{aiStop=true;aiController?.abort()};
+$("aiApplyAll").onclick=()=>{const list=aiProposals.filter(aiCanApply);if(!list.length||!confirm("Áp dụng "+list.length+" đề xuất AI sau khi thầy đã kiểm tra?"))return;for(const p of list)aiApply(p);aiAfterApply()};
+
 const examFolders=[["gk1","GK1 – Giữa học kì I"],["hk1","HK1 – Cuối học kì I"],["gk2","GK2 – Giữa học kì II"],["hk2","HK2 – Cuối học kì II"],["thi-thu","Thi thử"],["on-tap","Đề ôn tập"]];
 function folderName(v){v=String(v||"").trim().normalize("NFC");if(!v||v.length>100||!/^[\p{L}\p{N}][\p{L}\p{N} .(),–—-]*$/u.test(v)||v.endsWith(".")||v==="."||v==="..")throw Error("Tên chương/bài tối đa 100 ký tự, không chứa dấu gạch chéo hoặc ký tự đặc biệt.");return v}
 
