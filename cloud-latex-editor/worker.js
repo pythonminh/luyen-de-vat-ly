@@ -257,18 +257,32 @@ async function importWord(gh,x){
  }catch(e){return {published:false,path,count:v.count,mainCommit:next.sha,publishError:String(e.message).slice(0,300)}}
 }
 
+
+async function renameWordFolder(gh,x){
+ const loc=importLocation(x.location),e=x.expected;
+ if(!e||typeof x.destination!=="string"||e.subject!==loc.subject||e.grade!==loc.grade)throw Error("Thông tin mục đổi tên không hợp lệ.");
+ const head=await gh("/git/ref/heads/gh-pages"),parent=head.object.sha,pc=await gh("/git/commits/"+parent),mf=await gh("/contents/bank-manifest.json?ref="+encodeURIComponent(parent));if(mf.encoding!=="base64")throw Error("Danh mục không đọc được.");
+ const m=JSON.parse(b64decode(mf.content)),old=m.files.find(f=>f.id===x.destination);
+ const same=f=>f.subject===e.subject&&f.grade===e.grade&&f.chapter===e.chapter&&f.lesson===e.lesson;
+ if(!old||!same(old))throw Error("Danh mục đã thay đổi. Tải lại trang trước khi sửa.");
+ if(m.files.some(f=>!same(f)&&f.subject===loc.subject&&f.grade===loc.grade&&f.chapter===loc.chapter&&f.lesson===loc.lesson))throw Error("Tên đích đã có. Không tự gộp hai mục.");
+ let count=0;m.files=m.files.map(f=>{if(!same(f))return f;count++;return {...f,chapter:loc.chapter,lesson:loc.lesson}});
+ const blob=await gh("/git/blobs","POST",{content:b64encode(JSON.stringify(m)),encoding:"base64"}),tree=await gh("/git/trees","POST",{base_tree:pc.tree.sha,tree:[{path:"bank-manifest.json",mode:"100644",type:"blob",sha:blob.sha}]});
+ const next=await gh("/git/commits","POST",{message:"ADMIN rename bank display category (preserve source paths and IDs)",tree:tree.sha,parents:[parent]});await gh("/git/refs/heads/gh-pages","PATCH",{sha:next.sha,force:false});return {count,pagesCommit:next.sha};
+}
+
 export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:115,diagnostic:"115.0-word-import-folders",wordImport:true,wordImportFolders:true,levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
- if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai","/api/editor/classify-levels","/api/editor/save-levels","/api/editor/import-word"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:116,diagnostic:"116.0-word-folder-manager",wordImport:true,wordImportFolders:true,wordFolderRename:true,levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai","/api/editor/classify-levels","/api/editor/save-levels","/api/editor/import-word","/api/editor/rename-word-folder"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
  try{
   const maxBody=url.pathname.endsWith("/import-word")?8500000:600000;if(Number(req.headers.get("Content-Length")||0)>maxBody)return reply({error:"Yêu cầu quá lớn."},413);
   const body=await req.text();if(body.length>maxBody)return reply({error:"Yêu cầu quá lớn."},413);
-  const x=JSON.parse(body);if(url.pathname.endsWith("/import-word"))return reply(await importWord(client(env),x));if(url.pathname.endsWith("/classify-levels"))return reply({results:await classifyLevels(env,x.items)});if(!pathOK(x.path))return reply({error:"Chỉ cho phép tệp .tex trong ngan-hang."},400);
+  const x=JSON.parse(body);if(url.pathname.endsWith("/rename-word-folder"))return reply(await renameWordFolder(client(env),x));if(url.pathname.endsWith("/import-word"))return reply(await importWord(client(env),x));if(url.pathname.endsWith("/classify-levels"))return reply({results:await classifyLevels(env,x.items)});if(!pathOK(x.path))return reply({error:"Chỉ cho phép tệp .tex trong ngan-hang."},400);
   const gh=client(env),latest=await getSource(gh,x.path),raw=norm(latest.raw);
   if(url.pathname.endsWith("/read")){const parsed=splitBlocks(raw);return reply({sha:latest.sha,blocks:parsed.blocks.map((q,i)=>({index:i,raw:q.raw,line:q.line,kind:q.kind,sourceId:q.sourceId,text:q.text})),bad:parsed.bad})}
   if(x.sha!==latest.sha)return reply({error:"Nguồn main đã thay đổi. Đọc lại, không ghi đè."},409);
