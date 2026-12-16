@@ -220,18 +220,49 @@ function planLevelEdits(raw,changes,missing,preserve){
  let final=raw;for(const e of edits.sort((a,b)=>b.start-a.start))final=final.slice(0,e.start)+e.draft+final.slice(e.end);
  return {final,count:edits.length};
 }
+
+/* V114: new immutable Word imports. Existing question paths are never overwritten. */
+function validateImport(x){
+ if(!x||typeof x.raw!=="string"||x.raw.length>500000||typeof x.title!=="string"||!x.title.trim()||x.title.length>100||!/^([a-f0-9]{16})-([a-f0-9]{8})$/.test(x.destination||""))throw Error("Thông tin nhập đề không hợp lệ.");
+ const raw=norm(x.raw),split=splitBlocks(raw);if(split.bad||!split.blocks.length||split.blocks.length>500)throw Error("Cần 1–500 khối ex/bt hoàn chỉnh.");
+ let outside="",at=0;for(const q of split.blocks){outside+=raw.slice(at,q.start);at=q.end;safeDraft(q.raw);const v=validateStrictQuestion(q.raw);if(!v.text.trim()||(v.kind!=="TL"&&!v.gradable))throw Error("Có câu thiếu đề hoặc đáp án.");const sol=C.command(q.raw,"loigiai");if(!sol||!C.group(q.raw,sol.end))throw Error("Mỗi câu cần khối loigiai (có thể rỗng).");}outside+=raw.slice(at);if(C.clean(outside).trim())throw Error("Có nội dung ngoài khối câu hỏi. Chuẩn hóa thành các khối ex/bt trước khi công bố.");
+ if(!Array.isArray(x.images)||x.images.length>100)throw Error("Tối đa 100 hình.");const imgs=new Map();let bytes=0;
+ for(const a of x.images){if(!a||!/^images\/hinh-\d+\.(?:png|jpe?g|gif|webp|bmp)$/.test(a.name)||imgs.has(a.name)||typeof a.content!=="string"||!(/^[A-Za-z0-9+/]+={0,2}$/).test(a.content)||a.content.length%4||a.content.length>2800000)throw Error("Hình không hợp lệ hoặc vượt giới hạn.");const b=atob(a.content),ext=a.name.split(".").pop();const ok=ext==="png"?b.startsWith("\x89PNG\r\n\x1a\n"):/^jpe?g$/.test(ext)?b.startsWith("\xff\xd8\xff"):ext==="gif"?/^GIF8[79]a/.test(b):ext==="webp"?b.startsWith("RIFF")&&b.slice(8,12)==="WEBP":b.startsWith("BM");if(!ok)throw Error("Định dạng hình không khớp nội dung.");bytes+=b.length;if(bytes>4500000)throw Error("Tổng hình tối đa 4,5 MB.");imgs.set(a.name,a.content)}
+ const refs=[...C.clean(raw).matchAll(/\\includegraphics\*?\s*(?:\[[^\]]*\])?\s*\{([^{}]*)\}/g)].map(m=>m[1]);if(refs.some(n=>!imgs.has(n)))throw Error("Có hình chưa đính kèm. Chỉ nhập Word có ảnh nhúng hoặc TeX không có ảnh ngoài.");
+ return {raw,imgs,count:split.blocks.length}
+}
+async function importWord(gh,x){
+ const v=validateImport(x),head=await gh("/git/ref/heads/gh-pages"),parent=head.object.sha,pc=await gh("/git/commits/"+parent),mf=await gh("/contents/bank-manifest.json?ref="+encodeURIComponent(parent));if(mf.encoding!=="base64")throw Error("Danh mục không đọc được.");
+ const manifest=JSON.parse(b64decode(mf.content)),dest=manifest.files.find(f=>f.id===x.destination);if(!dest||!pathOK(dest.path)||!["Toán","Vật lý","Vật lí"].includes(dest.subject)||!/^Lớp (10|11|12)$/.test(dest.grade))throw Error("Bài đích không tồn tại hoặc đã đổi. Tải lại danh mục.");
+ const slug=x.title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,45)||"de-word";
+ const suffix=crypto.randomUUID().replace(/-/g,"").slice(0,16),name=slug+"-"+suffix+".tex",dir=dest.path.slice(0,dest.path.lastIndexOf("/")),path=dir+"/"+name,assetDir="word-"+suffix;
+ const raw=v.raw.replace(/(\\includegraphics\*?\s*(?:\[[^\]]*\])?\s*\{)(images\/hinh-\d+\.[a-z]+)(\})/g,(_,a,b,c)=>a+assetDir+"/"+b+c);
+ const tex=await gh("/git/blobs","POST",{content:b64encode(raw),encoding:"base64"}),images=[];
+ for(const [n,content] of v.imgs){const b=await gh("/git/blobs","POST",{content,encoding:"base64"});images.push({source:dir+"/"+assetDir+"/"+n,published:"bank-import/"+suffix+"/"+n,sha:b.sha})}
+ let hash=2166136261;for(let i=0;i<path.length;i++)hash=Math.imul(hash^path.charCodeAt(i),16777619);
+ const id=tex.sha.slice(0,16)+"-"+(hash>>>0).toString(16).padStart(8,"0");
+ if(manifest.files.some(f=>f.id===id||f.path===path)||(manifest.archive||[]).some(f=>f.id===id))throw Error("Trùng ID; thử lại.");
+ const main=await gh("/git/ref/heads/main"),mc=await gh("/git/commits/"+main.object.sha);
+ const mt=await gh("/git/trees","POST",{base_tree:mc.tree.sha,tree:[{path,mode:"100644",type:"blob",sha:tex.sha},...images.map(a=>({path:a.source,mode:"100644",type:"blob",sha:a.sha}))]});
+ const next=await gh("/git/commits","POST",{message:"Import reviewed Word exam (new file)",tree:mt.sha,parents:[main.object.sha]});await gh("/git/refs/heads/main","PATCH",{sha:next.sha,force:false});
+ try{manifest.files.push({id,sha:tex.sha,path,name,subject:dest.subject,grade:dest.grade,chapter:dest.chapter,lesson:dest.lesson,size:new TextEncoder().encode(raw).length,sourceCommit:next.sha,importTitle:x.title.trim()});manifest.images??={};for(const a of images)manifest.images[a.source]=a.published;
+ const blob=await gh("/git/blobs","POST",{content:b64encode(JSON.stringify(manifest)),encoding:"base64"}),pt=await gh("/git/trees","POST",{base_tree:pc.tree.sha,tree:[{path:"bank-src/"+tex.sha+".tex",mode:"100644",type:"blob",sha:tex.sha},{path:"bank-manifest.json",mode:"100644",type:"blob",sha:blob.sha},...images.map(a=>({path:a.published,mode:"100644",type:"blob",sha:a.sha}))]});
+ const pub=await gh("/git/commits","POST",{message:"Publish reviewed Word exam and assets",tree:pt.sha,parents:[parent]});await gh("/git/refs/heads/gh-pages","PATCH",{sha:pub.sha,force:false});return {published:true,fileId:id,path,count:v.count,mainCommit:next.sha,pagesCommit:pub.sha}
+ }catch(e){return {published:false,path,count:v.count,mainCommit:next.sha,publishError:String(e.message).slice(0,300)}}
+}
+
 export default {async fetch(req,env){
  const url=new URL(req.url),origin=req.headers.get("Origin");
  if(origin&&origin!==ORIGIN)return reply({error:"Origin không được phép."},403);
  if(req.method==="OPTIONS")return reply({});
- if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:91,diagnostic:"91.0-admin-ai-levels",levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
- if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai","/api/editor/classify-levels","/api/editor/save-levels"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
+ if(req.method==="GET"&&url.pathname==="/health")return reply({service:"LHM LaTeX Editor",version:114,diagnostic:"114.0-word-import",wordImport:true,levelClassification:true,ready:!!env.GITHUB_TOKEN&&String(env.ADMIN_SECRET||"").length>=24,adminConfigured:!!env.ADMIN_SECRET,adminLengthOK:String(env.ADMIN_SECRET||"").length>=24,githubConfigured:!!env.GITHUB_TOKEN,aiReady:!!env.GEMINI_API_KEY&&!!env.GEMINI_MODEL});
+ if(req.method!=="POST"||!["/api/editor/read","/api/editor/update","/api/editor/ai","/api/editor/classify-levels","/api/editor/save-levels","/api/editor/import-word"].includes(url.pathname))return reply({error:"Không tìm thấy."},404);
  if(!await authorized(req,env))return reply({error:"ADMIN không hợp lệ hoặc chưa cấu hình Worker."},403);
  if(!env.GITHUB_TOKEN)return reply({error:"Chưa đặt GITHUB_TOKEN trên Cloudflare."},503);
  try{
-  if(Number(req.headers.get("Content-Length")||0)>600000)return reply({error:"Yêu cầu quá lớn."},413);
-  const body=await req.text();if(body.length>600000)return reply({error:"Yêu cầu quá lớn."},413);
-  const x=JSON.parse(body);if(url.pathname.endsWith("/classify-levels"))return reply({results:await classifyLevels(env,x.items)});if(!pathOK(x.path))return reply({error:"Chỉ cho phép tệp .tex trong ngan-hang."},400);
+  const maxBody=url.pathname.endsWith("/import-word")?8500000:600000;if(Number(req.headers.get("Content-Length")||0)>maxBody)return reply({error:"Yêu cầu quá lớn."},413);
+  const body=await req.text();if(body.length>maxBody)return reply({error:"Yêu cầu quá lớn."},413);
+  const x=JSON.parse(body);if(url.pathname.endsWith("/import-word"))return reply(await importWord(client(env),x));if(url.pathname.endsWith("/classify-levels"))return reply({results:await classifyLevels(env,x.items)});if(!pathOK(x.path))return reply({error:"Chỉ cho phép tệp .tex trong ngan-hang."},400);
   const gh=client(env),latest=await getSource(gh,x.path),raw=norm(latest.raw);
   if(url.pathname.endsWith("/read")){const parsed=splitBlocks(raw);return reply({sha:latest.sha,blocks:parsed.blocks.map((q,i)=>({index:i,raw:q.raw,line:q.line,kind:q.kind,sourceId:q.sourceId,text:q.text})),bad:parsed.bad})}
   if(x.sha!==latest.sha)return reply({error:"Nguồn main đã thay đổi. Đọc lại, không ghi đè."},409);
