@@ -1,0 +1,43 @@
+/* Student exam room, isolated from teacher and projection. */
+body.student:not(.focusProjection){background:#eef3f9}
+body.student:not(.focusProjection) main{padding:0!important}
+body.student:not(.focusProjection) #workspace{background:#eef3f9;border-radius:0;box-shadow:none}
+body.student:not(.focusProjection) #presentView{max-width:1500px;margin:auto;width:100%;padding:12px 20px!important;--qsize:clamp(17px,1.25vw,22px);--bsize:14px;gap:10px}
+body.student:not(.focusProjection) .slideHead{background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:10px 16px;margin:0;gap:8px}
+body.student:not(.focusProjection) .slideBrand{color:#315779;letter-spacing:.06em;font-size:11px}
+body.student:not(.focusProjection) .slideIdentity h2{font-size:clamp(16px,1.6vw,23px);margin:2px 0;color:#163b62}
+body.student:not(.focusProjection) #slideLesson{font-size:12px;color:#53687c}
+body.student:not(.focusProjection) #clockBox{background:#e9f2ff;border:1px solid #ccdef4;border-radius:9px;min-width:90px;padding:5px 10px;color:#163b62}
+body.student:not(.focusProjection) #examClock{font-size:24px;font-variant-numeric:tabular-nums}
+body.student:not(.focusProjection) .slideScroll{background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:clamp(12px,2vw,24px);scrollbar-gutter:auto}
+body.student:not(.focusProjection) #question{color:#182b40;line-height:1.55}
+body.student:not(.focusProjection) #question .option{min-height:50px;border:1px solid #cfdae6;border-radius:9px;background:#fff;padding:10px 12px;gap:10px}
+body.student:not(.focusProjection) #question .choiceLetter{width:32px;height:32px;min-width:32px;border-radius:50%;font-size:16px}
+body.student:not(.focusProjection) #question .tfRow{background:#fff;border:1px solid #dbe5ef;padding:12px}
+body.student:not(.focusProjection) #question .tf label{min-width:72px;min-height:40px;padding:6px 10px}
+body.student:not(.focusProjection) .slideBottom{background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:8px;gap:6px}
+body.student:not(.focusProjection) .slideBottom .controls{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+body.student:not(.focusProjection) .slideBottom .controls button{min-height:40px;flex:1 1 auto;font-size:13px;padding:8px 12px}
+body.student:not(.focusProjection) #submitExam{background:#146348;color:white}
+body.student:not(.focusProjection) .slideCredit{font-size:11px;color:#53687c}
+#lhmExamPanel{display:none}
+@media(min-width:1050px){
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) #presentView{display:grid;grid-template-columns:minmax(0,1fr) 282px;grid-template-rows:auto minmax(0,1fr) auto auto;align-items:stretch}
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) .slideHead{grid-area:1/1/2/3}
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) .slideScroll{grid-area:2/1/3/2}
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) .slideBottom{grid-area:3/1/4/3}
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) .slideCredit{grid-area:4/1/5/3}
+body.student.examStudent.lhmExamPanelActive:not(.publicFinished):not(.examLocked):not(.focusProjection) #lhmExamPanel{display:block;grid-area:2/2/3/3;overflow:auto;min-height:0;background:white;border:1px solid #dbe5ef;border-radius:12px;padding:15px;align-self:stretch;position:static;max-height:none}
+body.student.examStudent #question .choiceGrid{grid-template-columns:1fr}
+}
+#lhmExamPanel h3{margin:0 0 8px;font-size:16px;color:#163b62}
+#lhmExamPanel .lhmProgressText{font-size:13px;color:#4c6277;margin:0 0 8px}
+#lhmExamPanel progress{width:100%;height:8px;accent-color:#1766ba}
+#lhmExamPanel .lhmExamGroup{margin:15px 0 8px;font-size:12px;font-weight:700;color:#344d67}
+#lhmExamPanel .lhmExamGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#lhmExamPanel .lhmExamGrid button{min-width:0;min-height:38px;border:1px solid #d5dfea;background:#fff;color:#314b65;border-radius:7px;padding:3px;font-size:14px;font-variant-numeric:tabular-nums}
+#lhmExamPanel .lhmExamGrid button.answered{background:#e1f0ff;border-color:#8bb8e5;color:#155ba1}
+#lhmExamPanel .lhmExamGrid button.current{outline:2px solid #1766ba;outline-offset:1px;font-weight:800}
+#lhmExamPanel .lhmExamGrid button.locked{border-color:#c46c72;color:#a12430}
+#lhmExamPanel .lhmLegend{font-size:11px;color:#53687c;line-height:1.6;margin-top:14px}
+@media(max-width:1049px){body.student:not(.focusProjection) #presentView{padding:8px!important;gap:6px}body.student:not(.focusProjection) .slideHead{padding:8px 10px}body.student:not(.focusProjection) .slideScroll{padding:12px}body.student:not(.focusProjection) .slideBottom .controls button{flex:1 1 28%;min-height:42px;font-size:12px;padding:6px}body.student:not(.focusProjection) #question .tf label{flex:1;min-width:0}}

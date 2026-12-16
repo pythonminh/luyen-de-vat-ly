@@ -605,7 +605,32 @@ function saveViolations(){try{localStorage.setItem(violationKey(),JSON.stringify
 function restoreViolations(){try{const v=JSON.parse(localStorage.getItem(violationKey())||"null");if(!v)return;violations=validViolations(v.violations);pendingViolation=!!v.pending;if(!startedAt&&v.startedAt){startedAt=Number(v.startedAt);deadline=startedAt+duration*60000;studentInfo=v.studentInfo||studentInfo;pos=Number.isInteger(v.pos)&&v.pos>=0&&v.pos<queue.length?v.pos:pos;answers=v.answers||answers}for(const x of violations){const k=key(queue[x.index]);if(x.answer===undefined)delete answers[k];else answers[k]=x.answer}}catch{}}
 function violationSummary(){return "Cảnh báo "+violations.length+"/3 · "+new Set(violations.map(v=>v.index)).size+" câu bị khóa"}
 function violationLog(){return violations.map((v,i)=>(i+1)+". "+partName(queue[v.index]?.kind)+" · Câu "+navigationInfo(queue,v.index).partNumber+" · "+v.reason+" · "+new Date(v.at).toLocaleString("vi-VN")).join("\n")}
-function updateExamProgress(){if(!examMode)return;let nav=navigationInfo(queue,pos),n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(nav.rank+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length+(nav.mixed?" · Số gốc "+(pos+1):"")+(student?" · "+violationSummary():"");}
+function updateExamProgress(){if(!examMode)return;let nav=navigationInfo(queue,pos),n=queue.filter(q=>C.complete(q,answers[key(q)])).length;$("slideCounter").textContent=(nav.rank+1)+"/"+queue.length+" · Đã làm "+n+"/"+queue.length+(nav.mixed?" · Số gốc "+(pos+1):"")+(student?" · "+violationSummary():"");lhmRenderExamPanel();}
+function lhmRenderExamPanel(){
+ if(!student||!examMode||!startedAt||!queue.length||submitted||examLock){document.body.classList.remove("lhmExamPanelActive");return}
+ let panel=$("lhmExamPanel");if(!panel){panel=el("aside",undefined,$("presentView"));panel.id="lhmExamPanel";panel.setAttribute("aria-label","Bảng số câu hỏi")}
+ document.body.classList.add("lhmExamPanelActive");
+ const oldScroll=panel.scrollTop;panel.replaceChildren();
+ el("h3","Phiếu làm bài",panel);
+ const done=queue.filter(q=>C.complete(q,answers[key(q)])).length;
+ el("p","Đã làm "+done+"/"+queue.length+" · Còn "+(queue.length-done),panel).className="lhmProgressText";
+ const progress=el("progress",undefined,panel);progress.max=queue.length;progress.value=done;progress.setAttribute("aria-label","Tiến độ làm bài");
+ for(const group of tocGroups(queue)){
+  el("div",group.title,panel).className="lhmExamGroup";
+  const grid=el("div",undefined,panel);grid.className="lhmExamGrid";
+  for(const [n,{q,i}] of group.items.entries()){
+   const answered=C.complete(q,answers[key(q)]),locked=isQuestionLocked(i),btn=el("button",String(n+1),grid);
+   btn.type="button";btn.classList.toggle("answered",answered);btn.classList.toggle("current",i===pos);btn.classList.toggle("locked",locked);
+   if(i===pos)btn.setAttribute("aria-current","true");
+   btn.setAttribute("aria-label",partName(q.kind)+" · Câu "+(n+1)+" · "+(locked?"Bị khóa":answered?"Đã làm":"Chưa làm"));
+   btn.disabled=!!pendingViolation;
+   btn.onclick=()=>{if(submitted||pendingViolation||examLock)return;pos=i;saveExam();show()};
+  }
+ }
+ el("p","Viền đậm: đang làm · Xanh nhạt: đã trả lời · Trắng: chưa trả lời · Viền đỏ: bị khóa",panel).className="lhmLegend";
+ panel.scrollTop=oldScroll;
+}
+
 let pilotPromise;
 async function getSharedQuestion(f,id,v){
  let q;if(f){let entry=files.get(f);if(!entry)throw Error("Tệp trong link không còn ở phiên bản ngân hàng này.");q=(await getFile(entry)).rows.find(x=>x.id===id)}
