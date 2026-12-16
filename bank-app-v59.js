@@ -6,7 +6,7 @@ const cache=new Map(),files=new Map();
 function el(tag,txt,parent){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n}
 function error(s){$("error").textContent=s||""}
 function typeset(nodes){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(nodes).catch(()=>{});else if(window.MathJax?.startup?.promise)window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise(nodes)).catch(()=>{})}
-function readImage(f,name){if(!f)return null;let p=name.trim().replace(/\\/g,"/");let base=f.path.split("/");base.pop();let resolve=(parts)=>{let a=[];for(let v of parts){if(v==="..")a.pop();else if(v&&v!==".")a.push(v)}return a.join("/")};let candidates=[p,resolve([...base,...p.split("/")])];for(let n of [...candidates])if(!/\.[a-z]+$/i.test(n))candidates.push(n+".png",n+".jpg",n+".jpeg");for(let x of candidates)if(manifest.images[x])return manifest.images[x];return null}
+function readImage(f,name){if(!f)return null;let p=name.trim().replace(/^"(.*)"$/,"$1").replace(/\\/g,"/");let base=f.path.split("/");base.pop();let resolve=(parts)=>{let a=[];for(let v of parts){if(v==="..")a.pop();else if(v&&v!==".")a.push(v)}return a.join("/")};let candidates=[p,resolve([...base,...p.split("/")])];for(let n of [...candidates])if(!/\.[a-z]+$/i.test(n))candidates.push(n+".png",n+".jpg",n+".jpeg");for(let x of candidates)if(manifest.images[x])return manifest.images[x];return null}
 // Compile actual source using browser TeX/WASM. Existing images are explicitly fallbacks.
 const TIKZ_CDN="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/";
 let tikzEnginePromise=null;
@@ -85,37 +85,88 @@ function renderTexList(inner,env,root,f,depth){
  let n=0;for(let p of parts){let row=el("div",undefined,box);row.className="texListRow";if(p.label!==null){let mark=el("span",undefined,row);mark.className="texListLabel";if(p.label)render(p.label,mark,f,depth+1);else mark.textContent=env==="itemchoice"?String.fromCharCode(97+n)+")":env==="enumerate"?String(n+1)+".":"•";n++}let body=el("div",undefined,row);body.className="texListBody";render(p.text.trim(),body,f,depth+1)}
 }
 
+
+// V111: display compatibility, without changing original LaTeX or IDs.
+function lhmNormalizeMath(s){
+ const map={muT:"\\mu\\mathrm{T}",mum:"\\mu\\mathrm{m}",alphamax:"\\alpha_{\\max}",Deltal:"\\Delta l",Deltaa:"\\Delta a",RightarrowT:"\\Rightarrow T",Rightarrowf:"\\Rightarrow f",Leftrightarrowk:"\\Leftrightarrow k"};
+ return String(s||"").replace(/\\([A-Za-z]+)\b/g,(all,k)=>Object.prototype.hasOwnProperty.call(map,k)?map[k]:all).replace(/\\nguon\s*\{([^{}]*)\}/g,(_,v)=>"\\text{ (Nguồn: "+v.replace(/([#$%&_])/g,"\\$1")+")}");
+}
+function lhmFindEnvEnd(s,from,env){
+ const re=/\\(begin|end)\s*\{([^{}]+)\}/g;re.lastIndex=from;let n=1,m;
+ while((m=re.exec(s))){if(m[2]!==env)continue;n+=m[1]==="begin"?1:-1;if(!n)return {start:m.index,end:re.lastIndex}}
+ return null;
+}
+function lhmTableSplit(s){
+ let rows=[],row=[],start=0,brace=0,env=0,math="",i=0;
+ const cell=end=>{row.push(s.slice(start,end))};
+ while(i<s.length){
+  if(s[i]==="\\"){
+   let e=/^\\(begin|end)\s*\{[^{}]+\}/.exec(s.slice(i));if(e){env=Math.max(0,env+(e[1]==="begin"?1:-1));i+=e[0].length;continue}
+   if(s.startsWith("\\(",i)||s.startsWith("\\[",i)){math=s[i+1]==="("?"\\)":"\\]";i+=2;continue}
+   if(math&&s.startsWith(math,i)){i+=math.length;math="";continue}
+   if(s[i+1]==="\\"&&!brace&&!env&&!math){cell(i);rows.push(row);row=[];i+=2;const opt=C.group(s,i,"[","]");if(opt)i=opt.end;start=i;continue}
+   i+=Math.min(2,s.length-i);continue
+  }
+  if(s[i]==="$"){let d=s[i+1]==="$"?"$$":"$";if(!math)math=d;else if(math===d)math="";i+=d.length;continue}
+  if(s[i]==="{")brace++;else if(s[i]==="}")brace=Math.max(0,brace-1);
+  else if(s[i]==="&"&&!brace&&!env&&!math){cell(i);start=i+1}
+  i++;
+ }
+ cell(s.length);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function lhmTableCell(raw){
+ let t=raw.trim().replace(/^(?:\\(?:hline|toprule|midrule|bottomrule|addlinespace)\b(?:\[[^\]]*\])?\s*|\\(?:cline|cmidrule)\s*\{[^{}]*\}\s*)+/g,""),colspan=1,rowspan=1;
+ for(let n=0;n<2;n++){let c=/^\\(multicolumn|multirow)(?![A-Za-z])/.exec(t);if(!c)break;let i=c[0].length,o=C.group(t,i,"[","]");if(o)i=o.end;const a=C.group(t,i),b=a&&C.group(t,a.end),d=b&&C.group(t,b.end);if(!d||!/^[1-9]\d?$/.test(a.value.trim()))break;const k=Number(a.value);if(c[1]==="multirow")rowspan=k;else colspan=k;t=d.value+t.slice(d.end);}
+ return {text:t,colspan,rowspan};
+}
+function lhmRenderTable(inner,env,root,f,depth){
+ let pos=0;if(env==="tabularx"){const w=C.group(inner,pos);if(!w)return false;pos=w.end}
+ const opt=C.group(inner,pos,"[","]");if(opt)pos=opt.end;
+ const spec=C.group(inner,pos);if(!spec)return false;
+ const wrap=el("div",undefined,root);wrap.className="texTableScroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Bảng số liệu, có thể cuộn ngang");wrap.tabIndex=0;
+ const table=el("table",undefined,wrap);table.className="texTable";
+ let occupied=[];
+ for(const rawRow of lhmTableSplit(inner.slice(spec.end))){const cells=rawRow.map(lhmTableCell);if(!cells.some(x=>x.text.trim()))continue;let tr=el("tr",undefined,table),col=0;
+ for(const c of cells){if(occupied[col]>0&&!c.text.trim()&&c.colspan===1){col++;continue}while(occupied[col]>0)col++;let td=el("td",undefined,tr);td.colSpan=c.colspan;td.rowSpan=c.rowspan;render(c.text,td,f,depth+1);for(let k=0;k<c.colspan;k++)occupied[col+k]=c.rowspan;col+=c.colspan}
+ occupied=occupied.map(x=>Math.max(0,(x||0)-1));
+ }return true;
+}
+
 function render(s,root,f,depth=0){
   if(depth>12){el("pre",s,root);return}
-  s=String(s||"");let i=0;const add=t=>{if(!t)return;let lines=t.split(/(\n[ \t]*\n+|\n[ \t]*(?=(?:[a-d]\s*[.)]|[1-9]\d*\s*\)|Bước\s+\d+|Kết luận\s*:|Nhận xét\s*:|Áp dụng\s*:)))/i);for(let j=0;j<lines.length;j++){if(j%2){el("br",undefined,root);if(/\n[ \t]*\n/.test(lines[j]))el("br",undefined,root)}else if(lines[j])el("span",lines[j],root).className="textext"}};const display=t=>{let d=el("div",t,root);d.className="texmath texDisplay"};
+  s=String(s||"");let i=0;const add=t=>{if(!t)return;let lines=t.split(/(\n[ \t]*\n+|\n[ \t]*(?=(?:[a-d]\s*[.)]|[1-9]\d*\s*\)|Bước\s+\d+|Kết luận\s*:|Nhận xét\s*:|Áp dụng\s*:)))/i);for(let j=0;j<lines.length;j++){if(j%2){el("br",undefined,root);if(/\n[ \t]*\n/.test(lines[j]))el("br",undefined,root)}else if(lines[j])el("span",lines[j],root).className="textext"}};const display=t=>{let d=el("div",lhmNormalizeMath(t),root);d.className="texmath texDisplay"};
   while(i<s.length){
-    if(s[i]==="$"){let delim=s[i+1]==="$"?"$$":"$",end=s.indexOf(delim,i+delim.length);if(end>=0){if(delim==="$$")display(s.slice(i,end+delim.length));else el("span",s.slice(i,end+delim.length),root).className="texmath";i=end+delim.length;continue}}
-    if(s.startsWith("\\(",i)||s.startsWith("\\[",i)){let close=s[i+1]==="("?"\\)":"\\]",end=s.indexOf(close,i+2);if(end>=0){if(s[i+1]==="[")display(s.slice(i,end+2));else el("span",s.slice(i,end+2),root).className="texmath";i=end+2;continue}}
+    if(s[i]==="$"){let delim=s[i+1]==="$"?"$$":"$",end=s.indexOf(delim,i+delim.length);if(end>=0){if(delim==="$$")display(s.slice(i,end+delim.length));else el("span",lhmNormalizeMath(s.slice(i,end+delim.length)),root).className="texmath";i=end+delim.length;continue}}
+    if(s.startsWith("\\(",i)||s.startsWith("\\[",i)){let close=s[i+1]==="("?"\\)":"\\]",end=s.indexOf(close,i+2);if(end>=0){if(s[i+1]==="[")display(s.slice(i,end+2));else el("span",lhmNormalizeMath(s.slice(i,end+2)),root).className="texmath";i=end+2;continue}}
     if(s[i]!=="\\"){let j=i+1;while(j<s.length&&s[j]!=="\\"&&s[j]!=="$")j++;add(s.slice(i,j));i=j;continue}
     let m=/^\\([A-Za-z]+|.)/.exec(s.slice(i));if(!m){add(s[i++]);continue}
     let cmd=m[1],end=i+m[0].length,opt=C.group(s,end,"[","]");if(opt)end=opt.end;
     let arg=C.group(s,end);
     if(cmd==="begin"&&arg){
-      let env=arg.value,stop="\\end{"+env+"}",j=s.indexOf(stop,arg.end);
-      if(j>=0){
+      let env=arg.value,match=lhmFindEnvEnd(s,arg.end,env),j=match?.start??-1;
+      if(match){
         let inner=s.slice(arg.end,j);
         if(["tikzpicture","axis","circuitikz","pspicture","picture"].includes(env)){
-          const source=s.slice(i,j+stop.length),key=C.clean(source).replace(/\s+/g," ").trim(),url=f?.solutionFigure||manifest?.tikzImages?.[key];
+          const source=s.slice(i,match.end),key=C.clean(source).replace(/\s+/g," ").trim(),url=f?.solutionFigure||manifest?.tikzImages?.[key];
           createTikzFigure(source,root,url,env);
         }
-        else if(["tabular","tabularx","array"].includes(env)){let spec=C.group(inner,0);if(spec){let wrap=el("div",undefined,root);wrap.className="texTableScroll";wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Bảng số liệu, có thể cuộn ngang");wrap.tabIndex=0;let table=el("table",undefined,wrap);table.className="texTable";let text=inner.slice(spec.end).replace(/\\hline\b/g,"");for(let line of text.split(/\\\\(?:\[[^\]]*\])?/)){if(!line.trim())continue;let tr=el("tr",undefined,table);for(let cell of line.split("&"))render(cell,el("td",undefined,tr),f,depth+1)}}else el("pre",inner,root).className="texraw"}
-        else if(["itemchoice","itemize","enumerate"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
-        else if(["align","align*","equation","equation*","gather","gather*","gathered","multline","multline*"].includes(env)){const w=/^align/.test(env)?"\\begin{aligned}"+inner+"\\end{aligned}":/^gather|^multline/.test(env)?"\\begin{gathered}"+inner+"\\end{gathered}":inner;display("\\["+w+"\\]")}
-        else{let d=el("details",undefined,root);el("summary","Khối LaTeX: "+env,d);el("pre",s.slice(i,j+stop.length),d).className="texraw"}
-        i=j+stop.length;continue;
+        else if(["tabular","tabularx","array","longtable"].includes(env)){if(!lhmRenderTable(inner,env,root,f,depth))el("pre",inner,root).className="texraw"}
+        else if(["itemchoice","itemize","enumerate"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage","quote","quotation","figure","table"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;const p=C.group(body,0,"[","]");if(p)body=body.slice(p.end);if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
+        else if(["align","align*","aligned","equation","equation*","gather","gather*","gathered","multline","multline*"].includes(env)){const w=/^align/.test(env)?"\\begin{aligned}"+inner+"\\end{aligned}":/^gather|^multline/.test(env)?"\\begin{gathered}"+inner+"\\end{gathered}":inner;display("\\["+w+"\\]")}
+        else{let d=el("details",undefined,root);el("summary","Khối LaTeX: "+env,d);el("pre",s.slice(i,match.end),d).className="texraw"}
+        i=match.end;continue;
       }
     }
-    if(cmd==="immini"&&arg){let b=C.group(s,arg.end);if(b){let grid=el("div",undefined,root);grid.className="immini";render(arg.value,el("div",undefined,grid),f,depth+1);render(b.value,el("div",undefined,grid),f,depth+1);i=b.end;continue}}
+    if(["immini","imminiL","imminiR"].includes(cmd)&&arg){let b=C.group(s,arg.end);if(b){let grid=el("div",undefined,root);grid.className="immini";render(arg.value,el("div",undefined,grid),f,depth+1);render(b.value,el("div",undefined,grid),f,depth+1);i=b.end;continue}}
     if(cmd==="includegraphics"&&arg){let url=readImage(f,arg.value);if(url){let im=el("img",undefined,root);im.className="diagram";im.src=url;im.alt="Hình từ ngân hàng đề";im.onerror=()=>im.replaceWith(el("span","Không tải được hình: "+arg.value))}else el("div","Thiếu hình nguồn: "+arg.value,root).className="warning";i=arg.end;continue}
     if(cmd==="resizebox"&&arg){let b=C.group(s,arg.end),c=b&&C.group(s,b.end);if(c){render(c.value,root,f,depth+1);i=c.end;continue}}
     if(["textbf","textit","emph","underline","text","mathrm","boxed"].includes(cmd)&&arg){let b=el(cmd==="textbf"?"strong":cmd==="textit"||cmd==="emph"?"em":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
     if(["item","itemch","itemchoice","\\","par","newline","linebreak","smallskip","medskip","bigskip"].includes(cmd)){el("br",undefined,root);if(["item","itemch","itemchoice"].includes(cmd))add(opt?opt.value+" ":"• ");i=end;continue}
     if(cmd==="dangbt"&&arg){i=arg.end;continue}
+    if(cmd==="nguon"&&arg){let b=el("small"," (Nguồn: "+arg.value+")",root);b.className="textext";i=arg.end;continue}
+    if(["label","vspace","hspace","setlength","addtolength"].includes(cmd)&&arg){i=arg.end;if(["setlength","addtolength"].includes(cmd)){let b=C.group(s,i);if(b)i=b.end}continue}
+    if(["section","subsection","subsubsection","paragraph","caption","textnormal","textrm","textsf","texttt","mbox"].includes(cmd)&&arg){let b=el(/section|paragraph/.test(cmd)?"h4":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
+    if(["hoac","heva"].includes(cmd)&&arg){display("\\["+lhmNormalizeMath("\\"+cmd+"{"+arg.value+"}")+"\\]");i=arg.end;continue}
     if(cmd==="textcolor"&&arg){let b=C.group(s,arg.end);if(b){let span=el("span",undefined,root),color=arg.value.trim();if(/^(red|blue|green|black|gray|purple|orange|brown)$/.test(color))span.style.color=color;render(b.value,span,f,depth+1);i=b.end;continue}}
     if(cmd==="color"&&arg){i=arg.end;continue}
     if(["True","bfseries","itshape","rmfamily","allowbreak","protect"].includes(cmd)){i=end;continue}

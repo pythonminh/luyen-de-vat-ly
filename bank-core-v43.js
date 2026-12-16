@@ -15,9 +15,9 @@ const BankCore=(function makeCore(){
       const lead=group(body,0,"[","]");if(lead)body=body.slice(lead.end).trim();
       let sol="",issue=[];const sc=command(body,"loigiai");
       if(sc){let a=take(body,sc,1);if(a.args.length){sol=a.args[0];body=body.slice(0,sc.start)+body.slice(a.end)}else issue.push("Lời giải thiếu dấu ngoặc")}
-      const cmds=["choiceTF","choice","shortans"].map(x=>command(body,x)).filter(Boolean).sort((a,b)=>a.start-b.start);
+      const cmds=["choiceTFt","choiceTF","choice","shortans"].map(x=>command(body,x)).filter(Boolean).sort((a,b)=>a.start-b.start);
       let kind="TL",options=[],answer="",valid=false;
-      if(cmds.length){let c=cmds[0],n=c.name==="shortans"?1:4,a=take(body,c,n);kind={choice:"TN",choiceTF:"DS",shortans:"TLN"}[c.name];
+      if(cmds.length){let c=cmds[0],n=c.name==="shortans"?1:4,a=take(body,c,n);kind={choice:"TN",choiceTF:"DS",choiceTFt:"DS",shortans:"TLN"}[c.name];
         if(kind==="TLN"){answer=(a.args[0]||"").trim().replace(/^\$|\$$/g,"").trim();valid=!!answer}
         else{options=a.args.map(t=>({correct:/\\True(?![A-Za-z])/.test(t),text:t.replace(/\\True(?![A-Za-z])/g,"").trim()}));valid=options.length===4&&options.every(o=>o.text)&& (kind==="DS"||options.filter(o=>o.correct).length===1)}
         body=body.slice(0,c.start)+body.slice(a.end);if(!valid)issue.push("Thiếu hoặc sai cấu trúc đáp án");if(cmds.length>1){valid=false;issue.push("Nhiều lệnh đáp án trong một câu")}
