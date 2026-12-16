@@ -132,8 +132,45 @@ function lhmRenderTable(inner,env,root,f,depth){
  }return true;
 }
 
+
+// V112: web equivalents of the bank's _lenh/lythuyet.tex.
+const lhmEduEnvs=Object.freeze({
+ phuongphap:["Phương pháp giải","method"],vidumau:["Bài mẫu","example"],dangmau:["Dạng mẫu","method",1],
+ kienthuc:["Kiến thức cốt lõi","knowledge"],hoatdong:["Hoạt động","activity",1],
+ emcobiet:["Em có biết","note"],emdahoc:["Em đã học","knowledge"],emcothe:["Em có thể","activity"],
+ traloi:["Trả lời / ghi chú của em","solution"],vd:["Ví dụ","example"],
+ loigiai:["Lời giải","solution"],chuy:["Chú ý","note"],luuy:["Lưu ý","note"],
+ ghichu:["Ghi chú","note"],ghinho:["Ghi nhớ","knowledge"],
+ dinhnghia:["Định nghĩa","knowledge"],dinhly:["Định lí","knowledge"],
+ tinhchat:["Tính chất","knowledge"],nhanxet:["Nhận xét","note"],
+ baitap:["Bài tập","example"],vidu:["Ví dụ","example"]
+});
+function lhmEduBox(root,title,tone){
+ const box=el("section",undefined,root);box.className="lhmEduBlock lhmEdu-"+tone;
+ const heading=el("h4",title,box);heading.className="lhmEduTitle";
+ const body=el("div",undefined,box);body.className="lhmEduBody";return {box,heading,body};
+}
+function lhmIsTeaching(f){return !!f?.lhmTeaching||/^(?:lt|pp)\.tex$/i.test(f?.name||"")}
+function lhmRenderEduEnv(env,inner,root,f,depth){
+ if(!Object.prototype.hasOwnProperty.call(lhmEduEnvs,env))return false;
+ const [title,tone,args]=lhmEduEnvs[env],b=lhmEduBox(root,title,tone);
+ let body=inner,option=C.group(body,0,"[","]");if(option){render(option.value,b.heading,f,depth+1);body=body.slice(option.end)}
+ if(args){const g=C.group(body,0);if(g){el("span"," · ",b.heading);render(g.value,b.heading,f,depth+1);body=body.slice(g.end)}}
+ render(body,b.body,f,depth+1);return true;
+}
+function lhmEduExampleOptions(s,i,cmd,arg,root,f,depth){
+ if(!lhmIsTeaching(f)||!["choice","choiceTF","choiceTFt","shortans"].includes(cmd)||!arg)return null;
+ let p=arg.end,opts=[arg.value];const count=cmd==="shortans"?1:4;
+ while(opts.length<count){const g=C.group(s,p);if(!g)return null;opts.push(g.value);p=g.end}
+ if(cmd==="shortans"){let b=lhmEduBox(root,"Đáp số","solution");render(opts[0],b.body,f,depth+1);return p}
+ const ds=cmd!=="choice",wrap=el("div",undefined,root);wrap.className="lhmEduOptions";
+ const marked=[];opts.forEach((v,n)=>{const row=el("div",undefined,wrap);el("strong",ds?"abcd"[n]+") ":"ABCD"[n]+". ",row);if(/\\True(?![A-Za-z])/.test(v))marked.push(n);render(v.replace(/\\True(?![A-Za-z])/g,""),row,f,depth+1)});
+ if(ds||marked.length===1){const label=ds?opts.map((_,n)=>"abcd"[n]+") "+(marked.includes(n)?"Đúng":"Sai")).join(" · "):"ABCD"[marked[0]];el("div","Đáp án nguồn: "+label,wrap).className="lhmEduAnswer"}
+ return p;
+}
+
 function render(s,root,f,depth=0){
-  if(depth>12){el("pre",s,root);return}
+  if(depth>24){el("pre",s,root);return}
   s=String(s||"");let i=0;const add=t=>{if(!t)return;let lines=t.split(/(\n[ \t]*\n+|\n[ \t]*(?=(?:[a-d]\s*[.)]|[1-9]\d*\s*\)|Bước\s+\d+|Kết luận\s*:|Nhận xét\s*:|Áp dụng\s*:)))/i);for(let j=0;j<lines.length;j++){if(j%2){el("br",undefined,root);if(/\n[ \t]*\n/.test(lines[j]))el("br",undefined,root)}else if(lines[j])el("span",lines[j],root).className="textext"}};const display=t=>{let d=el("div",lhmNormalizeMath(t),root);d.className="texmath texDisplay"};
   while(i<s.length){
     if(s[i]==="$"){let delim=s[i+1]==="$"?"$$":"$",end=s.indexOf(delim,i+delim.length);if(end>=0){if(delim==="$$")display(s.slice(i,end+delim.length));else el("span",lhmNormalizeMath(s.slice(i,end+delim.length)),root).className="texmath";i=end+delim.length;continue}}
@@ -151,21 +188,29 @@ function render(s,root,f,depth=0){
           createTikzFigure(source,root,url,env);
         }
         else if(["tabular","tabularx","array","longtable"].includes(env)){if(!lhmRenderTable(inner,env,root,f,depth))el("pre",inner,root).className="texraw"}
-        else if(["itemchoice","itemize","enumerate"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage","quote","quotation","figure","table"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;const p=C.group(body,0,"[","]");if(p)body=body.slice(p.end);if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
-        else if(["align","align*","aligned","equation","equation*","gather","gather*","gathered","multline","multline*"].includes(env)){const w=/^align/.test(env)?"\\begin{aligned}"+inner+"\\end{aligned}":/^gather|^multline/.test(env)?"\\begin{gathered}"+inner+"\\end{gathered}":inner;display("\\["+w+"\\]")}
+        else if(lhmRenderEduEnv(env,inner,root,f,depth)){}
+        else if(["itemchoice","itemize","enumerate","description"].includes(env))renderTexList(inner,env,root,f,depth);else if(["center","flushleft","flushright","multicols","minipage","quote","quotation","figure","table"].includes(env)){let b=el("div",undefined,root);b.className="texBlock "+env;let body=inner;const p=C.group(body,0,"[","]");if(p)body=body.slice(p.end);if(env==="multicols"||env==="minipage"){let g=C.group(body,0);if(g)body=body.slice(g.end)}render(body,b,f,depth+1)}
+        else if(["align","align*","aligned","equation","equation*","gather","gather*","gathered","multline","multline*","cases"].includes(env)){const w=env==="cases"?"\\begin{cases}"+inner+"\\end{cases}":/^align/.test(env)?"\\begin{aligned}"+inner+"\\end{aligned}":/^gather|^multline/.test(env)?"\\begin{gathered}"+inner+"\\end{gathered}":inner;display("\\["+w+"\\]")}
         else{let d=el("details",undefined,root);el("summary","Khối LaTeX: "+env,d);el("pre",s.slice(i,match.end),d).className="texraw"}
         i=match.end;continue;
       }
     }
+    const eduEnd=lhmEduExampleOptions(s,i,cmd,arg,root,f,depth);if(eduEnd!==null){i=eduEnd;continue}
+    if(lhmIsTeaching(f)&&cmd==="loigiai"&&arg){const b=lhmEduBox(root,"Lời giải","solution");render(arg.value,b.body,f,depth+1);i=arg.end;continue}
+    if(cmd==="Blythuyet"){el("h3","Lý thuyết",root).className="lhmEduHeading";i=end;continue}
+    if(["chuy","luuy","ghichu","vidu","ghinho"].includes(cmd)&&arg){const b=lhmEduBox(root,({chuy:"Chú ý",luuy:"Lưu ý",ghichu:"Ghi chú",vidu:"Ví dụ",ghinho:"Ghi nhớ"})[cmd],cmd==="vidu"?"example":cmd==="ghinho"?"knowledge":"note");render(arg.value,b.body,f,depth+1);i=arg.end;continue}
+    if(["haicotchay","kienthuccot"].includes(cmd)&&arg){const b=C.group(s,arg.end);if(b){const grid=el("div",undefined,root);grid.className="immini lhmEduColumns";render(arg.value,el("div",undefined,grid),f,depth+1);render(b.value,el("div",undefined,grid),f,depth+1);i=b.end;continue}}
+    if(cmd==="captionof"&&arg){const b=C.group(s,arg.end);if(b){const caption=el("div",undefined,root);caption.className="lhmEduCaption";render(b.value,caption,f,depth+1);i=b.end;continue}}
+    if(cmd==="input"&&arg&&/(?:^|\/)_lenh\/lythuyet\.tex$/.test(arg.value.trim())){i=arg.end;continue}
     if(["immini","imminiL","imminiR"].includes(cmd)&&arg){let b=C.group(s,arg.end);if(b){let grid=el("div",undefined,root);grid.className="immini";render(arg.value,el("div",undefined,grid),f,depth+1);render(b.value,el("div",undefined,grid),f,depth+1);i=b.end;continue}}
     if(cmd==="includegraphics"&&arg){let url=readImage(f,arg.value);if(url){let im=el("img",undefined,root);im.className="diagram";im.src=url;im.alt="Hình từ ngân hàng đề";im.onerror=()=>im.replaceWith(el("span","Không tải được hình: "+arg.value))}else el("div","Thiếu hình nguồn: "+arg.value,root).className="warning";i=arg.end;continue}
     if(cmd==="resizebox"&&arg){let b=C.group(s,arg.end),c=b&&C.group(s,b.end);if(c){render(c.value,root,f,depth+1);i=c.end;continue}}
-    if(["textbf","textit","emph","underline","text","mathrm","boxed"].includes(cmd)&&arg){let b=el(cmd==="textbf"?"strong":cmd==="textit"||cmd==="emph"?"em":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
+    if(["textbf","indam","textit","emph","underline","text","mathrm","boxed"].includes(cmd)&&arg){let b=el(["textbf","indam"].includes(cmd)?"strong":cmd==="textit"||cmd==="emph"?"em":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
     if(["item","itemch","itemchoice","\\","par","newline","linebreak","smallskip","medskip","bigskip"].includes(cmd)){el("br",undefined,root);if(["item","itemch","itemchoice"].includes(cmd))add(opt?opt.value+" ":"• ");i=end;continue}
     if(cmd==="dangbt"&&arg){i=arg.end;continue}
     if(cmd==="nguon"&&arg){let b=el("small"," (Nguồn: "+arg.value+")",root);b.className="textext";i=arg.end;continue}
     if(["label","vspace","hspace","setlength","addtolength"].includes(cmd)&&arg){i=arg.end;if(["setlength","addtolength"].includes(cmd)){let b=C.group(s,i);if(b)i=b.end}continue}
-    if(["section","subsection","subsubsection","paragraph","caption","textnormal","textrm","textsf","texttt","mbox"].includes(cmd)&&arg){let b=el(/section|paragraph/.test(cmd)?"h4":"span",undefined,root);render(arg.value,b,f,depth+1);i=arg.end;continue}
+    if(["section","subsection","subsubsection","paragraph","subparagraph","caption","textnormal","textrm","textsf","texttt","mbox"].includes(cmd)&&arg){let b=el(/section|paragraph/.test(cmd)?(cmd==="section"?"h2":cmd==="subsection"?"h3":cmd==="subsubsection"?"h4":"h5"):"span",undefined,root);if(/section|paragraph/.test(cmd))b.className="lhmEduHeading";render(arg.value,b,f,depth+1);i=arg.end;continue}
     if(["hoac","heva"].includes(cmd)&&arg){display("\\["+lhmNormalizeMath("\\"+cmd+"{"+arg.value+"}")+"\\]");i=arg.end;continue}
     if(cmd==="textcolor"&&arg){let b=C.group(s,arg.end);if(b){let span=el("span",undefined,root),color=arg.value.trim();if(/^(red|blue|green|black|gray|purple|orange|brown)$/.test(color))span.style.color=color;render(b.value,span,f,depth+1);i=b.end;continue}}
     if(cmd==="color"&&arg){i=arg.end;continue}
@@ -211,7 +256,7 @@ function setRows(newRows){rows=newRows;picked=new Set();$("filters").hidden=!row
 async function openFile(f){
  let seq=++loadSeq;bankMode();bankLessonAll=false;active=f;refreshGithubBankLinks();for(let b of $("tree").querySelectorAll("button"))b.classList.toggle("active",b.dataset.file===f.id);
  $("breadcrumb").textContent=[f.subject,f.grade,displayChapter(f),displayLesson(f)].join(" › ");$("lessonTitle").textContent=displayLesson(f)+" · "+displayFile(f);$("loadStatus").textContent="Đang đọc LaTeX…";$("fileActions").hidden=false;$("documentSource").hidden=true;setRows([]);
- try{let data=await getFile(f);if(seq!==loadSeq)return;setRows(data.rows);$("loadStatus").textContent=data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(!rows.length){const dest=$("documentSource");dest.hidden=false;dest.replaceChildren();if(role(f)==="Lý thuyết"||role(f)==="Phương pháp"){const content=C.clean(data.raw).replace(/\\input\s*\{[^{}]*\}/g,"").trim();const placeholder=/Chưa soạn|Các ý kiến thức cốt lõi của bài/i.test(content);if(placeholder)el("p","Tệp nguồn đang là mẫu, chưa có nội dung hoàn chỉnh. Không tự sinh lý thuyết.",dest).className="warning";if(content)render(content,el("div",undefined,dest),f);else el("p","Tệp nguồn chưa có nội dung.",dest);const details=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",details);el("pre",data.raw,details);typeset([dest])}else{dest.textContent="Tệp này không có câu hỏi tương tác.";if(data.raw.trim()){const d=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",d);el("pre",data.raw,d)}}}}
+ try{let data=await getFile(f);if(seq!==loadSeq)return;const teaching=lhmIsTeaching(f);setRows(teaching?[]:data.rows);$("loadStatus").textContent=teaching?role(f)+" · Đọc trực tiếp nội dung LaTeX nguồn":data.rows.length+" câu · "+data.rows.filter(q=>q.gradable).length+" câu có cấu trúc đáp án hợp lệ (chưa duyệt nội dung).";if(teaching||!rows.length){const dest=$("documentSource");dest.hidden=false;dest.replaceChildren();if(role(f)==="Lý thuyết"||role(f)==="Phương pháp"){const content=C.clean(data.raw).replace(/\\input\s*\{[^{}]*\}/g,"").trim();const placeholder=/Chưa soạn|Các ý kiến thức cốt lõi của bài/i.test(content);if(placeholder)el("p","Tệp nguồn đang là mẫu, chưa có nội dung hoàn chỉnh. Không tự sinh lý thuyết.",dest).className="warning";if(content){const view=el("div",undefined,dest);view.className="lhmTeachingDocument";render(content,view,{...f,lhmTeaching:true});}else el("p","Tệp nguồn chưa có nội dung.",dest);const details=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",details);el("pre",data.raw,details);typeset([dest])}else{dest.textContent="Tệp này không có câu hỏi tương tác.";if(data.raw.trim()){const d=el("details",undefined,dest);el("summary","Xem mã TeX nguồn",d);el("pre",data.raw,d)}}}}
  catch(e){if(seq===loadSeq){$("loadStatus").textContent=e.message;error(e.message)}}
 }
 $("loadLesson").onclick=async()=>{if(!active)return;bankLessonAll=true;let seq=++loadSeq;let same=manifest.files.filter(f=>lessonKey(f)===lessonKey(active)&&role(f)==="Bài tập");$("loadStatus").textContent="Đang đọc "+same.length+" tệp…";let data=await Promise.allSettled(same.map(getFile));if(seq!==loadSeq)return;let list=data.filter(x=>x.status==="fulfilled").flatMap(x=>x.value.rows);let seen=new Set();list=list.filter(q=>{let k=q.text+"|"+JSON.stringify(q.options)+"|"+q.answer;if(seen.has(k))return false;seen.add(k);return true});setRows(list);$("documentSource").hidden=true;$("lessonTitle").textContent=displayLesson(active);$("loadStatus").textContent=list.length+" câu sau khi loại trùng nội dung chính xác · "+data.filter(x=>x.status==="rejected").length+" tệp không đọc được."};
