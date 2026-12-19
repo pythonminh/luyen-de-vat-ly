@@ -1,0 +1,9 @@
+name = "lhm-exam-codes"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+# Add a D1 binding named DB after creating a database.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "lhm-exam-codes"
+# database_id = "<D1_DATABASE_ID>"
