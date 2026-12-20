@@ -1,0 +1,584 @@
+\section{Đề kiểm tra học kì 1 Vật lí 11 -- THPT Trần Văn Giàu}
+\label{sec:dehk1ly11tvg}
+%\input{Khaibao/phieulambai}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setcounter{dang}{0}
+\setcounter{dn}{0}
+\setcounter{vd}{0}
+%\tableofcontents
+%\hienthiloigiai
+%\anloigiai
+% Nguồn: Đề kiến nghị kiểm tra HK1 -- Sở GD&ĐT TP.HCM -- Trường THPT Trần Văn Giàu -- thời gian 45 phút
+% Hình vẽ bằng TikZ, vẽ lại từ đề giấy.
+
+%=====================================================%
+\subsection{Trắc nghiệm. Mỗi câu hỏi thí sinh chỉ chọn một phương án.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ans}[Ans/dehk1ly11tvgTN]
+\Opensolutionfile{ansex}[Ans/LGdehk1ly11tvgTN]
+
+%%----------Câu 1----------%%
+\begin{ex}%[NB - Bài 2]
+	\dangbt{Các đại lượng đặc trưng của dao động điều hòa}
+	Biên độ dao động là
+	\choice
+	{\True độ dịch chuyển cực đại của vật tính từ vị trí cân bằng}
+	{độ dịch chuyển cực tiểu của vật tính từ vị trí cân bằng}
+	{độ dịch chuyển cực đại của vật tính từ vị trí biên}
+	{độ dịch chuyển cực tiểu của vật tính từ vị trí biên}
+	\loigiai{
+		Biên độ $A$ là độ lớn cực đại của li độ, tức độ dịch chuyển cực đại
+		của vật tính từ vị trí cân bằng.
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}%[NB - Bài 3]
+	\dangbt{Phương trình vận tốc trong dao động điều hòa}
+	Một vật dao động điều hòa theo phương trình
+	$x=A\cos(\omega t+\varphi)$. Vận tốc của vật được tính bằng công thức
+	\choice
+	{$v=\omega^2A\cos(\omega t+\varphi)$}
+	{$v=\omega A\sin(\omega t+\varphi)$}
+	{$v=-\omega^2A\cos(\omega t+\varphi)$}
+	{\True $v=-\omega A\sin(\omega t+\varphi)$}
+	\loigiai{
+		Vận tốc là đạo hàm của li độ theo thời gian:
+		\[
+		v=x'=-\omega A\sin(\omega t+\varphi).
+		\]
+	}
+\end{ex}
+
+%%----------Câu 3----------%%
+\begin{ex}%[NB - Bài 3]
+	\dangbt{Tốc độ cực đại trong dao động điều hòa}
+	Vật dao động điều hòa với biên độ $A$, tần số góc $\omega$, tần số $f$
+	và chu kì $T$. Tốc độ cực đại là
+	\choice
+	{$v_{\max}=A\cdot\dfrac{f}{2\pi}$}
+	{$v_{\max}=A\cdot\dfrac{T}{2\pi}$}
+	{\True $v_{\max}=A\cdot2\pi f$}
+	{$v_{\max}=A\cdot2\pi T$}
+	\loigiai{
+		\[
+		v_{\max}=\omega A=2\pi f\cdot A.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 4----------%%
+\begin{ex}%[TH - Bài 5]
+	\dangbt{Động năng trong dao động điều hòa}
+	Một vật nhỏ khối lượng $m$ dao động điều hòa trên trục $Ox$ theo
+	phương trình $x=A\cos\omega t$. Động năng của vật tại thời điểm $t$ là
+	\choice
+	{$W_\text{đ}=\dfrac{1}{2}mA^2\omega^2\cos^2\omega t$}
+	{$W_\text{đ}=mA^2\omega^2\sin^2\omega t$}
+	{\True $W_\text{đ}=\dfrac{1}{2}m\omega^2A^2\sin^2\omega t$}
+	{$W_\text{đ}=2m\omega^2A^2\sin^2\omega t$}
+	\loigiai{
+		Với $v=-\omega A\sin\omega t$:
+		\[
+		W_\text{đ}=\dfrac{1}{2}mv^2=\dfrac{1}{2}m\omega^2A^2\sin^2\omega t.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 5----------%%
+\begin{ex}%[NB - Bài 6]
+	\dangbt{Dao động tắt dần}
+	Một vật dao động tắt dần có các đại lượng giảm liên tục theo thời gian là
+	\choice
+	{\True biên độ và năng lượng}
+	{li độ và tốc độ}
+	{biên độ và tốc độ}
+	{biên độ và gia tốc}
+	\loigiai{
+		Dao động tắt dần có biên độ và cơ năng giảm dần theo thời gian;
+		li độ, tốc độ, gia tốc vẫn biến thiên tuần hoàn chứ không giảm liên tục.
+	}
+\end{ex}
+
+%%----------Câu 6----------%%
+\begin{ex}%[TH - Bài 2]
+	\dangbt{Đọc đồ thị li độ -- thời gian}
+	Đồ thị li độ theo thời gian $x_1$, $x_2$ của hai chất điểm dao động
+	điều hòa được mô tả như hình bên. Phát biểu nào sau đây là đúng?
+	\begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.9]
+	\foreach \x in {0.6,1.2,...,7.2} \draw[gray!50, dashed] (\x,-1.6) -- (\x,1.6);
+	\foreach \y in {-1.5,-0.75,0.75,1.5} \draw[gray!50, dashed] (0,\y) -- (7.2,\y);
+	\draw[->] (0,0) -- (7.8,0) node[right] {$t\,(\mathrm{s})$};
+	\draw[->] (0,-1.8) -- (0,2) node[above] {$x\,(\mathrm{cm})$};
+	\node[above left, inner sep=1.5pt] at (0,0) {$O$};
+	\foreach \x/\l in {1.2/0{,}2,2.4/0{,}4,3.6/0{,}6,4.8/0{,}8,6/1{,}0} \node[below, fill=white, inner sep=1pt] at (\x,0) {\small $\l$};
+	\foreach \y/\l in {1.5/10,0.75/5,-0.75/-5,-1.5/-10} \node[left] at (0,\y) {\small $\l$};
+	\draw[thick, domain=0:7.2, samples=200, smooth] plot (\x, {1.5*cos(75*\x-60)});
+	\draw[thick, domain=0:7.2, samples=200, smooth] plot (\x, {0.75*cos(75*\x-150)});
+	\node at (7.05,-1.35) {$x_1$};
+	\node at (7.25,0.95) {$x_2$};
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$x_1$, $x_2$ đều có chu kì là $0{,}4\ \mathrm{s}$}
+	{$x_1$, $x_2$ đều có biên độ là $10\ \mathrm{cm}$}
+	{$x_1$ biến thiên chậm hơn $x_2$ là $0{,}2\ \mathrm{s}$}
+	{\True $x_1$ biến thiên sớm pha $\dfrac{\pi}{2}$ so với $x_2$}
+	\loigiai{
+		Hai đồ thị có cùng chu kì $T=0{,}8\ \mathrm{s}$, biên độ lần lượt là
+		$10\ \mathrm{cm}$ và $5\ \mathrm{cm}$. Đồ thị $x_1$ đạt cực đại sớm hơn
+		$x_2$ một khoảng $\dfrac{T}{4}=0{,}2\ \mathrm{s}$, nên $x_1$ sớm pha
+		$\dfrac{\pi}{2}$ so với $x_2$.
+	}
+\end{ex}
+
+%%----------Câu 7----------%%
+\begin{ex}%[TH - Bài 3]
+	\dangbt{Đọc đồ thị vận tốc -- thời gian}
+	Hình bên mô tả sự biến thiên vận tốc theo thời gian của một vật dao động
+	điều hòa. Vận tốc tại thời điểm $t=0{,}3\ \mathrm{s}$ có giá trị
+	\begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.9]
+	\foreach \x in {0.4,0.8,...,6} \draw[gray!50, dashed] (\x,-1.6) -- (\x,1.6);
+	\foreach \y in {-1.5,-1,-0.5,0.5,1,1.5} \draw[gray!50, dashed] (0,\y) -- (6,\y);
+	\draw[->] (0,0) -- (6.6,0) node[right] {$t\,(\mathrm{s})$};
+	\draw[->] (0,-1.8) -- (0,2) node[above] {$v\,(\mathrm{m/s})$};
+	\node[above left, inner sep=1.5pt] at (0,0) {$O$};
+	\foreach \x/\l in {0.8/0{,}1,1.6/0{,}2,2.4/0{,}3,3.2/0{,}4,4/0{,}5,4.8/0{,}6,5.6/0{,}7} \node[below, fill=white, inner sep=1pt] at (\x,0) {\small $\l$};
+	\foreach \y/\l in {1.5/0{,}30,1/0{,}20,0.5/0{,}10,-0.5/-0{,}10,-1/-0{,}20,-1.5/-0{,}30} \node[left] at (0,\y) {\small $\l$};
+	\draw[thick, domain=0:6, samples=200, smooth] plot (\x, {1.5*cos(112.5*\x)});
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{$0{,}2\ \mathrm{m/s}$}
+	{$-0{,}2\ \mathrm{m/s}$}
+	{\True $0\ \mathrm{cm/s}$}
+	{$0{,}3\ \mathrm{m/s}$}
+	\loigiai{
+		Tại $t=0{,}3\ \mathrm{s}$, đồ thị cắt trục thời gian nên $v=0$.
+	}
+\end{ex}
+
+%%----------Câu 8----------%%
+\begin{ex}%[NB - Bài 9]
+	\dangbt{Sóng ngang, sóng dọc}
+	Để phân loại sóng ngang và sóng dọc người ta dựa vào
+	\choice
+	{tốc độ truyền sóng và bước sóng}
+	{phương truyền sóng và tần số sóng}
+	{\True phương dao động và phương truyền sóng}
+	{phương dao động và tốc độ truyền sóng}
+	\loigiai{
+		Sóng ngang có phương dao động vuông góc với phương truyền sóng;
+		sóng dọc có phương dao động trùng với phương truyền sóng.
+	}
+\end{ex}
+
+%%----------Câu 9----------%%
+\begin{ex}%[NB - Bài 9]
+	\dangbt{Sự truyền sóng cơ}
+	Phát biểu nào sau đây là \textbf{sai} khi nói về quá trình truyền sóng cơ?
+	\choice
+	{Quá trình truyền sóng là quá trình truyền dao động trong môi trường đàn hồi}
+	{Quá trình truyền sóng là quá trình truyền năng lượng}
+	{Quá trình truyền sóng là quá trình truyền pha dao động}
+	{\True Quá trình truyền sóng là quá trình truyền các phần tử vật chất}
+	\loigiai{
+		Khi sóng truyền, các phần tử vật chất chỉ dao động quanh vị trí cân bằng,
+		không truyền đi theo sóng.
+	}
+\end{ex}
+
+%%----------Câu 10----------%%
+\begin{ex}%[NB - Bài 8]
+	\dangbt{Nhiễu xạ sóng}
+	Khi sóng nước truyền qua một khe hở giữa một dải đất như hình bên,
+	hiện tượng này được gọi là
+	\begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, scale=0.8]
+	\foreach \y in {0,0.4,...,2} \draw[thick] (-1,\y) -- (1,\y);
+	\foreach \y in {0.2,1,1.8} \draw[->, gray, very thick] (0,\y-0.15) -- (0,\y+0.2);
+	\fill (-1.4,2.3) rectangle (-0.2,2.5);
+	\fill (0.2,2.3) rectangle (1.4,2.5);
+	\foreach \r in {0.4,0.8,...,2} \draw[thick] (0,2.5) ++(25:\r) arc (25:155:\r);
+\end{tikzpicture}
+	\end{center}
+	\choice
+	{giao thoa sóng}
+	{\True nhiễu xạ sóng}
+	{phản xạ sóng}
+	{truyền sóng}
+	\loigiai{
+		Sóng bị lệch khỏi phương truyền thẳng khi đi qua khe hở và lan ra phía sau
+		vật cản: đó là hiện tượng nhiễu xạ sóng.
+	}
+\end{ex}
+
+%%----------Câu 11----------%%
+\begin{ex}%[TH - Bài 8]
+	\dangbt{Độ lệch pha giữa hai điểm trên phương truyền sóng}
+	Tại nguồn $O$, phương trình dao động của sóng là $u=a\cos(\omega t)$,
+	gọi $\lambda$ là bước sóng, $v$ là tốc độ truyền sóng. Hai điểm $M$, $N$
+	nằm trên phương truyền sóng cách nhau một đoạn $d$ sẽ dao động lệch pha
+	nhau một góc
+	\choice
+	{$\Delta\varphi=\dfrac{2\pi\lambda}{d}$}
+	{$\Delta\varphi=\dfrac{4\pi d}{\lambda}$}
+	{\True $\Delta\varphi=\dfrac{2\pi d}{\lambda}$}
+	{$\Delta\varphi=\dfrac{\pi d}{\lambda}$}
+	\loigiai{
+		\[
+		\Delta\varphi=\dfrac{2\pi d}{\lambda}.
+		\]
+	}
+\end{ex}
+
+%%----------Câu 12----------%%
+\begin{ex}%[NB - Bài 8]
+	\dangbt{Liên hệ tốc độ, bước sóng, chu kì}
+	Một sóng cơ hình sin có chu kì $T$ lan truyền trong một môi trường với
+	bước sóng $\lambda$. Tốc độ truyền sóng trong môi trường là
+	\choice
+	{$v=\dfrac{T}{2\lambda}$}
+	{\True $v=\dfrac{\lambda}{T}$}
+	{$v=\dfrac{T}{\lambda}$}
+	{$v=\dfrac{\lambda}{2T}$}
+	\loigiai{
+		Trong một chu kì sóng truyền được quãng đường $\lambda$, nên
+		$v=\dfrac{\lambda}{T}$.
+	}
+\end{ex}
+
+%%----------Câu 13----------%%
+\begin{ex}%[NB - Bài 11]
+	\dangbt{Nhận biết bản chất và tính chất của sóng điện từ}
+	Sóng điện từ
+	\choice
+	{là sóng dọc và truyền được trong chân không}
+	{\True là sóng ngang và truyền được trong chân không}
+	{là sóng dọc và không truyền được trong chân không}
+	{là sóng ngang và không truyền được trong chân không}
+	\loigiai{
+		Sóng điện từ là sóng ngang ($\vec E\perp\vec B\perp\vec v$) và truyền được
+		trong chân không.
+	}
+\end{ex}
+
+%%----------Câu 14----------%%
+\begin{ex}%[NB - Bài 12]
+	\dangbt{Nhận biết hiện tượng và điều kiện giao thoa sóng}
+	Trong giao thoa sóng cơ, hai nguồn kết hợp là hai nguồn dao động
+	\choice
+	{cùng biên độ nhưng khác tần số dao động}
+	{cùng tần số nhưng khác phương dao động}
+	{cùng phương, cùng biên độ nhưng có hiệu số pha thay đổi theo thời gian}
+	{\True cùng phương, cùng tần số và có hiệu số pha không đổi theo thời gian}
+	\loigiai{
+		Hai nguồn kết hợp dao động cùng phương, cùng tần số và có hiệu số pha
+		không đổi theo thời gian.
+	}
+\end{ex}
+
+%%----------Câu 15----------%%
+\begin{ex}%[NB - Bài 9]
+	\dangbt{Sóng ngang, sóng dọc}
+	Một sóng dọc truyền trong một môi trường thì phương dao động của các phần tử
+	môi trường
+	\choice
+	{là phương ngang}
+	{là phương thẳng đứng}
+	{\True trùng với phương truyền sóng}
+	{vuông góc với phương truyền sóng}
+	\loigiai{
+		Sóng dọc có phương dao động của phần tử trùng với phương truyền sóng.
+	}
+\end{ex}
+
+%%----------Câu 16----------%%
+\begin{ex}%[TH - Bài 8]
+	\dangbt{Sóng truyền qua các môi trường}
+	Khi một sóng cơ truyền từ không khí vào nước thì đại lượng nào sau đây
+	\textbf{không} đổi?
+	\choice
+	{Tốc độ truyền sóng}
+	{\True Tần số của sóng}
+	{Bước sóng}
+	{Biên độ của sóng}
+	\loigiai{
+		Tần số sóng do nguồn quyết định nên không đổi khi sóng đổi môi trường;
+		tốc độ truyền sóng thay đổi nên bước sóng $\lambda=\dfrac{v}{f}$ cũng thay đổi.
+	}
+\end{ex}
+
+%%----------Câu 17----------%%
+\begin{ex}%[TH - Bài 8]
+	\dangbt{Các đại lượng đặc trưng của sóng}
+	Phát biểu nào sau đây về đại lượng đặc trưng của sóng cơ học là
+	\textbf{không} đúng?
+	\choice
+	{Năng lượng sóng là năng lượng dao động của phần tử trong môi trường}
+	{Chu kì, tần số của sóng chính bằng chu kì, tần số dao động của các phần tử dao động}
+	{\True Tốc độ của sóng chính bằng tốc độ dao động của các phần tử dao động}
+	{Bước sóng là quãng đường sóng truyền đi được trong một chu kì}
+	\loigiai{
+		Tốc độ truyền sóng là tốc độ lan truyền dao động trong môi trường,
+		khác với tốc độ dao động của các phần tử.
+	}
+\end{ex}
+
+%%----------Câu 18----------%%
+\begin{ex}%[NB - Bài 11]
+	\dangbt{Thang sóng điện từ}
+	Ánh sáng khả kiến có bản chất là sóng điện từ, và
+	\choice
+	{có thể nhìn thấy được và trong chân không có bước sóng từ $380\ \mathrm{\mu m}$ đến $1\,000\ \mathrm{\mu m}$}
+	{không thể nhìn thấy được và trong chân không có bước sóng từ vài $\mathrm{nm}$ đến $380\ \mathrm{nm}$}
+	{không thể nhìn thấy được và trong chân không có bước sóng từ $760\ \mathrm{nm}$ đến vài milimét ($\mathrm{mm}$)}
+	{\True có thể nhìn thấy được và trong chân không có bước sóng từ $0{,}38\ \mathrm{\mu m}$ đến $0{,}76\ \mathrm{\mu m}$}
+	\loigiai{
+		Ánh sáng khả kiến nhìn thấy được, có bước sóng trong chân không từ
+		$0{,}38\ \mathrm{\mu m}$ đến $0{,}76\ \mathrm{\mu m}$.
+	}
+\end{ex}
+
+%%----------Câu 19----------%%
+\begin{ex}%[NB - Bài 12]
+	\dangbt{Điều kiện cực đại, cực tiểu giao thoa}
+	Trong thí nghiệm giao thoa sóng ở mặt nước, hai nguồn kết hợp dao động
+	cùng pha theo phương thẳng đứng phát ra hai sóng có bước sóng $\lambda$.
+	Cực đại giao thoa tại các điểm có hiệu đường đi từ hai nguồn sóng truyền
+	tới đó bằng
+	\choice
+	{$(k+0{,}25)\lambda$ với $k=0;\pm1;\pm2;\ldots$}
+	{\True $k\lambda$ với $k=0;\pm1;\pm2;\ldots$}
+	{$(k+0{,}5)\lambda$ với $k=0;\pm1;\pm2;\ldots$}
+	{$(k+0{,}75)\lambda$ với $k=0;\pm1;\pm2;\ldots$}
+	\loigiai{
+		Hai nguồn cùng pha: cực đại giao thoa khi $d_2-d_1=k\lambda$.
+	}
+\end{ex}
+
+%%----------Câu 20----------%%
+\begin{ex}%[VD - Bài 8]
+	\dangbt{Phương trình sóng}
+	Một sóng cơ học lan truyền trong môi trường vật chất. Tại một điểm cách
+	nguồn $x\ (\mathrm{m})$ có phương trình sóng
+	$u=4\cos\left(\dfrac{\pi}{3}t-\dfrac{2\pi}{3}x\right)\ (\mathrm{cm})$.
+	Tốc độ truyền sóng trong môi trường là
+	\choice
+	{$2\ \mathrm{m/s}$}
+	{$1\ \mathrm{m/s}$}
+	{\True $0{,}5\ \mathrm{m/s}$}
+	{$1{,}5\ \mathrm{m/s}$}
+	\loigiai{
+		Đối chiếu với $u=A\cos\left(\omega t-\dfrac{2\pi x}{\lambda}\right)$:
+		\[
+		\begin{aligned}
+			\omega&=\dfrac{\pi}{3}\ \mathrm{rad/s}\Rightarrow T=\dfrac{2\pi}{\omega}=6\ \mathrm{s},\\
+			\dfrac{2\pi}{\lambda}&=\dfrac{2\pi}{3}\Rightarrow\lambda=3\ \mathrm{m},\\
+			v&=\dfrac{\lambda}{T}=\dfrac{3}{6}=0{,}5\ \mathrm{m/s}.
+		\end{aligned}
+		\]
+	}
+\end{ex}
+
+\Closesolutionfile{ans}
+\Closesolutionfile{ansex}
+
+%=====================================================%
+\subsection{Đúng sai. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansbook}[Ansbook/dehk1ly11tvgTF]
+\Opensolutionfile{ansex}[Ans/LGTFdehk1ly11tvgTF]
+
+%%----------Câu 1----------%%
+\begin{ex}%[TH - Bài 5]
+	\dangbt{Phương trình dao động, vận tốc, gia tốc, cơ năng}
+	Một vật nhỏ dao động điều hòa trên phương $Ox$, có phương trình li độ
+	$x=10\cos(2\pi t)\ (\mathrm{cm})$. Hãy nhận định đúng -- sai một số ý sau.
+	\choiceTF
+	{Đồ thị li độ -- thời gian trong dao động điều hòa là hình elip}
+	{\True Công thức tính cơ năng dao động là $W=0{,}5m\omega^2A^2$}
+	{\True Vận tốc của vật tại thời điểm $t=\dfrac{1}{8}\ \mathrm{s}$ là $-10\pi\sqrt{2}\ \mathrm{cm/s}$}
+	{Gia tốc cực đại là $20\pi\ \mathrm{cm/s^2}$}
+	\loigiai{
+		\begin{itemchoice}
+		\item (NB)
+
+			Đồ thị li độ -- thời gian là đường hình sin, không phải hình elip.
+
+		\item (NB)
+
+			\[
+			W=\dfrac{1}{2}m\omega^2A^2=0{,}5m\omega^2A^2.
+			\]
+
+		\item (TH)
+
+			\[
+			v=-\omega A\sin(\omega t)=-2\pi\cdot10\cdot\sin\left(2\pi\cdot\dfrac{1}{8}\right)
+			=-10\pi\sqrt{2}\ \mathrm{cm/s}.
+			\]
+
+		\item (TH)
+
+			\[
+			a_{\max}=\omega^2A=(2\pi)^2\cdot10=40\pi^2\ \mathrm{cm/s^2}\approx395\ \mathrm{cm/s^2}.
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+%%----------Câu 2----------%%
+\begin{ex}%[VD - Bài 8]
+	\dangbt{Đọc đồ thị sóng}
+	Một sóng cơ lan truyền dọc theo chiều dương của trục $Ox$ như đồ thị hình
+	bên, tần số truyền sóng là $10\ \mathrm{Hz}$. Hãy nhận định đúng -- sai
+	một số ý sau.
+	\begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=1]
+	\foreach \x in {1,2,3,4} \draw[gray!50, dashed] (\x,-1.1) -- (\x,1.1);
+	\foreach \y in {-1,1} \draw[gray!50, dashed] (0,\y) -- (4.5,\y);
+	\draw[->] (0,0) -- (5,0) node[right] {$x\,(\mathrm{cm})$};
+	\draw[->] (0,-1.3) -- (0,1.5) node[above] {$u\,(\mathrm{mm})$};
+	\node[above left, inner sep=1.5pt] at (0,0) {$O$};
+	\node[below right] at (1,0) {\small $4$};
+	\node[left] at (0,-1) {\small $-5$};
+	\draw[thick, domain=0:4.5, samples=200, smooth] plot (\x, {cos(90*\x)});
+	\fill (1,0) circle (1.5pt) (3,0) circle (1.5pt);
+	\node[above left] at (3,0) {$M$};
+\end{tikzpicture}
+	\end{center}
+	\choiceTF
+	{\True Trong sự truyền sóng cơ, tần số dao động của một phần tử môi trường có sóng truyền qua được gọi là tần số sóng}
+	{Phần tử sóng tại $M$ đang đi lên}
+	{Bước sóng là $8\ \mathrm{cm}$}
+	{\True Tốc độ truyền sóng là $160\ \mathrm{cm/s}$}
+	\loigiai{
+		\begin{itemchoice}
+		\item (NB)
+
+			Tần số dao động của các phần tử môi trường bằng tần số sóng.
+
+		\item (TH)
+
+			Sóng truyền theo chiều dương $Ox$; điểm $M$ nằm ở sườn đi lên của
+			đồ thị (phía trước là đỉnh sóng, phía sau là hõm sóng), nên phần tử
+			tại $M$ đang đi xuống.
+
+		\item (TH)
+
+			Khoảng cách giữa hai điểm liên tiếp có $u=0$ (tại $4\ \mathrm{cm}$ và
+			$12\ \mathrm{cm}$) là $\dfrac{\lambda}{2}=8\ \mathrm{cm}$, nên
+			$\lambda=16\ \mathrm{cm}$.
+
+		\item (VD)
+
+			\[
+			v=\lambda f=16\cdot10=160\ \mathrm{cm/s}.
+			\]
+		\end{itemchoice}
+	}
+\end{ex}
+
+\Closesolutionfile{ansex}
+\Closesolutionfile{ansbook}
+
+%=====================================================%
+\subsection{Tự luận}
+\setcounter{ex}{0}
+%------------------------------------------------------%
+\Opensolutionfile{ansex}[Ans/LGTLdehk1ly11tvgBT]
+
+%%----------Bài 1----------%%
+\begin{bt}%[VD - Bài 2]
+	\dangbt{Viết phương trình dao động từ đồ thị}
+	Một vật nhỏ thực hiện dao động điều hòa có đồ thị như hình bên.
+	\begin{center}
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.9]
+	\foreach \x in {0.7,1.4,...,4.9} \draw[gray!50, dashed] (\x,-1.1) -- (\x,1.1);
+	\foreach \y in {-1,-0.5,0.5,1} \draw[gray!50, dashed] (0,\y) -- (5.1,\y);
+	\draw[->] (0,0) -- (5.7,0) node[right] {$t\,(\mathrm{s})$};
+	\draw[->] (0,-1.3) -- (0,1.5) node[above] {$x\,(\mathrm{cm})$};
+	\node[above left, inner sep=1.5pt] at (0,0) {$O$};
+	\node[above left] at (2.1,0) {\small $0{,}3$};
+	\node[left] at (0,-0.5) {\small $-4$};
+	\draw[thick, domain=0:5.04, samples=200, smooth] plot (\x, {cos(85.714*\x+90)});
+\end{tikzpicture}
+	\end{center}
+	Dựa vào đồ thị:
+	\begin{enumerate}[a)]
+		\item Xác định biên độ và chu kì dao động.
+		\item Viết phương trình dao động.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Mỗi ô theo phương thẳng đứng ứng với $4\ \mathrm{cm}$, li độ cực đại
+			chiếm $2$ ô nên $A=8\ \mathrm{cm}$.
+
+			Từ $t=0$ đến $t=0{,}3\ \mathrm{s}$, vật đi từ vị trí cân bằng xuống biên
+			âm rồi trở về vị trí cân bằng:
+			\[
+			\dfrac{T}{2}=0{,}3\ \mathrm{s}\Rightarrow T=0{,}6\ \mathrm{s}.
+			\]
+			\item
+			\[
+			\omega=\dfrac{2\pi}{T}=\dfrac{2\pi}{0{,}6}=\dfrac{10\pi}{3}\ \mathrm{rad/s}.
+			\]
+			Tại $t=0$: $x=0$ và vật đi theo chiều âm nên $\varphi=\dfrac{\pi}{2}$.
+			\[
+			x=8\cos\left(\dfrac{10\pi}{3}t+\dfrac{\pi}{2}\right)\ (\mathrm{cm}).
+			\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%----------Bài 2----------%%
+\begin{bt}%[VD - Bài 8]
+	\dangbt{Tốc độ truyền sóng và bước sóng}
+	Người ta gây ra một dao động với tần số $20\ \mathrm{Hz}$ ở đầu $O$ của một
+	sợi dây rất dài, tạo nên sóng ngang hình sin lan truyền trên dây. Sau
+	$6\ \mathrm{s}$, sóng truyền được quãng đường $9{,}3\ \mathrm{m}$. Tính:
+	\begin{enumerate}[a)]
+		\item Tốc độ truyền sóng trên dây.
+		\item Sóng truyền trên dây có bước sóng bằng bao nhiêu $\mathrm{cm}$?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item
+			\[
+			v=\dfrac{s}{t}=\dfrac{9{,}3}{6}=1{,}55\ \mathrm{m/s}.
+			\]
+			\item
+			\[
+			\lambda=\dfrac{v}{f}=\dfrac{1{,}55}{20}=0{,}0775\ \mathrm{m}=7{,}75\ \mathrm{cm}.
+			\]
+		\end{enumerate}
+	}
+\end{bt}
+
+%%----------Bài 3----------%%
+\begin{bt}%[VDC - Bài 8]
+	\dangbt{Bài toán hai điểm cùng pha trên phương truyền sóng}
+	Sóng ngang truyền trên mặt chất lỏng với tần số $f=100\ \mathrm{Hz}$. Trên
+	cùng phương truyền sóng, ta thấy hai điểm cách nhau $15\ \mathrm{cm}$ dao
+	động cùng pha nhau. Tính tốc độ truyền sóng theo đơn vị $\mathrm{m/s}$.
+	Biết tốc độ truyền sóng này nằm trong khoảng từ $2{,}8\ \mathrm{m/s}$ đến
+	$3{,}4\ \mathrm{m/s}$.
+	\loigiai{
+		Hai điểm dao động cùng pha:
+		\[
+		\begin{aligned}
+			d&=k\lambda=k\dfrac{v}{f}\Rightarrow v=\dfrac{df}{k}=\dfrac{0{,}15\cdot100}{k}=\dfrac{15}{k}\ \mathrm{m/s}\quad(k=1;2;3;\ldots),\\
+			2{,}8&\le\dfrac{15}{k}\le3{,}4\Rightarrow4{,}41\le k\le5{,}36\Rightarrow k=5,\\
+			v&=\dfrac{15}{5}=3\ \mathrm{m/s}.
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+\Closesolutionfile{ansex}
