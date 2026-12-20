@@ -1,0 +1,48 @@
+/* Ngân hàng: tab Bài tập / Đề ôn thi + trang tổng quan */
+header #vipHome,#vipSlide{font-size:13px!important;font-weight:700}
+header #vipHome:before{content:none!important}
+
+@media (min-width:961px){
+ html body:not(.student):not(.presenting):not(.sharedBoot)>main{grid-template-columns:clamp(300px,24vw,380px) minmax(0,1fr)}
+}
+
+.bankTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 2px;padding:4px;background:#eef3f9;border-radius:10px}
+.bankTab{border:0;border-radius:8px;background:transparent;padding:9px 6px;font-weight:700;font-size:13.5px;color:#41566d;cursor:pointer}
+.bankTab[aria-selected="true"]{background:#fff;color:#0f3a66;box-shadow:0 1px 4px #0f2a4a22}
+
+#tree details.tabHidden{display:none}
+#tree details.examNode>summary{background:#fff7e6;border:1px solid #f3d38a;border-radius:8px;padding:4px 6px;color:#7a4b00}
+#tree details.examNode>summary>span{font-size:0}
+#tree details.examNode>summary>span:before{content:attr(data-label);font-size:15px;font-weight:700}
+#tree details.flash>summary{animation:bhFlash 1.4s}
+@keyframes bhFlash{0%,60%{background:#ffe9a8}100%{background:transparent}}
+#tree .tabEmpty{padding:8px 4px}
+
+body.bankAtHome #installArea,body.bankAtHome #refreshEditedBank{display:none}
+body.bankAtHome #loadStatus{display:none}
+#bankHome{margin-top:6px}
+.bhSwitch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.bhSwitchBtn{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 16px;border:2px solid #d7e2ee;border-radius:14px;background:#fff;cursor:pointer;color:#16324f}
+.bhSwitchBtn b{font-size:17px;color:#0f2f52}
+.bhSwitchBtn span{font-size:13px;color:#5d7186;font-weight:500}
+.bhSwitchBtn[aria-pressed="true"]{border-color:#1c5fa8;background:#f1f7ff;box-shadow:0 0 0 3px #1c5fa81f}
+.bhSwitchBtn[data-tab="de"][aria-pressed="true"]{border-color:#d39b1f;background:#fffaf0;box-shadow:0 0 0 3px #d39b1f22}
+.bhGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.bhCard{border:1px solid #dbe5f0;border-radius:14px;padding:14px;background:#fff}
+.bhCard h3{margin:0 0 10px;font-size:16px;color:#0f2f52}
+.bhChapters{display:flex;flex-direction:column;gap:6px}
+.bhChapter{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;padding:9px 11px;border:1px solid #e3ebf4;border-radius:9px;background:#f8fbfe;cursor:pointer;font-size:14px;color:#17385c}
+.bhChapter:hover{border-color:#9cc0e6;background:#eef6ff}
+.bhChapter small{flex:none;font-size:12px;color:#6b7f94;background:#fff;border:1px solid #e3ebf4;border-radius:20px;padding:1px 8px}
+.bhTerms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bhTerm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:1px solid #f0d79b;border-radius:10px;background:#fffaf0;cursor:pointer;color:#6d4300}
+.bhTerm b{font-size:15px}
+.bhTerm span{font-size:11.5px}
+.bhTerm:hover:not(.empty),.bhTerm.on{background:#ffe9b3;border-color:#d39b1f}
+.bhTerm.empty{background:#f6f7f9;border-color:#e5e8ec;color:#9aa6b2;cursor:default}
+.bhFiles:not(:empty){margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.bhListHead{font-size:12px;font-weight:700;color:#7a4b00;text-transform:uppercase;letter-spacing:.03em}
+.bhFile{text-align:left;padding:8px 10px;border:1px solid #f0d79b;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+.bhFile:hover{background:#fff4d6}
+.bhNote{margin-top:12px;font-size:13px}
+@media (max-width:700px){.bhSwitch{grid-template-columns:1fr}.bhGrid{grid-template-columns:1fr}}
