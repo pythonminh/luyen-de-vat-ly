@@ -1,0 +1,62 @@
+name: Sync Bank To Website
+
+# Đưa/sửa/xóa .tex (hoặc ảnh) trong ngan-hang/ trên main
+# -> tự cập nhật bank-manifest.json + bank-src/ trên gh-pages, website đọc ngay.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ngan-hang/**'
+      - 'scripts/sync_bank_pages.py'
+      - '.github/workflows/sync-bank-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-bank-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Wait for Worker to finish its own publish
+        # Worker ADMIN ghi main rồi gh-pages trong vài giây; chờ để không tranh nhau.
+        run: sleep 40
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: _pages
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync and push (retry if Worker pushed meanwhile)
+        env:
+          PAGES_DIR: _pages
+        run: |
+          git -C _pages config user.name 'github-actions[bot]'
+          git -C _pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            python scripts/sync_bank_pages.py
+            git -C _pages add -A bank-manifest.json bank-src bank-img
+            if git -C _pages diff --cached --quiet; then
+              echo 'Website đã khớp với ngan-hang/.'; exit 0
+            fi
+            git -C _pages commit -q -m "Auto sync bank from main ${GITHUB_SHA::7}"
+            if git -C _pages push origin HEAD:gh-pages; then exit 0; fi
+            echo "Push bị từ chối, lấy lại gh-pages và thử lần $attempt..."
+            git -C _pages fetch origin gh-pages
+            git -C _pages reset --hard origin/gh-pages
+            sleep 5
+          done
+          exit 1
