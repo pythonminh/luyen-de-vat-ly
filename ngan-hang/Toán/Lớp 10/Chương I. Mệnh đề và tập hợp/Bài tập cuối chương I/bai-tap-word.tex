@@ -1,0 +1,533 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài tập cuối chương I
+% Số câu: 33
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C1OT-W001-TN
+	Câu nào sau đây không là mệnh đề?
+	\choice
+	{Tam giác đều là tam giác có ba cạnh bằng nhau}
+	{$3<1$}
+	{$4-5=1$}
+	{\True Bạn học giỏi quá!}
+	\loigiai{
+		A. “Tam giác đều là tam giác có ba cạnh bằng nhau.” Là một mệnh đề.\\
+		B. “3<1” là một mệnh đề.\\
+		C. “4 - $5=1$” là một mệnh đề.\\
+		D. “Bạn học giỏi quá!” không là một mệnh đề.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W002-TN
+	Cho định li: “Nếu hai tam giác bằng nhau thì diện tích của chúng bằng nhau”.\\
+	Mệnh đề nào sau đây là đúng?
+	\choice
+	{Hai tam giác bằng nhau là điều kiện cần để diện tích của chúng bằng nhau}
+	{Hai tam giác bằng nhau là điều kiện cần và đủ để chúng có diện tích bằng nhau}
+	{Hai tam giác có diện tích bằng nhau là điều kiện đủ để chúng bằng nhau}
+	{\True Hai tam giác bằng nhau là điều kiện đủ để diện tích của chúng bằng nhau}
+	\loigiai{
+		Xét hai mệnh đề:\\
+		P: “Hai tam giác bằng nhau”\\
+		Q: “Hai tam giác có diện tích bằng nhau”\\
+		A. Hai tam giác bằng nhau là điều kiện cần để diện tích của chúng bằng nhau.\\
+		Mệnh đề “$P$ là điều kiện cần để có $Q$”. Ta kiểm tra mệnh đề $Q\Rightarrow P$\\
+		Dễ thấy “Hai tam giác có diện tích bằng nhau” không suy ra “Hai tam giác bằng nhau”\\
+		Vậy mệnh đề $Q\Rightarrow P$ sai.\\
+		Đáp án A sai\\
+		B. Hai tam giác bằng nhau là điều kiện cần và đủ để diện tích của chúng bằng nhau\\
+		Mệnh đề “P là điều kiện cần và đủ để có $Q$”. Ta kiểm tra mệnh đề $P\Leftrightarrow Q$\\
+		Vì $Q\Leftrightarrow P$ nên $P\Leftrightarrow Q$\\
+		Vậy mệnh đề $P\Leftrightarrow Q$ sai\\
+		Đáp án B sai\\
+		C. Hai tam giác có diện tích bằng nhau là điều kiện đủ để chúng bằng nhau\\
+		Mệnh đề “$Q$ là điều kiện đủ để có $P$”. Ta kiểm tra mệnh đề $Q\Rightarrow P$\\
+		Theo ý A, mệnh đề $Q\Rightarrow P$ sai.\\
+		Vậy đáp án C sai\\
+		D. Hai tam giác bằng nhau là điều kiện đủ để diện tích của chúng bằng nhau\\
+		Mệnh đề “P là điều kiện đủ để có $Q$”. Ta kiểm tra mệnh đề $P\Rightarrow Q$\\
+		Dễ thấy “Hai tam giác bằng nhau” thì (hiển nhiên) suy ra“Hai tam giác có diện tích bằng nhau”\\
+		Vậy mệnh đề $P\Rightarrow Q$ đúng.\\
+		Đáp án D đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W003-TN
+	Mệnh đề nào sau đây là đúng?
+	\choice
+	{$\forall x\in\mathbb{R},x^{2}>1\Rightarrow x>-1$}
+	{$\forall x\in\mathbb{R},x^{2}>1\Rightarrow x>1$}
+	{$\forall x\in\mathbb{R},x>-1\Rightarrow x^{2}>1$}
+	{\True $\forall x\in\mathbb{R},x>1\Rightarrow x^{2}>1$}
+	\loigiai{
+		A. $\forall x\in\mathbb{R},x^{2}>1\Rightarrow x>-1$\\
+		Sai, chẳng hạn với $x=-2$ thì $x^{2}=4>1$ nhưng $x=-2<-1$.\\
+		B. $\forall x\in\mathbb{R},x^{2}>1\Rightarrow x>1$\\
+		Sai, chẳng hạn với $x=-2$ thì $x^{2}=4>1$ nhưrng $x=-2<1$.\\
+		C. $\forall x\in\mathbb{R},x>-1\Rightarrow x^{2}>1$\\
+		Sai, chẳng hạn với $x=0>-1$ nhưng $x^{2}=0<1$\\
+		D. $\forall x\in\mathbb{R},x>1\Rightarrow x^{2}>1$\\
+		Đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W004-TN
+	Cho tập hợp $A=\{a;b;c\}$. Tập $A$ có bao nhiêu tập con?
+	\choice
+	{$4$}
+	{$6$}
+	{\True $8$}
+	{$10$}
+	\loigiai{
+		Tập A có các tập con là:\\
+		+) tập hợp rỗng.\\
+		+) tập con có 1 phần tử: $\{a\},\{b\}$,\{c\}\\
+		+) tập con có 2 phần tử: $\{a;b\},\{b;c\},\{c;a\}$\\
+		+) tập con có 3 phần tử: $\{a;b;c\}$ (là tập $A$)\\
+		Vậy tập $A$ có 8 tập hợp con.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W005-TN
+	Cho các tập hợp $A,B$ được minh hoạ bằng biểu đồ\\
+	Ven như hình bên. Phần tô màu xám trong hinh là biểu diễn của tập hợp nào sau đây?
+	\begin{center}
+	\includegraphics[width=4.5cm]{images/C1_CC_image48.png}
+	\end{center}
+	\choice
+	{\True $A\cap B$}
+	{$A\setminus B$}
+	{$A\cup B$}
+	{$B\setminus A$}
+	\loigiai{
+		Phần màu xám là phần giao nhau giữa tập hợp $A$ và tập hợp $B$: vừa thuộc $A$, vừa thuộc $B$.\\
+		Do đó phần màu xám là $A\cap B$
+	}
+\end{ex}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C1OT-W006-TL
+	Biểu diễn các tập hợp sau bằng biều đồ Ven:
+	\begin{enumerate}[a)]
+		\item $A=\{0;1;2;3\}$;
+		\item $B=\{$ Lan; Huệ; Trang $\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\{0;1;2;3\}$. Biểu đồ Ven:
+				\begin{center}
+				\includegraphics[width=3.2cm]{images/C1_CC_image62.png}
+				\end{center}
+			\item B = \{Lan; Huệ; Trang. Biểu đồ Ven:
+				\begin{center}
+				\includegraphics[width=3.7cm]{images/C1_CC_image63.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W007-TL
+	Phần không bị gạch trên trục số dưới đây biểu diến tập hợp số nào?
+	\begin{center}
+	\includegraphics[width=8.0cm]{images/C1_CC_image64.png}
+	\end{center}
+	\loigiai{
+		Phần không bị gạch trên trục số là $\mathbb{R}\setminus[2;5)=(-\infty;-2)\cup[5;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W008-TL
+	Cho $A=\{x\in\mathbb{N}\mid x<7\};B=\{1;2;3;6;7;8\}$. Xác định các tập hợp sau:
+	\[A\cup B;A\cap B;A\setminus B.\]
+	\loigiai{
+		\[\begin{aligned}&A=\{6;5;4;3;2;1;0;-1;-2;\ldots\}\\&B=\{1;2;3;6;7;8\}\end{aligned}\]
+		Vậy
+		\[\begin{aligned}&A\cap B=\{1;2;3;6\}\\&A\cup B=\{8;7;6;5;4;3;2;1;0;-1;-2;\ldots\}=\{x\in\mathbb{Z}\mid x<9\}\\&A\setminus B=\{5;4;0;-1;-2;-3;\ldots\}\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W009-TL
+	Cho hai tập hợp $A=[-2;3]$ và $B=(1;+\infty)$. Xác định các tập hợp sau:\\
+	$A\cap B;B\setminus A$ và $C_{\mathbb{R}}B$.
+	\loigiai{
+		Giao của hai tập hợp là $[-2;3]\cap(1;+\infty)=(1;3]$\\
+		Hợp của hai tập hợp là $[-2;3]\cup(1;+\infty)=[-2;+\infty)$\\
+		Phần bù của $B$ trong $\mathbb{R}$ là: $C_{\mathbb{R}}B=\mathbb{R}\setminus(1;+\infty)=(-\infty;1]$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W010-TL
+	Xác định các tập hợp sau và biểu diển chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(-\infty;1)\cap(0;+\infty)$;
+		\item $(4;7]\cup(-1;5)$;
+		\item $(4;7]\setminus(-3;5]$.
+	\end{enumerate}
+	\loigiai{
+		Giao của hai tập hợp là $(-\infty;1)\cap(0;+\infty)=(0;1)$\\
+		Hợp của hai tập hợp là $(4;7]\cup(-1;5)=(-1;7]$\\
+		Hiệu của tập hợp $(4;7]$ và tập hợp $(-3;5]$ là $(4;7]\setminus(-3;5]=(5;7]$
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C1OT-W011-TN
+	Tập hợp $X=\{2;5\}$ có bao nhiêu phần tử?
+	\choice
+	{$4$}
+	{Vô số}
+	{\True $2$}
+	{$3$}
+	\loigiai{
+		Đáp án đúng là C.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W012-TN
+	Liệt kê phân tử của tập hợp $B=\left\{x\in\mathbb{N}|(2x^{2}-x)(x^{2}-3x-4)=0\right\}$.
+	\choice
+	{$B=\{-1;0;4\}$}
+	{\True $B=\{0;4\}$}
+	{$B=\left\{-1;\dfrac{1}{2};0;4\right\}$}
+	{$B=\{0;1;4\}$}
+	\loigiai{
+		Ta có: $\left(2x^{2}-x\right)\left(x^{2}-3x-4\right)=0\Rightarrow\left[\begin{aligned}&2x^{2}-x=0\\&x^{2}-3x-4=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=0\\&x=\dfrac{1}{2}\\&x=-1\\&x=4\end{aligned}\right.$\\
+		Mà $x\in\mathbb{N}\Rightarrow\left[\begin{aligned}&x=0\\&x=4\end{aligned}\right.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W013-TN
+	Hãy liệt kê các phần tử của tập hợp $X=\left\{x\in\mathbb{R}|2x^{2}-5x+3=0\right\}$.
+	\choice
+	{$X=\{1\}$}
+	{$X=\left\{\dfrac{3}{2}\right\}$}
+	{$X=\{0\}$}
+	{\True $X=\left\{1;\dfrac{3}{2}\right\}$}
+	\loigiai{
+		Các phần tử của tập hợp $X=\left\{x\in\mathbb{R}|2x^{2}-5x+3=0\right\}$ là các nghiệm của phương trình $2x^{2}-5x+3=0\Leftrightarrow\left[\begin{aligned}&x=1\\&x=\dfrac{3}{2}\end{aligned}\right.$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W014-TN
+	Cho $A=\{x\in\mathbb{N}|x\le3\}$, $B=\{0;1;2;3\}$. Tập $A\cap B$ bằng
+	\choice
+	{$\{1;2;3\}$}
+	{$\{-3;-2;-1;0;1;2;3\}$}
+	{$\{0;1;2\}$}
+	{\True $\{0;1;2;3\}$}
+	\loigiai{
+		$A=\{x\in\mathbb{N}|x\le3\}=\{0;1;2;3\}$ $\Rightarrow A\cap B=\{0;1;2;3\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W015-TN
+	Cho hai tập hợp $A=\{2;4;6;9\},B=\{1;2;3;4\}$. Tập $A\setminus B$ bằng tập hợp nào sau đây?
+	\choice
+	{$\{2;4\}$}
+	{$\{1;3\}$}
+	{\True $\{6;9\}$}
+	{$\{6;9;1;3\}$}
+	\loigiai{
+		Ta có: $A\setminus B=\{x|x\in A;\mathrm{x}\notin\mathrm{B}\}=\{6;9\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W016-TN
+	Cho hai tập hợp $M,N,M\subset\mathbb{N}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$M\cap N=N$}
+	{$M\setminus\mathbb{N}=N$}
+	{\True $M\cap N=M$}
+	{$M\setminus\mathbb{N}=M$}
+	\loigiai{
+		Theo giả thiết ta có $M\subset\mathbb{N}$. Ta có sơ đồ Ven
+		\begin{center}
+		\includegraphics[width=6.3cm]{images/C1_CC_image144.png}
+		\end{center}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W017-TN
+	Kết quả của $[-4;1)\cup(-2;3]$ là
+	\choice
+	{$(-2;1)$}
+	{\True $[-4;3]$}
+	{$(-4;2]$}
+	{$(1;3]$}
+	\loigiai{
+		Cách 1: Gọi $x\in$ $[-4;1)\cup(-2;3]$, ta có: $\left[\begin{aligned}&-4\le x<1\\&-2<x\le3\end{aligned}\right.\Leftrightarrow-4\le x\le3$ $\Rightarrow$ Chọn B\\
+		Cách 2: Biểu diễn hai tập hợp $[-4;1)$ và $(-2;3]$ trên trục số rồi tìm hợp của hai tập hợp, Chọn B.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W018-TN
+	Cho các tập hợp $M=[-3;6]$ và $N=(-\infty;-2)\cup(3;+\infty)$. Khi đó $M\cap N$ là
+	\choice
+	{$(-\infty;-2)\cup[3;6]$}
+	{$(-\infty;-2)\cup[3;+\infty)$}
+	{\True $[-3;-2)\cup(3;6]$}
+	{$(-3;-2)\cup(3;6)$}
+	\loigiai{
+		Biểu diễn trục số: $-3$ $-2$ $3$ $6$ $[$ $]$ $)$ $($\\
+		$M=[-3;6]$ và $N=(-\infty;-2)\cup(3;+\infty)$.\\
+		Khi đó: $M\cap N=[-3;-2)\cup(3;6]$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W019-TN
+	Kết quả của phép toán $(-\infty;1)\cap[-1;2)$ là
+	\choice
+	{$(1;2)$}
+	{$(-\infty;2)$}
+	{\True $[-1;1)$}
+	{$(-1;1)$}
+	\loigiai{
+		Ta có $(-\infty;1)\cap[-1;2)=[-1;1)$.
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C1OT-W020-DS
+	Xét tính đúng, sai của các mệnh đề sau:
+	\choiceTF
+	{\True $x^{2}-x+1>0$}
+	{\True 24 chia hết cho 2 và cho 12}
+	{$x^{2}+1<0$}
+	{\True $\sqrt{5}$ là số vô tỉ}
+	\loigiai{
+		\begin{itemchoice}
+			\item Mệnh đề “$x^{2}-x+1>0$” đúng. Mệnh đề đúng.
+			\item Mệnh đề “24 chia hết cho 2 và cho 12” đúng. Mệnh đề đúng.
+			\item Mệnh đề “$x^{2}+1<0$” sai. Mệnh đề sai.
+			\item Mệnh đề “$\sqrt{5}$ là số vô tỉ” đúng. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W021-DS
+	Cho mệnh đề chứa biến $P(x):$ “$x>\dfrac{1}{x}$”, xét tính đúng sai của các mệnh đề sau:
+	\choiceTF
+	{$P(1)$}
+	{\True $P\left(-\dfrac{1}{3}\right)$}
+	{$\forall x\in\mathbb{N},P(x)$}
+	{\True $\exists x\in\mathbb{N},P(x)$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có $P(1):$ “$1>1$” đây là mệnh đề sai.
+			\item Ta có $P\left(-\dfrac{1}{3}\right):-\dfrac{1}{3}>-3$ đây là mệnh đề đúng.
+			\item Ta có $\forall x\in\mathbb{N},x>\dfrac{1}{x}$ là mệnh đề sai vì $P(1)$ là mệnh đề sai.
+			\item Ta có $\exists x\in\mathbb{N},x>\dfrac{1}{x}$ là mệnh đề đúng vì $P(2):2>\dfrac{1}{2}$ là mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W022-DS
+	Các câu sau đây, câu nào là mệnh đề, câu nào không phải là mệnh đề? Nếu là mệnh đề hay cho biết mệnh đề đó đúng hay sai.
+	\choiceTF
+	{\True Trong tam giác tổng ba góc bằng $180^\circ$}
+	{\True $(\sqrt{3}-\sqrt{27})^{2}$ là số nguyên}
+	{\True 16 chia 3 dư 1}
+	{\True $\sqrt{5}$ là số vô tỉ}
+	\loigiai{
+		\begin{itemchoice}
+			\item “Trong tam giác tổng ba góc bằng $180^\circ$” là mệnh đề đúng.
+			\item $(\sqrt{3}-\sqrt{27})^{2}$ là số nguyên là mệnh đề đúng.
+			\item Mệnh đề đúng.
+			\item Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W023-DS
+	Cho các tập hợp $A=\{-3;-2;-1;0;1;2;3\};B=\{0;1;4;5\};C=\{-4;-3;1;2;5;6\}$. Khi đó:
+	\choiceTF
+	{\True $A\cup B=\{-3;-2;-1;0;1;2;3;4;5\}$}
+	{$A\cap B=\{0\}$}
+	{\True $(A\cup B)\cap C=\{-3;1;2;5\}$}
+	{\True $A\cap B\cap C=\{1\}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A\cup B=\{-3;-2;-1;0;1;2;3;4;5\}$. Mệnh đề đúng.
+			\item $A\cap B=\{0;1\}$. Mệnh đề sai.
+			\item $(A\cup B)\cap C=\{-3;1;2;5\}$. Mệnh đề đúng.
+			\item $A\cap B\cap C=\{1\}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W024-DS
+	Cho đoạn $A=[-5;1],B=(-3;2)$. Khi đó:
+	\choiceTF
+	{$A\cup B=[-3;2)$}
+	{\True $A\cap B=(-3;1]$}
+	{\True $A\setminus B=[-5;-3]$}
+	{$C_{\mathbb{R}}(A\cup B)=(-\infty;-5)\cup[1;+\infty)\cdot$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $A\cup B=[-5;2)$,. Mệnh đề sai.
+			\item $A\cap B=(-3;1]$,. Mệnh đề đúng.
+			\item $A\setminus B=[-5;-3]$. Mệnh đề đúng.
+			\item $C_{\mathbb{R}}(A\cup B)=\mathbb{R}\setminus(A\cup B)=(-\infty;-5)\cup[2;+\infty)\cdot$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1OT-W025-DS
+	Cho các tập hợp $A=\{x\in\mathbb{R}\mid x\ge2\}$; $B=\{x\in\mathbb{R}\mid-3<x+1\le4\}$;\\
+	$C=\{x\in\mathbb{R}\mid-2023\le x-1<2022\}$; $D=\{x\in\mathbb{R}\mid2x\ge7\}$. Khi đó:
+	\choiceTF
+	{\True $A=[2;+\infty)$}
+	{$B=(-4;2]$}
+	{$C=[-2021;2023)$}
+	{\True $D=\left[\dfrac{7}{2};+\infty\right)$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A=[2;+\infty)$. Mệnh đề đúng.
+			\item $-3<x+1\le4\Leftrightarrow-4<x\le3;B=(-4;3]$. Mệnh đề sai.
+			\item $-2023\le x-1<2022\Leftrightarrow-2022\le x<2023$; $C=[-2022;2023)$. Mệnh đề sai.
+			\item $2x\ge7\Leftrightarrow x\ge\dfrac{7}{2}$; $D=\left[\dfrac{7}{2};+\infty\right)$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C1OT-W026-TLN
+	Cho tập $X=\left\{x\in\mathbb{N}|\left(x^{2}-4\right)(x-1)\left(2x^{2}-7x+3\right)=0\right\}$. Tính tổng $S$ các phần tử của $X$.
+	\shortans[oly]{6}
+	\loigiai{
+		Ta có: $\left(x^{2}-4\right)(x-1)\left(2x^{2}-7x+3\right)=0\Leftrightarrow\left[\begin{aligned}&x^{2}-4=0\\&x-1=0\\&2x^{2}-7x+3=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=\pm2\\&x=1\\&x=3\\&x=\dfrac{1}{2}\end{aligned}\right.$.\\
+		Vì $x\in\mathbb{N}$ nên $X=\{1;2;3\}$.\\
+		Vậy tổng $S=1+2+3=6$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W027-TLN
+	Tập hợp $A=\left\{x\in\mathbb{N}\mid(x-1)(x+2)\left(x^{3}+4x\right)=0\right\}$ có bao nhiêu phần tử?
+	\shortans[oly]{2}
+	\loigiai{
+		Ta có $(x-1)(x+2)\left(x^{3}+4x\right)=0\Leftrightarrow x(x-1)(x+2)\left(x^{2}+4\right)=0$
+		\[\Leftrightarrow\left[\begin{aligned}&x=0\\&x-1=0\\&x+2=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=1\\&x=-2\\&x=0\end{aligned}\right..\]
+		Vì $x\in\mathbb{N}$ $\Rightarrow x=0$; $x=1$. Vậy $A=\{0;1\}$ $\Rightarrow$
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C1OT-W028-TL
+	Viết lại các tập hợp sau bằng cách liệt kê các phần tử của nó:
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\left|2x^{2}-5x+3=0\right.\right\}$.
+		\item $B=\left\{x\in\mathbb{N}\left|\left(9-x^{2}\right)\left(x^{2}-3x+2\right)=0\right.\right\}$
+		\item $C=\left\{x\in\mathbb{Q}\left|\left(5-x^{2}\right)\left(x^{2}-5x+6\right)=0\right.\right\}$
+	\end{enumerate}
+	\loigiai{
+		Ta có $2x^{2}-5x+3=0$ $\Leftrightarrow\left[\begin{aligned}&x=1\in\mathbb{R}\\&x=\dfrac{3}{2}\in\mathbb{R}\end{aligned}\right.$ $\Rightarrow A=\left\{1;\dfrac{3}{2}\right\}$.\\
+		b) Ta có $\left(9-x^{2}\right)\left(x^{2}-3x+2\right)=0$ $\Leftrightarrow\left[\begin{aligned}&9-x^{2}=0\\&x^{2}-3x+2=0\end{aligned}\right.$ $\Leftrightarrow\left[\begin{aligned}&x=-3\notin\mathbb{N}\\&x=3\in\mathbb{N}\\&x=1\in\mathbb{N}\\&x=2\in\mathbb{N}\end{aligned}\right.$. Vậy $B=\{3;1;2\}$.\\
+		c) Ta có $\left(5-x^{2}\right)\left(x^{2}-5x+6\right)=0$ $\Leftrightarrow\left[\begin{aligned}&5-x^{2}=0\\&x^{2}-5x+6=0\end{aligned}\right.$ $\Leftrightarrow\left[\begin{aligned}&x=\pm\sqrt{5}\notin\mathbb{Q}\\&x=3\in\mathbb{Q}\\&x=2\in\mathbb{Q}\end{aligned}\right.$. Vậy $C=\{2;3\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W029-TL
+	Tìm tất cả các tập con, các tập con gồm hai phần tử của các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $A=\{1;2\}$
+		\item $B=\{1;2;3\}$
+		\item $C=\{a;b;c\}$
+		\item $D=\left\{x\in\mathbb{R}|2x^{2}-5x+2=0\right\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Tập $A$ có các tập con gồm 2 phần tử là $\{1;2\}$
+			\item Tập $B$ có các tập con gồm 2 phần tử là $\{1{,}2\};\{2{,}3\};\{1{,}3\}$
+			\item Tập $C$ có các tập con gồm 2 phần tử là $\{a;b\};\{a;c\};\{a;d\};\{b;c\};\{b;d\};\{c;d\}$
+			\item $x^{2}-4x+2=0\Leftrightarrow\left[\begin{aligned}&x_{1}=2\\&x_{2}=\dfrac{1}{2}\end{aligned}\right.$ suy ra $D=\left\{\dfrac{1}{2};2\right\}$\\
+				Tập con của nó chính là nó vì $D$ chỉ có đúng 2 phần tử.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W030-TL
+	Cho tập hợp $A=(2;+\infty)$ và tập hợp $B=(m;+\infty)$. Tìm điều kiện cần và đủ của $m$ để $B$ là tập con của $A$?
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=11.1cm]{images/C1_CC_image305.png}
+		\end{center}
+		Ta có: $B\subset A$ khi và chỉ khi $\forall x\in B\Rightarrow x\in A$ $\Rightarrow m\ge2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W031-TL
+	Cho tập hợp $A=\{x\in\mathbb{R}\left|-1<x\le5\right.\}$ và $B=\{x\in\mathbb{R}\left|0\le x<7\right.\}$. Hãy tìm tập hợp $C$ thỏa mãn:
+	\begin{enumerate}[a)]
+		\item $C=A\cup B$
+		\item $C=A\cap B$
+		\item $C=(A\cup B)\setminus(A\cap B)$
+		\item $C=(A\setminus B)\cup(B\setminus\mathrm{A})$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $C=A\cup B=\{x\in\mathbb{R}\left|-1<x<7\right.\}$
+			\item Ta có $C=A\cap B=\{x\in\mathbb{R}\left|0\le x\le5\right.\}$
+			\item Ta có $A\cup B=\{x\in\mathbb{R}\left|-1<x<7\right.\}$, $A\cap B=\{x\in\mathbb{R}\left|0\le x\le5\right.\}$ $\Rightarrow C=(A\cup B)\setminus(A\cap B)=C=A\cap B=\{x\in\mathbb{R}\left|-1<x<0\text{ hoặc }5<x<7\right.\}$
+			\item Ta có $A\setminus B=\{x\in\mathbb{R}\left|-1<x<0\right.\};B\setminus A=\{x\in\mathbb{R}\left|5<x<7\right.\}$ $\Rightarrow C=(A\setminus B)\cup(B\setminus A)=\{x\in\mathbb{R}\left|-1<x<0\text{ hoặc }5<x<7\right.\}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W032-TL
+	Cho các tập hợp $A=(2;+\infty)$ và $B=\left[m^{2}-7;+\infty\right)$ với $m>0$. Tìm tất cả các số thực $m$ để $A\setminus B$ là một khoảng có độ dài bằng 16.
+	\loigiai{
+		Điều kiện để $A\setminus B\ne\varnothing$ là $\left\{\begin{aligned}&m^{2}-7>2\\&m>0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&m^{2}>9\\&m>0\end{aligned}\right.\Leftrightarrow m>3$.\\
+		Khi đó $A\setminus B=\left(2;m^{2}-7\right)$.\\
+		Độ dài khoảng $A\setminus B$ bằng $16$ $\Leftrightarrow m^{2}-7-2=16\Rightarrow m=5$ (do $m>3$).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1OT-W033-TL
+	Cho các tập hợp khác rỗng $A=(-\infty;m)$ và $B=[2m-2;2m+2]$. Tìm $m\in\mathbb{R}$ để $\left(C_{R}A\right)\cap B\ne\varnothing$.
+	\loigiai{
+		Ta có: $C_{R}A=[m;+\infty)$.\\
+		Để $\left(C_{R}A\right)\cap B\ne\varnothing\Leftrightarrow2m+2\ge m\Leftrightarrow m\ge-2$.
+	}
+\end{bt}

@@ -1,0 +1,1912 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương I. Mệnh đề và tập hợp
+% Bài: Bài 2. Tập hợp và các phép toán trên tập hợp
+% Số câu: 123
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Dạng 1. Tập hợp và các phần tử của tập hợp}
+
+\begin{bt}
+	% ID: T10C1B2-W001-TL
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$
+		\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$
+		\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$.\\
+				Ta giải phương trình $\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\Leftrightarrow\left[\begin{aligned}&2x-x^{2}=0\\&2x^{2}-3x-2=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=0\vee x=2\\&x=-\dfrac{1}{2}\vee x=2\end{aligned}\right.$\\
+				Do $x\in\mathbb{R}$ nên $A=\left\{-\dfrac{1}{2};0;2\right\}$.
+			\item $B=\left\{x\in\mathbb{Z}\mid2x^{3}-3x^{2}-5x=0\right\}$.\\
+				Ta giải phương trình $2x^{3}-3x^{2}-5x=0\Leftrightarrow x\left(2x^{2}-3x-5\right)=0\Leftrightarrow x=0$; $x=-1$ hoặc $x=\dfrac{5}{3}$\\
+				Do $x\in\mathbb{Z}$ nên $B=\{0;-1\}$.
+			\item $C=\left\{x\in\mathbb{Z}\mid2x^{2}-75x-77=0\right\}$.\\
+				Ta giải phương trình $2x^{2}-75x-77=0\Leftrightarrow x=-1$ hoặc $x=\dfrac{77}{2}$.\\
+				Do $x\in\mathbb{Z}$ nên $C=\{-1\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W002-TL
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử
+	\begin{enumerate}[a)]
+		\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$
+		\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$
+		\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left\{n\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$.\\
+				Với $3<n^{2}<30$ và $n\in\mathbb{N}^{*}$ nên chọn $n=2;3;4;5$. Vậy $A=\{2;3;4;5\}$.
+			\item $B=\{x\in\mathbb{Z}\mid|x|<3\}$.
+				\begin{itemize}
+					\item Vì $x<|3|\Leftrightarrow-3<x<3$.
+					\item Do $x\in\mathbb{Z}$ nên $B=\{-2;-1;0;1;2\}$.
+				\end{itemize}
+			\item $C=$\{$x\mid x=3k$ với $k\in\mathbb{Z}$ và $-4<x<12$\}.
+				\begin{itemize}
+					\item Ta có $-4<x<12\Leftrightarrow-4<3k<12\Leftrightarrow-\dfrac{4}{3}<k<4$.
+					\item Do $k\in\mathbb{Z}$ nên ta chọn $k\in\{-1;0;1;2;3\}$ suy ra $x=3k\in\{-3;0;3;6;9\}$.
+					\item Vậy $C=\{-3;0;3;6;9\}$.
+				\end{itemize}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W003-TL
+	Xác định các tập hợp sau bằng cách nêu tính chất đặc trưng
+	\[A=\{0;1;2;3;4\}\]
+	\[B=\{0;4;8;12;16\}\]
+	\[C=\{1;2;4;8;16\}\]
+	\loigiai{
+		Ta có các tập hợp $A,B,C$ được viết dưới dạng nêu các tính chất đặc trưng là
+		\[A=\{x\in\mathbb{N}|x\le4\}\]
+		$B=\{x\in\mathbb{N}|x\vdots4$ và $x\le16\}$\\
+		$C=\{2^{n}|n\le4$ và $n\in\mathbb{N}\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W004-TL
+	Cho tập hợp $A=\left\{x\in\mathbb{Z}|\dfrac{x^{2}+2}{x}\in\mathbb{Z}\right\}$
+	\begin{enumerate}[a)]
+		\item Hãy xác định tập $A$ bằng cách liệt kê các phần tử
+		\item Tìm tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\dfrac{x^{2}+2}{x}=x+\dfrac{2}{x}\in\mathbb{Z}$ với $x\in\mathbb{Z}$ khi và chỉ khi $x$ là ước của $2$ hay $x\in\{-2;-1;1;2\}$\\
+				Vậy $A=\{-2;-1;1;2\}$
+			\item Tất cả các tập con của tập hợp $A$ mà số phần tử của nó nhỏ hơn 3 là\\
+				Tập không có phần tử nào: $\varnothing$\\
+				Tập có một phần tử: $\{-2\},\{-1\},\{1\},\{2\}$\\
+				Tập có hai phần thử: $\{-2;-1\},\{-2;1\},\{-2;2\},$ $\{-1;1\},\{-1;2\},\{1;2\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Tập hợp con và hai tập hợp bằng nhau}
+
+\begin{bt}
+	% ID: T10C1B2-W005-TL
+	Tìm tất cả các tập con, các tập con gồm hai phần tử của các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $A=\{1;2\}$
+		\item $B=\{1;2;3\}$
+		\item $C=\{a;b;c\}$
+		\item $D=\left\{x\in\mathbb{R}|2x^{2}-5x+2=0\right\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Tập A có các tập con gồm 2 phần tử là $\{1;2\}$
+			\item Tập B có các tập con gồm 2 phần tử là $\{1{,}2\};\{2{,}3\};\{1{,}3\}$
+			\item Tập C có các tập con gồm 2 phần tử là $\{a;b\};\{a;c\};\{a;d\};\{b;c\};\{b;d\};\{c;d\}$
+			\item $x^{2}-4x+2=0\Leftrightarrow\left[\begin{aligned}&x_{1}=2\\&x_{2}=\dfrac{1}{2}\end{aligned}\right.$\\
+				Suy ra $D=\left\{\dfrac{1}{2};2\right\}$\\
+				Tập con của nó chính là nó vì D chỉ có đúng 2 phần tử.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W006-TL
+	Cho $A=\{-4;-2;-1;2;3;4\}$ và $B=\{x\in\mathbb{Z}||x|\le4\}$. Tìm tập hợp $X$ sao cho
+	\begin{enumerate}[a)]
+		\item $A\subset X\subset B$
+		\item $A\cup X=B$ với $X$ có đúng bốn phần tử
+	\end{enumerate}
+	\loigiai{
+		Ta có $\left\{\begin{aligned}&|x|\le4\\&x\in\mathbb{Z}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-4\le x\le4\\&x\in\mathbb{Z}\end{aligned}\right.\Leftrightarrow x\in\{-4;-3;-2;-1;0;1;2;3;4\}$\\
+		Suy ra $B=\{-4;-3;-2;-1;0;1;2;3;4\}$ b) Ta có $\{-4;-2;-1;2;3;4\}\subset X\subset\{-4;-3;-2;-1;0;1;2;3;4\}$ suy ra tập hợp $X$ là
+		\[\{-4;-2;-1;2;3;4\},\{-4;-2;-3;-1;2;3;4\},\{-4;-2;-1;0;2;3;4\}\]
+		\[\{-4;-2;-1;1;2;3;4\},\{-4;-2;-3;-1;0;2;3;4\},\{-4;-2;-3;-1;1;2;3;4\}\]
+		\[\{-4;-2;-1;0;1;2;3;4\},\{-4;-3;-2;-1;0;1;2;3;4\}\]
+		c) Ta có $A\cup X=B$ với $X$ có đúng bốn phần tử khi đó tập hợp $X$ là\\
+		$\{-4;-3;0;1\},\{-3;-2;0;1\},\{-3;-1;0;1\},\{-3;0;1;2\}$, $\{-3;0;1;3\},\{-3;0;1;4\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W007-TL
+	Tìm quan hệ bao hàm hay bằng nhau giữa các tập hợp sau đây:
+	\begin{enumerate}[a)]
+		\item $A=\{x\in\mathbb{N}|x<2\}$ và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$
+		\item $A=\{x\in\mathbb{N}|1<x<4\}$ và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\{x\in\mathbb{N}|x<2\}$ và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$.
+				\begin{itemize}
+					\item Ta có $A=\{x\in\mathbb{N}|x<2\}$ suy ra $A=\{0;1\}$;
+					\item Và $B=\left\{x\in\mathbb{Q}|\left(x^{2}-x\right)\left(x^{2}-2\right)=0\right\}$ suy ra $B=\{0;1\}$.
+				\end{itemize}
+				Vậy $A=B$.
+			\item $A=\{x\in\mathbb{N}|1<x<4\}$ và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$.
+				\begin{itemize}
+					\item Ta có $A=\{x\in\mathbb{N}|1<x<4\}$ suy ra $A=\{2;3\}$;
+					\item Và $B=\left\{x\in\mathbb{Z}|x^{2}-9=0\right\}$ suy ra $B=\{-3;3\}$.
+				\end{itemize}
+				Ta thấy $2\in A$ mà $2\notin B$ nên $A\not\subset B$; $-3\in B$ mà $-3\notin A$ nên $B\not\subset A$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 3. Giao và hợp của hai tập hợp}
+
+\begin{bt}
+	% ID: T10C1B2-W008-TL
+	Cho các tập hợp: $A=\{1;2;3;4\}$, $C=\{3;4;5;6\}$\\
+	Tìm: $A\cup B,A\cup C,B\cup C,A\cap B,A\cap C,B\cap C,(A\cup B)\cap C,A\cup(B\cup C)$.
+	\loigiai{
+		Ta có: $A\cup B=\{1;2;3;4;6;8\}\ A\cup C=\{1;2;3;4;5;6\}\ B\cup C=\{2;3;4;5;6;8\}$
+		\[A\cap B=\{2;4\}\ A\cap C=\{3;4\}\ B\cap C=\{4;6\}\]
+		\[(A\cup B)\cap C=\{3;4;6\}\ A\cup(B\cup C)=\{1;2;3;4;6\}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W009-TL
+	Cho $A=\{1;2;3;4\};B=\{2;4;6\};C=\{1;3;5\}$. Xác định các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $A\cap B;A\cup B$.
+		\item $A\cap C;A\cup C$.
+		\item $B\cap C;B\cup C$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap B=\{2;4\};A\cup B=\{1;2;3;4;6\}$.
+			\item $A\cap C=\{1;3\};A\cup C=\{1;2;3;5\}$.
+			\item $B\cap C=\varnothing;B\cup C=\{1;2;3;4;5;6\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W010-TL
+	Cho $E=\{a,b,c,d\};F=\{b,c,e,g\};G=\{c,d,e,f\}$. Chứng minh rằng:
+	\[E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+	\loigiai{
+		Ta có: $\left\{\begin{aligned}&F\cup G=\{b,c,d,e,f,g\}\Rightarrow E\cup(F\cup G)=\{b,c,d\}\\&E\cap F=\{b,c\};E\cap G=\{c;d\}\Rightarrow(E\cap F)\cup(E\cap G)=\{b,c,d\}\end{aligned}\right.$
+		\[\Rightarrow E\cap(F\cup G)=(E\cap F)\cup(E\cap G).\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W011-TL
+	Cho các tập hợp sau $A=\left\{x\in\mathbb{R}|\left(x-2x^{2}\right)\left(x^{2}-3x+2\right)=0\right\}$ và $B=\{n\in\mathbb{N}|3<n(n+1)<31\}$. Tìm $A\cap B$
+	\loigiai{
+		Ta có: $A=\{0;1;2\}$ và $B=\{2;3;4;5\}$. Vậy: $A\cap B=\{2\}$.
+	}
+\end{bt}
+
+\dangbt{Dạng 4. Hiệu và phần bù của hai tập hợp}
+
+\begin{bt}
+	% ID: T10C1B2-W012-TL
+	Cho $A=\{2;4;6;9\}$ và $B=\{1;2;3;4\}$. Tìm $A\setminus\ B$
+	\loigiai{
+		\[A\setminus\ B=\{6;9\}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W013-TL
+	Cho hai tập hợp $A=\{1;2;4;6\},B=\{1;2;3;4;5;6;7;8\}$. Tìm khi $C_{B}A$
+	\loigiai{
+		$20$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W014-TL
+	Cho các tập hợp: $A=\{a;b;c;d\}$ $B=\{b;d;e\}$ $C=\{a;b;e\}$\\
+	Chứng minh:
+	\begin{enumerate}[a)]
+		\item $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$
+		\item $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap(B\setminus C)=\{a;b;c;d\}\cap\{d\}=\{d\}$
+				\[(A\cap B)\setminus(A\cap C)=\{b;d\}\cap\{a;b\}=\{d\}\]
+				Vậy $A\cap(B\setminus C)=(A\cap B)\setminus(A\cap C)$.
+			\item $A\setminus(B\cap C)=\{a;b;c;d\}\setminus\{b;e\}=\{a;c;d\}$
+				\[(A\setminus B)\cup(A\setminus C)=\{a;c\}\cup\{c;d\}=\{a;c;d\}\]
+				Vậy $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W015-TL
+	Cho $A=\{0;1;2;3;4\},B=\{2;3;4;5;6\}$.
+	\begin{enumerate}[a)]
+		\item Tìm các tập $A\setminus B,B\setminus A,A\cup B,A\cap B$.
+		\item Tìm các tập $(A\setminus B)\cup(B\setminus A),(A\setminus B)\cap(B\setminus A)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\setminus B=\{0;1\}$; $B\setminus A=\{5;6\}$; $A\cup B=\{0;1;2;3;4;5;6\}$; $A\cap B=\{2;3;4\}$
+			\item $(A\setminus B)\cup(B\setminus A)=\{0;1;5;6\}$; $(A\setminus B)\cap(B\setminus A)=\varnothing$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W016-TL
+	Cho $A$ là tập hợp các số tự nhiên chẵn không lớn hơn 10. $B=\{n\in\mathbb{N}|n\le6\}$ $C=\{n\in\mathbb{N}|4\le n\le10\}$\\
+	Tìm: a) $A\cap(B\cup C)$ b) $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)$.
+	\loigiai{
+		Ta có: $A=\{2;4;6;8;10\}$, $B=\{0;1;2;3;5;6\}$, $C=\{4;5;6;7;8;9;10\}$ a/ $B\cup C=\{0;1;2;3;4;5;6;7;8;9;10\}$ nên $A\cap(B\cup C)=\{2;4;6;8;10\}=A$ b/$A\setminus B=\{8;10\}$, $A\setminus C=\{2\}$, $B\setminus C=\{0;1;2;3\}$ nên $(A\setminus B)\cup(A\setminus C)\cup(B\setminus C)=\{0;1;2;3;8;10\}$.
+	}
+\end{bt}
+
+\dangbt{Dạng 5. Tìm giao và hợp các khoảng, nửa khoảng, đoạn}
+
+\begin{bt}
+	% ID: T10C1B2-W017-TL
+	Cho hai tập hợp $A=(-7;3),B=(-4;5)$. Tìm $A\cap B$, $A\cup B$
+	\loigiai{
+		Ta có: $A\cap B=(-4;3)$, $A\cup B=(-7;5)$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W018-TL
+	Cho số thực $a<0$. Tìm $a$ để $(-\infty;9a)\cap\left(\dfrac{4}{a};+\infty\right)\ne\varnothing$
+	\loigiai{
+		$(-\infty;9a)\cap\left(\dfrac{4}{a};+\infty\right)\ne\varnothing$ $\Leftrightarrow9a>\dfrac{4}{a}$ $\Leftrightarrow\left[\begin{aligned}&a>\dfrac{2}{3}\\&-\dfrac{2}{3}<a<0\end{aligned}\right.$.\\
+		Vì $a<0$ nên giá trị của $a$ cần tìm là $-\dfrac{2}{3}<a<0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W019-TL
+	Xác định các tập hợp $A\cup B;A\cap B$ và biểu diễn trên trục số với
+	\begin{enumerate}[a)]
+		\item $A=\{x\in\mathbb{R}\left|x\ge1\right.\}$ và $B=\{x\in\mathbb{R}\left|x\le3\right.\}$.
+		\item $A=\{x\in\mathbb{R}\left|x\le1\right.\}$ và $B=\{x\in\mathbb{R}\left|x\ge3\right.\}$.
+		\item $A=[1;3]$ và $B=(2;+\infty)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cup B=R;A\cap B=[1;3]$.
+			\item $A\cup B=(-\infty;1]\cup[3;+\infty);A\cap B=\varnothing$.
+			\item $A\cup B=[1;+\infty);A\cap B=(2;3]$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W020-TL
+	Xác định các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $(-3;6)\cap\mathbb{Z}$;
+		\item $(1;2)\cap\mathbb{Z}$;
+		\item $(1;2]\cap\mathbb{Z}$;
+		\item $[-3;5)\cap\mathbb{N}$.
+	\end{enumerate}
+	\loigiai{
+		Dùng định nghĩa giao các tập hợp, ta có:
+		\begin{enumerate}[a)]
+			\item $\{-2;-1;0;1;2;3;4;5;6\}$
+			\item $\varnothing$
+			\item $\{2\}$
+			\item $\{0;1;2;3;4\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 6. Xác định hiệu và phần bù các khoảng, đoạn, nửa khoảng}
+
+\begin{bt}
+	% ID: T10C1B2-W021-TL
+	Cho các tập hợp:
+	\[A=\{x\in\mathbb{R}|x<3\}\ B=\{x\in\mathbb{R}|1<x\le5\}\ C=\{x\in\mathbb{R}|-2\le x\le4\}\]
+	\begin{enumerate}[a)]
+		\item Hãy viết lại các tập hợp $A,B,C$ dưới kí hiệu khoảng, nửa khoảng, đoạn.
+		\item Tìm $A\cup B,A\cap B,A\setminus B$.
+		\item Tìm $(B\cup C)\setminus(A\cap C)$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $A=(-\infty;3)\ B=(1;5]\ C=[-2;4]$.
+			\item $\bullet$ Biểu diễn trên trục số\\
+				Suy ra $A\cup B=(-\infty;5]$\\
+				$\bullet$ Biểu diễn trên trục số\\
+				Suy ra $A\cap B=(1;3)$\\
+				$\bullet$ Biễu diễn trên trục số\\
+				Suy ra $A\setminus B=(-\infty;1]$
+			\item Bằng cách biểu diễn trên trục số ta có\\
+				$A\cap C=[-2;3)$ và $B\cup C=[-2;5]$\\
+				Suy ra ta có $(B\cup C)\setminus(A\cap C)=[3;5]$\\
+				Nhận xét: Việc biểu diễn trên trục số để tìm các phép toán tập hợp ta làm trên giấy nháp và trình bày kết quả vào.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W022-TL
+	Xác định các tập số sau và biểu diễn trên trục số:
+	\begin{enumerate}[a)]
+		\item $(-4;2]\cap[0;4)$
+		\item $(0;3)\cup[1;4]$
+		\item $[-4;3]\setminus[-2;1]$
+		\item $\mathbb{R}\setminus[1;3]$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $(-4;2]\cap[0;4)=[0;2]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $(0;3)\cup[1;4]=(0;4]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $[-4;3]\setminus[-2;1]=[-4;-2)\cup(1;3]$\\
+				Biểu diễn tập đó trên trục số là
+			\item Ta có $\mathbb{R}\setminus[1;3]=(-\infty;1)\cup(3;+\infty)$\\
+				Biểu diễn tập đó trên trục số là
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W023-TL
+	Cho các tập hợp $A=(-\infty;m)$ và $B=[3m-1;3m+3]$. Tìm $m$ để
+	\begin{enumerate}[a)]
+		\item $A\cap B=\varnothing$
+		\item $B\subset A$
+		\item $A\subset C_{\mathbb{R}}B$
+		\item $C_{\mathbb{R}}A\cap B\ne\varnothing$
+	\end{enumerate}
+	\loigiai{
+		Ta có biểu diễn trên trục số các tập $A$ và $B$ trên hình vẽ
+		\begin{enumerate}[a)]
+			\item Ta có $A\cap B=\varnothing$
+				\[\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}\]
+				Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+			\item Ta có $B\subset A\Leftrightarrow3m+3<m\Leftrightarrow m<-\dfrac{3}{2}$\\
+				Vậy $m<-\dfrac{3}{2}$ là giá trị cần tìm.
+			\item Ta có $C_{\mathbb{R}}B=(-\infty;3m-1)\cup(3m+3;+\infty)$\\
+				Suy ra $A\subset C_{\mathbb{R}}B\Leftrightarrow m\le3m-1\Leftrightarrow m\ge\dfrac{1}{2}$\\
+				Vậy $m\ge\dfrac{1}{2}$ là giá trị cần tìm.
+			\item Ta có $C_{\mathbb{R}}A=[m;+\infty)$ suy ra $C_{\mathbb{R}}A\cap B\ne\varnothing\Leftrightarrow m\le3m+3\Leftrightarrow m\ge-\dfrac{3}{2}$\\
+				Vậy $m\ge-\dfrac{3}{2}$ là giá trị cần tìm.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 7. Toán thực tế}
+
+\begin{bt}
+	% ID: T10C1B2-W024-TL
+	Trong đợt văn nghệ chào mừng ngày 20/11, lớp $10\ A$ đăng kí tham gia hai tiết mục, đó là hát tốp ca và múa. Gọi $A$ là tập hợp các học sinh tham gia hát tốp ca, $B$ là tập hợp các học sinh tham gia múa, $E$ là tập hợp các học sinh của lớp. Mô tả các tập hợp sau đây:
+	\begin{enumerate}[a)]
+		\item $A\cap B$
+		\item $A\cup B$;
+		\item $A\setminus B$;
+		\item $E\setminus A$; g) $E\setminus(A\cup B)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A\cap B$ là tập hợp các học sinh tham gia cả hai tiết mục là hát tốp ca và múa.
+			\item $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai tiết mục là hát tốp ca hoặc múa.
+			\item $A\setminus B$ là tập hợp các học sinh tham gia hát tốp ca nhưng không tham gia múa.
+			\item $E\setminus A$ là tập hợp các học sinh của lớp $10\ A$ không tham gia hát tốp ca.\\
+				g) $E\setminus(A\cup B)$ là tập hợp các học sinh của lớp $10\ A$ không tham gia tiết mục nào trong hai tiết mục hát tốp ca và múa.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W025-TL
+	Lớp 10B có 28 học sinh tham gia câu lạc bộ thể thao và 19 học sinh tham gia câu lạc bộ âm nhạc. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc?
+		\item Có bao nhiêu học sinh tham gia ít nhất một trong hai câu lạc bộ trên?
+		\item Biết lớp 10B có 40 học sinh. Có bao nhiêu học sinh không tham gia câu lạc bộ thể thao? Có bao nhiêu học sinh không tham gia cả hai câu lạc bộ?
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu $A$ là tập hợp học sinh tham gia câu lạc bộ thể thao, $B$ là tập hợp học sinh tham gia câu lạc bộ âm nhạc, $E$ là tập hợp học sinh của lớp $10\ B$. Ta có thể biểu diễn ba tập hợp trên bằng biểu đồ Ven (Hình 1).
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C1B2_image357.png}
+		\end{center}
+		Khi đó, $A\cap B$ là tập hợp học sinh tham gia cả hai câu lạc bộ trên. Số phần tử của $A$ là 28, số phần tử của $B$ là 19, số phần tử của tập hợp $A\cap B$ là 10.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là: $28-10=18$ (học sinh).
+			\item Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ thể thao là 28, số học sinh tham gia câu lạc bộ âm nhạc là 19 thì số học sinh tham gia cả hai câu lạc bộ là 10 được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là: $28+19-10=37$ (học sinh).
+			\item Số phần tử của $E$ là 40. Tập hợp các học sinh không tham gia câu lạc bộ thể thao là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ thể thao là: $40-28=12$ (học sinh).\\
+				Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là: $40-37=3$ (học sinh).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W026-TL
+	Lớp 10B có 28 học sinh tham gia câu lạc bộ thể thao và 19 học sinh tham gia câu lạc bộ âm nhạc. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh ở lớp $10B$ tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc?
+		\item Có bao nhiêu học sinh ở lớp 10B tham gia ít nhất một trong hai câu lạc bộ trên?
+		\item Biết lớp 10B có 40 học sinh. Có bao nhiêu học sinh không tham gia câu lạc bộ thể thao? Có bao nhiêu học sinh không tham gia cả hai câu lạc bộ?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Trong 28 học sinh tham gia câu lạc bộ thể thao có 10 học sinh tham gia cả câu lạc bộ âm nhạc\\
+				Vậy có 28-10=18 học sinh chỉ tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc
+			\item Số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là: 28 + $19-10=37$ (học sinh)
+			\item Cả lớp có 40 học sinh, trong đó có 28 học sinh tham gia câu lạc bộ thể thao.\\
+				Do đó số học sinh không tham gia câu lạc bộ thể thao là: 40 - 28 = 12 (học sinh)\\
+				Cả lớp có 40 học sinh, trong đó có 37 học sinh tham gia ít nhất một trong hai câu lạc bộ.\\
+				Vậy số học sinh không tham gia cả hai câu lạc bộ là: 40 - 37 = 3 (học sinh)
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W027-TL
+	Lớp $10\ A$ có 27 học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua, trong đó có 19 học sinh tham gia câu lạc bộ bóng đá, 15 học sinh tham gia câu lạc bộ cờ vua.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua?
+		\item Có bao nhiêu học sinh tham gia cả hai câu lạc bộ?
+		\item Biết trong lớp có 8 học sinh không tham gia câu lạc bộ nào trong hai câu lạc bộ trên. Lớp 10 A có bao nhiêu học sinh?
+	\end{enumerate}
+	\loigiai{
+		Gọi $A$ là tập hợp các học sinh tham gia câu lạc bộ bóng đá, $B$ là tập hợp các học sinh tham gia câu lạc bộ cờ vua (Hình 3).
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C1B2_image396.png}
+		\end{center}
+		Khi đó, $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua. Ta có số phần tử của $A$ là 19, số phần tử của $B$ là 15, số phần tử của $A\cup B$ là 27.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua chính là $A\setminus B$ và cũng là tập hợp $(A\cup B)\setminus B$.\\
+				Số phần tử của tập hợp $(A\cup B)\setminus B$ chính là số phần tử của $A\cup B$ trừ đi số phần tử của $B$.\\
+				Vậy số học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua là: $27-15=12$ (học sinh).
+			\item Tập hợp các học sinh tham gia cả hai câu lạc bộ chính là tập hợp $A\cap B$.\\
+				Số phần tử của $A\cap B$ bằng số phần tử của tập hợp $A$ trừ đi số phần tử của tập hợp các học sinh chỉ tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua.\\
+				Số học sinh tham gia cả hai câu lạc bộ là: $19-12=7$ (học sinh).
+			\item Số học sinh của lớp $10\ A$ là $:27+8=35$ (học sinh).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W028-TL
+	Mỗi học sinh của lớp $10A_{1}$ đều biết chơi đá cầu hoặc cầu lông, biết rằng có 25 em biết chơi đá cầu, 30 em biết chơi cầu lông, 15 em biết chơi cả hai. Hỏi lớp $10A_{1}$có bao nhiêu em chỉ biết đá cầu? bao nhiêu em chỉ biết đánh cầu lông? Sĩ số lớp là bao nhiêu?
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C1B2_image413.png}
+		\end{center}
+		Dựa vào biểu đồ ven ta suy ra số học sinh chỉ biết đá cầu là $25-15=10$\\
+		Số học sinh chỉ biết đánh cầu lông là $30-15=15$\\
+		Do đó ta có sĩ số học sinh của lớp $10A_{1}$là $10+15+15=40$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W029-TL
+	Trong lớp 10C có 45 học sinh trong đó có 25 em thích môn Văn, 20 em thích môn Toán, 18 em thích môn Sử, 6 em không thích môn nào, 5 em thích cả ba môn. Hỏi số em thích chỉ một môn trong ba môn trên.
+	\loigiai{
+		Gọi $a,b,c$ theo thứ tự là số học sinh chỉ thích môn Văn, Sử, Toán;\\
+		$x$ là số học sịnh chỉ thích hai môn là văn và toán
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C1B2_image419_v.png}
+		\end{center}
+		$y$ là số học sịnh chỉ thích hai môn là Sử và toán\\
+		$z$ là số học sịnh chỉ thích hai môn là văn và Sử\\
+		Ta có số em thích ít nhất một môn là $45-6=39$\\
+		Sựa vào biểu đồ ven ta có hệ phương trình
+		\[\left\{\begin{aligned}&a+x+z+5=25\ (1)\\&b+y+z+5=18\ (2)\\&c+x+y+5=20\ (3)\\&x+y+z+a+b+c+5=39\ (4)\end{aligned}\right.\]
+		Cộng vế với vế (1), (2), (3) ta có\\
+		$a+b+c+2(x+y+z)+15=63$ (5)\\
+		Từ (4) và (5) ta có
+		\[a+b+c+2(39-5-a-b-c)+15=63\]
+		\[\Leftrightarrow a+b+c=20\]
+		Vậy chỉ có 20 em thích chỉ một môn trong ba môn trên.
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C1B2-W030-TL
+	Gọi X là tập hợp các quốc gia tiếp giáp với Việt Nam. Hãy liệt kê các phần tử của tập hợp $X$ và biểu diễn tập $X$ bằng biểu đồ Ven.
+	\loigiai{
+		X = \{Lào; Campuchia; Trung quốc; Thái Lan $\}$\\
+		Biểu đồ Ven:
+		\begin{center}
+		\includegraphics[width=4.9cm]{images/C1B2_image430.png}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W031-TL
+	Kí hiệu E là tập hợp các quốc gia tại khu vực Đông Nam Á.
+	\begin{enumerate}[a)]
+		\item Nêu ít nhất hai phần tử thuộc tập hợp $E$.
+		\item Nêu ít nhất hai phần tử không thuộc tập hợp E.
+		\item Liệt kê các phần tử thuộc tập hợp E. Tập hợp E có bao nhiêu phần tử?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Việt Nam $\in E$; Thái Lan $\in E$; Lào $\in E$.
+			\item Nhật Bản $\notin E$; Hàn Quốc $\notin E$.
+			\item E = \{Việt Nam; Lào; Campuchia; Thái Lan; Myanmar; Malaysia; Singapore; Indonesia; Brunei; Philippines; Đông Timor\}\\
+				Có 11 nước thuộc khu vực Đông Nam Á. Hay tập hợp E có 11 phần tử $(n(E)=11)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W032-TL
+	Hãy viết tập hợp sau bằng cách nêu tính chất đặc trưng cho các phần tử của tập hợp: $A=\{0;4;8;12;16\}$
+	\loigiai{
+		$0;4;8;12;16$ là các bội của 4 và nhỏ hơn $17$.\\
+		$A=\{n\in\mathbb{N}\mid n\in B(4)$ và $n<17\}$\\
+		Hoặc:
+		\[A=\{n=4\cdot k\mid k\in\mathbb{N}\ v\text{à}\ k\le4\}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W033-TL
+	Trong các tập hợp sau, tập hợp nào là tập hợp rỗng?
+	\[\begin{aligned}&A=\left\{x\in\mathbb{R}\mid x^{2}-6=0\right\}\\&B=\left\{x\in\mathbb{Z}\mid x^{2}-6=0\right\}\end{aligned}\]
+	\loigiai{
+		Ta có: $x^{2}-6=0\Leftrightarrow x=\pm\sqrt{6}\in\mathbb{R}$
+		\[\Rightarrow A=\{\pm\sqrt{6}\}\]
+		Nhưng $\pm\sqrt{6}\notin\mathbb{Z}$ nên không tồn tại $x\in\mathbb{Z}$ để $x^{2}-6=0$\\
+		Hay $B=\varnothing$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W034-TL
+	Cho $X=\{a;b\}$. Các cách viết sau đúng hay sai? Giải thích kết luận đưa ra.
+	\begin{enumerate}[a)]
+		\item $a\subset X$
+		\item $\{a\}\subset X$;
+		\item $\varnothing\in X$;
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Cách viết: $a\subset X$ Sai vì $a$ (là một phần tử của $A$) không phải là một tập hợp.\\
+				Hoặc $a$ là một phần tử của $A$, nên ta phải dùng kí hiệu “$\in$” thay vì “$\subset$”.\\
+				Cách viết đúng: $a\in X$
+			\item Cách viết $\{a\}\subset X$ đúng, vì $\{a\}$ là một tập hợp, có duy nhất một phần tử là $a$ và $a\in X$\\
+				Thế nên tập hợp $\{a\}$ là một tập con của $X$.
+			\item Cách viết $\varnothing\in X$ sai vì:\\
+				Ø là một tập hợp (tập hợp rỗng), không phải là một phần tử.\\
+				Cách viết đúng: $\varnothing\subset X$ (Tập hợp rỗng là tập con của mọi tập hợp).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W035-TL
+	Cho $A=\{2;5\},B=\{5;x\},C=\{2;y\}$. Tìm $x,y$ để $A=B=C$.
+	\loigiai{
+		Để $A=B$ $\Rightarrow B\subset A$\\
+		$\Leftrightarrow\{5;x\}\subset\{2;5\}$ $\Leftrightarrow\left\{\begin{aligned}&x\ne5\\&x\in\{2;5\}\end{aligned}\right.$ $\Leftrightarrow x=2$\\
+		Tương tự, ta có:
+		\[\begin{array}{l}A=C\Rightarrow C\subset A\\\Leftrightarrow\{2;y\}\subset\{2;5\}\Leftrightarrow\left\{\begin{aligned}&y\ne2\\&y\in\{2;5\}\end{aligned}\right.\Leftrightarrow y=5\end{array}\]
+		Vậy $x=2;y=5$ thì $A=B=C$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W036-TL
+	Cho $A=\{x\in\mathbb{Z}\mid x<4\},B=\left\{x\in\mathbb{Z}\mid\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\right\}$
+	\begin{enumerate}[a)]
+		\item Liệt kê các phần tử của hai tập hợp $A$ và $B$.
+		\item Hãy xác định các tập hợp $A\cap B,A\cup B$ và $A\setminus B$
+	\end{enumerate}
+	\loigiai{
+		a) $A=\{3;2;1;0;-1;-2;-3;\ldots\}$\\
+		Tập hợp B là tập các nghiệm nguyên của phương trình $\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0$\\
+		Ta có:
+		\[\begin{array}{l}\left(5x-3x^{2}\right)\left(x^{2}+2x-3\right)=0\\\Leftrightarrow\left[\begin{aligned}&5x-3x^{2}=0\\&x^{2}+2x-3=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&\left[\begin{aligned}&x=0\\&x=\dfrac{5}{3}\end{aligned}\right.\\&\left[\begin{aligned}&x=1\\&x=-3\end{aligned}\right.\end{aligned}\right.\end{array}\]
+		Vậy $B=\{-3;0;1\}$.
+		\[
+		\begin{aligned}
+			\begin{aligned}&\text{ b) }A\cap B&=\{x\in A\mid x\in B\}=\{-3;0;1\}=B\\&A\cup B=\{x\in A\text{ hoặc }x\in B\}\\
+			&=\{3;2;1;0;-1;-2;-3;\ldots\}=A\\&A\setminus B=\{x\in A\mid x\notin B\}\\
+			&=\{3;2;1;0;-1;-2;-3;\ldots\}\setminus\{-3;0;1\}=\{3;2;-1;-2;-4;-5;-6;\ldots\}\end{aligned}
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W037-TL
+	Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(-4;1]\cap[0;3)$
+		\item $(0;2]\cup[-3;1)$
+		\item $(-2;1)\cap(-\infty;1]$
+		\item $\mathbb{R}\setminus(-\infty;3]$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Giao của hai tập hợp là $(-4;1]\cap[0;3)=[0;1]$
+			\item Hợp của hai tập hợp là $(0;2]\cup(-3;1]=(-3;2]$
+			\item Giao của hai tập hợp là $(-2;1)\cap(-\infty;1]=(-2;1)$
+			\item Phần bù của tập hợp $(-\infty;3]$ trong $\mathbb{R}$ là $\mathbb{R}\setminus(-\infty;3]=(3;+\infty)$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W038-TL
+	Để phục vụ cho một hội nghị quốc tế, ban tổ chức huy động 35 người phiên dịch tiếng Anh, 30 người phiên dịch tiếng Pháp, trong đó có 16 người phiên dịch được cả hai thứ tiếng Anh và Pháp. Hãy trả lời các câu hỏi sau:
+	\begin{enumerate}[a)]
+		\item Ban tổ chức đã huy động bao nhiêu người phiên dịch cho hội nghị đó?
+		\item Có bao nhiêu người chỉ phiên dịch được tiếng Anh?
+		\item Có bao nhiêu người chỉ phiên dịch được tiếng Pháp?
+	\end{enumerate}
+	\loigiai{
+		Gọi A là tập hợp những người phiên dịch tiếng Anh, $B$ là tập hợp những người phiên dịch tiếng Pháp.\\
+		Ta có: $n(A)=35,n(B)=30$.\\
+		Biểu đồ Ven
+		\begin{center}
+		\includegraphics[width=5.1cm]{images/C1B2_image505.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)=35+30-16=49$\\
+				Vậy ban tổ chức đã huy động 49 người phiên dịch cho hội nghị đó
+			\item $n(A\setminus B)=n(A)-n(A\cap B)=35-16=19$\\
+				Vậy có 19 người chỉ phiên dịch được tiếng Anh
+			\item $n(B\setminus A)=n(B)-n(B\cap A)=30-16=14$\\
+				Vậy có 14 người chỉ phiên dịch được tiếng Pháp
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C1B2-W039-TN
+	Trong các tập hợp sau đây, tập hợp nào có đúng một phần tử?
+	\choice
+	{$\{x;y\}$}
+	{\True $\{x\}$}
+	{$\{x;\varnothing\}$}
+	{$\varnothing$}
+	\loigiai{
+		Đáp án đúng là B.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W040-TN
+	Cho tập hợp $A=\{x\in\mathbb{N}|x\le\ 5\}$. Tập hợp A được viết dưới dạng liệt kê các phần tử là
+	\choice
+	{$A=\{1;2;3;4\}$}
+	{$A=\{1;2;3;4;5\}$}
+	{\True $A\setminus\ B=\{6;9\}$}
+	{$A=\{0;1;2;3;4\}$}
+	\loigiai{
+		Vì $x\in\mathbb{N}\Rightarrow x=0;x=1;x=2;x=3;x=4;x=5$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W041-TN
+	Cho $X=\left\{x\in\mathbb{R}\left|2x^{2}-5x+3=0\right.\right\}$, khẳng định nào sau đây đúng?
+	\choice
+	{$X=\{1\}$}
+	{\True $A=\{0;1;2;3;4\}$}
+	{$B=\{2;4;6;8;10\}$}
+	{$A\setminus B$}
+	\loigiai{
+		$\{6;8;10\}$ $\{0;1;3\}$ $\{2;4\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W042-TN
+	Cho hai tập hợp $A=\left\{x\in\mathbb{Z}|\left(2x^{2}-x-3\right)\left(x^{2}-4\right)=0\right\},B=\{x\in\mathbb{N}|x<4\}$. Viết lại các tập $A$ và $B$ bằng cách liệt kê các phần tử.
+	\choice
+	{$A=\left\{-2;-1;2;\dfrac{3}{2}\right\}$, $B=\{0;1;2;3\}$}
+	{$A=\left\{-2;-1;2;\dfrac{3}{2}\right\}$, $B=\{1;2;3;4\}$}
+	{\True $A=\{-2;-1;2\}$, $B=\{0;1;2;3\}$}
+	{$A=\{-2;-1;2\}$, $B=\{1;2;3\}$}
+	\loigiai{
+		Ta có: $\left(2x^{2}-x-3\right)\left(x^{2}-4\right)=0\Leftrightarrow\left[\begin{aligned}&2x^{2}-x-3=0\\&x^{2}-4=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&(x+1)(2x-3)=0\\&x^{2}=4\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=-1\\&x=\dfrac{3}{2}\\&x=\pm2\end{aligned}\right.$\\
+		Do $x\in\mathbb{Z}\Rightarrow x\in\{-2;-1;2\}\Rightarrow A=\{-2;-1;2\}$
+		\[B=\{0;1;2;3\}\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W043-TN
+	Hãy liệt kê các phần tử của tập hợp: $X=\left\{x\in\mathbb{Z}/2\text{x}^{2}-5x+2=0\right\}$
+	\choice
+	{$X=\{0\}$}
+	{$X=\left\{\dfrac{1}{2}\right\}$}
+	{\True $X=\{2\}$}
+	{$X=\left\{2;\dfrac{1}{2}\right\}$}
+	\loigiai{
+		Ta có: $2\text{x}^{2}-5x+2=0\Leftrightarrow\left[\begin{aligned}&x=2\\&x=\dfrac{1}{2}\end{aligned}\right.$. Mà $x\in\mathbb{Z}$ $\Rightarrow x=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W044-TN
+	Trong các tập hợp sau, tập hợp nào rỗng?
+	\choice
+	{$A=\left\{x\in\mathbb{N}\left|x^{2}-4=0\right.\right\}$}
+	{$B=\left\{x\in\mathbb{R}\left|x^{2}-5=0\right.\right\}$}
+	{$C=\left\{x\in\mathbb{Q}\left|x^{2}+x-12=0\right.\right\}$}
+	{\True $50$}
+	\loigiai{
+		Ta có:\\
+		$15$ $25$ $10$\\
+		$20$ $30$ $35$\\
+		$25$ $50$ $15$\\
+		$25$, phương trình vô nghiệm nên $10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W045-TN
+	Cho $A=\left\{x\in\mathbb{N}^{*},x<10,x\vdots3\right\}$. Chọn khẳng định đúng.
+	\choice
+	{$A$ có $4$ phần tử}
+	{\True $A$ có $3$ phần tử}
+	{$A$ có $5$ phần tử}
+	{$A$ có $2$ phần tử}
+	\loigiai{
+		Ta có $A=\left\{x\in\mathbb{N}^{*},x<10,x\vdots3\right\}$ $=\{3;6;9\}$ $\Rightarrow$ $A$ có $3$ phần tử.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W046-TN
+	Hãy liệt kê các phần tử của tập hợp: $X=\left\{x\in\mathbb{R},x^{2}+x+1=0\right\}$.
+	\choice
+	{$X=\{0\}$}
+	{$X=\{2\}$}
+	{\True $X=\varnothing$}
+	{$X=0$}
+	\loigiai{
+		Trên tập số thực, phương trình $x^{2}+x+1=0$ vô nghiệm.\\
+		Vậy: $X=\varnothing$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W047-TN
+	Tập hợp nào sau đây có đúng một tập hợp con?
+	\choice
+	{\True $\varnothing$}
+	{$d:y=2k-3$}
+	{$\{\varnothing\}$}
+	{$\{1;\varnothing\}$}
+	\loigiai{
+		\begin{itemize}
+			\item Đáp án A duy nhất một tập con là $\varnothing$.
+			\item Đáp án B còn một tập con nữa là tập $\varnothing$.
+			\item Đáp án C có hai tập con là $\varnothing$ và $\{\varnothing\}$.
+			\item Đáp án D có ba tập con $\{\varnothing\}$, $\{1\}$ và $\{1;\varnothing\}$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W048-TN
+	Cho tập hợp $P$. Tìm mệnh đề sai trong các mệnh đề sau?
+	\choice
+	{$P\subset P$}
+	{$\varnothing\subset P$}
+	{$P\in\{P\}$}
+	{\True $P\in P$}
+	\loigiai{
+		Các đáp án A, B, C đúng. Đáp án D sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W049-TN
+	Số tập con của tập hợp có $n$ $(n\ge1,n\in\mathbb{N})$ phần tử là
+	\choice
+	{$2^{n+2}$}
+	{$2^{n-1}$}
+	{$2^{n+1}$}
+	{\True $2^{n}$}
+	\loigiai{
+		Số tập con của tập hợp có $n$ bằng $2^{n}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W050-TN
+	Cách viết nào sau đây là đúng?
+	\choice
+	{$a\subset[a;b]$}
+	{\True $\{a\}\subset[a;b]$}
+	{$\{a\}\in[a;b]$}
+	{$a\in(a;b]$}
+	\loigiai{
+		Đáp án đúng là B.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W051-TN
+	Cho tập hợp $A=\left\{x^{2}+1\mid x\in\mathbb{N}^{*},x^{2}\le5\right\}$. Khi đó tập $A$ bằng tập hợp nào sau đây?
+	\choice
+	{$A=\{1;2;3;4\}$}
+	{$A=\{0;2;5\}$}
+	{\True $A=\{2;5\}$}
+	{$A=\{0;1;2;3;4;5\}$}
+	\loigiai{
+		Ta có: $\left\{\begin{aligned}&x^{2}\le5\\&x\in\mathbb{N}^{*}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-\sqrt{5}\le x\le\sqrt{5}\\&x\in\mathbb{N}^{*}\end{aligned}\right.\Leftrightarrow x\in\{1;2\}\Rightarrow\left(x^{2}+1\right)\in\{2;5\}$\\
+		Vậy $A=\{2;5\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W052-TN
+	Cho hai tập hợp: $X=\left\{n\in\mathbb{N}|n\right.$ là bội số của 4 và 6\} và $Y=\left\{n\in\mathbb{N}|n\right.$ là bội số của 12\}. Trong các mệnh đề sau, tìm mệnh đề sai?
+	\choice
+	{$X\subset Y$}
+	{$Y\subset X$}
+	{$X=Y$}
+	{\True $\exists n:n\in X$ và $n\notin Y$}
+	\loigiai{
+		Vì bội số chung nhỏ nhất của 4 và 6 là 12.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W053-TN
+	Cho tập hợp $A=\{1;2;a\}$, $B=\{1;2;a;b;x;y\}$. Hỏi có bao nhiêu tập hợp $X$ thỏa $A\subset X\subset B$?
+	\choice
+	{\True $8$}
+	{$7$}
+	{$6$}
+	{$2^{n}$}
+	\loigiai{
+		\[\{1;2;a\},\{1;2;a;b\},\{1;2;a;x\},\{1;2;a;y\},\]
+		\[\{1;2;a;b;x\},\{1;2;a;b;y\},\{1;2;a;x;y\},\{1;2;a;b;x;y\}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W054-TN
+	Cho $A=\{a;b;c\}$ và $B=\{a;c;d;e\}$. Hãy chọn khẳng định đúng.
+	\choice
+	{\True $A\cap B=\{a;c\}$}
+	{$A\cap B=\{a;b;c;d;e\}$}
+	{$A\cap B=\{b\}$}
+	{$A\cap B=\{d;e\}$}
+	\loigiai{
+		Đáp án đúng là A.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W055-TN
+	Cho hai tập hợp $A=\{0;2;3;5\}$ và $B=\{2;7\}$. Khi đó $A\cap B$
+	\choice
+	{$A\cap B=\{2;5\}$}
+	{\True $A\cap B=\{2\}$}
+	{$A\cap B=\varnothing$}
+	{$A\cap B=\{0;2;3;5;7\}$}
+	\loigiai{
+		\[A\cap B=\{2\}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W056-TN
+	Cho $A$, $B$ là hai tập hợp bất kì. Phần gạch sọc trong hình vẽ bên dưới là tập hợp nào sau đây?\\
+	$A$ $B$
+	\choice
+	{$A\cup B$}
+	{$B\setminus A$}
+	{$A\setminus B$}
+	{\True $A\cap B$}
+	\loigiai{
+		Theo biểu đồ Ven thì phần gạch sọc trong hình vẽ là tập hợp $A\cap B$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W057-TN
+	Cho hai tập hợp $A=\{1;2;a;b\}$, $B=\{1;x;y\}$ với $x,y$ khác $a,b,2,1$. Kết luận nào sau đây đúng?
+	\choice
+	{$A\cap B=B$}
+	{$A\cap B=\varnothing$}
+	{$A\cap B=A$}
+	{\True $A\cap B=\{1\}$}
+	\loigiai{
+		Hai tập hợp $A,B$ có $1$ phần tử chung là $1$ nên $A\cap B=\{1\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W058-TN
+	Cho hai đa thức $f(x)$ và $g(x)$. Xét các tập hợp $A=\{x\in\mathbb{R}|f(x)=0\}$, $B=\{x\in\mathbb{R}|g(x)=0\}$, $C=\left\{x\in\mathbb{R}|f^{2}(x)+g^{2}(x)=0\right\}$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{$C=A\cup B$}
+	{\True $C=A\cap B$}
+	{$C=A\setminus B$}
+	{$C=B\setminus A$}
+	\loigiai{
+		Ta có $f^{2}(x)+g^{2}(x)=0\Leftrightarrow\left\{\begin{aligned}&f(x)=0\\&g(x)=0\end{aligned}\right.$ nên $C=\{x\in\mathbb{R}|f(x)=0,g(x)=0\}$ nên $C=A\cap B$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W059-TN
+	Cho hai tập hợp $E=\{x\in\mathbb{R}|f(x)=0\}$, $F=\{x\in\mathbb{R}|g(x)=0\}$. Tập hợp $H=\{x\in\mathbb{R}|f(x)g(x)=0\}$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{$H=E\cap F$}
+	{\True $H=E\cup F$}
+	{$H=E\setminus F$}
+	{$H=F\setminus E$}
+	\loigiai{
+		Ta có $f(x)g(x)=0\Leftrightarrow\left[\begin{aligned}&f(x)=0\\&g(x)=0\end{aligned}\right.$ nên $H=\{x\in\mathbb{R}|f(x)=0\vee g(x)=0\}$ nên $H=E\cup F$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W060-TN
+	Cho hai tập hợp $A=\{2;4;6;9\},B=\{1;2;3;4\}$. Tập hợp $A\setminus B$ bằng tập hợp nào sau đây?
+	\choice
+	{$\{2;4\}$}
+	{$\{1;3\}$}
+	{\True $\{6;9\}$}
+	{$\{6;9;1;3\}$}
+	\loigiai{
+		Ta có $A\setminus B=\{6;9\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W061-TN
+	Phần tô đậm trong hình vẽ sau biểu diễn tập hợp nào?
+	\begin{center}
+	\includegraphics[width=5.7cm]{images/C1B2_image694.png}
+	\end{center}
+	\choice
+	{\True $B\setminus A$}
+	{$A\setminus B$}
+	{$A\cap B$}
+	{$A\cup B$}
+	\loigiai{
+		Đáp án đúng là A.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W062-TN
+	Cho hai tập hợp: $A=\{0;1;2;3;4\}$ và $B=\{2;4;6;8;10\}$. Tập $A\setminus B$ bằng
+	\choice
+	{$\{6;8;10\}$}
+	{\True $\{0;1;3\}$}
+	{$\{2;4\}$}
+	{$\{0;1;2;3;4;6;8;10\}$}
+	\loigiai{
+		Tập $A\setminus B=\{0;1;3\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W063-TN
+	Cho $A$: “Tập hợp các học sinh khối $10$ học giỏi”, $B$: “Tập hợp các học sinh nữ học giỏi”, $C$: “Tập hợp các học sinh nam khối $10$ học giỏi”. Vậy tập hợp $C$ là:
+	\choice
+	{$A\subset B$}
+	{$B\setminus A$}
+	{$A\cap B$}
+	{\True $A\setminus B$}
+	\loigiai{
+		Vì tập hợp $B$ có chứa cả các học sinh nữ khối 10 học giỏi nên tập hợp $C$ gồm những phần tử thuộc tập hợp $A$ mà không thuộc tập hợp $B$. Do đó, $C=A\setminus B$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W064-TN
+	Cho các tập hợp $A,B,C$ được minh họa bằng biểu đồ Ven như hình vẽ. Phần tô màu xám trong hình là biểu diễn của tập hợp nào sau đây?
+	\begin{center}
+	\includegraphics[width=4.4cm]{images/C1B2_image722.png}
+	\end{center}
+	\choice
+	{$\text{A}\cap\ \text{B}\cap\ \text{C}$}
+	{$(A\setminus C)\cup(A\setminus\text{B})$}
+	{$(A\cup\text{B})\setminus C$}
+	{\True $(A\cap\text{B})\setminus C$}
+	\loigiai{
+		Phần tô xám trong hình là biểu diễn tập hợp các điểm vừa thuộc $A,B$ mà không thuộc $C$. Chính là tập $(A\cap\text{B})\setminus C$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W065-TN
+	Cho $A=\{0;1;2;3;4\}$, $B=\{2;3;4;5;6\}$. Tính phép toán $(A\setminus B)\cup(B\setminus A)$.
+	\choice
+	{\True $\{0;1;5;6\}$}
+	{$\{1;2\}$}
+	{$\{2;3;4\}$}
+	{$\{5;6\}$}
+	\loigiai{
+		Đáp án đúng là A.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W066-TN
+	Cho hai đa thức $f(x)$ và $g(x)$. Xét các tập hợp $A=\{x\in\mathbb{R}|f(x)=0\}$, $B=\{x\in\mathbb{R}|g(x)=0\}$, $C=\left\{x\in\mathbb{R}|\dfrac{f(x)}{g(x)}=0\right\}$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{$C=A\cup B$}
+	{$C=A\cap B$}
+	{\True $C=A\setminus B$}
+	{$C=B\setminus A$}
+	\loigiai{
+		Ta có $\dfrac{f(x)}{g(x)}=0\Leftrightarrow\left\{\begin{aligned}&f(x)=0\\&g(x)\ne0\end{aligned}\right.$ hay $C=\{x\in\mathbb{R}|f(x)=0,g(x)\ne0\}$ nên $C=A\setminus B$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W067-TN
+	Tập $(-\infty;-3)\cap[-5;2)$ bằng
+	\choice
+	{\True $[-5;-3)$}
+	{$(-\infty;-5]$}
+	{$(-\infty;-2)$}
+	{$(-3;-2)$}
+	\loigiai{
+		Ta có $(-\infty;-3)\cap[-5;2)=[-5;-3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W068-TN
+	Hình vẽ sau đây là biểu diễn của tập hợp nào?\\
+	$5$ $\left[\right.$ $-2$ $\left.\right)$
+	\choice
+	{\True $(-\infty;-2)\cup[5;+\infty)$}
+	{$(-\infty;-2)\cup(5;+\infty)$}
+	{$(-\infty;-2]\cup(5;+\infty)$}
+	{$(-\infty;-2]\cup[5;+\infty)$}
+	\loigiai{
+		Đáp án đúng là A.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W069-TN
+	Cho hai tập hợp $A=[-2;3]$ và $B=(1;+\infty)$. Tìm $A\cap B$.
+	\choice
+	{$A\cap B=[-2;+\infty)$}
+	{\True $A\cap B=(1;3]$}
+	{$A\cap B=[1;3]$}
+	{$A\cap B=(1;3)$}
+	\loigiai{
+		Biểu diễn hai tập hợp $A$ và $B$ ta được:
+		\begin{center}
+		\includegraphics[width=8.2cm]{images/C1B2_image771.png}
+		\end{center}
+		Vậy $A\cap B=(1;3]$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W070-TN
+	Cho $A=(-\infty;5]$, $B=(0;+\infty)$. Tìm $A\cap B$.
+	\choice
+	{$A\cap B=[0;5)$}
+	{$A\cap B=(0;5)$}
+	{\True $A\cap B=(0;5]$}
+	{$A\cap B=(-\infty;+\infty)$}
+	\loigiai{
+		$A\cap B$ $=(0;5]$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W071-TN
+	Cho $A=(1;9)$, $B=[3;+\infty)$, câu nào sau đây đúng?
+	\choice
+	{$A\cap B=[1;+\infty)$}
+	{$A\cap B=(9;+\infty)$}
+	{$A\cap B=(1;3)$}
+	{\True $A\cap B=[3;9)$}
+	\loigiai{
+		$A\cap B$ $=(1;9)\cap[3;+\infty)$ $=[3;9)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W072-TN
+	Tập hợp nào dưới đây là giao của hai tập hợp $A=\{x\in\mathbb{R}:-1\le x<3\}$, $B=\{x\in\mathbb{R}:|x|<2\}$?
+	\choice
+	{$(-1;2)$}
+	{$[0;2)$}
+	{$(-2;3)$}
+	{\True $[-1;2)$}
+	\loigiai{
+		Ta viết lại hai tập hợp như sau: $A=\{x\in\mathbb{R}:-1\le x<3\}=[-1;3)$.
+		\[B=\{x\in\mathbb{R}:|x|<2\}=(-2;2).\]
+		Suy ra: $A\cap B=[-1;2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W073-TN
+	Cho hai tập hợp $A=(-3;3)$ và $B=(0;+\infty)$. Tìm $A\cup B$.
+	\choice
+	{\True $A\cup B=(-3;+\infty)$}
+	{$A\cup B=[-3;+\infty)$}
+	{$A\cup B=[-3;0)$}
+	{$A\cup B=(0;3)$}
+	\loigiai{
+		Thực hiện phép hợp trên hai tập hợp $A$ và $B$ ta được: $A\cup B=(-3;+\infty)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W074-TN
+	Cho $A=(2;+\infty)$, $B=(m;+\infty)$. Điều kiện cần và đủ của $m$ sao cho $B$ là tập con của $A$ là
+	\choice
+	{$m\le2$}
+	{$m=2$}
+	{$m>2$}
+	{\True $m\ge2$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=11.6cm]{images/C1B2_image819_v.png}
+		\end{center}
+		Ta có: $B\subset A$ khi và chỉ khi $\forall x\in B\Rightarrow x\in A$ $\Rightarrow m\ge2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W075-TN
+	Cho $A=(-\infty;m+1]$; $B=(-1;+\infty)$. Điều kiện để $(A\cup B)=\mathbb{R}$ là
+	\choice
+	{$m>-1$}
+	{\True $m\ge-2$}
+	{$m\ge0$}
+	{$m>-2$}
+	\loigiai{
+		Ta có: $(A\cup B)=\mathbb{R}$ $\Leftrightarrow-1\le m+1\Leftrightarrow m\ge-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W076-TN
+	Cho tập hợp $A=\left[-\sqrt{3};\sqrt{5}\right)$. Tập hợp $C_{\mathbb{R}}A$ bằng
+	\choice
+	{$\left(-\infty;-\sqrt{3}\right]\cup\left(\sqrt{5};+\infty\right)$}
+	{$\left(-\infty;-\sqrt{3}\right)\cup\left(\sqrt{5};+\infty\right)$}
+	{$\left(-\infty;-\sqrt{3}\right]\cup\left[\sqrt{5};+\infty\right)$}
+	{\True $\left(-\infty;-\sqrt{3}\right)\cup\left[\sqrt{5};+\infty\right)$}
+	\loigiai{
+		Ta có $C_{\mathbb{R}}A=\mathbb{R}\setminus A=\left(-\infty;-\sqrt{3}\right)\cup\left[\sqrt{5};+\infty\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W077-TN
+	Phần bù của $[-2;1)$ trong $d$ là
+	\choice
+	{$(-\infty;1]$}
+	{\True $(-\infty;-2)\cup[1;+\infty)$}
+	{$(-\infty;-2)$}
+	{$(2;+\infty)$}
+	\loigiai{
+		\[C_{\mathbb{R}}B=\mathbb{R}\setminus B=(-\infty;-2)\cup[1;+\infty).\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W078-TN
+	Tập hợp nào sau đây chỉ gồm các số vô tỷ?
+	\choice
+	{$\mathbb{Q}\setminus\mathbb{N}^{*}$}
+	{\True $\mathbb{R}\setminus\mathbb{Q}$}
+	{$\mathbb{Q}\setminus\mathbb{Z}$}
+	{$\mathbb{R}\setminus\{0\}$}
+	\loigiai{
+		Tập hợp chỉ gồm các số vô tỷ là $\mathbb{R}\setminus\mathbb{Q}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W079-TN
+	Cho các tập $A=\{x\in\mathbb{R}|x\ge-1\}$, $B=\{x\in\mathbb{R}|x<3\}$. Tập $\mathbb{R}\setminus(A\cap B)$ là:
+	\choice
+	{\True $(-\infty;-1)\cup[3;+\infty)$}
+	{$(-1;3]$}
+	{$[-1;3)$}
+	{$(-\infty;-1]\cup(3;+\infty)$}
+	\loigiai{
+		Ta có: $A=[-1;+\infty)$; $B=(-\infty;3)$. Khi đó $A\cap B=[-1;3)$ $\Rightarrow\mathbb{R}\setminus(A\cap B)=(-\infty;-1)\cup[3;+\infty)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W080-TN
+	Xác định phần bù của tập hợp $(-\infty;-2)$ trong $(-\infty;4)$.
+	\choice
+	{$(-2;4)$}
+	{$(-2;4]$}
+	{\True $[-2;4)$}
+	{$[-2;4]$}
+	\loigiai{
+		Ta có: $C_{(-\infty;4)}(-\infty;-2)=(-\infty;4)\setminus(-\infty;-2)=[-2;4)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W081-TN
+	Cho $A=(-\infty;2]$ và $B=(0;+\infty)$. Tìm $A\setminus B$.
+	\choice
+	{\True $A\setminus B=(-\infty;0]$}
+	{$A\setminus B=(2;+\infty)$}
+	{$A\setminus B=(0;2]$}
+	{$A\setminus B=(-\infty;0)$}
+	\loigiai{
+		Biểu diễn hai tập hợp $A$ và $B$ lên trục số ta có kết quả $A\setminus B=(-\infty;0]$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W082-TN
+	Cho $A=[a;a+1)$. Lựa chọn phương án đúng.
+	\choice
+	{$C_{\mathbb{R}}A=(-\infty;a]\cup[a+1;+\infty)$}
+	{\True $C_{\mathbb{R}}A=(-\infty;a)\cup[a+1;+\infty)$}
+	{$C_{\mathbb{R}}A=(-\infty;a]\cup(a+1;+\infty)$}
+	{$C_{\mathbb{R}}A=(-\infty;a)\cup(a+1;+\infty)$}
+	\loigiai{
+		Ta có $C_{\mathbb{R}}A=\mathbb{R}\setminus A=(-\infty;a)\cup[a+1;+\infty)$.
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C1B2-W083-DS
+	Cho các tập hợp $A=\{0;1;2;3;4\};B=\{0;1;2\};C=\{-3;0;1;2\}$. Khi đó:
+	\choiceTF
+	{\True $A\setminus B=\{3;4\}$}
+	{\True $(A\cap C)\setminus B=\varnothing$}
+	{$A\cup(C\setminus B)=\{-3;0;1;4\}$}
+	{$C_{A}B=\{1;3;4\}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A\setminus B=\{3;4\}$. Mệnh đề đúng.
+			\item $(A\cap C)\setminus B=\varnothing$. Mệnh đề đúng.
+			\item $A\cup(C\setminus B)=\{-3;0;1;2;3;4\}$. Mệnh đề sai.
+			\item $C_{A}B=\{3;4\}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W084-DS
+	Cho hai tập hợp: $A=(-3;5],B=(2;+\infty)$. Khi đó:
+	\choiceTF
+	{$A\cap B=(1;5]$}
+	{\True $A\cup B=(-3;+\infty)$}
+	{$A\setminus B=(-2;2]$}
+	{\True $C_{\mathbb{R}}A=(-\infty;-3]\cup(5;+\infty]$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A\cap B=(2;5]$,. Mệnh đề sai.
+			\item $A\cup B=(-3;+\infty)$,. Mệnh đề đúng.
+			\item $A\setminus B=(-3;2]$. Mệnh đề sai.
+			\item $C_{\mathbb{R}}A=(-\infty;-3]\cup(5;+\infty]$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W085-DS
+	Cho các tập hợp sau $A=\left\{x\in\mathbb{R}\mid\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\right\}$ và $B=\left\{x\in\mathbb{N}^{*}\mid3<n^{2}<30\right\}$. Khi đó:
+	\choiceTF
+	{\True Tập hợp A có 3 phần tử}
+	{\True Tập hợp B có 4 phần tử}
+	{\True Tập hợp $A\cap B$ có 1 phần tử}
+	{Tập hợp $A\cup B$ có 5 phần tử}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A=\left\{-\dfrac{1}{2};0;2\right\}$ vì $\left(2x-x^{2}\right)\left(2x^{2}-3x-2\right)=0\Leftrightarrow\left[\begin{aligned}&2x-x^{2}=0\\&2x^{2}-3x-2=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=0\\&x=2\\&x=-\dfrac{1}{2}\end{aligned}\right.$. Mệnh đề đúng.
+			\item $B=\{2;3;4;5\}$. Mệnh đề đúng.
+			\item $A\cap B=\{2\}$. Mệnh đề đúng.
+			\item $A\cup B=\left\{-\dfrac{1}{2};0;2;3;4;5\right\}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W086-DS
+	Cho $A$ là tập hợp các học sinh lớp 10 đang học ở trường em và $B$ là tập hợp các học sinh đang học môn Tiếng Anh của trường em. Vậy:
+	\choiceTF
+	{\True $A\cap B$ là tập hợp các học sinh lớp 10 học môn Tiếng Anh ở trường em}
+	{\True $A\setminus B$ là tập hợp những học sinh lớp 10 nhưng không học Tiếng Anh ở trường em}
+	{\True $A\cup B$ là tập hợp các học sinh lớp 10 hoặc học sinh học môn Tiếng Anh ở trường em}
+	{\True $B\setminus A$ là tập hợp các học sinh học môn Tiếng Anh nhưng không học lớp 10 ở trường em}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A\cap B$ là tập hợp các học sinh lớp 10 học môn Tiếng Anh ở trường em. Mệnh đề đúng.
+			\item $A\setminus B$ là tập hợp những học sinh lớp 10 nhưng không học Tiếng Anh ở trường em. Mệnh đề đúng.
+			\item $A\cup B$ là tập hợp các học sinh lớp 10 hoặc học sinh học môn Tiếng Anh ở trường em. Mệnh đề đúng.
+			\item $B\setminus A$ là tập hợp các học sinh học môn Tiếng Anh nhưng không học lớp 10 ở trường em. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W087-DS
+	Cho hai tập hợp: $A=\{x\in\mathbb{R}\mid(x-1)(x-2)(x-3)=0\};B=\{5;3;1\}\cdot$ Vậy:
+	\choiceTF
+	{\True Tập hợp A có 3 phần tử}
+	{Tập hợp $A\cup B$ có 6 phần tử}
+	{Tập hợp $A\subset B$}
+	{Tập hợp $B\subset A$}
+	\loigiai{
+		Xét $A$: $(x-1)(x-2)(x-3)=0\Leftrightarrow x-1=0\vee x-2=0\vee x-3=0$ $\Rightarrow x=1\vee x=2\vee x=3$.\\
+		Do vậy $A=\{2;3;1\}$.
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W088-DS
+	Cho các tập hợp $A=\{x\in\mathbb{R}\mid-5<x<2\},B=\{x\in\mathbb{R}\mid x<1\},C=\{x\in\mathbb{R}\mid x>7\}$. Khi đó:
+	\choiceTF
+	{\True $A=(-5;2)$}
+	{\True $B=(-\infty;1)$}
+	{$C=(9;+\infty)\cdot$}
+	{$B\subset C$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $A=(-5;2)$; Mệnh đề đúng.
+			\item $B=(-\infty;1)$; Mệnh đề đúng.
+			\item $C=(7;+\infty)\cdot$. Mệnh đề sai.
+			\item $B\not\subset C$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W089-DS
+	Cho các tập hợp $D=\{x\in\mathbb{R}\mid-3\le x<5\},E=\{x\in\mathbb{R}\mid9\le x\},F=\{x\in\mathbb{R}\mid x\le4\}$. Khi đó:
+	\choiceTF
+	{\True $D=[-3;5)$}
+	{$E=[2;+\infty)$}
+	{\True $F=(-\infty;4]\cdot$}
+	{\True $D\cap F=[-3;4]$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $D=[-3;5)$; Mệnh đề đúng.
+			\item $E=[9;+\infty)$; Mệnh đề sai.
+			\item $F=(-\infty;4];$. Mệnh đề đúng.
+			\item $D\cap F=[-3;4]$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W090-DS
+	Cho các tập hợp $C=\{1;2;3\},D=\left\{x\in\mathbb{N}^{*}\mid x\le2\right\},E=\{x=3n\mid n\in\mathbb{N},n<4\}$. Khi đó:
+	\choiceTF
+	{\True Tập hợp $D$ có 2 phần tử}
+	{Tập hợp $E$ có 3 phần tử}
+	{\True Tập hợp $D$ là tập con của tập hợp $C$}
+	{Tập hợp $E$ là tập con của tập hợp $C$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $D=\{1;2\}$. Mệnh đề đúng.
+			\item $E=\{0;3;6;9\}$. Mệnh đề sai.
+			\item Vậy tập hợp $D$ là tập con của tập hợp $C$. Mệnh đề đúng.
+			\item Tập hợp $E$ không là tập con của tập hợp $C$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W091-DS
+	Cho các tập hợp\\
+	$A=\left\{x\in\mathbb{R}\mid\left(x^{2}+7x+6\right)\left(x^{2}-4\right)=0\right\},B=\{x\in\mathbb{N}\mid2x\le8\},C=\{2x+1\mid x\in\mathbb{Z},-2\le x\le4\}$. Khi đó:
+	\choiceTF
+	{Tập hợp A có 3 phần tử}
+	{\True $A\cup B=\{-6;-2;-1;0;1;2;3;4\}$}
+	{\True $A\cap B=\{2\}$}
+	{$A\cup C=\{-6;-3;-2;2;3;5;7;9\}\cdot$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có $\left(x^{2}+7x+6\right)\left(x^{2}-4\right)=0\Leftrightarrow\left[\begin{aligned}&x^{2}+7x+6=0\\&x^{2}-4=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=-1\\&x=-6\\&x=-2\\&x=2\end{aligned}\right.$\\
+				Vậy $A=\{-6;-2;-1;2\}$. Mệnh đề sai.
+			\item Ta có $\left\{\begin{aligned}&x\in\mathbb{N}\\&2x\le8\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x\in\mathbb{N}\\&x\le4\end{aligned}\right.\Leftrightarrow x\in\{0, 1, 2, 3, 4\}$. Vậy $B=\{0;1;2;3;4\}$.\\
+				Ta có $\left\{\begin{aligned}&x\in\mathbb{Z}\\&-2\le x\le4\end{aligned}\right.\Leftrightarrow x\in\{-2,-1, 0, 1, 2, 3, 4\}$. Suy ra $C=\{-3;-1;1;3;5;7;9\}$.
+				\[A\cup B=\{-6;-2;-1;0;1;2;3;4\}\]
+				Mệnh đề đúng.
+			\item $A\cap B=\{2\}$,. Mệnh đề đúng.
+			\item $A\cup C=\{-6;-3;-2;-1;1;2;3;5;7;9\}\cdot$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C1B2-W092-DS
+	Lớp 10C6 có 18 học sinh tham gia câu lạc bộ bóng đá và 15 học sinh tham gia câu lạc bộ bóng rổ. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên. Khi đó:
+	\choiceTF
+	{\True Có 8 học sinh tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ?}
+	{\True Có 23 học sinh tham gia ít nhất một trong hai câu lạc bộ trên?}
+	{Biết lớp $10C6$ có 45 học sinh. Có 25 học sinh không tham gia câu lạc bộ bóng đá?}
+	{Biết lớp $10C6$ có 45 học sinh. Có 24 học sinh không tham gia cả hai câu lạc bộ?}
+	\loigiai{
+		Kí hiệu:\\
+		$A$ là tập hợp học sinh tham gia câu lạc bộ bóng đá.\\
+		$B$ là tập hợp học sinh tham gia câu lạc bộ bóng rồ.\\
+		$E$ là tập hợp học sinh của lớp $10C6$.\\
+		Ta có thể biểu diễn ba tập hợp trên bằng biểu đồ Ven như hình sau:
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C1B2_image976.png}
+		\end{center}
+		Khi đó, $A\cap B$ là tập hợp học sinh tham gia cả hai câu lạc bộ trên. Số phần tử của $A$ là 18, số phần tử của $B$ là 15, số phần tử của tập hợp $A\cap B$ là 10.
+		\begin{itemchoice}
+			\item Tập hợp các học sinh tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh tham gia câu lạc bộ bóng đá và không tham gia câu lạc bộ bóng rổ là $18-10=8$ (học sinh). Mệnh đề đúng.
+			\item Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ bóng đá là 18, số học sinh tham gia câu lạc bộ bóng rổ là 15 thì số học sinh tham gia cả hai câu lạc bộ là 10 được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là $18+15-10=23$ (học sinh). Mệnh đề đúng.
+			\item Số phần tử của $E$ là 45. Tập hợp các học sinh không tham gia câu lạc bộ bóng đá là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ bóng đá là $45-18=27$ (học sinh). Mệnh đề sai.
+			\item Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là $45-23=22$ (học sinh). Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C1B2-W093-TLN
+	Cho tập $X=\left\{x\in\mathbb{R}|\left(x^{2}-4\right)(x-1)=0\right\}$. Tính tổng $S$ các phần tử của tập $X$.
+	\shortans[oly]{1}
+	\loigiai{
+		Các phần tử của tập hợp $X$ là các nghiệm thực của phương trình $\left(x^{2}-4\right)(x-1)=0$.\\
+		Ta có: $\left(x^{2}-4\right)(x-1)=0\Leftrightarrow\left[\begin{aligned}&x^{2}-4=0\\&x-1=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=\pm\ 2\\&x=1\end{aligned}\right.$\\
+		Do đó: $S=2+(-2)+1=1$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W094-TLN
+	Tìm số phần tử của tập hợp $A=\left\{x\in\mathbb{R}/(x-1)(x+2)\left(x^{3}-4x\right)=0\right\}$.
+	\shortans[oly]{4}
+	\loigiai{
+		$(x-1)(x+2)\left(x^{3}-4x\right)=0$ $\Leftrightarrow\left[\begin{aligned}&x-1=0\\&x+2=0\\&x^{3}-4x=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=1\\&x=-2\\&x=0\\&x=2\end{aligned}\right.$\\
+		$\Rightarrow A=\{1;-2;0;2\}$. Vậy $A$ có 4 phần tử.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W095-TLN
+	Xác định số phần tử của tập hợp $X=\{n\in\mathbb{N}|n\vdots\ 4,n<2017\}$.
+	\shortans[oly]{505}
+	\loigiai{
+		Tập hợp $X$ gồm các phần tử là những số tự nhiên nhỏ hơn $2017$ và chia hết cho $4$.\\
+		Từ $0$ đến $2015$ có $2016$ số tự nhiên, ta thấy cứ $4$ số tự nhiên liên tiếp sẽ có duy nhất một số chia hết cho $4$. Suy ra có $504$ số tự nhiên chia hết cho $4$ từ $0$ đến $2015$. Hiển nhiên $2016\vdots\ 4$.\\
+		Vậy có tất cả $505$ số tự nhiên nhỏ hơn $2017$ và chia hết cho $4$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W096-TLN
+	Cho tập hợp $B=\left\{x\in\mathbb{N}^{*}|-3<x\le4\right\}$. Tập hợp $B$ có tất cả bao nhiêu tập hợp con?
+	\shortans[oly]{16}
+	\loigiai{
+		Ta có: $B=\left\{x\in\mathbb{N}^{*}|-3<x\le4\right\}$ $=\{1;2;3;4\}$.\\
+		Vậy tập $B$ có $2^{4}=16$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W097-TLN
+	Cho tập hợp $A=\{x;y;z\}$ và $B=\{x;y;z;t;u\}$. Có bao nhiêu tập $X$ thỏa mãn $A\subset X\subset B$?
+	\shortans[oly]{4}
+	\loigiai{
+		Có 4 tập hợp $X$ thỏa mãn $A\subset X\subset B$ là:\\
+		$X_{1}=\{x;y;z\}$; $X_{2}=\{x;y;z;t\}$; $X_{3}=\{x;y;z;u\}$ và $X_{4}=\{x;y;z;t;u\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W098-TLN
+	Có tất cả bao nhiêu tập $X$ thỏa mãn $\{1;2\}\subset X\subset\{1;2;3;4;5\}$?
+	\shortans[oly]{8}
+	\loigiai{
+		Các $8$ tập $X$ thỏa mãn đề bài là:
+		\[\{1;2\},\{1;2;3\},\{1;2;4\},\{1;2;5\},\{1;2;3;4\},\{1;2;3;5\},\{1;2;4;5\},\{1;2;3;4;5\}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W099-TLN
+	Cho tập hợp $B=\left\{x\in\mathbb{Z}\mid\left|x^{2}+1\right|\le2\right\}$. Tập hợp $B$ có bao nhiêu tập con gồm 2 phần tử?
+	\shortans[oly]{3}
+	\loigiai{
+		Ta có: $\left\{\begin{aligned}&x\in\mathbb{Z}\\&\left|x^{2}+1\right|\le2\end{aligned}\right.\Rightarrow\left[\begin{aligned}&x=-1\\&x=0\\&x=1\end{aligned}\right.\Rightarrow B=\{-1;0;1\}$.\\
+		Các tập con của tập $B$ gồm 2 phần tử là: $\{-1;0\},\{0;1\},\{-1;1\}$.\\
+		Vậy có 3 tập con của $B$ gồm 2 phần tử.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W100-TLN
+	Cho $A=[2m-1;2m+3)$ và $B=(-7;2]$ với $m\in\mathbb{R}$. Tìm $m$ để tập hợp $A\cap B$ chứa đúng một phần tử.
+	\shortans[oly]{1{,}5}
+	\loigiai{
+		Để tập hợp $A\cap B$ chứa đúng một phần tử thì $2m-1=2$ hay $m=\dfrac{3}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W101-TLN
+	Cho hai tập hợp: $A=[m-3;m+2],B=(-3;5)$ với $m\in\mathbb{R}$. Có bao nhiêu giá trị nguyên của $m$ để: $A\subset B$
+	\shortans[oly]{2}
+	\loigiai{
+		Để $A\subset B$ thì $-3<m-3<m+2<5$ hay ta có: $\left\{\begin{aligned}&-3<m-3\\&m+2<5\end{aligned}\right.\Leftrightarrow0<m<3$.
+		\[\Rightarrow m\in\{1{,}2\}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W102-TLN
+	Cho hai tập hợp: $A=[m-3;m+2],B=(-3;5)$ với $m\in\mathbb{R}$. Có bao nhiêu giá trị nguyên của $m$ để $A\cap B$ khác tập rỗng.
+	\shortans[oly]{12}
+	\loigiai{
+		Trước hết, ta tìm $m$ để $A\cap B=\varnothing$.\\
+		Để $A\cap B=\varnothing$ thì $\left[\begin{aligned}&m+2\le-3\\&m-3\ge5\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&m\le-5\\&m\ge8.\end{aligned}\right.$\\
+		Vậy để $A\cap B$ khác tập rỗng thì $-5<m<8$.\\
+		Suy ra $m\in\{-4,-3,-2,-1{,}0,\ldots ,7\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W103-TLN
+	Cho hai tập hợp $A=[-4;1],B=[-3;m]$. Có bao nhiêu giá trị nguyên của $m$ để $A\cup B=A$?
+	\shortans[oly]{4}
+	\loigiai{
+		Điều kiện: $m>-3$.\\
+		Ta có: $A\cup B=A$ khi và chỉ khi $B\subset A$, tức là $m\leqslant1$.\\
+		Đối chiếu điều kiện, ta được $-3<m\leqslant1$. Suy ra $m\in\{-2,-1, 0, 1\}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W104-TLN
+	Cho các tập hợp $A=(-\infty;m)$ và $B=[3m-1;3m+3]$. Tìm giá trị nhỏ nhất của $m$ để $A\subset C_{\mathbb{R}}B$.
+	\shortans[oly]{0{,}5}
+	\loigiai{
+		Ta có: $C_{\mathbb{R}}B=(-\infty;3m-1)\cup(3m+3;+\infty)$.\\
+		Vì vậy: $A\subset C_{\mathbb{R}}B\Leftrightarrow m\leqslant3m-1\Leftrightarrow m\geqslant\dfrac{1}{2}$.\\
+		Suy ra giá trị nhỏ nhất của m là $0{,}5$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W105-TLN
+	Cho tập hợp $X=\{3;-4;5\}$ có hai tập con $A$ và $B$ (số phần tử của tập $B$ ít hơn số phần tử của tập $A)$. Có bao nhiêu cặp $(A;B)$ mà $\{3;-4\}\cup(A\setminus B)=X$?
+	\shortans[oly]{11}
+	\loigiai{
+		Do $\{3;-4\}\cup(A\setminus B)=X$ nên tập hợp $A\setminus B$ phải chứa phần tử 5. Từ đó suy ra: $5\in A,5\notin B$.\\
+		Các tập con của $X$ có phân tử 5 là: $\{5\},\{5;3\},\{5;-4\},\{5;3;-4\}$.\\
+		Do số phân tử của tập $B$ ít hơn số phân tử của tập $A$ nên ta có các $TH$ sau:
+		\begin{itemize}
+			\item Nếu $A=\{5\}$ thì $B$ là tập con của $X$ không chứa phần tử nào, tức là $B=\varnothing$.
+			\item Nếu $A=\{5;3\}$ thì $B$ là tập con của $X$ chứa ít hơn hai phân tử và không chứa phân tử 5, tức là $B=\varnothing,B=\{3\},B=\{-4\}$.
+			\item Nếu $A=\{5;-4\}$ thì $B$ là tập con của $X$ chứa ít hơn hai phần tử và không chứa phân tử 5, tức là $B=\varnothing,B=\{3\},B=\{-4\}$.
+			\item Nếu $A=\{5;3;-4\}$ thì $B$ là tập con của $X$ chứa ít hơn ba phân tử và không chứa phân tử 5, tức là $B=\varnothing,B=\{3\},B=\{-4\},B=\{3;4\}$.
+		\end{itemize}
+		Vậy có $1+3+3+4=11$ cặp $(A;B)$ thỏa mãn yêu câu bài toán.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W106-TLN
+	Lớp 10A có $45$ học sinh, trong đó có $15$ học sinh được xếp loại học lực giỏi, $20$ học sinh được xếp loại hạnh kiểm tốt, $10$ em vừa được xếp loại học lực giỏi, vừa có hạnh kiểm tốt. Hỏi có bao nhiêu học sinh xếp loại học lực giỏi hoặc xếp loại hạnh kiểm tốt?
+	\shortans[oly]{25}
+	\loigiai{
+		Gọi A là tập hợp học sinh được xếp loại học lực giỏi.\\
+		Gọi B là tập hợp học sinh được xếp loại hạnh kiểm tốt.\\
+		Khi đó $A\cap B$ là tập hợp học sinh vừa được xếp loại học lực giỏi, vừa có hạnh kiểm tốt.\\
+		$A\cup B$ là tập hợp học sinh xếp loại học lực giỏi hoặc xếp loại hạnh kiểm tốt.\\
+		Ta có $n(A\cup B)=n(A)+n(B)-n(A\cap B)=15+20-10=25$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W107-TLN
+	Trong số $50$ học sinh của lớp 10A có $15$ bạn được xếp loại học lực giỏi, $25$ bạn được xếp loại hạnh kiểm tốt, trong đó có $10$ bạn vừa được học sinh giỏi vừa được hạnh kiểm tốt. Khi đó, lớp 10A có bao nhiêu bạn được khen thưởng, biết rằng muốn được khen thưởng bạn đó phải có học lực giỏi hay hạnh kiểm tốt.
+	\shortans[oly]{30}
+	\loigiai{
+		Đề có sự không thống nhất trong diễn đạt nên tôi sửa đề bài toán lại thành:\\
+		Trong số $50$ học sinh của lớp 10A có $15$ bạn được xếp loại học lực giỏi, $25$ bạn được xếp loại hạnh kiểm tốt, trong đó có $10$ bạn vừa được xếp loại học lực giỏi vừa được xếp loại hạnh kiểm tốt. Khi đó, lớp 10A có bao nhiêu bạn được khen thưởng, biết rằng muốn được khen thưởng bạn đó phải có học lực giỏi hoặc hạnh kiểm tốt.\\
+		Từ giả thiết bài toán, ta có:\\
+		Số các học sinh chỉ có học lực giỏi là: $15-10=5$.\\
+		Số các học sinh chỉ được xếp loại hạnh kiểm tốt là: $25-10=15$.\\
+		Tổng số học sinh có học lực giỏi hoặc hạnh kiểm tốt là $10+5+15=30$.\\
+		Vậy có $30$ học sinh được khen thưởng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W108-TLN
+	Lớp $10B_{1}$ có $7$ học sinh giỏi Toán, $5$ học sinh giỏi Lý, $6$ học sinh giỏi Hóa, $3$ học sinh giỏi cả Toán và Lý, $4$ học sinh giỏi cả Toán và Hóa, $2$ học sinh giỏi cả Lý và Hóa, $1$ học sinh giỏi cả $3$ môn Toán, Lý, Hóa. Số học sinh giỏi ít nhất một môn của lớp $10B_{1}$ là:
+	\shortans[oly]{10}
+	\loigiai{
+		Ta dùng biểu đồ Ven để giải:
+		\begin{center}
+		\includegraphics[width=10.1cm]{images/C1B2_image1147_v.png}
+		\end{center}
+		Nhìn vào biểu đồ, số học sinh giỏi ít nhất $1$ trong $3$ môn là: $1+2+1+3+1+1+1=10$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W109-TLN
+	Trong đột khảo sát nghề, giáo viên chủ nhiệm lớp 10D đưa ra ba nhóm ngành cho học sinh lựa chọn, đó là: Giáo dục, Y tế, Công nghệ thông tin. Học sinh có thể chọn từ một đến ba nhóm ngành nêu trên hoặc không chọn nhóm ngành nào trong ba nhóm ngành trên. Giáo viên chủ nhiệm thống kê theo từng nhóm ngành và được kết quả: có 6 học sinh chọn nhóm ngành Giáo dục, 9 học sinh chọn nhóm ngành $Y$ tế, 10 học sinh chọn nhóm ngành Công nghệ thông tin, 22 học sinh không chọn nhóm ngành nào trong ba nhóm trên. Nếu thống kê số lượng học sinh chọn theo từng hai nhóm ngành được kết quả: có 3 học sinh chọn hai nhóm ngành Giáo dục và $Y$ tế, 2 học sinh chọn hai nhóm ngành $Y$ tế và Công nghệ thông tin, 3 học sinh chọn hai nhóm ngành Giáo dục và Công nghệ thông tin. Hỏi có bao nhiêu học sinh chọn cả ba nhóm ngành nêu trên biết lớp 10D có 40 học sinh?
+	\shortans[oly]{1}
+	\loigiai{
+		Gọi $A,B,C$ lần lượt là tập hợp học sinh chọn nhóm ngành Giáo dục, Y tế, Công nghệ thông tin. Khi đó, $A\cup B\cup C$ là tập hợp các học sinh chọn ít nhất một trong ba nhóm ngành trên.\\
+		Do lớp 10D có 40 học sinh và 22 học sinh không chọn nhóm ngành trong ba nhóm ngành trên nên số học sinh chọn ít nhất một trong ba nhóm ngành trên là $40-22=18$\\
+		Ta có: $n(A)=6,n(B)=9,n(C)=10,n(A\cup B\cup C)=18,n(A\cap B)=3$, $n(B\cap C)=2,n(A\cap C)=3$.\\
+		Áp dụng công thức: $n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(B\cap C)-n(A\cap B)-n(A\cap C)+n(A\cap B\cap C)$\\
+		Ta có số học sinh chọn cả ba nhóm ngành nêu trên là: $\begin{array}{cc}n(A\cap B\cap C)= & n(A\cup B\cup C)+n(A\cap B)+n(B\cap C)+n(A\cap C)-n(A)-n(B)-n(C)\\= & 18+3+2+3-6-9-10=1.\end{array}$
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C1B2-W110-TL
+	Viết lại các tập hợp sau bằng cách liệt kê các phần tử của nó:
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+		\item $B=\left\{x\in\mathbb{N}\left|\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\right.\right\}$
+		\item $C=\{x\in\mathbb{N}\left|x<5\right.\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\left[\begin{aligned}&2x^{2}-5x+3=0\\&x^{2}-4x+3=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3\end{aligned}\right.$.\\
+				Vì $x\in\mathbb{R}$ nên $A=\left\{1;\dfrac{3}{2};3\right\}$.
+			\item Ta có $\left(2x^{2}-5x+3\right)\left(x^{2}-4x+3\right)=0\Leftrightarrow\left[\begin{aligned}&2x^{2}-5x+3=0\\&x^{2}-4x+3=0\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&x=1\\&x=\dfrac{3}{2}\\&x=1\\&x=3\end{aligned}\right.$. Vì $x\in\mathbb{N}$ nên $B=\{1;3\}$
+			\item Ta có $x<5$ và $x\in\mathbb{N}$ nên $x\in\{0;1;2;3;4\}$. Vậy $C=\{0;1;2;3;4\}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W111-TL
+	Viết lại các tập hợp sau bằng cách chỉ rõ tính chất đặc trưng cho các phần tử của nó
+	\begin{enumerate}[a)]
+		\item $A=\{0;1;2;3;4\}$
+		\item $B=\{9;36;81;144\}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta nhận thấy các phần tử của tập hợp $A$ là các số tự nhiên và nhỏ hơn 5.\\
+				Do đó $A=\{x\in\mathbb{N}\left|x<5\right.\}$.
+			\item Ta có $9=3^{2}$, $36=6^{2}$, $81=9^{2}$, $144=12^{2}$ và các số $3, 6, 9, 12$ đều là bội của 3.\\
+				Do đó ta viết lại tập hợp $A$ bằng cách chỉ ra tính chất đặc trưng là $B=\left\{(3k)^{2}\mid k\in\mathbb{N}^{*},k\le4\right\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W112-TL
+	Cho $A=\{-4;-2;-1;2;3;4\}$ và $B=\{x\in\mathbb{Z}||x|\le4\}$. Tìm tập hợp $X$ sao cho
+	\begin{enumerate}[a)]
+		\item $A\subset X\subset B$
+		\item $A\cup X=B$ với $X$ có đúng bốn phần tử
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\left\{\begin{aligned}&|x|\le4\\&x\in\mathbb{Z}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-4\le x\le4\\&x\in\mathbb{Z}\end{aligned}\right.\Leftrightarrow x\in\{-4;-3;-2;-1;0;1;2;3;4\}$\\
+				Suy ra $B=\{-4;-3;-2;-1;0;1;2;3;4\}$
+			\item Ta có $\{-4;-2;-1;2;3;4\}\subset X\subset\{-4;-3;-2;-1;0;1;2;3;4\}$ suy ra tập hợp $X$ là
+				\[\{-4;-2;-1;2;3;4\},\{-4;-2;-3;-1;2;3;4\},\{-4;-2;-1;0;2;3;4\}\]
+				\[\{-4;-2;-1;1;2;3;4\},\{-4;-2;-3;-1;0;2;3;4\},\{-4;-2;-3;-1;1;2;3;4\}\]
+				\[\{-4;-2;-1;0;1;2;3;4\},\{-4;-3;-2;-1;0;1;2;3;4\}\]
+			\item Ta có $A\cup X=B$ với $X$ có đúng bốn phần tử khi đó tập hợp $X$ là\\
+				$\{-4;-3;0;1\},\{-3;-2;0;1\},\{-3;-1;0;1\},\{-3;0;1;2\}$, $\{-3;0;1;3\},\{-3;0;1;4\}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W113-TL
+	Cho hai tập hợp $A=[1;3]$ và $B=[m;m+1]$. Tìm tất cả giá trị của tham số $m$ để $B\subset A$.
+	\loigiai{
+		Ta có: $B\subset A\Leftrightarrow\left\{\begin{aligned}&m\ge1\\&m+1\le3\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&m\ge1\\&m\le2\end{aligned}\right.$. Vậy $1\le m\le2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W114-TL
+	Xác định các tập hợp sau và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(-4;1]\cap[0;3)$
+		\item $(0;2]\cup(-3;1]$
+		\item $(-2;1)\cap(-\infty;1]$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $(-4;1]\cap[0;3)=[0;1]$.
+				\begin{center}
+				\includegraphics[width=5.9cm]{images/C1B2_image1234.png}
+				\end{center}
+			\item $(0;2]\cup(-3;1]=(-3;2]$.
+				\begin{center}
+				\includegraphics[width=5.6cm]{images/C1B2_image1236.png}
+				\end{center}
+			\item $(-2;1)\cap(-\infty;1]=(-2;1)$.
+				\begin{center}
+				\includegraphics[width=6.0cm]{images/C1B2_image1238.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W115-TL
+	Lớp 10B có 28 học sinh tham gia câu lạc bộ thể thao và 19 học sinh tham gia câu lạc bộ âm nhạc. Biết rằng có 10 học sinh tham gia cả hai câu lạc bộ trên.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc?
+		\item Có bao nhiêu học sinh tham gia ít nhất một trong hai câu lạc bộ trên?
+		\item Biết lớp 10B có 40 học sinh. Có bao nhiêu học sinh không tham gia câu lạc bộ thể thao? Có bao nhiêu học sinh không tham gia cả hai câu lạc bộ?
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu $A$ là tập hợp học sinh tham gia câu lạc bộ thể thao, $B$ là tập hợp học sinh tham gia câu lạc bộ âm nhạc, $E$ là tập hợp học sinh của lớp $10\ B$. Ta có thể biểu diễn ba tập hợp trên bằng biểu đồ Ven như hình dưới đây.
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C1B2_image1239.png}
+		\end{center}
+		Khi đó, $A\cap B$ là tập hợp học sinh tham gia cả hai câu lạc bộ trên. Số phần tử của $A$ là 28, số phần tử của $B$ là 19, số phần tử của tập hợp $A\cap B$ là 10.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là tập hợp $A\setminus B$. Số phần tử của $A\setminus B$ chính là số phần tử của $A$ trừ đi số phần tử của $A\cap B$. Vậy số học sinh tham gia câu lạc bộ thể thao và không tham gia câu lạc bộ âm nhạc là: $28-10=18$ (học sinh).
+			\item Tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ trên chính là tập hợp $A\cup B$. Do khi đếm số học sinh tham gia câu lạc bộ thể thao là 28, số học sinh tham gia câu lạc bộ âm nhạc là 19 thì số học sinh tham gia cả hai câu lạc bộ là 10 được tính hai lần. Vậy số học sinh tham gia ít nhất một trong hai câu lạc bộ trên là: $28+19-10=37$ (học sinh).
+			\item Số phần tử của $E$ là 40. Tập hợp các học sinh không tham gia câu lạc bộ thể thao là phần bù của $A$ trong $E$. Vậy số học sinh không tham gia câu lạc bộ thể thao là: $40-28=12$ (học sinh).\\
+				Tập hợp các học sinh không tham gia cả hai câu lạc bộ là phần bù của $A\cup B$ trong $E$. Vậy số học sinh không tham gia cả hai câu lạc bộ là: $40-37=3$ (học sinh).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W116-TL
+	Cho các tập hợp:
+	\[A=\{x\in\mathbb{R}|x<3\}\ B=\{x\in\mathbb{R}|1<x\le5\}\ C=\{x\in\mathbb{R}|-2\le x\le4\}\]
+	\begin{enumerate}[a)]
+		\item Hãy viết lại các tập hợp $A,B,C$ dưới kí hiệu khoảng, nửa khoảng, đoạn.
+		\item Tìm $A\cup B,A\cap B,A\setminus B$.
+		\item Tìm $C_{\mathbb{R}}A,C_{\mathbb{R}}B,C_{\mathbb{R}}C$.
+		\item Tìm $(B\cup C)\setminus(A\cap C)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $A=(-\infty;3)\ B=(1;5]\ C=[-2;4]$.
+			\item Suy ra $A\cup B=(-\infty;5]$.\\
+				Suy ra $A\cap B=(1;3)$.\\
+				Suy ra $A\setminus B=(-\infty;1]$.\\
+				$A\cap C=[-2;3)$ và $B\cup C=[-2;5]$.
+			\item $C_{\mathbb{R}}A=\mathbb{R}\setminus A=[3;+\infty)$, $C_{\mathbb{R}}B=\mathbb{R}\setminus B=(-\infty;1]\cup(5;+\infty)$, $C_{\mathbb{R}}C=\mathbb{R}\setminus C=(-\infty;-2)\cup(4;+\infty)$.
+			\item Suy ra ta có $(B\cup C)\setminus(A\cap C)=[3;5]$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W117-TL
+	Cho các tập hợp khác rỗng $\left[m-1;\dfrac{m+3}{2}\right]$ và $B=(-\infty;-3)\cup[3;+\infty)$. Tập hợp các giá trị thực của $m$ để $A\cap B\ne\varnothing$
+	\loigiai{
+		Để $A\cap B\ne\varnothing$ thì điều kiện là $\left\{\begin{aligned}&m-1<\dfrac{m+3}{2}\\&\left[\begin{aligned}&m-1<-3\\&\dfrac{m+3}{2}\ge3\end{aligned}\right.\end{aligned}\right.$ $\Leftrightarrow\left\{\begin{aligned}&m<5\\&\left[\begin{aligned}&m<-2\\&m\ge3\end{aligned}\right.\end{aligned}\right.$.\\
+		Vậy $m\in(-\infty-2)\cup[3;5)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W118-TL
+	Cho $m$ là một tham số thực và hai tập hợp $A=[1-2m;m+3]$, $B=\{x\in\mathbb{R}|x\ge8-5m\}$. Tìm tất cả các giá trị $m$ để $A\cap B=\varnothing$
+	\loigiai{
+		Ta có $A=[1-2m;m+3]$, $B=[8-5m;+\infty)$.\\
+		$A\cap B=\varnothing$ $\Leftrightarrow$ $\left\{\begin{aligned}&m+3<8-5m\\&1-2m\le m+3\end{aligned}\right.$ $\Leftrightarrow$ $\left\{\begin{aligned}&6m<5\\&3m\ge-2\end{aligned}\right.$ $\Leftrightarrow$ $\left\{\begin{aligned}&m<\dfrac{5}{6}\\&m\ge-\dfrac{2}{3}\end{aligned}\right.$ $\Leftrightarrow$ $-\dfrac{2}{3}\le m<\dfrac{5}{6}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W119-TL
+	Cho hai tập $A=[0;5]$; $B=(2a;3a+1]$, với $a>-1$. Tìm tất cả các giá trị của $a$ để $\text{A}\cap B\ne\varnothing$.
+	\loigiai{
+		$\text{A}\cap B\ne\varnothing$ $\Leftrightarrow\left\{\begin{aligned}&2a<3a+1\\&\left[\begin{aligned}&3a+1\ge0\\&2a<5\end{aligned}\right.\end{aligned}\right.$ $\Leftrightarrow\left\{\begin{aligned}&a>-1\\&\left[\begin{aligned}&a\ge-\dfrac{1}{3}\\&a<\dfrac{5}{2}\end{aligned}\right.\end{aligned}\right.$ $\Leftrightarrow\left\{\begin{aligned}&a\ge-\dfrac{1}{3}\\&-1<a<\dfrac{5}{2}\end{aligned}\right.$ $\Leftrightarrow-\dfrac{1}{3}\le a<\dfrac{5}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W120-TL
+	Cho $A=\{x\in\mathbb{R}\ \left||mx-3|=mx-3\right.\}$, $B=\left\{x\in\mathbb{R}\ \left|x^{2}-4=0\right.\right\}$. Tìm $m$ để $B\setminus A=B$.
+	\loigiai{
+		Ta có: $x\in A\Leftrightarrow mx-3\ge0$.
+		\[x\in B\Leftrightarrow\left[\begin{aligned}&x=2\\&x=-2\end{aligned}\right..\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W121-TL
+	Lớp $10\ A$ có 27 học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua, trong đó có 19 học sinh tham gia câu lạc bộ bóng đá, 15 học sinh tham gia câu lạc bộ cờ vua.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua?
+		\item Có bao nhiêu học sinh tham gia cả hai câu lạc bộ?
+		\item Biết trong lớp có 8 học sinh không tham gia câu lạc bộ nào trong hai câu lạc bộ trên. Lớp 10 A có bao nhiêu học sinh?
+	\end{enumerate}
+	\loigiai{
+		Gọi $A$ là tập hợp các học sinh tham gia câu lạc bộ bóng đá, $B$ là tập hợp các học sinh tham gia câu lạc bộ cờ vua.
+		\begin{center}
+		\includegraphics[width=2.8cm]{images/C1B2_image396.png}
+		\end{center}
+		Khi đó, $A\cup B$ là tập hợp các học sinh tham gia ít nhất một trong hai câu lạc bộ bóng đá và cờ vua. Ta có số phần tử của $A$ là 19, số phần tử của $B$ là 15, số phần tử của $A\cup B$ là 27.
+		\begin{enumerate}[a)]
+			\item Tập hợp các học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua chính là $A\setminus B$ và cũng là tập hợp $(A\cup B)\setminus B$.\\
+				Số phần tử của tập hợp $(A\cup B)\setminus B$ chính là số phần tử của $A\cup B$ trừ đi số phần tử của $B$.\\
+				Vậy số học sinh tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua là: $27-15=12$ (học sinh).
+			\item Tập hợp các học sinh tham gia cả hai câu lạc bộ chính là tập hợp $A\cap B$.\\
+				Số phần tử của $A\cap B$ bằng số phần tử của tập hợp $A$ trừ đi số phần tử của tập hợp các học sinh chỉ tham gia câu lạc bộ bóng đá mà không tham gia câu lạc bộ cờ vua.\\
+				Số học sinh tham gia cả hai câu lạc bộ là: $19-12=7$ (học sinh).
+			\item Số học sinh của lớp $10\ A$ là $:27+8=35$ (học sinh).\\
+				Ta có: $B\setminus A=B\Leftrightarrow B\cap A=\varnothing\Leftrightarrow\left[\begin{aligned}&\begin{array}{l}m=0\\\left\{\begin{aligned}&m>0\\&\dfrac{3}{m}>2\end{aligned}\right.\end{array}\\&\left\{\begin{aligned}&m<0\\&\dfrac{3}{m}<-2\end{aligned}\right.\end{aligned}\right.\Leftrightarrow\left[\begin{aligned}&\begin{array}{l}m=0\\0<m<\dfrac{3}{2}\end{array}\\&-\dfrac{3}{2}<m<0\end{aligned}\right.\Leftrightarrow-\dfrac{3}{2}<m<\dfrac{3}{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W122-TL
+	\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+	Cho hai tập hợp $E=(-\infty;3]$ và $F=[-9;6]$. Hãy xác định các tập hợp $E\cap F;E\cup F;E\setminus F$.
+	\loigiai{
+		\[E\cap F=[-9;3]\]
+		\[E\cup F=(-\infty;6]\]
+		\[E\setminus F=(-\infty;-9)\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C1B2-W123-TL
+	\nguon{TRƯỜNG THPT TỰ LẬP-GK1-NĂM 25-26}
+	Học sinh lớp 10A trường THPT Hồ Thị Kỷ có 25 em thích chơi bóng chuyền, 30 em thích chơi bóng đá, 15 em thích cả hai môn và 5 không thích cả hai môn. Hỏi lớp 10A có bao nhiêu học sinh?
+	\loigiai{
+		Gọi tập hợp học sinh thích chơi bóng chuyền là $M$.\\
+		Gọi tập hợp học sinh thích chơi bóng đá là $N$.\\
+		Theo bài ra ta có $n(M)=25,n(N)=30,n(M\cap N)=15$.\\
+		Số học sinh hoặc thích chơi bóng đá hoặc thích chơi bóng chuyền là $n(M\cup N)=n(M)+n(N)-n(M\cap N)=25+30-15=40$.\\
+		Vậy số học sinh lớp 10A là $40+5=45$.
+	}
+\end{bt}

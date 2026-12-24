@@ -1,0 +1,1326 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương 3 Hệ thức lượng trong tam giác
+% Bài: Bài 6 Định lý Sin định lý Cosin
+% Số câu: 78
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Dạng 1. Giải tam giác}
+
+\begin{bt}
+	% ID: T10C3B6-W001-TL
+	Giải tam giác $ABC$ biết $b=32;c=45$ và $\widehat{A}=87^\circ$.
+	\loigiai{
+		Theo định lí côsin ta có
+		\[a^{2}=b^{2}+c^{2}-2bc\cdot\cos A=32^{2}+45^{2}-2\cdot32\cdot45\cdot\cos87^\circ\]
+		Suy ra $a\approx53{,}8$\\
+		Theo định lí sin ta có
+		\[\sin B=\dfrac{b\sin A}{a}=\dfrac{32\sin87^\circ}{53{,}8}\Rightarrow\widehat{B}\approx36^\circ\]
+		Suy ra $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}\approx180^\circ-87^\circ-36^\circ=57^\circ$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W002-TL
+	Giải tam giác $ABC$ biết $\widehat{A}=60^\circ,\widehat{B}=40^\circ$ và $c=14$.
+	\loigiai{
+		Ta có $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}=180^\circ-60^\circ-40^\circ=80^\circ$\\
+		Theo định lí sin ta có
+		\[a=\dfrac{c\sin A}{\sin C}=\dfrac{14\cdot\sin60^\circ}{\sin80^\circ}\Rightarrow a\approx12{,}3\]
+		\[b=\dfrac{c\sin B}{\sin C}=\dfrac{14\cdot\sin40^\circ}{\sin80^\circ}\Rightarrow b\approx9{,}1\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W003-TL
+	Giải tam giác ABC biết $a=8,b=9,c=6$.
+	\loigiai{
+		Áp dụng định lí côsin, ta có
+		\[\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{81+36-64}{2\cdot9\cdot6}=\dfrac{53}{108}.\]
+		Suy ra $\hat{A}\approx60^\circ36'39''$.\\
+		Hoàn toàn tương tự, tính được $\hat{B}\approx78^\circ35'5'',\hat{C}\approx40^\circ48'16''$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W004-TL
+	Giải tam giác ABC biết $\hat{A}=15^\circ,c=6$ và $\hat{B}=120^\circ$.
+	\loigiai{
+		Do $\hat{A}=15^\circ,\hat{B}=120^\circ$ nên $\hat{C}=180^\circ-\hat{A}-\hat{B}=45^\circ$.\\
+		Áp dụng đinh lí sin ta được:
+		\[\begin{aligned}&a=\dfrac{c}{\sin C}\cdot\sin A=\dfrac{6}{\sin45^\circ}\cdot\sin15^\circ=3\left(\sqrt{3}-1\right)\\&b=\dfrac{c}{\sin C}\cdot\sin B=\dfrac{6}{\sin45^\circ}\cdot\sin120^\circ=3\sqrt{6}\end{aligned}\]
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Xác định các yếu tố trong tam giác}
+
+\begin{bt}
+	% ID: T10C3B6-W005-TL
+	Cho tam giác $ABC$ có $AB=4,AC=5$ và $\cos A=\dfrac{3}{5}$.\\
+	Tính cạnh BC, và độ dài đường cao kẻ từ A.
+	\loigiai{
+		Áp dụng định lí côsin ta có $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A=4^{2}+5^{2}-2\cdot4\cdot5\cdot\dfrac{3}{5}=29$\\
+		Suy ra $BC=\sqrt{29}$\\
+		Vì $\sin^{2}A+\cos^{2}A=1$ nên $\sin A=\sqrt{1-\cos^{2}A}=\sqrt{1-\dfrac{9}{25}}=\dfrac{4}{5}$\\
+		Theo công thức tính diện tích ta có $S_{ABC}=\dfrac{1}{2}AB\cdot AC\cdot\sin A=\dfrac{1}{2}\cdot4\cdot5\cdot\dfrac{4}{5}=8$ (1)\\
+		Mặt khác $S_{ABC}=\dfrac{1}{2}a\cdot h_{a}=\dfrac{1}{2}\cdot\sqrt{29}\cdot h_{a}$ (2)\\
+		Từ (1) và (2) suy ra $\dfrac{1}{2}\cdot\sqrt{29}\cdot h_{a}=8\Rightarrow h_{a}=\dfrac{16\sqrt{29}}{29}$\\
+		Vậy độ dài đường cao kẻ từ A là $h_{a}=\dfrac{16\sqrt{29}}{29}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W006-TL
+	Cho tam giác $ABC$ nội tiếp đường tròn bán kính bằng 3, biết $\widehat{A}=30^\circ,\widehat{B}=45^\circ$. Tính độ dài trung tuyến kẻ từ A và bán kính đường tròn nội tiếp tam giác.
+	\loigiai{
+		Ta có $\widehat{C}=180^\circ-\widehat{A}-\widehat{B}=180^\circ-30^\circ-45^\circ=105^\circ$\\
+		Theo định lí sin ta có $a=2R\sin A=2\cdot3\cdot\sin30^\circ=3$, $b=2R\sin B=2\cdot3\cdot\sin45^\circ=6\cdot\dfrac{\sqrt{2}}{2}=3\sqrt{2}$
+		\[c=2R\sin C=2\cdot3\cdot\sin105^\circ\approx5{,}796\]
+		Theo công thức đường trung tuyến ta có $m_{a}^{2}=\dfrac{2\left(b^{2}+c^{2}\right)-a^{2}}{4}\approx\dfrac{2\left(18+5{,}796^{2}\right)-9}{4}=23{,}547$\\
+		Theo công thức tính diện tích tam giác ta có
+		\[S_{ABC}=pr=\dfrac{1}{2}bc\sin A\Rightarrow r=\dfrac{bc\sin A}{2p}\approx\dfrac{3\sqrt{2}\cdot5{,}796\sin30^\circ}{3+3\sqrt{2}+5{,}796}\approx0{,}943\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W007-TL
+	Cho tam giác $ABC$ biết $a=2\sqrt{3},b=2\sqrt{2},c=\sqrt{6}-\sqrt{2}$. Tính góc lớn nhất của tam giác.
+	\loigiai{
+		Theo giải thiết ta có $c<b<a$ suy ra $\widehat{C}<\widehat{B}<\widehat{A}$ do đó góc A là lớn nhất.\\
+		Theo định lí côsin ta có
+		\[\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{8+\left(\sqrt{6}-\sqrt{2}\right)^{2}-12^{2}}{2\cdot2\sqrt{2}\cdot\left(\sqrt{6}-\sqrt{2}\right)}=\dfrac{4-4\sqrt{3}}{8\sqrt{3}-8}=-\dfrac{1}{2}\]
+		Suy ra $\widehat{A}=120^\circ$\\
+		Vậy góc lớn nhất là góc A có số đo là $120^\circ$.
+	}
+\end{bt}
+
+\dangbt{Dạng 3. Chứng Minh Đẳng Thức, Bất Đẳng Thức Liên Quan Đến Các Yếu Tố Của Tam Giác, Tứ Giác}
+
+\begin{bt}
+	% ID: T10C3B6-W008-TL
+	Cho tam giác $ABC$ thỏa mãn $\sin^{2}A=\sin B\cdot\sin C$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $a^{2}=bc$
+		\item $\cos A\ge\dfrac{1}{2}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Áp dụng định lí sin ta có $\sin A=\dfrac{a}{2R},\sin B=\dfrac{b}{2R},\sin C=\dfrac{c}{2R}$\\
+				Suy ra $\sin^{2}A=\sin B\cdot\sin C\Leftrightarrow\left(\dfrac{a}{2R}\right)^{2}=\dfrac{b}{2R}\cdot\dfrac{c}{2R}\Leftrightarrow a^{2}=bc$ đpcm
+			\item Áp dụng định lí côsin và câu a) ta có\\
+				$\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{b^{2}+c^{2}-bc}{2bc}\ge\dfrac{2bc-bc}{2bc}=\dfrac{1}{2}$ đpcm
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W009-TL
+	Cho tam giác $ABC$, chứng minh rằng: $\cot A=\dfrac{b^{2}+c^{2}-a^{2}}{4S}$
+	\loigiai{
+		Áp dụng định lí côsin và công thức $S=\dfrac{1}{2}bc\sin A$ ta có:\\
+		$\cot A=\dfrac{\cos A}{\sin A}=\dfrac{b^{2}+c^{2}-a^{2}}{2bc\sin A}=\dfrac{b^{2}+c^{2}-a^{2}}{4S}$ đpcm
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W010-TL
+	Cho tam giác $ABC$ có $S=2R^{2}\sin A\sin B$. Chứng minh rằng tam giác $ABC$ là một tam giác vuông.
+	\loigiai{
+		Từ định lí sin và công thức tính diện tích, suy ra diện tích của tam giác bằng
+		\[S=\dfrac{abc}{4R}=\dfrac{(2R\sin A)(2R\sin B)(2R\sin C)}{4R}=2R^{2}\sin A\sin B\sin C.\]
+		Từ đó, do $S=2R^{2}\sin A\sin B$, suy ra $\sin C=1$ và do đó $\hat{C}=90^\circ$.\\
+		Suy ra điều phải chứng minh.
+	}
+\end{bt}
+
+\dangbt{Dạng 4. Nhận Dạng Tam Giác}
+
+\begin{bt}
+	% ID: T10C3B6-W011-TL
+	Cho tam giác $ABC$ thoả mãn $\sin C=2\sin B\cos A$. Chứng minh minh rằng tam giác $ABC$ cân.
+	\loigiai{
+		Áp dụng định lí côsin và sin ta có:
+		\[\sin C=2\sin B\cos A\Leftrightarrow\dfrac{c}{2R}=2\cdot\dfrac{b}{2R}\cdot\dfrac{b^{2}+c^{2}-a^{2}}{2bc}\]
+		\[c^{2}=b^{2}+c^{2}-a^{2}\Leftrightarrow a=b\]
+		Suy ra tam giác $ABC$ cân tại đỉnh C.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W012-TL
+	Cho tam giác $ABC$ thoả mãn $\sin A=\dfrac{\sin B+\sin C}{\cos B+\cos C}$. Chứng minh rằng tam giác $ABC$ vuông.
+	\loigiai{
+		Ta có: $\sin A=\dfrac{\sin B+\sin C}{\cos B+\cos C}\Leftrightarrow\sin A(\cos B+\cos C)=\sin B+\sin C$
+		\[\Leftrightarrow\dfrac{a}{2R}(\dfrac{c^{2}+a^{2}-b^{2}}{2ca}+\dfrac{a^{2}+b^{2}-c^{2}}{2ab})=\dfrac{b+c}{2R}\]
+		\[\Leftrightarrow b(c^{2}+a^{2}-b^{2})+c(a^{2}+b^{2}-c^{2})=2b^{2}c+2c^{2}b\]
+		$\Leftrightarrow b^{3}+c^{3}+b^{2}c+bc^{2}-a^{2}b-a^{2}c=0\Leftrightarrow(b+c)(b^{2}+c^{2})-a^{2}(b+c)=0$ $b^{2}+c^{2}=a^{2}\Leftrightarrow\Delta ABC$ vuông tại A.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W013-TL
+	Nhận dạng tam giác $ABC$ trong các trường hợp sau:
+	\begin{enumerate}[a)]
+		\item $a\cdot\sin A+b\sin B+c\sin C=h_{a}+h_{b}+h_{c}$
+		\item $\dfrac{\cos^{2}A+\cos^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+\cot^{2}B)$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Áp dụng công thức diện tích ta có $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ah_{a}$ suy ra\\
+				$a\cdot\sin A+b\sin B+c\sin C=h_{a}+h_{b}+h_{c}\Leftrightarrow$ $a\cdot\dfrac{2S}{bc}+b\cdot\dfrac{2S}{ca}+c\cdot\dfrac{2S}{ab}=\dfrac{2S}{a}+\dfrac{2S}{b}+\dfrac{2S}{c}$
+				\[\Leftrightarrow a^{2}+b^{2}+c^{2}=ab+bc+ca\Leftrightarrow(a-b)^{2}+(b-c)^{2}+(c-a)^{2}=0\]
+				\[\Leftrightarrow a=b=c\]
+				Vậy tam giác $ABC$ đều
+			\item Ta có: $\dfrac{\cos^{2}A+\cos^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+\cot^{2}B)$
+				\[\Leftrightarrow\dfrac{\cos^{2}A+\cos^{2}B+\sin^{2}A+\sin^{2}B}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\cot^{2}A+1+\cot^{2}B+1)\]
+				\[\Leftrightarrow\dfrac{2}{\sin^{2}A+\sin^{2}B}=\dfrac{1}{2}(\dfrac{1}{\sin^{2}A}+\dfrac{1}{\sin^{2}B})\Leftrightarrow(\sin^{2}A+\sin^{2}B)^{2}=4\sin^{2}A\sin^{2}B\]
+				$\Leftrightarrow\sin^{2}A=\sin^{2}B\Leftrightarrow\left(\dfrac{a}{2R}\right)^{2}=\left(\dfrac{b}{2R}\right)^{2}\Leftrightarrow a=b\Leftrightarrow\Delta ABC$ cân tại C.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 5. Toán thực tế}
+
+\begin{bt}
+	% ID: T10C3B6-W014-TL
+	Để đo chiều cao của một tòa nhà, người ta chọn hai điểm $A$ và $B$ thẳng hàng với chân $C$ của tòa nhà, cách nhau $15\ \mathrm{m}$. Sử dụng giác kế, từ $A$ và $B$ tương ứng nhìn thấy đỉnh $D$ của tòa nhà dưới các góc $35^\circ$ và $40^\circ$ so với phương nằm ngang. Hỏi chiều cao của tòa nhà đo được là bao nhiêu mét?
+	\begin{center}
+	\includegraphics[width=7.1cm]{images/C3B6_image120.png}
+	\end{center}
+	\loigiai{
+		Do $\widehat{CBD}=40^\circ,\widehat{BAD}=35^\circ$ nên $\widehat{ADB}=40^\circ-35^\circ=5^\circ$. Áp dụng định lí $\sin$ cho tam giác $ABD$ ta được $BD=\dfrac{AB}{\sin D}\cdot\sin A=\dfrac{15}{\sin5^\circ}\cdot\sin35^\circ$.\\
+		Từ đó suy ra chiều cao của tòa nhà bằng
+		\[h=CD=BD\cdot\sin\widehat{CBD}=\dfrac{15}{\sin5^\circ}\cdot\sin35^\circ\cdot\sin40^\circ\approx63{,}45\ (\mathrm{m}).\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W015-TL
+	Một tàu cá xuất phát từ đảo $A$, chạy $50\ \mathrm{km}$ theo hướng $N24^\circ E$ đến đảo $B$ để lấy thêm ngư cụ, rồi chuyền hướng $N36^\circ W$ chạy tiếp $130\ \mathrm{km}$ đến ngư trường $C$.
+	\begin{center}
+	\includegraphics[width=5.0cm]{images/C3B6_image134.png}\ \includegraphics[width=4.4cm]{images/C3B6_image135.png}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Tính khoảng cách từ vị trí xuất phát $A$ đến $C$ (làm tròn đến hàng đơn vị, theo đơn vị đo kilômét).
+		\item Tìm hướng từ $A$ đến $C$ (làm tròn đến hàng đơn vị, theo đơn vị độ).
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Từ giả thiết suy ra $\widehat{ABC}=\left(90^\circ-24^\circ\right)+\left(90^\circ-36^\circ\right)=120^\circ$. Áp dụng định lí côsin cho tam giác $ABC$ ta được
+				\[AC^{2}=AB^{2}+BC^{2}-2\cdot AB\cdot BC\cdot\cos\widehat{ABC}=2\,500+16\,900-2\cdot50\cdot130\cdot\left(-\dfrac{1}{2}\right)=25\,900.\]
+				Suy ra $AC=10\sqrt{259}\approx161\ (\mathrm{km})$.
+			\item Áp dụng định li sin cho tam giác $ABC$ ta được $\sin\widehat{CAB}=\dfrac{BC}{AC}\cdot\sin\widehat{ABC}\approx0{,}6993$.\\
+				Suy ra $\widehat{CAB}=44^\circ$ và do đó $AC$ chếnh về hướng tây một góc $44^\circ-24^\circ=20^\circ$ so với phương bắc.\\
+				Vậy hướng từ $A$ tới $C$ là $N20^\circ W$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W016-TL
+	Hai tàu kéo cách nhau $51\ \mathrm{m}$, cùng kéo một chiếc xà lan như Hình 3. Biết chiều dài của hai sợi cáp lần lượt là $76\ \mathrm{m}$ và $88\ \mathrm{m}$, tính góc được tạo bởi hai sợi cáp.
+	\begin{center}
+	\includegraphics[width=9.4cm]{images/C3B6_image155.png}
+	\end{center}
+	\loigiai{
+		Gọi vị trí của xà lan và hai con tàu lần lượt là $A,B,C$. Theo hệ quả của định lí côsin, ta có:
+		\[\cos A=\dfrac{AB^{2}+AC^{2}-BC^{2}}{2\cdot AB\cdot AC}=\dfrac{76^{2}+88^{2}-51^{2}}{2\cdot76\cdot88}\approx0{,}8163.\]
+		Vậy góc được tạo bởi hai sợi cáp là: $\hat{A}\approx35^\circ16'57''$.\\
+		Ví du 4. Tính diện tích một cánh buồm hình tam giác có chiều dài một cạnh là $3{,}2\ \mathrm{m}$ và hai góc kề cạnh đó có số đo lần lượt là $48^\circ$ và $105^\circ$ (Hình 5).
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C3B6_image162.png}
+		\end{center}
+		Gọi ba đỉnh của cánh buồm là $A,B,C$. Đặt $a=BC;b=AC;c=AB$.\\
+		Ta có: $c=3{,}2\ \mathrm{m};\hat{C}=180^\circ-\left(105^\circ+48^\circ\right)=27^\circ$.\\
+		Áp dụng định lí sin, ta có: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$.\\
+		Suy ra: $AC=b=\dfrac{c\sin B}{\sin C}=\dfrac{3{,}2\cdot\sin105^\circ}{\sin27^\circ}\approx6{,}8\ (\mathrm{m})$;\\
+		Ta có $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}\cdot6{,}8\cdot3{,}2\cdot\sin48^\circ\approx8{,}1\ (\mathrm{m}^{2})$.
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C3B6-W017-TL
+	Cho tam giác $ABC$ có $a=6,b=5,c=8$. Tính $\cos A,S,r$.
+	\loigiai{
+		Từ định lí cosin ta suy ra $\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{5^{2}+8^{2}-6^{2}}{2\cdot5\cdot8}=\dfrac{53}{80}$\\
+		Tam giác $ABC$ có nửa chu vi là: $p=\dfrac{a+b+c}{2}=\dfrac{6+5+8}{2}=9{,}5$.\\
+		Theo công thức Herong ta có:
+		\[S=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{9{,}5\cdot(9{,}5-6)\cdot(9{,}5-5)\cdot(9{,}5-8)}\approx14{,}98\]
+		Lại có: $S=pr\Rightarrow r=\dfrac{S}{p}=\dfrac{14{,}98}{9{,}5}=1{,}577$.\\
+		Vậy $\cos A=\dfrac{53}{80};S\approx14{,}98$ và $r=1{,}577$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W018-TL
+	Cho tam giác $ABC$ có $a=10,\hat{A}=45^\circ,\hat{B}=70^\circ$. Tính $R,b,c$.
+	\loigiai{
+		Áp dụng định lí sin trong tam giác $ABC$ ta có:
+		\[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R\Rightarrow R=\dfrac{a}{2\sin A};\quad b=\dfrac{a\cdot\sin B}{\sin A}\]
+		Mà $a=10,\hat{A}=45^\circ,\hat{B}=70^\circ$
+		\[\Rightarrow R=\dfrac{10}{2\sin45^\circ}=5\sqrt{2};\quad b=\dfrac{a\cdot\sin70^\circ}{\sin45^\circ}\approx13{,}29\]
+		Mặt khác: $\hat{A}=45^\circ,\hat{B}=70^\circ\Rightarrow\hat{C}=65^\circ$\\
+		Từ định lí sin ta suy ra: $c=\dfrac{a\cdot\sin C}{\sin A}=\dfrac{10\cdot\sin65^\circ}{\sin45^\circ}\approx12{,}82$.\\
+		Vậy $R=5\sqrt{2};\quad b\approx13{,}29;c\approx12{,}82$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W019-TL
+	Giải tam giác $ABC$ và tính diện tích của tam giác đó, biết $\hat{A}=15^\circ,\hat{B}=130^\circ,c=6$.
+	\loigiai{
+		Ta có: $\hat{A}=15^\circ,\hat{B}=130^\circ\Rightarrow\hat{C}=35^\circ$\\
+		Áp dụng định lí sin trong tam giác $ABC$ ta có:
+		\[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\Rightarrow b=\dfrac{c\cdot\sin B}{\sin C};a=\dfrac{c\cdot\sin A}{\sin C}\]
+		Mà $\hat{A}=15^\circ,\hat{B}=130^\circ,\hat{C}=35^\circ,c=6$
+		\[\Rightarrow b=\dfrac{6\cdot\sin130^\circ}{\sin35^\circ}\approx8;\quad a=\dfrac{6\cdot\sin15^\circ}{\sin35^\circ}\approx2{,}7\]
+		Diện tích tam giác $ABC$ là $S=\dfrac{1}{2}bc\cdot\sin A=\dfrac{1}{2}\cdot8\cdot6\cdot\sin15^\circ\approx6{,}212$.\\
+		Vậy $a\approx2{,}7;b\approx8;\hat{C}=35^\circ;S\approx6{,}212$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W020-TL
+	Một tàu đánh cá xuất phát từ cảng $A$, đi theo hướng $S70^\circ E$ với vận tốc $70\ \mathrm{km/h}$. Đi được 90 phút thì động cơ của tàu bị hỏng nên tàu trôi tự do theo hướng nam với vận tốc $8\ \mathrm{km/h}$. Sau 2 giờ kể từ khi động cơ bị hỏng, tàu neo đậu được vào một hòn đảo.
+	\begin{enumerate}[a)]
+		\item Tính khoảng cách từ cảng A tới đảo nơi tàu neo đậu.
+		\item Xác định hướng từ cảng A tới đảo nơi tàu neo đậu.
+	\end{enumerate}
+	\loigiai{
+		Sau 90 phút, tàu cá chạy từ $A$ đến $B$ với vận tốc $70\ \mathrm{km}/\text{h}$, nên $AB=105(\text{km})$.\\
+		Sau 2 giờ, tàu trôi từ $B$ đến $C$ với vận tốc $8\ \mathrm{km}/\text{h}$, suy ra $BC=16(\text{km})$.\\
+		Vì từ $A$ đến $B$ tàu chạy theo hướng $S70^\circ E$ và từ $B$ đến $C$ tàu trôi theo hướng $S0^\circ E$, nên $\widehat{ABC}=180^\circ-70^\circ=110^\circ$.
+		\begin{enumerate}[a)]
+			\item Theo định lí côsin, ta có $AC^{2}=AB^{2}+BC^{2}-2AB\cdot BC\cdot\cos\widehat{ABC}\approx12\,430$.
+				\begin{center}
+				\includegraphics[width=7.6cm]{images/C3B6_image219.png}
+				\end{center}
+				Suy ra khoảng cách từ cảng $A$ đến vị trí neo đậu $C$ bằng $AC\approx111{,}5(\text{km})$.
+			\item Gọi hướng từ cảng $A$ đến vị trí neo đậu $C$ là hướng $Sx^\circ E$. Khi đó, do $BC//AS$ nên $\widehat{SAC}=\widehat{ACB}=x$.\\
+				Áp dụng định lí sin cho tam giác $ABC$,ta có:
+				\[\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}\Rightarrow\sin C=\dfrac{AB\cdot\sin B}{AC}\approx\dfrac{105\cdot\sin110^\circ}{111{,}5}\approx0{,}8849.\]
+				Suy ra $x=\hat{C}\approx62^\circ$. Vậy hướng từ cảng $A$ tới đảo nơi tàu neo đậu là $S62^\circ E$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W021-TL
+	Trên nóc một tòa nhà có một cột ăng-ten cao $5\ \mathrm{m}$. Từ một vị trí quan sát A cao $7\ \mathrm{m}$ so với mặt đất có thể nhìn thấy đỉnh $B$ và chân $C$ của cột ăng-ten, với các góc tương ứng là $50^\circ$ và $40^\circ$ so với phương nằm ngang $(H\cdot3\cdot18)$
+	\begin{center}
+	\includegraphics[width=7.3cm]{images/C3B6_image239.png}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item Tính các góc của tam giác $ABC$.
+		\item Tính chiều cao của tòa nhà.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Tính các góc của tam giác $ABC$.
+				\begin{center}
+				\includegraphics[width=7.7cm]{images/C3B6_image241.png}
+				\end{center}
+				Gọi H là hình chiếu của $A$ lên đường thẳng $BC$.
+				\[\text{ Ta có: }\widehat{HAB}=50^\circ;\widehat{HAC}=40^\circ\Rightarrow\widehat{BAC}=50^\circ-40^\circ=10^\circ\ (1)\]
+				Xét tam giác $ABH$, vuông tại H ta có:
+				\[\hat{H}=90^\circ;\widehat{BAH}=50^\circ\Rightarrow\widehat{HBA}=180^\circ-90^\circ-50^\circ=40^\circ\text{ hay }\widehat{CBA}=40^\circ.\]
+				Từ $(1)$ và $(2)$, suy ra: $\widehat{BCA}=180^\circ-40^\circ-10^\circ=130^\circ$.\\
+				Vậy ba góc của tam giác $ABC$ lần lượt là: $\hat{A}=10^\circ;\hat{B}=40^\circ;\hat{C}=130^\circ$.
+			\item Tính chiều cao của tòa nhà.\\
+				Áp dụng định lý sin cho tam giác $ABC$, ta được:
+				\[\begin{aligned}&\dfrac{BC}{\sin A}=\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}\Rightarrow AB=\dfrac{BC\cdot\sin C}{\sin A}\\&\text{Mà: }BC=5\ (\mathrm{m});\quad\hat{C}=130^\circ;\hat{A}=10^\circ\Rightarrow AB=\dfrac{5\cdot\sin130^\circ}{\sin10^\circ}\approx22\ (\mathrm{m})\end{aligned}\]
+				Xét tam giác $ABH$, vuông tại H ta có:
+				\[\sin\widehat{BAH}=\dfrac{BH}{AB}\Rightarrow BH=AB\cdot\sin\widehat{BAH}\]
+				Mà: $AB\approx22\ (\mathrm{m});\quad\widehat{BAH}=50^\circ$
+				\[\Rightarrow BH\approx22\cdot\sin50^\circ\approx16{,}85\ (\mathrm{m})\]
+				Vậy chiều cao của tòa nhà là: $BH-BC+7=16{,}85-5+7=18{,}85\ (\mathrm{m})$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W022-TL
+	Từ bãi biển Vũng Chùa, Quảng Bình, ta có thể ngắm được Đảo Yến. Hãy đề xuất một các xác định bề rộng của hòn đảo (theo chiều ta ngắm được).
+	\begin{center}
+	\includegraphics[width=6.8cm]{images/C3B6_image259.png}
+	\end{center}
+	\loigiai{
+		Giả sử từ một điểm $A$ trên bãi biển Vũng Chùa ta nhìn thấy Đảo Yến với đỉnh bên trái là $B$, đỉnh bên phải là $C$.\\
+		Ngắm và đo góc $\widehat{BAC}=\alpha$.
+		\begin{center}
+		\includegraphics[width=8.1cm]{images/C3B6_image264.png}
+		\end{center}
+		Bằng cách làm như khi đo khoảng cách từ một điểm trên bờ hổ Hoàn Kiếm đến Tháp Rùa (Ví dụ 4), ta tính được khoảng cách $AC$ bằng $b\ \text{m}$ và khoảng cách $AB$ bằng $c\ \text{m}$.\\
+		Sau đó, áp dụng định lí côsin cho tam giác $ABC$ với $AB=c,AC=b,\widehat{CAB}=\alpha$, tính được khoảng cách $BC$ (bể rộng của Đảo Yến mà ta nhìn thấy).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W023-TL
+	Để tránh núi, giao thông hiện tại phải đi vòng như mô hình trong Hình. Để rút ngắn khoảng cách và tránh sạt lở núi, người ta dự định làm đường hầm xuyên núi, nối thẳng từ $A$ tới $D$. Hỏi độ dài đường mới sẽ giảm bao nhiêu kilômét so với đường cũ?
+	\begin{center}
+	\includegraphics[width=5.7cm]{images/C3B6_image274.png}
+	\end{center}
+	\loigiai{
+		Áp dụng định lí cos trong tam giác $ABC$ ta có:
+		\[AC^{2}=6^{2}+8^{2}-2\cdot6\cdot8\cdot\cos105^\circ\Rightarrow AC\approx11{,}2\ (\mathrm{km})\]
+		Lại có: Theo định lí sin thì
+		\[
+		\begin{aligned}
+			&\dfrac{AB}{\sin ACB}=\dfrac{AC}{\sin ABC}\Rightarrow\sin ACB=\dfrac{8\cdot\sin105^\circ}{11{,}2}\Rightarrow\widehat{ACB}\approx43{,}6^\circ\\
+			&\Rightarrow\widehat{ACD}=135^\circ-43{,}6^\circ=91{,}4^\circ
+		\end{aligned}
+		\]
+		Áp dụng định lí cos trong tam giác ACD ta có:
+		\[AD^{2}=12^{2}+11{,}2^{2}-2\cdot12\cdot11{,}2\cos91{,}4^\circ\Rightarrow AD\approx16{,}6\ (\mathrm{km})\]
+		Độ dài đường mới giảm số kilomet so với đường cũ là: $12+6+8-16{,}6=9{,}4\ (\mathrm{km})$.
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C3B6-W024-TN
+	Tam giác ABC có $AB=5,BC=7,CA=8$. Số đo góc $\hat{A}$ bằng:
+	\choice
+	{$30^\circ$}
+	{$45^\circ$}
+	{\True $60^\circ$}
+	{$90^\circ$}
+	\loigiai{
+		Theo định lí hàm cosin, ta có $\cos\widehat{A}=\dfrac{AB^{2}+AC^{2}-BC^{2}}{2AB\cdot AC}=\dfrac{5^{2}+8^{2}-7^{2}}{2\cdot5\cdot8}=\dfrac{1}{2}$. Do đó, $\widehat{A}=60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W025-TN
+	Tam giác ABC có $AB=2,AC=1$ và $\hat{A}=60^\circ$. Tính độ dài cạnh $BC$
+	\choice
+	{$BC=1$}
+	{$BC=2$}
+	{$BC=\sqrt{2}$}
+	{\True $BC=\sqrt{3}$}
+	\loigiai{
+		Theo định lí hàm cosin, ta có
+		\[BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos\widehat{A}=2^{2}+1^{2}-2\cdot2\cdot1\cdot\cos60^\circ=3\Rightarrow BC=\sqrt{3}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W026-TN
+	Tam giác ABC có $\hat{B}=60^\circ,\hat{C}=45^\circ$ và $AB=5$. Tính độ dài cạnh $AC$
+	\choice
+	{\True $AC=\dfrac{5\sqrt{6}}{2}$}
+	{$AC=5\sqrt{3}$}
+	{$AC=5\sqrt{2}$}
+	{$AC=10$}
+	\loigiai{
+		Theo định lí hàm sin, ta có $\dfrac{AB}{\sin\widehat{C}}=\dfrac{AC}{\sin\widehat{B}}\Leftrightarrow\dfrac{5}{\sin45^\circ}=\dfrac{AC}{\sin60^\circ}\Rightarrow AC=\dfrac{5\sqrt{6}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W027-TN
+	Tam giác $ABC$ có $BC=10$ và $\widehat{A}=30^{\text{O}}$. Tính bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$.
+	\choice
+	{$R=5$}
+	{\True $R=10$}
+	{$R=\dfrac{10}{\sqrt{3}}$}
+	{$R=10\sqrt{3}$}
+	\loigiai{
+		Áp dụng định lí sin, ta có $\dfrac{BC}{\sin\widehat{BAC}}=2R\Rightarrow R=\dfrac{BC}{2\cdot\sin\widehat{A}}=\dfrac{10}{2\cdot\sin30^\circ}=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W028-TN
+	Tam giác $ABC$ có $AB=3,AC=6$ và $\widehat{A}=60^\circ$. Tính bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$.
+	\choice
+	{\True $R=3$}
+	{$R=3\sqrt{3}$}
+	{$R=\sqrt{3}$}
+	{$R=6$}
+	\loigiai{
+		Áp dụng định lí Cosin, ta có $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos\widehat{BAC}$
+		\[=3^{2}+6^{2}-2\cdot3\cdot6\cdot\cos60^\circ=27\Leftrightarrow BC^{2}=27\Leftrightarrow BC^{2}+AB^{2}=AC^{2}.\]
+		Suy ra tam giác $ABC$ vuông tại $B$, do đó bán kính $R=\dfrac{AC}{2}=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W029-TN
+	Tam giác $ABC$ có $BC=21\ \mathrm{cm},CA=17\ \mathrm{cm},AB=10\ \mathrm{cm}$. Tính bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$.
+	\choice
+	{$R=\dfrac{85}{2}\ \mathrm{cm}$}
+	{$R=\dfrac{7}{4}\ \mathrm{cm}$}
+	{\True $R=\dfrac{85}{8}\ \mathrm{cm}$}
+	{$R=\dfrac{7}{2}\ \mathrm{cm}$}
+	\loigiai{
+		Đặt $p=\dfrac{AB+BC+CA}{2}=24$.\\
+		Áp dụng công thức Hê – rông, ta có
+		\[S_{\Delta ABC}=\sqrt{p(p-AB)(p-BC)(p-CA)}=\sqrt{24\cdot(24-21)\cdot(24-17)\cdot(24-10)}=84\ \mathrm{cm}^{2}.\]
+		Vậy bán kính cần tìm là $S_{\Delta ABC}=\dfrac{AB\cdot BC\cdot CA}{4R}\Rightarrow R=\dfrac{AB\cdot BC\cdot CA}{4\cdot S_{\Delta ABC}}=\dfrac{21\cdot17\cdot10}{4\cdot84}=\dfrac{85}{8}\ \mathrm{cm}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W030-TN
+	Tam giác $A(1;3),B(5;-1)$ có $AB=3,AC=6,\widehat{BAC}=60^\circ$. Tính diện tích tam giác $ABC$.
+	\choice
+	{$S_{\Delta ABC}=9\sqrt{3}$}
+	{\True $S_{\Delta ABC}=\dfrac{9\sqrt{3}}{2}$}
+	{$S_{\Delta ABC}=9$}
+	{$S_{\Delta ABC}=\dfrac{9}{2}$}
+	\loigiai{
+		Ta có $S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin\widehat{A}=\dfrac{1}{2}\cdot3\cdot6\cdot\sin60^\circ=\dfrac{9\sqrt{3}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W031-TN
+	Tam giác $ABC$ có $AC=4,\widehat{BAC}=30^\circ,\widehat{ACB}=75^\circ$. Tính diện tích tam giác $ABC$.
+	\choice
+	{$S_{\Delta ABC}=8$}
+	{$S_{\Delta ABC}=4\sqrt{3}$}
+	{\True $S_{\Delta ABC}=4$}
+	{$S_{\Delta ABC}=8\sqrt{3}$}
+	\loigiai{
+		Ta có $\widehat{ABC}=180^\circ-(\widehat{BAC}+\widehat{ACB})=75^\circ=\widehat{ACB}$.\\
+		Suy ra tam giác $ABC$ cân tại $A$ nên $AB=AC=4$.\\
+		Diện tích tam giác $ABC$ là $S_{\Delta ABC}=\dfrac{1}{2}AB\cdot AC\sin\widehat{BAC}=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W032-TN
+	Tam giác $ABC$ có $a=21,b=17,c=10$. Diện tích của tam giác $ABC$ bằng:
+	\choice
+	{$S_{\Delta ABC}=16$}
+	{$S_{\Delta ABC}=48$}
+	{$S_{\Delta ABC}=24$}
+	{\True $S_{\Delta ABC}=84$}
+	\loigiai{
+		Ta có $p=\dfrac{21+17+10}{2}=24$.\\
+		Do đó $S=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{24(24-21)(24-17)(24-10)}=84$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W033-TN
+	Tam giác $A(1;3),B(5;-1)$ có $AB=3,AC=6,\widehat{BAC}=60^\circ$. Tính độ dài đường cao $h_{a}$ của tam giác.
+	\choice
+	{$h_{a}=3\sqrt{3}$}
+	{$h_{a}=\sqrt{3}$}
+	{\True $h_{a}=3$}
+	{$h_{a}=\dfrac{3}{2}$}
+	\loigiai{
+		Áp dụng định lý hàm số côsin, ta có
+		\[BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cos A=27\Rightarrow BC=3\sqrt{3}.\]
+		Ta có $S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin\widehat{A}=\dfrac{1}{2}\cdot3\cdot6\cdot\sin60^\circ=\dfrac{9\sqrt{3}}{2}$.\\
+		Lại có $S_{\Delta ABC}=\dfrac{1}{2}\cdot BC\cdot h_{a}\Rightarrow h_{a}=\dfrac{2S}{BC}=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W034-TN
+	Tam giác $ABC$ có $AC=4,\widehat{ACB}=60^\circ$. Tính độ dài đường cao $h$ uất phát từ đỉnh $A$ của tam giác.
+	\choice
+	{\True $h=2\sqrt{3}$}
+	{$h=4\sqrt{3}$}
+	{$h=2$}
+	{$h=4$}
+	\loigiai{
+		Gọi $H$ là chân đường cao xuất phát từ đỉnh $A$.\\
+		Tam giác vuông $AHC$, có $\sin\widehat{ACH}=\dfrac{AH}{AC}\Rightarrow AH=AC\cdot\sin\widehat{ACH}=4\cdot\dfrac{\sqrt{3}}{2}=2\sqrt{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W035-TN
+	Tam giác $ABC$ có $a=21,b=17,c=10$. Gọi $B'$ là hình chiếu vuông góc của $B$ trên cạnh $AC$. Tính $BB'$.
+	\choice
+	{$BB'=8$}
+	{$BB'=\dfrac{84}{5}$}
+	{\True $BB'=\dfrac{168}{17}$}
+	{$BB'=\dfrac{84}{17}$}
+	\loigiai{
+		Ta có $p=\dfrac{21+17+10}{2}=24$.\\
+		Suy ra $S=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{24(24-21)(24-17)(24-10)}=84$.\\
+		Lại có $S=\dfrac{1}{2}b\cdot BB'\Rightarrow84=\dfrac{1}{2}\cdot17\cdot BB'\Rightarrow BB'=\dfrac{168}{17}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W036-TN
+	Tam giác $ABC$ có $AB=8\ \mathrm{cm}$, $AC=18\ \mathrm{cm}$ và có diện tích bằng $64$ $\text{cm}^{2}$. Giá trị $\sin A$ ằng:
+	\choice
+	{$\sin A=\dfrac{\sqrt{3}}{2}$}
+	{$\sin A=\dfrac{3}{8}$}
+	{$\sin A=\dfrac{4}{5}$}
+	{\True $\sin A=\dfrac{8}{9}$}
+	\loigiai{
+		Ta có $S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin\widehat{BAC}\Leftrightarrow64=\dfrac{1}{2}\cdot8\cdot18\cdot\sin A\Leftrightarrow\sin A=\dfrac{8}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W037-TN
+	Hình bình hành $ABCD$ có $AB=a,BC=a\sqrt{2}$ và $\widehat{BAD}=45^\circ$. Khi đó hình bình hành có diện tích bằng:
+	\choice
+	{$2a^{2}$}
+	{$a^{2}\sqrt{2}$}
+	{\True $a^{2}$}
+	{$a^{2}\sqrt{3}$}
+	\loigiai{
+		Diện tích tam giác $ABD$ là $S_{\Delta ABD}=\dfrac{1}{2}\cdot AB\cdot AD\cdot\sin\widehat{BAD}=\dfrac{1}{2}\cdot a\cdot a\sqrt{2}\cdot\sin45^\circ=\dfrac{a^{2}}{2}$.\\
+		Vậy diện tích hình bình hành $ABCD$ là $S_{ABCD}=2\cdot S_{\Delta ABD}=2\cdot\dfrac{a^{2}}{2}=a^{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W038-TN
+	Tam giác đều nội tiếp đường tròn bán kính $R=4\ \mathrm{cm}$ có diện tích bằng:
+	\choice
+	{$13\ \mathrm{cm}^{2}$}
+	{$13\sqrt{2}\ \mathrm{cm}^{2}$}
+	{\True $12\sqrt{3}\ \mathrm{cm}^{2}$}
+	{$15\ \mathrm{cm}^{2}$}
+	\loigiai{
+		Xét tam giác $ABC$ đều, có độ dài cạnh bằng $a$.\\
+		Theo định lí sin, ta có $\dfrac{BC}{\sin\widehat{BAC}}=2R\Leftrightarrow\dfrac{a}{\sin60^\circ}=2\cdot4\Leftrightarrow a=8\cdot\sin60^\circ=4\sqrt{3}$.\\
+		Vậy diện tích cần tính là $S_{\Delta ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin\widehat{BAC}=\dfrac{1}{2}\cdot\left(4\sqrt{3}\right)^{2}\cdot\sin60^\circ=12\sqrt{3}\ \mathrm{cm}^{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W039-TN
+	Tam giác $ABC$ có $AB=5,AC=8$ và $\widehat{BAC}=60^\circ$. Tính bán kính $r$ của đường tròn nội tiếp tam giác đã cho.
+	\choice
+	{$r=1$}
+	{$r=2$}
+	{\True $r=\sqrt{3}$}
+	{$r=2\sqrt{3}$}
+	\loigiai{
+		Áp dụng định lý hàm số côsin, ta có
+		\[BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cos A=49\Rightarrow BC=7.\]
+		Diện tích $S=\dfrac{1}{2}AB\cdot AC\cdot\sin A=\dfrac{1}{2}\cdot5\cdot8\cdot\dfrac{\sqrt{3}}{2}=10\sqrt{3}$.\\
+		Lại có $S=p\cdot r\Rightarrow r=\dfrac{S}{p}=\dfrac{2S}{AB+BC+CA}=\sqrt{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W040-TN
+	Tam giác $ABC$ có $a=21,b=17,c=10$. Tính bán kính $r$ của đường tròn nội tiếp tam giác đã cho.
+	\choice
+	{$r=16$}
+	{$r=7$}
+	{\True $r=\dfrac{7}{2}$}
+	{$r=8$}
+	\loigiai{
+		Ta có $p=\dfrac{21+17+10}{2}=24$.\\
+		Suy ra $S=\sqrt{24(24-21)(24-17)(24-10)}=84$.\\
+		Lại có $S=p\cdot r\Rightarrow r=\dfrac{S}{p}=\dfrac{84}{24}=\dfrac{7}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W041-TN
+	Tính bán kính $r$ của đường tròn nội tiếp tam giác đều cạnh $a$.
+	\choice
+	{$r=\dfrac{a\sqrt{3}}{4}$}
+	{$r=\dfrac{a\sqrt{2}}{5}$}
+	{\True $r=\dfrac{a\sqrt{3}}{6}$}
+	{$r=\dfrac{a\sqrt{5}}{7}$}
+	\loigiai{
+		Diện tích tam giác đều cạnh $a$ bằng: $S=\dfrac{a^{2}\sqrt{3}}{4}$.\\
+		Lại có $S=pr\Rightarrow r=\dfrac{S}{p}=\dfrac{\dfrac{a^{2}\sqrt{3}}{4}}{\dfrac{3a}{2}}=\dfrac{a\sqrt{3}}{6}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W042-TN
+	Tam giác $ABC$ vuông tại $A$ có $AB=6\ \mathrm{cm}$, $BC=10\ \mathrm{cm}$. Tính bán kính $r$ của đường tròn nội tiếp tam giác đã cho.
+	\choice
+	{$r=1\ \mathrm{cm}$}
+	{$r=\sqrt{2}$ cm}
+	{\True $r=2\ \mathrm{cm}$}
+	{$r=3\ \mathrm{cm}$}
+	\loigiai{
+		Dùng Pitago tính được $AC=8$, suy ra $p=\dfrac{AB+BC+CA}{2}=12$.\\
+		Diện tích tam giác vuông $S=\dfrac{1}{2}AB\cdot AC=24$. Lại có $S=p\cdot r\Rightarrow r=\dfrac{S}{p}=2\text{ cm.}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W043-TN
+	Cho hình thoi ABCD cạnh bằng $1\ \mathrm{cm}$ và có $\widehat{BAD}=60^\circ$. Tính độ dài cạnh $AC$
+	\choice
+	{\True $AC=\sqrt{3}$}
+	{$AC=\sqrt{2}$}
+	{$AC=2\sqrt{3}$}
+	{$AC=2$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.6cm]{images/C3B6_image472_v.png}
+		\end{center}
+		Do $ABCD$ là hình thoi, có $\widehat{BAD}=60^\circ\Rightarrow\widehat{ABC}=120^\circ$.\\
+		Theo định lí hàm cosin, ta có
+		\[\begin{aligned}&AC^{2}=AB^{2}+BC^{2}-2\cdot AB\cdot BC\cdot\cos\widehat{ABC}\\&=1^{2}+1^{2}-2\cdot1\cdot1\cdot\cos120^\circ=3\Rightarrow AC=\sqrt{3}\end{aligned}\]
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C3B6-W044-DS
+	Cho tam giác $ABC$ có $b=7\ \mathrm{cm},c=5\ \mathrm{cm},\hat{A}=120^\circ$. Khi đó:
+	\choiceTF
+	{$a=\sqrt{127}\ \mathrm{cm}$}
+	{$\cos B\approx0{,}21$}
+	{\True $\cos C\approx0{,}91$}
+	{\True $R\approx6{,}03\ (\mathrm{cm})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Áp dụng định lí cosin trong tam giác, ta có: $a^{2}=b^{2}+c^{2}-2bc\cos A\Rightarrow a^{2}=7^{2}+5^{2}-2\cdot7\cdot5\cdot\cos120^\circ=109$.\\
+				Do đó, $a=\sqrt{109}\ \mathrm{cm}$. Mệnh đề sai.
+			\item Ta có $b^{2}=a^{2}+c^{2}-2ac\cos B\Rightarrow\cos B=\dfrac{a^{2}+c^{2}-b^{2}}{2ac}=\dfrac{109+5^{2}-7^{2}}{2\sqrt{109}\cdot5}\approx0{,}81$. Mệnh đề sai.
+			\item Tương tự, $\cos C=\dfrac{a^{2}+b^{2}-c^{2}}{2ab}=\dfrac{109+7^{2}-5^{2}}{2\sqrt{109}\cdot7}\approx0{,}91$. Mệnh đề đúng.
+			\item Áp dụng định lí sin trong tam giác, ta có:\\
+				$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ nên $R=\dfrac{a}{2\cdot\sin A}=\dfrac{\sqrt{109}}{2\cdot\sin120^\circ}\approx6{,}03\ (\mathrm{cm})$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W045-DS
+	Cho tam giác $ABC$ có các cạnh $a=6\ \mathrm{m},b=8\ \mathrm{m},c=10\ \mathrm{m}$. Khi đó:
+	\choiceTF
+	{\True $S=\sqrt{p(p-a)(p-b)(p-c)}$}
+	{$p=16\ \ (\mathrm{cm})$}
+	{\True $S=24\ (\mathrm{cm}^{2})$}
+	{$r=4\ (\mathrm{cm})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Đúng theo công thức. Mệnh đề đúng.
+			\item Ta có $p=(6+8+10):2=12\ (\mathrm{cm})$. Mệnh đề sai.
+			\item Áp dụng công thức Heron trong tam giác, ta có:\\
+				$S=\sqrt{p(p-a)(p-b)(p-c)}$ hay $S=\sqrt{12\cdot(12-6)\cdot(12-8)\cdot(12-10)}=24\ (\mathrm{cm}^{2})$. Mệnh đề đúng.
+			\item Mà $S=p\cdot r$ nên $r=S:p=24:12=2\ (\mathrm{cm})$.
+				\begin{center}
+				\includegraphics[width=5.0cm]{images/C3B6_image498.png}
+				\end{center}
+				Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W046-DS
+	\nguon{GK 1-THPT PHÚ LỘC- TP HUẾ NĂM 25-26}
+	Cho tam giác $ABC$ có $AB=6\ \mathrm{cm},AC=8\ \mathrm{cm}$ và góc $\widehat{A}=130^\circ$ (như hình vẽ bên).
+	\choiceTF
+	{\True $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A$}
+	{\True Độ dài cạnh $BC$ gần bằng $12{,}7\ (\mathrm{cm})$ (làm tròn kết quả đến hàng phần mười)}
+	{Diện tích tam giác $ABC$: $S=\dfrac{1}{2}AB\cdot AC\cdot\cos A$}
+	{\True Diện tích tam giác $ABC$ gần bằng $18{,}4\ (\mathrm{cm}^{2})$ (làm tròn kết quả đến hàng phần mười)}
+	\loigiai{
+		Xét tam giác $ABC$:
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Áp dụng định lí côsin ta có:
+				\[\begin{array}{cc}BC & =\sqrt{AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A}\\& =\sqrt{6^{2}+8^{2}-2\cdot6\cdot8\cdot\cos130^\circ}\\& \approx12{,}7\end{array}\]
+				Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Diện tích tam giác $ABC$ là:
+				\[S=\dfrac{1}{2}AB\cdot AC\cdot\sin A=\dfrac{1}{2}\cdot6\cdot8\cdot\sin130^\circ\approx18{,}4\ (\mathrm{cm}^{2})\cdot\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W047-DS
+	Cho tam giác $ABC$ biết $a=8\ \mathrm{dm},\hat{B}=45^\circ,\hat{C}=60^\circ$. Khi đó:
+	\choiceTF
+	{\True $\hat{A}=75^\circ$}
+	{\True $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$}
+	{$b\approx5{,}26\ (\mathrm{cm})$}
+	{$c\approx3{,}17\ (\mathrm{cm})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Trong $\Delta ABC$ ta có: $\hat{A}=180^\circ-\hat{B}-\hat{C}=180^\circ-45^\circ-60^\circ=75^\circ$. Mệnh đề đúng.
+			\item Áp dụng định lí sin trong tam giác, ta có:
+				\[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\Rightarrow\dfrac{8}{\sin75^\circ}=\dfrac{b}{\sin45^\circ}=\dfrac{c}{\sin60^\circ}\]
+				Mệnh đề đúng.
+			\item Đó, $b=\dfrac{8\cdot\sin45^\circ}{\sin75^\circ}\approx5{,}86\ (\mathrm{cm})$; Mệnh đề sai.
+			\item $c=\dfrac{8\cdot\sin60^\circ}{\sin75^\circ}\approx7{,}17\ (\mathrm{cm})$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W048-DS
+	Cho tam giác $ABC$ có các cạnh $a=3\ \mathrm{cm},b=4\ \mathrm{cm},c=5\ \mathrm{cm}$. Khi đó:
+	\choiceTF
+	{$p=12\ (\mathrm{cm})$}
+	{\True $S_{ABC}=\sqrt{p(p-a)(p-b)(p-c)}$}
+	{\True $S_{ABC}=6\ (\mathrm{cm}^{2})$}
+	{$R=3{,}5\ (\mathrm{cm})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có $p=\dfrac{a+b+c}{2}=\dfrac{3+4+5}{2}=6\ (\mathrm{cm})$. Áp dụng công thức Heron ta có: Mệnh đề sai.
+			\item Mệnh đề đúng.
+			\item $S_{ABC}=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{6\cdot(6-3)\cdot(6-4)\cdot(6-5)}=6\ (\mathrm{cm}^{2})$. Mệnh đề đúng.
+			\item Áp dụng công thức tính diện tích $S=\dfrac{abc}{4R}$, suy ra $R=\dfrac{abc}{4S}=\dfrac{3\cdot4\cdot5}{4\cdot6}=2{,}5\ (\mathrm{cm})$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W049-DS
+	\nguon{GK 1-TRƯỜNG THPT DUY TÂN- QUẢNG NGÃI – NĂM 25-26}
+	Cho tam giác $ABC$ có $AB=10$, $BC=12$, $\hat{B}=60^\circ$, $R$ là bán kính đường tròn ngoại tiếp $\Delta ABC$
+	\choiceTF
+	{$\dfrac{BC}{\sin A}=\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}=R$}
+	{\True Diện tích $\Delta ABC$ là $S_{\Delta ABC}=\dfrac{1}{2}BA\cdot BC\cdot\sin B$}
+	{\True $AC=\sqrt{124}$}
+	{\True $AC^{2}=BA^{2}+BC^{2}-2\cdot BA\cdot BC\cdot\cos B$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Theo định lý sin trong tam giác $ABC$, ta có:
+				\[\dfrac{BC}{\sin A}=\dfrac{AC}{\sin B}=\dfrac{AB}{\sin C}=2R.\]
+				Mệnh đề phát biểu tỉ số này bằng $R$ là sai. Mệnh đề sai.
+			\item Diện tích tam giác $ABC$ được tính theo công thức diện tích khi biết hai cạnh và góc xen giữa:
+				\[S_{\Delta ABC}=\dfrac{1}{2}AB\cdot BC\cdot\sin B=\dfrac{1}{2}BA\cdot BC\cdot\sin B.\]
+				Mệnh đề đúng.
+			\item Thay các giá trị đã biết $AB=10$, $BC=12$, $\hat{B}=60^\circ$ vào hệ thức ở mệnh đề d), ta được:
+				\[AC^{2}=10^{2}+12^{2}-2\cdot10\cdot12\cdot\cos60^\circ\]
+				\[AC^{2}=100+144-240\cdot\dfrac{1}{2}\]
+				\[AC^{2}=244-120=124.\]
+				Suy ra $AC=\sqrt{124}$. Mệnh đề đúng.
+			\item Theo định lý côsin trong tam giác $ABC$, ta có:
+				\[AC^{2}=AB^{2}+BC^{2}-2\cdot AB\cdot BC\cdot\cos B=BA^{2}+BC^{2}-2\cdot BA\cdot BC\cdot\cos B.\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W050-DS
+	\nguon{GK1 -THPT Long Xuyên- AN GIANG-NĂM 25-26}
+	Cho tam giác $ABC$ có $AB=3,AC=5,\hat{A}=120^\circ$.
+	\choiceTF
+	{\True $BC=7$}
+	{\True Trên cạnh $AB$ lấy điểm $M$ sao cho $AM=\dfrac{1}{3}AB$. Diện tích tam giác $BCM$ bằng $\dfrac{5\sqrt{3}}{2}$}
+	{Chiều cao hạ từ đỉnh $B$ là $BH=\dfrac{3\sqrt{3}}{4}$}
+	{\True $\dfrac{AC}{\sin B}=2R$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Áp dụng định lý côsin trong tam giác $ABC$, ta có:
+				\[BC^{2}=AB^{2}+AC^{2}-2\cdot AB\cdot AC\cdot\cos\hat{A}\]
+				Thay số vào ta được:
+				\[BC^{2}=3^{2}+5^{2}-2\cdot3\cdot5\cdot\cos120^\circ=9+25-30\cdot\left(-\dfrac{1}{2}\right)=34+15=49.\]
+				Suy ra $BC=\sqrt{49}=7$. Mệnh đề đúng.
+			\item Diện tích tam giác $ABC$ là:
+				\[S_{ABC}=\dfrac{1}{2}\cdot AB\cdot AC\cdot\sin\hat{A}=\dfrac{1}{2}\cdot3\cdot5\cdot\sin120^\circ=\dfrac{15}{2}\cdot\dfrac{\sqrt{3}}{2}=\dfrac{15\sqrt{3}}{4}.\]
+				Vì điểm $M$ nằm trên cạnh $AB$ sao cho $AM=\dfrac{1}{3}AB$ nên ta có:
+				\[BM=AB-AM=AB-\dfrac{1}{3}AB=\dfrac{2}{3}AB.\]
+				Hai tam giác $BCM$ và $ABC$ có chung đỉnh $C$ và các cạnh đáy $BM,AB$ cùng nằm trên đường thẳng $AB$, do đó chúng có chung chiều cao hạ từ đỉnh $C$ xuống đường thẳng $AB$.\\
+				Suy ra tỉ số diện tích của hai tam giác bằng tỉ số hai cạnh đáy tương ứng:
+				\[\dfrac{S_{BCM}}{S_{ABC}}=\dfrac{BM}{AB}=\dfrac{2}{3}\Rightarrow S_{BCM}=\dfrac{2}{3}S_{ABC}=\dfrac{2}{3}\cdot\dfrac{15\sqrt{3}}{4}=\dfrac{5\sqrt{3}}{2}.\]
+				Mệnh đề đúng.
+			\item Chiều cao hạ từ đỉnh $B$ xuống cạnh $AC$ là $BH$. Diện tích tam giác $ABC$ được tính theo công thức:
+				\[S_{ABC}=\dfrac{1}{2}\cdot BH\cdot AC\]
+				Suy ra:
+				\[BH=\dfrac{2S_{ABC}}{AC}=\dfrac{2\cdot\dfrac{15\sqrt{3}}{4}}{5}=\dfrac{15\sqrt{3}}{2\cdot5}=\dfrac{3\sqrt{3}}{2}.\]
+				Vì $\dfrac{3\sqrt{3}}{2}\ne\dfrac{3\sqrt{3}}{4}$ nên. Mệnh đề sai.
+			\item Theo định lý sin trong tam giác $ABC$, ta có hệ thức:
+				\[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R\]
+				Trong đó $b=AC$ và $R$ là bán kính đường tròn ngoại tiếp tam giác $ABC$.\\
+				Do đó, ta có:
+				\[\dfrac{AC}{\sin B}=2R.\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W051-DS
+	Cho tam giác $ABC$ với $a=49{,}4\ \mathrm{cm};b=26{,}4\ \mathrm{cm}$ và $\hat{C}=47^\circ20'$. Khi đó:
+	\choiceTF
+	{\True $c^{2}=a^{2}+b^{2}-2ab\cos C$}
+	{$c\approx47\ \mathrm{cm}$}
+	{$\widehat{A}\approx137^\circ$}
+	{\True $\widehat{B}\approx31^\circ40'$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Theo định lí cosin, ta có: $c^{2}=a^{2}+b^{2}-2ab\cos C$
+				\[=(49{,}4)^{2}+(26{,}4)^{2}-2\cdot49{,}4\cdot26{,}4\cdot\cos\left(47^\circ20'\right)\approx1\,369{,}66\cdot\]
+				Mệnh đề đúng.
+			\item Suy ra: $c\approx37\ \mathrm{cm}$. Mệnh đề sai.
+			\item Ta có: $\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}\approx\dfrac{(26{,}4)^{2}+1\,369{,}66-(49{,}4)^{2}}{2\cdot26{,}4\cdot37}\approx-0{,}191\Rightarrow\widehat{A}\approx101^\circ$. Mệnh đề sai.
+			\item Ta có: $\widehat{B}=180^\circ-(\widehat{A}+\widehat{C})\approx31^\circ40'$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W052-DS
+	Cho tam giác $ABC$ biết cạnh $a=137{,}5\ \mathrm{cm},\hat{B}=83^\circ,\hat{C}=57^\circ$. Khi đó:
+	\choiceTF
+	{\True $\hat{A}=40^\circ$}
+	{$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=R$}
+	{\True $R\approx106{,}96\ \mathrm{cm}$}
+	{$b\approx179{,}4\ \mathrm{cm}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\hat{A}=180^\circ-(\hat{B}+\hat{C})=180^\circ-\left(83^\circ+57^\circ\right)=40^\circ$. Mệnh đề đúng.
+			\item Theo định lí $\sin:\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$. Mệnh đề sai.
+			\item Suy ra: $R=\dfrac{a}{2\sin A}=\dfrac{137{,}5}{2\sin40^\circ}\approx106{,}96\ \mathrm{cm}$; Mệnh đề đúng.
+			\item $b=\dfrac{a\sin B}{\sin A}=\dfrac{137{,}5\cdot\sin83^\circ}{\sin40^\circ}\approx212{,}32\ \mathrm{cm};c=\dfrac{a\sin C}{\sin A}=\dfrac{137{,}5\cdot\sin57^\circ}{\sin40^\circ}\approx179{,}4\ \mathrm{cm}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W053-DS
+	Cho tam giác $ABC$, biết $b=7,c=5,\cos A=\dfrac{3}{5}$. Khi đó:
+	\choiceTF
+	{\True $\sin A=\dfrac{4}{5}$}
+	{\True $S=14$}
+	{$a=3\sqrt{2}$}
+	{$r=4-\sqrt{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\sin^{2}A=1-\cos^{2}A=\dfrac{16}{25}\Rightarrow\sin A=\dfrac{4}{5}$ (vì $\sin A>0$). Mệnh đề đúng.
+			\item $S=\dfrac{1}{2}bc\sin A=14$. Mệnh đề đúng.
+			\item $a^{2}=b^{2}+c^{2}-2bc\cos A=7^{2}+5^{2}-2\cdot7\cdot5\cdot\dfrac{3}{5}=32\Rightarrow a=4\sqrt{2}$. Mệnh đề sai.
+			\item $\dfrac{a}{\sin A}=2R\Rightarrow R=\dfrac{a}{2\cdot\sin A}=\dfrac{5\sqrt{2}}{2};p=\dfrac{a+b+c}{2}=6+2\sqrt{2}$
+				\[S=pr\Rightarrow r=\dfrac{S}{p}=\dfrac{14}{6+2\sqrt{2}}=3-\sqrt{2}.\]
+				Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W054-DS
+	Cho $\Delta ABC$ tù có $AB=3,AC=4$, diện tích $S=3\sqrt{3}$. Khi đó:
+	\choiceTF
+	{\True $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A$}
+	{$\sin A=-\dfrac{\sqrt{3}}{2}$}
+	{\True $\cos A=-\dfrac{1}{2}$}
+	{\True $BC=\sqrt{37}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A$. Mệnh đề đúng.
+			\item Ta có: $S=\dfrac{1}{2}AB\cdot AC\cdot\sin A\Rightarrow\sin A=\dfrac{2S}{AB\cdot AC}=\dfrac{2\cdot3\sqrt{3}}{3\cdot4}=\dfrac{\sqrt{3}}{2}$. Mệnh đề sai.
+			\item $\cos^{2}A=1-\sin^{2}A=1-\dfrac{3}{4}=\dfrac{1}{4}\Rightarrow\left[\begin{aligned}&\cos A=\dfrac{1}{2}\\&\cos A=-\dfrac{1}{2}\end{aligned}\right.$; Chọn $\cos A=-\dfrac{1}{2}$. Mệnh đề đúng.
+			\item Với $\cos A=-\dfrac{1}{2}:BC^{2}=3^{2}+4^{2}-2\cdot3\cdot4\cdot\left(-\dfrac{1}{2}\right)=37\Rightarrow BC=\sqrt{37}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W055-DS
+	Cho $\Delta ABC$ có $BC=\sqrt{6},CA=2,AB=1+\sqrt{3}$. Khi đó:
+	\choiceTF
+	{$\widehat{A}=30^\circ$}
+	{$\hat{B}=35^\circ$}
+	{\True $S=\dfrac{3+\sqrt{3}}{2}$}
+	{\True $R=\sqrt{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\cos A=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{1}{2}\Rightarrow\widehat{A}=60^\circ$; Mệnh đề sai.
+			\item $\cos B=\dfrac{a^{2}+c^{2}-b^{2}}{2ac}=\dfrac{\sqrt{2}}{2}\Rightarrow\hat{B}=45^\circ$. Mệnh đề sai.
+			\item $S=\dfrac{1}{2}bc\sin A=\dfrac{3+\sqrt{3}}{2};S=\dfrac{1}{2}BC\cdot AH\Rightarrow AH=\dfrac{2S}{BC}$; Mệnh đề đúng.
+			\item $S=\dfrac{abc}{4R}\Rightarrow R=\dfrac{abc}{4S}=\sqrt{2}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W056-DS
+	Một người quan sát đứng cách một cái tháp $10\ (\mathrm{m})$, nhìn thẳng cái tháp dưới một góc $55^\circ$ và được phân tích như trong hình. Xét tính đúng sai của các khẳng định sau:
+	\begin{center}
+	\includegraphics[width=7.7cm]{images/C3B6_image657.png}
+	\end{center}
+	\choiceTF
+	{\True Số đo của góc $\widehat{ADC}=45^\circ$}
+	{\True Độ dài đoạn $AB$ xấp xỉ bằng $10{,}15\ (\mathrm{m})$}
+	{\True Diện tích $\Delta ACD$ bằng $100\ (\mathrm{m}^{2})$}
+	{\True Chiều cao của tháp xấp xỉ bằng $11{,}76\ (\mathrm{m})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\widehat{ADC}=90^\circ-45^\circ=45^\circ$. Mệnh đề đúng.
+			\item $\cos\widehat{CAB}=\dfrac{AC}{AB}\Rightarrow AB=\dfrac{10}{\cos10^\circ}\approx10{,}15\ (\mathrm{m})$. Mệnh đề đúng.
+			\item $\cos\widehat{CAD}=\dfrac{AC}{AD}\Rightarrow AD=\dfrac{10}{\cos45^\circ}\approx10\sqrt{2}\ (\mathrm{m})$\\
+				Khi đó $S_{ACD}=\dfrac{1}{2}AD\cdot AC\sin45^\circ=\dfrac{1}{2}\cdot10\sqrt{2}\cdot10\cdot\dfrac{\sqrt{2}}{2}=50\ (\mathrm{m}^{2})$. Mệnh đề đúng.
+			\item Ta có $S_{ABD}=\dfrac{1}{2}AD\cdot AB\sin55^\circ=\dfrac{1}{2}\cdot10\sqrt{2}\cdot10{,}15\sin55^\circ\approx58{,}79\ (\mathrm{m}^{2})$\\
+				Mặt khác $S_{ABD}=\dfrac{1}{2}AC\cdot BD\Rightarrow BD=\dfrac{2S_{ABD}}{AC}=\dfrac{2\cdot58{,}79}{10}\approx11{,}76\ (\mathrm{m})$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B6-W057-DS
+	Từ vị trí $A$ người ta quan sát một cây cao (tham khảo hình bên dưới). Biết rằng độ dài $AH=4\ (\mathrm{m})$; $HB=20m,\widehat{BAC}=45^\circ$.
+	\begin{center}
+	\includegraphics[width=8.1cm]{images/C3B6_image673.png}
+	\end{center}
+	\choiceTF
+	{\True Diện tích $\Delta AHB$ bằng $40\ \ (\mathrm{m}^{2})$}
+	{Nếu $\widehat{ACB}=45^\circ$ thì độ dài đoạn $AC=10\ (m)$}
+	{\True Số đo của góc $\widehat{ABC}$ xấp xỉ $78^\circ41'$}
+	{\True Chiều cao của cây xấp xỉ bằng $17{,}33\ (\mathrm{m})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có $S_{\Delta AHB}=\dfrac{1}{2}AH\cdot HB=\dfrac{1}{2}\cdot4\cdot20=40\ (\mathrm{m}^{2})$. Mệnh đề đúng.
+			\item Kẻ $AM\perp BC$ ta có $AM=HB=20\ (\mathrm{m})$
+				\begin{center}
+				\includegraphics[width=7.0cm]{images/C3B6_image684.png}
+				\end{center}
+				Xét $\Delta AMC$ ta có $\sin\widehat{ACM}=\dfrac{AM}{AC}\Rightarrow AC=AM\cdot\sin45^\circ=20\cdot\dfrac{\sqrt{2}}{2}=10\sqrt{2}\ (\mathrm{m})$. Mệnh đề sai.
+			\item Ta có $\tan\widehat{BAH}=\dfrac{HB}{AH}=5\Rightarrow\widehat{BAH}\approx78^\circ41'$ mà $\widehat{ABC}=\widehat{BAH}=78^\circ41'$. Mệnh đề đúng.
+			\item Ta có $AB=\sqrt{AH^{2}+HB^{2}}=\sqrt{4^{2}+20^{2}}=4\sqrt{26}\ (m)$ và $\widehat{ABC}=\widehat{BAH}=78^\circ41'$\\
+				Suy ra: $\widehat{ACB}=180^\circ-45^\circ-78^\circ41'=56^\circ19'$\\
+				Áp dụng định lý sin cho tam giác $ABC$ ta có:
+				\[\dfrac{BC}{\sin A}=\dfrac{AB}{\sin C}\Rightarrow BC=\dfrac{AB\cdot\sin A}{\sin C}=\dfrac{4\sqrt{26}\cdot\sin45^\circ}{\sin56^\circ19'}\approx17{,}33\ (\mathrm{m}).\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C3B6-W058-TLN
+	\nguon{GK 1- THPT PHÚ LỘC-TP HUẾ-NĂM 25-26}
+	Một đường đua thuyền bắt đầu tại điểm $A$ và di chuyển theo hướng $S52^\circ W$ đến điểm $B$, sau đó từ điểm $B$ di chuyển theo hướng $S40^\circ E$ đến điểm $C$ và cuối cùng quay trở lại điểm $A$. Biết rằng điểm $C$ nằm cách điểm $A$ một đoạn 8 kilômét theo phương thẳng đứng về phía Nam và mỗi thuyền đua được phát một La Bàn như hình bên. Hãy tính tổng độ dài của đường đua. (Không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười)
+	\shortans[oly]{19{,}5}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.7cm]{images/C3B6_image703.png}
+		\end{center}
+		\begin{center}
+		\includegraphics[width=3.1cm]{images/C3B6_image704.png}
+		\end{center}
+		Vì hai đoạn thẳng $BD$ và $AC$ song song, suy ra: $\widehat{BCA}=\widehat{DBC}$.\\
+		Do đó, tam giác $ABC$ có các góc như trong Hình.\\
+		Xét góc $B$, ta có: $B=180^\circ-52^\circ-40^\circ=88^\circ$.\\
+		Áp dụng định luật sin, ta được: $\dfrac{a}{\sin52^\circ}=\dfrac{b}{\sin88^\circ}=\dfrac{c}{\sin40^\circ}$\\
+		Với $b=8$, ta tính được: $a=\dfrac{8}{\sin88^\circ}\cdot\sin52^\circ$ và $c=\dfrac{8}{\sin88^\circ}\cdot\sin40^\circ$\\
+		Vậy tổng độ dài quãng đường đua: $8+a+c\approx19{,}5$ kilômét.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W059-TLN
+	Cho tam giác $ABC$ có $AB=5,AC=8,\hat{A}=60^\circ$. Tính bán kính $R$ của đường tròn ngoại tiếp tam giác. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{4{,}04}
+	\loigiai{
+		Áp dụng định lí côsin, ta có:
+		\[\begin{aligned}&BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos A=5^{2}+8^{2}-2\cdot5\cdot8\cdot\cos60^\circ=49\\&\Rightarrow BC=7.\\&\text{ Áp dụng định lí sin ta có: }\dfrac{BC}{\sin A}=2R\Rightarrow R=\dfrac{BC}{2\sin A}=\dfrac{7}{2\sin60^\circ}=\dfrac{7\sqrt{3}}{3}\approx4{,}04\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W060-TLN
+	\nguon{GK 1-TRƯỜNG THPT ĐỖ ĐĂNG TUYỂN-ĐÀ NẴNG NĂM 25-26}
+	Hai người $A$ và $B$ cùng quan sát một con tàu đang neo đậu ngoài khơi tại vị trí $C$. Người $A$ đứng trên bờ biển, người $B$ đứng trên một hòn đảo cách bờ một khoảng $AB=100\ \mathrm{m}$. Hai người tiến hành đo đạc và thu được kết quả như sau: $\widehat{CAB}=54^\circ$, $\widehat{CBA}=74^\circ$. Hỏi con tàu ở vị trí $C$ cách người $B$ bao nhiêu m? (làm tròn kết quả đến hàng đơn vị).
+	\begin{center}
+	\includegraphics[width=5.3cm]{images/C3B6_image731.jpg}\ \includegraphics[width=4.7cm]{images/C3B6_image732.png}
+	\end{center}
+	\shortans[oly]{103}
+	\loigiai{
+		Xét tam giác $ABC$, ta có tổng ba góc trong một tam giác bằng $180^\circ$:
+		\[\widehat{ACB}=180^\circ-(\widehat{CAB}+\widehat{CBA})=180^\circ-\left(54^\circ+74^\circ\right)=52^\circ.\]
+		Áp dụng định lý sin trong tam giác $ABC$, ta có hệ thức: $\dfrac{BC}{\sin\widehat{CAB}}=\dfrac{AB}{\sin\widehat{ACB}}$.\\
+		Suy ra khoảng cách từ con tàu ở vị trí $C$ đến người $B$ là: $BC=\dfrac{AB\cdot\sin\widehat{CAB}}{\sin\widehat{ACB}}=\dfrac{100\cdot\sin54^\circ}{\sin52^\circ}$.\\
+		Sử dụng máy tính bỏ túi để tính giá trị xấp xỉ: $BC\approx\dfrac{100\cdot0{,}8090}{0{,}7880}\approx102{,}67\ \mathrm{m}$.\\
+		Làm tròn kết quả đến hàng đơn vị, ta được: $BC\approx103\ \mathrm{m}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W061-TLN
+	Cho tam giác $ABC$ có $AB=4,AC=10$ và đường trung tuyến $AM=6$. Tính độ dài cạnh $BC$? (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{9{,}38}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C3B6_image748.png}
+		\end{center}
+		Ta có: $AM^{2}=\dfrac{AB^{2}+AC^{2}}{2}-\dfrac{BC^{2}}{4}$
+		\[\Rightarrow BC^{2}=4\left(\dfrac{AB^{2}+AC^{2}}{2}-AM^{2}\right)=4\left(\dfrac{4^{2}+10^{2}}{2}-6^{2}\right)=88\Rightarrow BC=2\sqrt{22}\approx9{,}38\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W062-TLN
+	Cho hình bình hành $ABCD$ có $AB=4,BC=5,BD=7$. Tính $AC$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{5{,}74}
+	\loigiai{
+		Do $ABCD$ là hình bình hành nên $AD=BC=5$.
+		\begin{center}
+		\includegraphics[width=6.9cm]{images/C3B6_image757.png}
+		\end{center}
+		Gọi $O$ là giao điềm hai đường chéo hình bình hành, suy ra $O$ là trung điểm $BD$.\\
+		Xét $\Delta ABD:OA^{2}=\dfrac{AB^{2}+AD^{2}}{2}-\dfrac{BD^{2}}{4}$
+		\[=\dfrac{4^{2}+5^{2}}{2}-\dfrac{7^{2}}{4}=\dfrac{33}{4}\Rightarrow OA=\dfrac{\sqrt{33}}{2}\cdot\]
+		Do đó: $AC=2OA=\sqrt{33}\approx5{,}74$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W063-TLN
+	Cho $\Delta ABC$ có $AB=9,BC=10,AC=\sqrt{73}$. Kéo dài $BC$ một đoạn $CI=5$. Tính độ dài $AI$
+	\shortans[oly]{12}
+	\loigiai{
+		\begin{itemize}
+			\item Xét $\Delta ABC$, ta có: $\cos B=\dfrac{a^{2}+c^{2}-b^{2}}{2ac}=\dfrac{10^{2}+9^{2}-(\sqrt{73})^{2}}{2\cdot10\cdot9}=\dfrac{3}{5}$
+			\item Xét $\Delta ABI$, ta có:
+		\end{itemize}
+		\[AI^{2}=AB^{2}+BI^{2}-2\cdot AB\cdot BI\cdot\cos B=9^{2}+(10+5)^{2}-2\cdot9\cdot(10+5)\cdot\dfrac{3}{5}=144\]
+		\[\Rightarrow AI=12\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W064-TLN
+	Cho tam giác $ABC$ vuông tại $A$, biết $AB=6\ \mathrm{cm},AC=8\ \mathrm{cm}$ và $M$ là trung điểm của $BC$. Tính bán kính của đường tròn ngoại tiếp tam giác $ABM$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{3{,}13}
+	\loigiai{
+		\[AB=6\ \mathrm{cm},AC=8\ \mathrm{cm}\Rightarrow BC=10\ \mathrm{cm},AM=BM=\dfrac{1}{2}BC=5\ \mathrm{cm}\]
+		\[\begin{aligned}&p=\dfrac{6+5+5}{8}=8\\&S_{ABM}=\sqrt{p(p-a)(p-b)(p-c)}=12;S=\dfrac{abc}{4R}\Rightarrow R=\dfrac{abc}{4S}=\dfrac{5\cdot5\cdot6}{4\cdot12}=\dfrac{25}{8}\approx3{,}13\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W065-TLN
+	Cho tam giác nhọn $ABC$ có $a=3,b=4$ và diện tích $S=3\sqrt{3}$. Tính bán kính $R$ của đường tròn ngoại tiếp tam giác đó. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{2{,}08}
+	\loigiai{
+		\[S=\dfrac{1}{2}ab\sin C\Rightarrow\sin C=\dfrac{2S}{ab}=\dfrac{2\cdot3\sqrt{3}}{3\cdot4}=\dfrac{\sqrt{3}}{2}\Rightarrow\hat{C}=60^\circ.\]
+		\[c=\sqrt{a^{2}+b^{2}-2ab\cos C}=\sqrt{13};\dfrac{c}{\sin C}=2R\Rightarrow R=\dfrac{c}{2\sin C}=\dfrac{\sqrt{13}}{2\sin60^\circ}=\dfrac{\sqrt{39}}{3}\approx2{,}08\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W066-TLN
+	Tam giác $ABC$ có $\cos(A+B)=-\dfrac{1}{8},AC=4,BC=5$. Tính cạnh $AB$.
+	\shortans[oly]{6}
+	\loigiai{
+		Vì trong tam giác $ABC$ ta có $\widehat{A}+\widehat{B}$ bù với góc $\widehat{C}$ nên $\widehat{A}+\widehat{B}=180^\circ-\widehat{C}$
+		\[\cos(A+B)=-\dfrac{1}{8}\Rightarrow\cos C=\dfrac{1}{8};AB=\sqrt{AC^{2}+BC^{2}-2AB\cdot BC\cdot\cos C}=\sqrt{4^{2}+5^{2}-2\cdot4\cdot5\cdot\dfrac{1}{8}}=6\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W067-TLN
+	Cho tam giác $ABC$ có $\dfrac{5}{\sin A}=\dfrac{4}{\sin B}=\dfrac{3}{\sin C}$ và $a=10$. Tính chu vi tam giác đó.
+	\shortans[oly]{24}
+	\loigiai{
+		\[\dfrac{5}{\sin A}=\dfrac{4}{\sin B}=\dfrac{3}{\sin C}\Leftrightarrow\dfrac{10}{\sin A}=\dfrac{8}{\sin B}=\dfrac{6}{\sin C}\Leftrightarrow\dfrac{a}{\sin A}=\dfrac{8}{\sin B}=\dfrac{6}{\sin C}.\]
+		Theo định lý sin trong tam giác ta tính được $b=8,c=6$.\\
+		Chu vi tam giác là $a+b+c=24$.
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C3B6-W068-TL
+	Cho tam giác $ABC$ biết độ dài ba cạnh $BC,CA,AB$ lần lượt là $a,b,c$ và thỏa mãn hệ thức $b\left(b^{2}-a^{2}\right)=c\left(c^{2}-a^{2}\right)$ với $b\ne c$. Tính góc $\widehat{BAC}$.
+	\loigiai{
+		Ta có $b\left(b^{2}-a^{2}\right)=c\left(c^{2}-a^{2}\right)\Leftrightarrow b^{3}-ba^{2}=c^{3}-ca^{2}\Leftrightarrow b^{3}-c^{3}-a^{2}(b-c)=0$
+		\[\Leftrightarrow(b-c)\left(b^{2}+bc+c^{2}-a^{2}\right)=0\Leftrightarrow b^{2}+c^{2}-a^{2}=-bc.\]
+		Mặt khác $\cos\widehat{BAC}=\dfrac{b^{2}+c^{2}-a^{2}}{2bc}=\dfrac{-bc}{2bc}=-\dfrac{1}{2}\Rightarrow\widehat{BAC}=120^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W069-TL
+	\nguon{THPT LẠNG GIANG SỐ 1-BẮC NINH NĂM 25-26}
+	Trong một cuộc đua thuyền ghe được tổ chức trên sông, có hai ghe $A$ và $B$ ở vị trí như hình vẽ. Điểm $K$ là vị trí khán giả đứng xem và quan sát thấy ghe $A$ và ghe $B$ theo các góc tạo với bờ $IK$ lần lượt là $50^\circ$ và $65^\circ$. Điểm $I$ là đích đến của cuộc đua. Lúc ghe $A$, ghe $B$ và đích $I$ thẳng hàng, từ điểm $I$ quan sát thấy ghe $A$ và ghe $B$ tạo với bờ một góc bằng $60^\circ$. Tính khoảng cách giữa hai ghe thuyền (đơn vị: mét, làm tròn đến hàng đơn vị)
+	\begin{center}
+	\includegraphics[width=5.9cm]{images/C3B6_image832.png}
+	\end{center}
+	\loigiai{
+		Trong tam giác $AKI$ ta có: $\widehat{IAK}=180^\circ-\widehat{AIK}-\widehat{AKI}=180^\circ-60^\circ-50^\circ=70^\circ$.\\
+		Áp dụng định lí sin vào tam giác $AKI$ ta có:
+		\[\dfrac{AK}{\sin\widehat{AIK}}=\dfrac{IK}{\sin\widehat{KAI}}\Rightarrow AK=\dfrac{IK\cdot\sin\widehat{AIK}}{\sin\widehat{KAI}}=\dfrac{380\cdot\sin60^\circ}{\sin70^\circ}\approx350{,}21\ (\mathrm{m}).\]
+		Lại có: $\widehat{KAB}=180^\circ-\widehat{KAI}=180^\circ-70^\circ=110^\circ$.\\
+		Áp dụng định lí sin vào tam giác $AKB$ ta có:
+		\[\begin{aligned}
+			&\dfrac{AB}{\sin\widehat{AKB}}=\dfrac{AK}{\sin\widehat{ABK}}\\
+			&\Rightarrow AB=\dfrac{AK\cdot\sin\widehat{AKB}}{\sin\widehat{ABK}}\approx\dfrac{350{,}21\cdot\sin\left(65^\circ-50^\circ\right)}{\sin\left(180^\circ-110^\circ-15^\circ\right)}\approx111\ (\mathrm{m}).
+		\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W070-TL
+	Cho tam giác $ABC$ vuông cân tại $A$ và $M$ là điểm nằm trong tam giác $ABC$ sao cho tỉ lệ $MA:MB:MC=1:2:3$. Tính góc $\widehat{AMB}$
+	\loigiai{
+		$MB=x$ $\Leftrightarrow MA=2x$; $MC=3x$ với $0<x<BC=\sqrt{2}$.\\
+		Ta có $\cos\widehat{BAM}=\dfrac{1+4x^{2}-x^{2}}{2\cdot1\cdot2x}=\dfrac{3x^{2}+1}{4x}$\\
+		$\cos\widehat{MAC}=\dfrac{1+4x^{2}-9x^{2}}{4x}=\dfrac{1-5x^{2}}{4x}$ $\Rightarrow\left(\dfrac{3x^{2}+1}{4x}\right)^{2}+\left(\dfrac{1-5x^{2}}{4x}\right)^{2}=1$ $\Rightarrow9x^{4}+6x^{2}+1+1-10x^{2}+25x^{4}=16$ $\Rightarrow34x^{4}-20x^{2}+2=0$ $\Leftrightarrow\left[\begin{aligned}&x^{2}=\dfrac{5+2\sqrt{2}}{17}>\dfrac{1}{5}\ (loai)\\&x^{2}=\dfrac{5-2\sqrt{2}}{17}\end{aligned}\right.$.\\
+		$\Rightarrow\cos\widehat{AMB}=\dfrac{AM^{2}+BM^{2}-AB^{2}}{2AM\cdot BM}$ $=\dfrac{4x^{2}+x^{2}-1}{2\cdot2x\cdot x}$ $=\dfrac{5x^{2}-1}{4x^{2}}$ $=\left(\dfrac{25-10\sqrt{2}}{17}-1\right):\dfrac{20-8\sqrt{2}}{17}$ $=\dfrac{-\sqrt{2}}{2}$. Vậy $\widehat{AMB}=135^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W071-TL
+	Một tàu đánh cá xuất phát từ cảng $A$, đi theo hướng $S70^\circ E$ với vận tốc $70\ \mathrm{km/h}$. Đi được $90$ phút thì động cơ của tàu bị hỏng nên tàu trôi tự do theo hướng nam với vận tốc $8\ \mathrm{km/h}$. Sau $2$ giờ kể từ khi động cơ bị hỏng, tàu neo đậu được vào một hòn đảo.
+	\begin{enumerate}[a)]
+		\item Tính khoảng cách từ cảng $A$ tới đảo nơi tàu neo đậu.
+		\item Xác định hướng từ cảng $A$ tới đảo nơi tàu neo đậu.
+			\begin{center}
+			\includegraphics[width=6.7cm]{images/C3B6_image869.png}
+			\end{center}
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=10.1cm]{images/C3B6_image870.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo giả thiết ta có: $AB=105\ \mathrm{km},BC=16\ \mathrm{km}$ và $\widehat{BAD}=70^\circ,\widehat{ABD}=20^\circ\Rightarrow\widehat{ABC}=160^\circ$\\
+				Khoảng cách từ $A$ tới đảo tàu neo đậu bằng đoạn $AC$.\\
+				Áp dụng định lý côsin ta có: $AC=\sqrt{AB^{2}+BC^{2}-2AB\cdot BC.\ \cos\ B}$
+				\[=\sqrt{105^{2}+16^{2}-2\cdot105\cdot16\cdot\cos\ 160^\circ}=120{,}16\ \mathrm{km}\]
+			\item Ta có $\cos\ A=\dfrac{AB^{2}+AC^{2}-BC^{2}}{2AB\cdot AC}\approx0{,}999\Rightarrow\widehat{A}\approx2^\circ37'\Rightarrow\widehat{NAC}=107^\circ23'$.\\
+				Vậy hướng từ cảng $A$ tới đảo nơi tàu neo đậu là hướng Đông.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W072-TL
+	\nguon{GK1 PHAN CHÂU TRINH-TP HCM25-26}
+	Bác Tùng đứng ở điểm $B$ trên một chiếc tàu quan sát đỉnh $A$ của một ngọn hải đăng với phương nhìn tạo với phương nằm ngang $35^\circ$. Cùng lúc đó, bác Minh đứng ở điểm $C$ trên một chiếc tàu khác quan sát đỉnh $A$ của ngọn hải đăng với phương nhìn tạo với phương nằm ngang $25^\circ$. Khoảng cách $BC=100m$. Vị trí hai điểm $B,C$ và chân $H$ của ngọn hải đăng là thẳng hàng (như hình vẽ).
+	\begin{enumerate}[a)]
+		\item Tính số đo góc $\widehat{CAB}$.
+		\item Tìm chiều cao của ngọn hải đăng (làm tròn kết quả đến hàng phần mười)?
+			\begin{center}
+			\includegraphics[width=8.8cm]{images/C3B6_image888.png}
+			\end{center}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\widehat{CBA}=180^\circ-\widehat{ABH}=180^\circ-35^\circ=145^\circ$
+				\[\Rightarrow\widehat{CAB}=180^\circ-\left(25^\circ+145^\circ\right)=10^\circ\]
+			\item Áp dụng định lý sin trong tam giác $ABC$ ta có: $\dfrac{BC}{\sin\widehat{CAB}}=\dfrac{AB}{\sin\widehat{BCA}}\Rightarrow AB=\dfrac{BC\cdot\sin\widehat{BCA}}{\sin\widehat{CAB}}$\\
+				Tam giác $ABH$ vuông tại $H$ nên có: $\sin\widehat{ABH}=\dfrac{AH}{AB}\Rightarrow AH=AB\cdot\sin\widehat{ABH}$\\
+				Vậy $AH=\dfrac{BC\cdot\sin\widehat{BCA}\cdot\sin\widehat{ABH}}{\sin\widehat{CAB}}=\dfrac{100\cdot\sin25^\circ\cdot\sin35^\circ}{\sin10^\circ}=139{,}5948..\approx139{,}6\ (\mathrm{m})$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W073-TL
+	Cho điểm $D$ nằm trong tam giác $ABC$ sao cho $\widehat{DAB}=\widehat{DBC}=\widehat{DCA}=\varphi$. Chứng minh rằng:
+	\[\sin^{3}\varphi=\sin(A-\varphi)\cdot\sin(B-\varphi)\cdot\sin(C-\varphi).\]
+	\loigiai{
+		Theo định lý sin, trong các tam giác $ABD,BCD,ACD$.\\
+		Ta có: $\dfrac{BD}{\sin\varphi}=\dfrac{AD}{\sin(B-\varphi)};\dfrac{CD}{\sin\varphi}=\dfrac{BD}{\sin(C-\varphi)};\dfrac{AD}{\sin\varphi}=\dfrac{CD}{\sin(A-\varphi)}$\\
+		Từ đó ta được $\dfrac{AD\cdot BD\cdot CD}{\sin^{3}\varphi}=\dfrac{AD\cdot BD\cdot CD}{\sin(A-\varphi)\cdot\sin(B-\varphi)\cdot\sin(C-\varphi)}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W074-TL
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC$. Biết $AB=3,BC=8$ và $\cos\widehat{AMB\ }=\dfrac{5\sqrt{13}}{26}$. Tính diện tích của tam giác $ABC$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.3cm]{images/C3B6_image910.png}
+		\end{center}
+		Đặt $AM=x>0$. Áp dụng định lý cosin cho tam giác $AMB$ có:
+		\[3^{2}=4^{2}+x^{2}-2\cdot4\cdot x\cdot\cos\widehat{AMB\ }\Leftrightarrow x^{2}-8\cdot x\cdot\dfrac{5\sqrt{13}}{26}+7=0\Leftrightarrow\left[\begin{aligned}&x=\sqrt{13}\\&x=\dfrac{7}{\sqrt{13}}\end{aligned}\right..\]
+		Ta có: $\cos\widehat{AMB\ }=\dfrac{5\sqrt{13}}{26}\Rightarrow\sin\widehat{AMB\ }=\dfrac{3\sqrt{39}}{26}$.\\
+		Ta có $S_{\Delta ABC}=2S_{\Delta ABM}$\\
+		Trường hợp 1: $AM=\sqrt{13}$\\
+		Ta có $S_{\Delta ABM}=\dfrac{1}{2}AM\cdot BM\cdot\sin\widehat{AMB\ }=\dfrac{1}{2}\cdot\sqrt{13}\cdot4\cdot\dfrac{3\sqrt{39}}{26}=3\sqrt{3}\Rightarrow S_{\Delta ABC}=6\sqrt{3}$\\
+		Trường hợp 2: $AM=\dfrac{7}{\sqrt{13}}$\\
+		Khi đó: $S_{\Delta ABM}=\dfrac{1}{2}AM\cdot BM\cdot\sin\widehat{AMB\ }=\dfrac{1}{2}\cdot\dfrac{7}{\sqrt{13}}\cdot4\cdot\dfrac{3\sqrt{39}}{26}=\dfrac{21\sqrt{3}}{13}\Rightarrow S_{\Delta ABC}=\dfrac{42\sqrt{3}}{13}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W075-TL
+	Một mái hiên che cửa kính có độ cao 88 inch và tạo với vách tường một góc $50^\circ$. Mục đích của mái hiên là che được ánh nắng mặt trời chiếu vào nhà khi góc giữa tia sáng mặt trời với mặt đất lớn hơn $65^\circ$. Xem hình vẽ dưới đây. Tính độ dài $L$ của mái hiên.
+	\begin{center}
+	\includegraphics[width=5.7cm]{images/C3B6_image923.png}
+	\end{center}
+	\loigiai{
+		Ta có $\widehat{BAC}=25^\circ;\widehat{ACB}=105^\circ$.\\
+		Áp dụng định lý sin vào tam giác $ABC$: $\dfrac{AB}{\sin\widehat{ACB}}=\dfrac{BC}{\sin\widehat{BAC}}\Rightarrow BC=\dfrac{AB\cdot\sin25^\circ}{\sin105^\circ}\approx12{,}001$.\\
+		Vậy chiều dài $L$ của mái hiên xấp xỉ $12{,}001$ inch.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W076-TL
+	Một tàu du lịch chạy với tốc độ trung bình 15 hải lý/giờ khi đi từ San Juan, Puerto Rico, đến Barbados, Tây Ấn Độ, với khoảng cách $600$ hải lý. Để tránh một cơn bão nhiệt đới, thuyền trưởng cho thuyền rời San Juan theo hướng lệch một góc $20^\circ$ so với hướng đi thẳng đến Barbados. Thuyền trưởng duy trì tốc độ $15$ hải lý/giờ trong $10$ giờ, sau đó thuyền trưởng cho tàu đi thẳng đến Barbados mà không gặp bão.
+	\begin{enumerate}[a)]
+		\item Tính góc mà thuyền trưởng quay đầu để đi thẳng đến Barbados?
+		\item Tính từ sau khi rẽ, nếu tốc độ được duy trì ở mức 15 hải lý/giờ thì sau bao lâu con tàu đến Barbados?
+			\begin{center}
+			\includegraphics[width=8.8cm]{images/C3B6_image932.jpg}
+			\end{center}
+	\end{enumerate}
+	\loigiai{
+		Gọi $A$ là vị trí San Juan; $B$ là vị trí Barbados; $C$ là vị trí tàu sau 10 giờ.
+		\begin{center}
+		\includegraphics[width=11.4cm]{images/C3B6_image936.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Ta có $AB=600$ (hải lý); $\widehat{BAC}=20^\circ$.\\
+				Quãng đường tàu đi được trong 10 giờ đầu là $AC=15\cdot10=150$ (hải lý)\\
+				Áp dụng định lý cosin cho $\Delta ABC$:\\
+				$BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cdot\cos\widehat{BAC}\Rightarrow BC\approx461{,}9040$ (hải lý)\\
+				Khi đó $\cos\widehat{ACB}=\dfrac{AC^{2}+BC^{2}-AB^{2}}{2\cdot AC\cdot BC}\approx-0{,}8959\Rightarrow\widehat{ACB}\approx153{,}6243^\circ$
+				\[\Rightarrow\widehat{BCD}=180^\circ-\widehat{ACB}\approx26{,}3757Kd.\]
+				Vậy thuyền trưởng phải quay đầu một góc xấp xỉ $26{,}3757^\circ$.
+			\item Thời gian đi kể từ sau khi rẽ là $t=\dfrac{BC}{15}\approx30$ giờ 48 phút.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W077-TL
+	\nguon{GK 1- THPT ĐỖ ĐĂNG TUYỂN- ĐÀ NẴNG- NĂM 25-26}
+	Một người có một mảnh đất hình tam giác $ABC$ (như hình vẽ bên dưới) với $AB=18m$, $AC=10m$, $BC=25m$. Ông ấy muốn chia miếng đất thành hai phần có diện tích bằng nhau cho hai người con. Tuy nhiên, vì phần đất phía $AB$ và $AC$ là mặt đường quốc lộ nên ông ấy phải chia theo đoạn thẳng $MN$ để hai con đều có phần mặt đường. Sau đó ông ấy dựng đoạn tường $MN$ cao $2m$ để chia đất, chi phí xây dựng mỗi mét vuông là $500\,000$ đồng. Tính số tiền (theo đơn vị đồng) ít nhất để xây dựng đoạn tường $MN$.
+	\begin{center}
+	\includegraphics[width=7.5cm]{images/C3B6_image957.png}
+	\end{center}
+	\loigiai{
+		Ta có $S_{\Delta ABC}=\dfrac{1}{2}AB\cdot AC\cdot\sin A;S_{\Delta AMN}=\dfrac{1}{2}AM\cdot AN\cdot\sin A$
+		\[\begin{aligned}&S_{\Delta AMN}=\dfrac{1}{2}S_{\Delta ABC}\Leftrightarrow\dfrac{1}{2}AM\cdot AN\cdot\sin A=\dfrac{1}{4}AB\cdot AC\cdot\sin A\\&\Leftrightarrow AM\cdot AN=\dfrac{1}{2}AB\cdot AC=\dfrac{1}{2}\cdot10\cdot18=90.\end{aligned}\]
+		Áp dụng định lý côsin cho $\Delta AMN$ ta có
+		\[\begin{aligned}&MN^{2}=AM^{2}+AN^{2}-2\cdot AM\cdot AN\cdot\cos A\\&\Rightarrow MN^{2}\ge2AM\cdot AN-2AM\cdot AN\cdot\cos A\\&\ MN^{2}\ge180\cdot(1-\cos A)\\&\end{aligned}\]
+		Mà $\cos A=\dfrac{10^{2}+18^{2}-25^{2}}{2\cdot10\cdot18}=-\dfrac{67}{120}$\\
+		Suy ra
+		\[\begin{aligned}&MN^{2}\ge180\cdot(1+\dfrac{67}{120})\Leftrightarrow MN^{2}\ge\dfrac{561}{2}\\&\Rightarrow MN\ge\sqrt{\dfrac{561}{2}}=\dfrac{\sqrt{1122}}{2}\end{aligned}\]
+		\[MN_{\min}=\dfrac{\sqrt{1122}}{2}\]
+		Vậy số tiền ít nhất để xây tường MN là $\dfrac{\sqrt{1122}}{2}\cdot2\cdot500\,000\simeq16\,748\,134$ (đồng)
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B6-W078-TL
+	Thành phố Hải Đông dự định xây dựng một trạm nước sạch để cung cấp cho hai khu dân cư $A$ và $B$. Trạm nước sạch đặt tại vị trí $C$ trên bờ sông. Biết $AB=3\sqrt{17}\ \mathrm{km}$, khoảng cách từ $A$ và $B$ đến bờ sông lần lượt là $AM=3\ \mathrm{km},BN=6\ \mathrm{km}$ (hình vẽ). Gọi $T$ là tổng độ dài đường ống từ trạm nước đến $A$ và $B$. Tìm giá trị nhỏ nhất của $T$.
+	\begin{center}
+	\includegraphics[width=9.1cm]{images/C3B6_image977.png}
+	\end{center}
+	\loigiai{
+		Kẻ $AK\perp BN;A'H\perp BN$.
+		\begin{center}
+		\includegraphics[width=8.0cm]{images/C3B6_image979.png}
+		\end{center}
+		Gọi $A'$ đối xứng với $A$ qua $MN,D$ là trung của $NB$.\\
+		$T=CA+CB=CA'+CB\ge A'B$ (không đổi). Đẳng thức xảy ra khi $\{C\}=MN\cap A'B$.
+		\[MN=AK=A'H=\sqrt{AB^{2}-KB^{2}}=\sqrt{(3\sqrt{37})^{2}-3^{2}}=18\ \mathrm{km}.\]
+		Vậy $A'B=\sqrt{A'H^{2}+HB^{2}}=\sqrt{18^{2}+9^{2}}=9\sqrt{5}\simeq20{,}12\ \mathrm{km}$.
+	}
+\end{bt}
