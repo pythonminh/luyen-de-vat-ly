@@ -1,0 +1,57 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 3. Đường tiệm cận của đồ thị hàm số
+% Loại: Lý thuyết
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Lý thuyết}
+\subsubsection{Đường tiệm cận ngang (TCN):}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:} Đường thẳng $y=m$ được gọi là một \textbf{đường tiệm cận ngang} (hay \textbf{tiệm cận ngang}) của đồ thị hàm số $y=f(x)$ nếu
+	\[\lim\limits_{x \rightarrow-\infty} f(x)=m \text{ hoặc }\lim\limits_{x \rightarrow+\infty} f(x)=m.\]
+Đường thẳng $y=m$ là tiệm cận ngang của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới\\
+	\includegraphics{images/T12C1B3-3107b9b019.png}
+	\includegraphics{images/T12C1B3-4301771d7a.png}
+	\item \textbf{Các bước tìm TCN:}
+
+		\begin{itemize}
+			\item [①] Tính $\lim \limits_{x \to +\infty} f(x)$ và $\lim \limits_{x \to -\infty} f(x)$.
+			\item [②] Xem ở "vị trí" nào ra kết quả hữu hạn thì ta kết luận có tiệm cận ngang ở "vị trí" đó.
+		\end{itemize}
+
+\end{enumerate}
+\subsubsection{Đường tiệm cận đứng (TCĐ)}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:}	Đường thẳng $x=a$ được gọi là một \textbf{đường tiệm cận đứng} (hay \textbf{tiệm cận đứng}) của đồ thị hàm số $y=f(x)$ nếu ít nhất một trong các điều kiện sau thoả mãn:
+	\[\lim\limits_{x \rightarrow a^{-}} f(x)=+\infty,\,\, \lim\limits_{x \rightarrow a^{+}} f(x)=+\infty,\,\, \lim\limits_{x \rightarrow a^{-}} f(x)=-\infty,\,\, \lim\limits_{x \rightarrow a^{+}} f(x)=-\infty \text {. }\]
+		Đường thẳng $x=a$ là tiệm cận đứng của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới.\\
+		\includegraphics{images/T12C1B3-ca7c0624b9.png}
+		\includegraphics{images/T12C1B3-b2c04722a9.png}
+		\includegraphics{images/T12C1B3-f840ab3140.png}
+		\includegraphics{images/T12C1B3-001765ffe5.png}
+	\item \textbf{Các bước tìm TCĐ:}
+
+		\begin{itemize}
+			\item [①] Tìm nghiệm của mẫu, giả sử nghiệm đó là $x=x_0$.
+			\item [②] Tính giới hạn một bên tại $x_0$. Nếu xảy ra $\lim \limits_{x \to x_0^{-}} f(x) =\infty \text{ hoặc} \lim \limits_{x \to x_0^{+}} f(x) =\infty$
+			thì ta kết luận $x=x_0$ là đường tiệm cận đứng.
+		\end{itemize}
+
+\end{enumerate}
+\subsubsection{Đường tiệm cận xiên}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:} Đường thẳng $y=ax+b$, $a \neq 0$, được gọi là \textbf{đường tiệm cận xiên} (hay \textbf{tiệm cận xiên}) của đồ thị hàm số $y=f(x)$ nếu
+	\[\lim\limits_{x \rightarrow-\infty}[f(x)-(ax+b)]=0 \text{ hoặc }\lim\limits_{x \rightarrow+\infty}[f(x)-(ax+b)]=0.\]
+	Đường thẳng $y=ax+b$ là tiệm cận xiên của đồ thị hàm số $y=f(x)$ được minh hoạ như hình bên dưới:\\
+		\includegraphics{images/T12C1B3-41a89dd94b.png}
+		\includegraphics{images/T12C1B3-df765efcd0.png}
+	\item \textbf{Các bước tìm TCX y = ax + b:}
+	Ta xác định hệ số của $a$ và $b$ trong 2 trường hợp sau:
+
+		\begin{itemize}
+			\item [①] Tính $a=\lim\limits_{x \rightarrow+\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow+\infty}[f(x)-ax]$.
+			\item [②] Tính $a=\lim\limits_{x \rightarrow-\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow-\infty}[f(x)-ax]$.
+		\end{itemize}
+
+\end{enumerate}

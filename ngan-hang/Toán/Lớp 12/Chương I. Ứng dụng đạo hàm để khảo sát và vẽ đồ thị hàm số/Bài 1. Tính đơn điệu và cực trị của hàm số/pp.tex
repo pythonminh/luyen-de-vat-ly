@@ -3,19 +3,88 @@
 % Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
 % Bài: Bài 1. Tính đơn điệu và cực trị của hàm số
 % Loại: Dạng mẫu · phương pháp giải
-% File riêng pp.tex, không trộn vào de.tex
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Dạng bài tập mẫu}
-\subsubsection{Dạng 1. Chưa phân dạng}
+\subsubsection{Dạng 1. Bài toán tìm khoảng đơn điệu và cực trị của hàm số cho trước}
+\begin{phuongphap}
+\begin{itemize}
+		\item [①] Tìm tập xác định $\mathscr{D}$ của hàm số $y=f(x)$ .
+		\item [②] Tính đạo hàm $f'(x)$. Tìm các điểm $x_i \,(i = 1, 2, ..., n)$ thuộc $\mathscr{D}$ mà tại đó đạo hàm bằng $0$ hoặc không xác định.
+		\item [③] Sắp xếp các điểm $x_i$ theo thứ tự tăng dần, xét dấu $y'$ và lập bảng biến thiên. Từ đây, nêu các khoảng đồng biến, nghịch biến và các điểm cực trị.
+	\end{itemize}
+
+\textbf{Ghi nhớ cách xét dấu:}
+
+\immini{	\begin{enumerate}
+		\item Nếu \[f'(x)=(x-a)(x-b)^2(x-c)^{2n}(x-d)^{2n+1},\,\forall n \in \mathbb{N}*\]
+		thì phương trình $f'(x)=0$ có
+		\begin{itemize}
+			\item 	$x=a$ là nghiệm đơn;
+			\item  $x=b$ là nghiệm kép;
+			\item  $x=c$ là nghiệm bội chẵn;
+			\item  $x=d$ là nghiệm bội lẻ.
+		\end{itemize}
+		\item Khi xét dấu $f'(x)$ thì $f'(x)$ sẽ không đổi dấu khi qua nghiệm kép (nghiệm bội chẵn) và đổi dấu khi qua nghiệm đơn (nghiệm bội lẻ).
+	\end{enumerate}}{
+	\includegraphics{images/T12C1B1-c8aa3e531d.png}}
+\end{phuongphap}
+
+\subsubsection{Dạng 2. Bài toán tìm m để hàm số đồng biến (nghịch biến) trên khoảng cho trước}
 \begin{phuongphap}
 \begin{enumerate}
-\item Đọc đề, xác định đại lượng đã biết / cần tìm.
-\item Ghi công thức hoặc mô hình liên quan.
-\item Tính toán và đối chiếu đơn vị, dấu.
+\item Xét hàm số bậc ba $y=ax^3+bx^2+cx+d$ có $y'=3ax^2+2bx+c$.
+	\begin{itemize}
+		\item [①] Hàm số đồng biến trên  $\mathbb{R}$ khi và chỉ khi \[y' \ge 0,\,\forall x \in \mathbb{R} \Leftrightarrow \left\{\begin{aligned}&a>0\\&\Delta_{y'}\le 0\end{aligned}\right..\]
+		\item [②] Hàm số nghịch biến trên  $\mathbb{R}$ khi và chỉ khi \[y' \le 0, \,\forall x \in \mathbb{R} \Leftrightarrow \left\{\begin{aligned}&a<0\\&\Delta_{y'}\le 0\end{aligned}\right..\]
+	\end{itemize}
+\textit{Trường hợp hệ số $a$ có chứa tham số, ta kiểm tra thêm trường hợp $a=0$.}
+\item Xét hàm phân thức $y=\frac{ax+b}{cx+d}$ có $y'=\dfrac{ad-cb}{(cx+d)^2}$, với $ad-cb \ne 0$ và $c \ne 0$.
+\begin{itemize}
+	\item [①] Hàm số đồng biến trên từng khoảng xác định của nó khi và chỉ khi
+	\[y'>0,\, \forall x \ne -\dfrac{d}{c}\Leftrightarrow ad-cb>0.\]
+	\item [②]  Hàm số nghịch biến trên từng khoảng xác định của nó khi và chỉ khi
+	\[y'<0,\, \forall x \ne -\dfrac{d}{c}\Leftrightarrow ad-cb<0.\]
+\end{itemize}
+\item Xét hàm phân thức $y=\frac{ax^2+bx+c}{dx+e}$ có $y'=\dfrac{adx^2+2aex+be-dc}{(dx+e)^2}$, với $ad \ne 0$.
+\begin{itemize}
+	\item [①] Hàm số đồng biến trên từng khoảng xác định của nó khi và chỉ khi
+	\[y'\ge 0,\, \forall x \ne -\dfrac{e}{d}\Leftrightarrow adx^2+2aex+be-dc\ge 0,\, \forall x \ne -\dfrac{e}{d}.\]
+	\item [②]  Hàm số nghịch biến trên từng khoảng xác định của nó khi và chỉ khi
+	\[y'\le 0,\, \forall x \ne -\dfrac{e}{d}\Leftrightarrow adx^2+2aex+be-dc\le 0,\, \forall x \ne -\dfrac{e}{d}.\]
+\end{itemize}
 \end{enumerate}
 \end{phuongphap}
-\begin{vidumau}
-\textit{Chèn bài mẫu và lời giải (không đưa vào de.tex).}
-\end{vidumau}
 
+\subsubsection{Dạng 3. Bài toán tìm m để hàm số có cực trị hoặc đạt cực trị tại điểm cho trước}
+\begin{phuongphap}
+\begin{enumerate}
+		\item Tìm $m$ để hàm số $y=f(x)$ đạt cực trị tại điểm $x_0$ cho trước ($f(x)$ có đạo hàm tại $x_0$):
+		\begin{itemize}
+			\item [①] Giải điều kiện $y'(x_0)=0$, tìm $m$.
+			\item [②] Lập bảng biến thiên với $m $ vừa tìm được và chọn giá trị $m$ nào thỏa yêu cầu.
+				\end{itemize}
+	\item Biện luận cực trị hàm số $y=ax^3+bx^2+cx+d$.\\
+	Tính $y'=3ax^2+2bx+c$ với $\Delta_{y'}=b^2-3ac$
+	\begin{itemize}
+		\item[①] $\left\{\begin{aligned}&\Delta_{y'} >0\\&a \ne 0\end{aligned}\right.$: Hàm số có hai điểm cực trị
+		\item[②]  $\Delta_{y'} \le 0$ hoặc suy biến $\left\{\begin{aligned}&a=0\\&b=0\end{aligned}\right.$: Hàm số không có cực trị.
+	\end{itemize}
+	\luuy{\begin{enumerate}
+				\item Gọi $x_1$, $x_2$ là hai nghiệm phân biệt của $y'=0$ thì $x_1+x_2=-\dfrac{2b}{3a}$ và $x_1\cdot x_2 =\dfrac{c}{3a}$.
+			\begin{itemize}
+				\item $x_1^2+x_2^2=(x_1+x_2)^2-2x_1 x_2$
+				\item $(x_1-x_2)^2=(x_1+x_2)^2-4x_1 x_2$
+				\item $x_1^3+x_2^3=(x_1+x_2)^3-3x_1x_2(x_1+x_2)$.
+			\end{itemize}
+			\item Các công thức tính toán thường gặp:
+			\begin{itemize}
+				\item Độ dài $MN=\sqrt{(x_N-x_M)^2+(y_N-y_M)^2}$
+				\item  Khoảng cách từ $M$ đến $\Delta$: $d(M,\Delta)=\dfrac{|Ax_M+By_M+C|}{\sqrt{A^2+B^2}}$, với $\Delta \colon Ax+By+C=0$.
+				\item Tam giác $ABC$ vuông tại $A \Leftrightarrow \overrightarrow{AB} \cdot \overrightarrow{AC}=0 \Leftrightarrow \text{hoành}\cdot\text{hoành}+\text{tung}\cdot\text{tung}=0$.
+				\item Diện tích tam giác $ABC$ là  $S=\dfrac{1}{2}|a_1b_2-a_2b_1|$, với $\overrightarrow{AB}=(a_1;b_1)$, $\overrightarrow{AC}=(a_2;b_2)$.
+			\end{itemize}
+			\item Phương trình đường thẳng qua hai điểm cực trị là $y=-\dfrac{2}{9a}(b^2-3ac)x+d-\dfrac{bc}{9a}$.
+		\end{enumerate}}
+	\end{enumerate}
+\end{phuongphap}

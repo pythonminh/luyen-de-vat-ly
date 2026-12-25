@@ -1,0 +1,317 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+% Số câu: 11
+% Nguồn: bộ CODE12-2024 (đã chuẩn hóa)
+
+\dangbt{Bài toán về tốc độ thay đổi của một đại lượng}
+
+\begin{bt}
+	% ID: T12C1B5-C001-TL
+	Khi bỏ qua sức cản của không khí, độ cao (mét) của một vật được phóng thẳng đứng lên trên từ điểm cách mặt đất $2$ m với vận tốc ban đầu $24{,}5$ m/s là $h(t)=2+24{,}5t-4{,}9t^2$ (theo Vật lí đại cương, NXB Giáo dục Việt Nam, $2016$).
+	\begin{enumerate}
+		\item Tìm vận tốc của vật sau $2$ giây.
+		\item Khi nào vật đạt độ cao lớn nhất và độ cao lớn nhất đó là bao nhiêu?
+		\item Khi nào thì vật chạm đất và vận tốc của vật lúc chạm đất là bao nhiêu?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo ý nghĩa cơ học của đạo hàm, vận tốc của vật là $v=h'(t)=24{,}5-9{,}8t$ m/s.\\
+			Do đó, vận tốc của vật sau $2$ giây là $v(2)=24{,}5-9{,}8\cdot 2=4{,}9$ m/s.
+			\item Vì $h(t)$ là hàm số bậc hai có hệ số $a=-4{,}9< 0$ nên $h(t)$ đạt giá trị lớn nhất tại $t=-\dfrac{b}{2a}=\dfrac{24{,}5}{2\cdot 4{,}9}=2{,}5$ (giây). Khi đó, độ cao lớn nhất của vật là $h(2{,}5)=32{,}625$ m.
+			\item Vật chạm đất khi độ cao bằng 0, tức là $h=2+24{,}5t-4{,}9t^2=0$, hay $t \approx 5{,}08$ (giây).\\
+			Vận tốc của vật lúc chạm đất là $v(5{,}08)=24{,}5-9{,}8\cdot 5{,}08=-25{,}284$ m/s.\\
+			Vận tốc âm chứng tỏ chiều chuyển động của vật là ngược chiều dương (hướng lên trên) của trục đã chọn (khi lập phương trình chuyển động của vật).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C002-TL
+	Xét phản ứng hóa học tạo ra chất $C$ từ hai chất $A$ và $B$: $A+B\longrightarrow C$. Giả sử nồng độ của hai chất $A$ và $B$ bằng nhau $[A]=[B]=a$ (mol/l). Khi đó, nồng độ của chất $C$ theo thời gian $t$ ($t>0$) được cho bởi công thức: $[C]=\dfrac{a^2Kt}{aKt+1}$ (mol/l), trong đó $K$ là hằng số dương.
+	\begin{enumerate}
+		\item Tìm tốc độ phản ứng ở thời điểm $t>0$.
+		\item Chứng minh nếu $x=[C]$ thì $x'(t)=K(a-x)^2$.
+		\item Nêu hiện tượng xảy ra với nồng độ các chất khi $t\longrightarrow +\infty$.
+		\item Nêu hiện tượng xảy ra với tốc độ phản ứng khi $t\longrightarrow +\infty$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Tìm tốc độ phản ứng ở thời điểm $t>0$.\\
+			Tốc độ của phản ứng là đạo hàm của $[C]=\dfrac{a^2Kt}{aKt+1}$ theo biến $t$. Do đó
+			\[[C]^\prime =\left(\dfrac{a^2Kt}{aKt+1}\right)^\prime=\dfrac{a^2K\left(aKt+1\right)-a^2Kt\cdot aK}{\left(aKt+1\right)^2}=\dfrac{a^2K}{\left(aKt+1\right)^2}.\]
+			\item Chứng minh nếu $x=[C]$ thì $x'(t)=K(a-x)^2$.\\
+			Theo câu trên, nếu nếu $x=[C]$ thì $x^\prime(t)=\dfrac{a^2K}{\left(aKt+1\right)^2}$.\\
+			Ta lại có
+			\[K(a-x)^2=K \left(a-\dfrac{a^2Kt}{aKt+1}\right)^2=\dfrac{a^2K}{\left(aKt+1\right)^2}.\]
+			Vậy $x'(t)=K(a-x)^2$.
+			\item Nêu hiện tượng xảy ra với nồng độ các chất khi $t\longrightarrow +\infty$.\\
+			Ta có $\lim\limits_{t\to +\infty}[C]=\lim\limits_{t\to +\infty}\dfrac{a^2Kt}{aKt+1}=a\  (mol/l)$.\\
+			Vậy nồng độ của chất $C$ dần đến $a\  (mol/l)$.
+			\item Nêu hiện tượng xảy ra với tốc độ phản ứng khi $t\longrightarrow +\infty$.\\
+			Ta có $\lim\limits_{t\to +\infty}x^\prime(t)=\lim\limits_{t\to +\infty}\dfrac{a^2K}{\left(aKt+1\right)^2}=0$.\\
+			Vậy tốc độ  của phản ứng  dần đến $0$.\\
+	\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C003-TL
+	Giả sử số lượng của một quần thể nấm men tại môi trường nuôi cấy trong phòng thí nghiệm được mô hình hoá bằng hàm số $P(t)=\dfrac{a}{b+\mathrm{e}^{-0{,}75t}}$, trong đó thời gian $t$ được tính bằng giờ. Tại thời điểm ban đầu $t=0$, quần thể có 20 tế bào và tăng với tốc độ $12$ tế bào/giờ. Tìm các giá trị của $a$ và $b$. Theo mô hình này, điều gì xảy ra với quần thể nấm men về lâu dài?
+	\loigiai{
+		Ta có $P'(t)=\dfrac{0{,}75a \mathrm{e}^{-0{,}75t}}{\left(b+\mathrm{e}^{-0{,}75t}\right)^2}, t \geq 0$.\\
+		Theo đề bài, ta có $P(0)=20$ và $P'(0)=12$. Do đó, ta có hệ phương trình:
+		\[\left\{\begin{aligned}&\dfrac{a}{b+1}=20 \\& \dfrac{0{,}75a}{(b+1)^2}=12\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&a=20(b+1)\\&\dfrac{15}{b+1}=12\end{aligned}\right.\]
+		Giải hệ phương trình này, ta được $a=25$ và $b=\dfrac{1}{4}$.\\
+		Khi đó, $P'(t)=\dfrac{18{,}75\mathrm{e}^{-0{,}75t}}{\left(\dfrac{1}{4}+\mathrm{e}^{-0{,}75 t}\right)^2} > 0, \forall t \geq 0$, tức là số lượng quần thể nấm men luôn tăng.\\
+		Tuy nhiên, do $\lim\limits_{t \rightarrow+\infty} P(t)=\lim\limits_{t \rightarrow+\infty} \dfrac{25}{\dfrac{1}{4}+\mathrm{e}^{-0{,}75t}}=100$ nên số lượng quần thể nấm men tăng nhưng không vượt quá $100$ tế bào.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C004-TL
+	Giả sử chi phí $C(x)$ (nghìn đồng) để sản xuất $x$ đơn vị của một loại hàng hoá nào đó được cho bởi hàm số $C(x)=30\,000+300x-2{,}5x^2+0{,}125x^3$.
+	\begin{enumerate}
+		\item Tìm hàm chi phí biên.
+		\item Tìm $C'(200)$ và giải thích ý nghĩa.
+		\item So sánh $C'(200)$ với chi phí sản xuất đơn vị hàng hoá thứ 201.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Hàm chi phí biên là $C'(x)=300-5x+0{,}375x^2$.
+			\item Ta có $C'(200)=300-5\cdot 200+0{,}375\cdot 200^2=14300$.\\
+			Chi phí biên tại $x=200$ là $14\,300$ nghìn đồng, nghĩa là chi phí để sản xuất thêm một đơn vị hàng hoá tiếp theo (đơn vị hàng hoá thứ 201) là khoảng $14\,300$ nghìn đồng.
+			\item Chi phí sản xuất đơn vị hàng hoá thứ $201$ là
+			\[C(201)-C(200)=1\,004\,372{,}625- 990\,000=14\,372{,}625 \text { (nghìn đồng).}\]
+			Giá trị này xấp xỉ với chi phí biên $C'(200)$ đã tính ở câu b.
+		\end{enumerate}
+
+	}
+\end{bt}
+
+\dangbt{Bài toán tối ưu hoá đơn giản}
+
+\begin{bt}
+	% ID: T12C1B5-C005-TL
+	\immini{Một nhà sản xuất cần làm những hộp đựng hình trụ có thể tích $ 1 $ lít. Tìm các kích thước của hộp đựng để chi phi vật liệu dùng để sản xuất là nhỏ nhất (kết quả được tính theo centimét và làm tròn đến chứ số thập phân thứ hai).}{
+	\includegraphics{images/T12C1B5-986747269c.png}}
+	\loigiai{
+		Đổi $1 \text{ lít} =1000 \text{ cm}^3$.
+		\\
+		Gọi $r( cm )$ là bán kính đáy của hình trụ, $h( cm )$ là chiều cao của hình trụ.
+		\\
+		Diện tích toàn phần của hinh trụ là $S=2 \pi r^2+2 \pi r h$.
+		\\
+		Do thể tích của hình trụ là $1000 \text{ cm}^3$ nên ta có: $1000=V=\pi r^2 h$, hay $h=\dfrac{1000}{\pi r^2}$.
+		\\
+		Do đó, diện tích toàn phần của hình trụ là $S=2 \pi r^2+\dfrac{2000}{r},\, r>0$.
+		\\
+		Ta cần tìm $r$ sao cho $S$ đạt giá trị nhỏ nhất. Ta có
+		\[\begin{aligned}
+			&S'=4 \pi r-\dfrac{2000}{r^2}=\dfrac{4 \pi r^3-2000}{r^2};
+			\\
+			&S'=0 \Leftrightarrow \pi r^3=500 \Leftrightarrow r=\sqrt[3]{\dfrac{500}{\pi}}
+\end{aligned}\]
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B5-144ed669d9.png}
+		\end{center}
+		Khi đó
+		\[h=\dfrac{1000}{\pi r^2}=\dfrac{1000}{\pi \sqrt[3]{\frac{250000}{\pi^2}}}=\dfrac{100}{\sqrt[3]{250 \pi}}.\]
+		Vậy cần sản xuất các hộp đựng hình trụ có bán kinh đáy $r=\sqrt[3]{\dfrac{500}{\pi}} \approx 5{,}42 \text{ (cm)}$ và chiều cao $h=\dfrac{100}{\sqrt[3]{250 \pi}} \approx 10{,}84\text{ (cm)}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C006-TL
+	Một bác nông dân có ba tấm lưới B40, mỗi tấm dài $a \text{ (m)}$ và muốn rào một mảnh vườn dọc bờ sông có dạng hình thang cân $ABCD$ như \textit{Hình 36} (bờ sông là đường thẳng $CD$ không phải rào). Hỏi bác đó có thể rào được mảnh vườn có diện tích lớn nhất là bao nhiêu mét vuông?
+	\begin{center}
+		\includegraphics{images/T12C1B5-9013e8b0f5.png}
+
+	\end{center}
+
+	\loigiai{
+		\begin{center}
+			\includegraphics{images/T12C1B5-6b303b2573.png}
+		\end{center}
+		Gọi $M$, $N$ lần lượt là hình chiếu vuông góc của $A$, $B$ trên $CD$.\\
+		Đặt $x=MD$, $\left( 0<x<a\right)$. Suy ra $AM=\sqrt{AD^2-MD^2}=\sqrt{a^2-x^2}$.\\
+		Diện tích của mảnh vườn hình thang cân là $S(x)=\dfrac{(AB+CD)AM}{2}=(a+x)\sqrt{a^2-x^2}$.\\
+		Xét hàm số $f(x)= (a+x)\sqrt{a^2-x^2}$ trên khoảng $\left( 0<x<a\right)$.\\
+		$f^\prime (x)=\dfrac{-2x^2-ax+a^2}{\sqrt{a^2-x^2}}$, $f^\prime (x)=0\Leftrightarrow \dfrac{-2x^2-ax+a^2}{\sqrt{a^2-x^2}}=0\Leftrightarrow \left[\begin{aligned}&x=-a \notin \left( 0<x<a\right) \\&x=\dfrac{a}{2}\in \left( 0<x<a\right) \end{aligned}\right.$.\\
+		Bảng biến thiên hàm số $f(x)$ trên khoảng $\left( 0;a\right)$.
+		\begin{center}
+			\includegraphics{images/T12C1B5-0ffe04f2a7.png}
+		\end{center}
+		Từ bảng biến thiên suy ra $\max\limits_{(0;a)} f(x)=f\left(\dfrac{a}{2}\right)=\dfrac{3\sqrt{3}a^2}{4}$.\\
+		Vậy bác nông dân có thể rào được mảnh vườn có diện tích lớn nhất $\dfrac{3\sqrt{3}a^2}{4} \text{ m}^2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C007-TL
+	Có hai xã $A$, $B$ cùng ở một bên bờ sông Lam, khoảng cách từ hai xã đó đến bờ sông lần lượt là $AA'=500 \text{ m}$, $BB'=600 \text{ m}$ và người ta đo được $A'B'=2\,200 \text{ m}$ \textit{Hình 37}. Các kĩ sư muốn xây một trạm cung cấp nước sạch nằm bên bờ sông Lam cho dân hai xã. Để tiết kiệm chi phí, các kĩ sư cần phải chọn vị trí $M$ của trạm cung cấp nước sạch đó trên đoạn $A'B'$ sao cho tổng khoảng cách từ hai xã đến vị trí $M$ là nhỏ nhất. Hãy tìm giá trị nhỏ nhất của tổng khoảng cách đó.
+	\begin{center}
+		\includegraphics{images/T12C1B5-ef0c0816b9.png}
+	\end{center}
+	\loigiai{
+		\begin{center}
+			\includegraphics{images/T12C1B5-4843886d2b.png}
+		\end{center}
+		Đặt $A'M=x$, $(0<x<2200)$,  $B'M=2200-x$.\\
+		Ta có: $AM=\sqrt{x^2+500^2}$, $BM=\sqrt{(2200-x)^2+600^2}$.\\
+		Khi đó tổng khoảng cách từ hai xã đến vị trí $M$ là $AM+BM= \sqrt{x^2+500^2}+\sqrt{(2200-x)^2+600^2} $.\\
+		Xét hàm số $f(x)= \sqrt{x^2+500^2}+\sqrt{(2200-x)^2+600^2}$ trên khoảng $(0<x<2200)$.\\
+
+		$f^\prime (x)=\dfrac{x}{\sqrt{x^2+500^2}}-\dfrac{2200-x}{\sqrt{(2200-x)^2+600^2}}$, $f^\prime (x)=0\Leftrightarrow \dfrac{x}{\sqrt{x^2+500^2}}=\dfrac{2200-x}{\sqrt{(2200-x)^2+600^2}}$\\
+		$\Leftrightarrow \dfrac{x^2}{x^2+500^2}=\dfrac{(2200-x)^2}{(2200-x)^2+600^2}$\\
+		$\Leftrightarrow \dfrac{x^2+500^2}{x^2}=\dfrac{(2200-x)^2+600^2}{(2200-x)^2}$\\
+		$\Leftrightarrow 1+\dfrac{500^2}{x^2}=1+\dfrac{600^2}{(2200-x)^2}$\\
+		$\Leftrightarrow \dfrac{25}{x^2}=\dfrac{36}{(2200-x)^2}$\\
+		$\Leftrightarrow \dfrac{5}{x}=\dfrac{6}{2200-x}\Leftrightarrow x=1000$, vì $ x>0$.\\
+		Bảng biến thiên hàm số $f(x)$ trên khoảng $\left( 0;2200\right)$.
+		\begin{center}
+			\includegraphics{images/T12C1B5-76c8810e67.png}
+		\end{center}
+		Vậy giá trị nhỏ nhất của tổng khoảng cách từ hai xã đó đến bờ sông  là khoảng $2460 \text{ m}$, tại vị trí $M$ cách điểm $A'$  là $1000 \text{ m}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C008-TL
+	Một tàu đổ bộ tiếp cận Mặt Trăng theo cách tiếp cận thẳng đứng và đốt cháy các tên lửa hãm ở độ cao $250$ km so với bề mặt của Mặt Trăng.\\
+	Trong khoảng $50$ giây đầu tiên kể từ khi đốt cháy các tên lửa hãm, độ cao $h$ của con tàu so với bề mặt của Mặt Trăng được tính (gần đúng) bởi hàm $h(t)=-0{,}01t^3+1{,}1t^2-30t+250$, trong đó $t$ là thời gian tính bằng giây và $h$ là độ cao tính bằng kilômét.\\
+	\textit{(Nguồn: A. Bigalke et al., Mathematik, Grundkurs ma-1, Cornelsen 2016).}
+	\begin{enumerate}
+		\item Vẽ đồ thị của hàm số $y=h(t)$ với $0\leq t\leq 50$ (đơn vị trên trục hoành là $10$ giây, đơn vị trên trục tung là $10$ km).
+		\item Gọi $v(t)$ là vận tốc tức thời của con tàu ở thời điểm $t$ (giây) kể từ khi đốt cháy các tên lửa hãm với $(0\leq t\leq 50$). Xác định hàm số $v(t)$.
+		\item Vận tốc tức thời của con tàu lúc bắt đầu hãm phanh là bao nhiêu? Tại thời điểm $t=25$ (giây) là bao nhiêu?
+		\item Tại thời điểm $t=25$ (giây), vận tốc tức thời của con tàu vẫn giảm hay đang tăng trở lại?
+		\item Tìm thời điểm $t$ ($0\leq t\leq 50$) sao cho con tàu đạt khoảng cách nhỏ nhất so với bề mặt của Mặt Trăng. Khoảng cách nhỏ nhất này là bao nhiêu?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Vẽ đồ thị của hàm số $h(t)=-0{,}01t^3+1{,}1t^2-30t+250$.
+			\begin{itemize}
+				\item Miền khảo sát: $[0;50]$.
+				\item Đạo hàm: $h'(t)=-0{,}03t^2+2{,}2t-30$.
+				\[h'(t)=0\Leftrightarrow -0{,}03t^2+2{,}2t-30=0\Leftrightarrow \left[\begin{aligned}&t\approx 18\\ &t\approx 55.\end{aligned}\right.\]
+				\item Bảng biến thiên:
+				\begin{center}
+					\includegraphics{images/T12C1B5-84857c912e.png}
+				\end{center}
+				\begin{itemize}
+					\item Hàm số nghịch biến trên các khoảng $(0;18)$ và đồng biến trên khoảng $(18;50)$.
+					\item Hàm số đạt cực tiểu tại $t=18$, $y_{_\text{CT}}=h(18)=8{,}08$.
+				\end{itemize}
+				\item Bảng giá trị:
+				\begin{center}
+					\includegraphics{images/T12C1B5-939a94d0da.png}
+				\end{center}
+				\item Đồ thị:
+				\begin{center}
+					\includegraphics{images/T12C1B5-9ddfa82b26.png}
+				\end{center}
+			\end{itemize}
+			\item Xác định $v(t)$.\\
+			Ta có $v(t)=h'(t)=-0{,}03t^2+2{,}2t-30$.
+			\item Tính vận tốc tức thời lúc bắt đầu hãm phanh và lúc $t=25$ (giây).
+			\begin{itemize}
+				\item Vận tốc tức thời lúc bắt đầu hãm phanh là: $v(0)=-30$ (km/s).
+				\item Vận tốc tức thời lúc $t=25$ (giây) là: $v(25)=6{,}25$ (km/s).
+			\end{itemize}
+			\item Tại thời điểm $t=25$ (giây), vận tốc tức thời của con tàu vẫn giảm hay tăng trở lại?
+			\begin{itemize}
+				\item Ta có phương trình gia tốc: $a(t)=v'(t)=-0{,}06t+2{,}2t$.
+				\item Vì $a(25)=53{,}5>0$ nên tại thời điểm $t=25$ (giây), vận tốc tức thời của con tàu đang tăng trở lại.
+			\end{itemize}
+			\item Tìm thời điểm mà khoảng cách giữa con tàu và Mặt Trăng nhỏ nhất.\\
+			Dựa vào đồ thị ta thấy tại thời điểm $t=18$ (giây) thì khoảng cách giữa con tàu và Mặt Trăng nhỏ nhất, khoảng cách này bằng $8{,}08$ km.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C009-TL
+	Để loại bỏ $x\%$ chất gây ô nhiễm không khí từ khí thải của một nhà máy, người ta ước tính chi phí cần bỏ ra là
+	\[C(x)=\dfrac{300 x}{100-x} \text { (triệu đồng), } 0 \leq x < 100.\]
+	Khảo sát sự biến thiên và vẽ đồ thị của hàm số $y=C(x)$. Từ đó, hãy cho biết:
+	\begin{enumerate}
+		\item Chi phí cần bỏ ra sẽ thay đổi như thế nào khi $x$ tăng?
+		\item Có thể loại bỏ được $100 \%$ chất gây ô nhiễm không khí không? Vì sao?
+	\end{enumerate}
+	\loigiai{
+		Xét hàm số $y=C(x)=\dfrac{300x}{100-x}, 0\leq x < 100$.\\
+		Ta có
+		\begin{itemize}
+			\item  $y'=\dfrac{30\,000}{(100-x)^2} > 0$, với mọi $x \in[0; 100)$.\\
+			Do đó hàm số luôn đồng biến trên nửa khoảng $[0; 100)$.
+			\item  $\lim\limits_{x \to 100^{-}} C(x)=\lim\limits_{x \to 100^{-}} \dfrac{300x}{100-x}=+\infty$, nên đồ thị hàm số có tiệm cận đứng là $x=100$.
+		\end{itemize}
+		Bảng biến thiên:
+		\begin{center}
+			\includegraphics{images/T12C1B5-c8f9df97b4.png}
+		\end{center}
+		Đồ thị hàm số như Hình $1.34$.
+		\begin{enumerate}
+			\item  Chi phí cần bỏ ra $C(x)$ sẽ luôn tăng khi $x$ tăng.
+			\item  Vì $\lim\limits_{x \rightarrow 100^{-}} C(x)=+\infty$ (hàm số $C(x)$ không xác định khi $x=100$) nên nhà máy không thể loại bỏ $100\%$ chất gây ô nhiễm không khí (dù bỏ ra chi phí là bao nhiêu đi chăng nữa).
+		\end{enumerate}
+		\includegraphics{images/T12C1B5-7f47479ed9.png}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C010-TL
+	Khi máu di chuyển từ tim qua các động mạch chính rồi đến các mao mạch và quay trở lại qua các tĩnh mạch, huyết áp tâm thu (tức là áp lực của máu lên động mạch khi tim co bóp) liên tục giảm xuống. Giả sử một người có huyết áp tâm thu $P$ (tính bằng mmHg) được cho bởi hàm số
+	\[P(t)=\dfrac{25 t^2+125}{t^2+1}, 0 \leq t \leq 10,\]
+	trong đó thời gian $t$ được tính bằng giây. Tính tốc độ thay đổi của huyết áp sau $5$ giây kể từ khi máu rời tim.
+	\loigiai{
+		Ta có tốc độ thay đổi của huyết áp là $P'(t)=\dfrac{-100t}{(t^2+1)^2}$.\\
+		Do đó tốc độ thay đổi huyết áp sau $5$ s là $P'(5)=-\dfrac{125}{169}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B5-C011-TL
+	Bạn Việt muốn dùng tấm bìa hình vuông cạnh $6$ dm làm một chiếc hộp không nắp, có đáy là hình vuông bằng cách cắt bỏ đi $4$ hình vuông nhỏ ở bốn góc của tấm bìa (Hình bên dưới).
+	\begin{center}
+		\includegraphics{images/T12C1B5-727b2fac6c.png}~\includegraphics{images/T12C1B5-8056d22581.png}
+	\end{center}
+
+	Bạn Việt muốn tìm độ dài cạnh hình vuông cần cắt bỏ để chiếc hộp đạt thể tích lớn nhất.
+	\begin{enumerate}
+		\item Hãy thiết lập hàm số biểu thị thể tích hộp theo $x$ với $x$ là độ dài cạnh hình vuông cần cắt đi.
+		\item Khảo sát và vẽ đồ thị hàm số tìm được.\\
+		Từ đó, hãy tư vấn cho bạn Việt cách giải quyết vấn đề và giải thích vì sao cần chọn giá trị này. (Làm tròn kết quả đến hàng phần mười.)
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Hãy thiết lập hàm số biểu thị thể tích hộp theo $x$ với $x$ là độ dài cạnh hình vuông cần cắt đi.
+			Mặt đáy của hộp là hình vuông có cạnh bằng $6-2x$ (cm), với $0<x<3$. Vậy diện tích của đáy hộp là $S=(6-2x)^2$.\\
+			Khối hộp có chiều cao $h=x$ (cm).\\
+			Vậy thể tích hộp là $V=S\cdot h=(6-2x)^2 \cdot x=4x^3-24x^2+36x$ (cm$^3$).
+			\item Khảo sát và vẽ đồ thị hàm số tìm được.\\
+			Xét hàm $f(x)=4x^3-24x^2+36x,\,\,0<x<3$.
+			\begin{enumerate}
+				\item Tập xác định: $\mathscr{D}=(0;3)$.
+				\item Sự biến thiên.
+				\begin{itemize}
+					\item Giới hạn tại vô cực: $\lim _{x \rightarrow+\infty} f(x)=+\infty, \lim _{x \rightarrow-\infty} f(x)=-\infty$.
+					\item Ta có $f'(x)=12x^2-48x+36\Rightarrow f'(x)=0\Leftrightarrow x^2-4x+3=0\Leftrightarrow \left[\begin{aligned}& x=1\\ & x=3.\end{aligned}\right.$\\
+					Ta có bảng biến thiên:
+					\begin{center}
+						\includegraphics{images/T12C1B5-baa407ab1d.png}
+					\end{center}
+					Hàm số đồng biến trên $(0;1)$ và nghịch biến trên khoảng $(1;3)$.\\
+					Hàm số không có cực trị.
+					\item Đồ thị hàm số đi qua các điểm $(0 ; 0),(1 ; 16),(3 ; 0)$.
+					\begin{center}
+						\includegraphics{images/T12C1B5-7cf388b30c.png}
+					\end{center}
+				\end{itemize}
+			\end{enumerate}
+			Vậy hình vuông mà bạn Việt cần cắt bỏ pải có độ dài cạnh $x=1$ dm thì chiếc hộp đạt thể tích lớn nhất.
+		\end{enumerate}
+	}
+\end{bt}

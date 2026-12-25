@@ -1,0 +1,47 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 3. Đường tiệm cận của đồ thị hàm số
+% Loại: Dạng mẫu · phương pháp giải
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+\subsubsection{Dạng 1. Bài toán tìm tiệm cận đứng và tiệm cận ngang của đồ thị hàm số}
+\begin{phuongphap}
+Cho hàm số $y=f(x)$. Để tìm tiệm cận đứng và tiệm cận ngang, ta làm như sau:
+	\begin{enumerate}
+		\item \textbf{Các bước tìm tiệm cận đứng:}
+		\begin{itemize}
+			\item [①] Tìm nghiệm của mẫu, giả sử nghiệm đó là $x=x_0$.
+			\item [②] Tính giới hạn một bên tại $x_0$. Nếu xảy ra $\lim \limits_{x \to x_0^{-}} f(x) =\infty \text{ hoặc} \lim \limits_{x \to x_0^{+}} f(x) =\infty$
+			thì ta kết luận $x=x_0$ là đường tiệm cận đứng.
+		\end{itemize}
+		\item \textbf{Các bước tìm tiệm cận ngang:}
+		\begin{itemize}
+			\item [①] Tính $\lim \limits_{x \to +\infty} f(x)$ và $\lim \limits_{x \to -\infty} f(x)$.
+			\item [②] Xem ở "vị trí" nào ra kết quả hữu hạn thì ta kết luận có tiệm cận ngang ở "vị trí" đó.
+		\end{itemize}
+		\item \textbf{Lưu ý:} Đồ thị hàm số $y=\dfrac{ax+b}{cx+d}$ luôn có TCĐ $x=-\dfrac{d}{c}$ và TCN: $y=\dfrac{a}{c}$.
+	\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{Dạng 2. Bài toán tìm tiệm cận đứng và tiệm cận xiên của đồ thị hàm số}
+\begin{phuongphap}
+\begin{enumerate}
+		\item \textbf{Các bước tìm TCX y = ax + b:}
+		Ta xác định hệ số của $a$ và $b$ trong 2 trường hợp sau:
+			\begin{itemize}
+				\item [①] Tính $a=\lim\limits_{x \rightarrow+\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow+\infty}[f(x)-ax]$.
+				\item [②] Tính $a=\lim\limits_{x \rightarrow-\infty} \dfrac{f(x)}{x}$, $b=\lim\limits_{x \rightarrow-\infty}[f(x)-ax]$.
+			\end{itemize}
+		\item \textbf{Lưu ý:}
+		\begin{itemize}
+			\item [①] Nếu $a=0$ thì tiệm cận xiên chính là tiệm cận ngang.
+			\item [②] Đối với hàm số phân thức $f(x)=\dfrac{ax^2+bx+c}{mx+n}$, ta có thể chia đa thức, biến đổi về dạng
+			\[f(x)=a'x+b'+\dfrac{e}{mx+n}, \, \text{ với } e \ne0\]
+			Suy ra $y=a'x+b'$ là đường tiệm cận xiên của đồ thị hàm số.
+		\end{itemize}
+	\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{Dạng 3. Bài toán về đường tiệm cận có chứa tham số}

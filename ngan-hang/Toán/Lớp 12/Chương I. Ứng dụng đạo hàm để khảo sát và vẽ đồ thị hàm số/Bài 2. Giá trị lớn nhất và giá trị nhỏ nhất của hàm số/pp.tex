@@ -1,0 +1,53 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Loại: Dạng mẫu · phương pháp giải
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+\subsubsection{Dạng 1. Bài toán tìm max, min của hàm số $y=f(x)$ trên miền $\mathscr{D}$}
+\begin{phuongphap}
+\begin{enumerate}
+		\item \textbf{Phương pháp giải:}
+		\begin{itemize}
+			\item [①] Tính $y'$. Giải phương trình $y'=0$ tìm các nghiệm $x_i \in \mathscr{D}$ và tìm các điểm $x_j \in \mathscr{D}$ mà tại đó $y'$ không xác định.
+			\item [②] Lập bảng biến thiên của hàm số trên $\mathscr{D}$.
+			\item [③] Từ bảng biến thiên, kết luận:
+			\begin{itemize}
+				\item Điểm ở vị trí cao nhất $\longrightarrow$ Kết luận max;
+				\item Điểm ở vị trí thấp nhất $\longrightarrow$ Kết luận min.
+			\end{itemize}
+		\end{itemize}
+		\item \textbf{Lưu ý:} Nếu $\mathscr{D}$ là đoạn $\left[a;b\right]$ và hàm số $y=f(x)$ liên tục trên đoạn $\left[a;b\right]$ thì ta có thể làm như sau:
+		\begin{itemize}
+			\item [①] Giải $f'(x)=0$ tìm các nghiệm $x_0 \in (a;b)$;
+			\item [②] Tìm các điểm $x_i\in (a;b)$ mà tại đó đạo hàm không xác định (nếu có).
+			\item [③] Tính toán $f(a)$, $f(x_0)$, $f(x_i)$, $f(b)$ \quad ($\star$)
+			\item [④] Gọi $M$, $n$ lần lượt là số lớn nhất và số nhỏ nhất của các kết quả tính toán ở bước ($\star$) thì
+			\[M=\max_{[a;b]}f(x); \quad n=\min_{[a;b]}f(x)\]
+		\end{itemize}
+		\luuy{\begin{itemize}
+				\item Nếu hàm số $y=f(x)$ đồng biến trên đoạn $\left[a;b\right]$ thì $\min\limits_{[a;b]} f(x)=f(a)$ và $\max\limits_{[a;b]} f(x)=f(b)$.
+				\item  Nếu hàm số $y=f(x)$ nghịch biến trên đoạn $\left[a;b\right]$ thì $\min\limits_{[a;b]} f(x)=f(b)$ và $\max\limits_{[a;b]} f(x)=f(a)$.
+			\end{itemize}}
+	\end{enumerate}
+\end{phuongphap}
+
+\subsubsection{Dạng 2. Bài toán max, min có chứa tham số $m$}
+
+\subsubsection{Dạng 3. Bài toán vận dụng, thực tiễn có liên quan đến max min}
+\begin{phuongphap}
+\begin{enumerate}
+		\item \textbf{Bài toán chuyển động:}
+		\begin{itemize}
+			\item Gọi $s(t)$ là hàm quãng đường; $v(t)$ là hàm vận tốc; $a(t)$ là hàm giá tốc;
+			\item Khi đó $s'(t)=v(t)$; $v'(t)=a(t)$.
+		\end{itemize}
+		\item \textbf{Bài toán thực tế -- tối ưu:}
+		\begin{itemize}
+			\item Biểu diễn dữ kiện cần đạt max -- min qua một hàm $f(t)$.
+			\item Khảo sát hàm $f(t)$ trên miền điều kiện của hàm và suy ra kết quả.
+		\end{itemize}
+	\end{enumerate}
+\end{phuongphap}

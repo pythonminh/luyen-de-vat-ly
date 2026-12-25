@@ -1,0 +1,34 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+% Bài: Bài 9. Khoảng biến thiên và khoảng tứ phân vị
+% Loại: Dạng mẫu · phương pháp giải
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+\subsubsection{Dạng 1. Tìm khoảng biến thiên của mẫu số liệu ghép nhóm}
+\begin{phuongphap}
+\begin{itemize}
+	\item [①] Xác định $ u_1 $ là giá trị đầu mút trái của nhóm đầu tiên và $ u_{k+1} $ là giá trị đầu mút phải của nhóm cuối cùng có chứa dữ liệu (tần số khác $0$).
+	\item [②] Khoảng biến thiên $ R=u_{k+1}-u_1 $.
+\end{itemize}
+\end{phuongphap}
+
+\subsubsection{Dạng 2. Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{phuongphap}
+\textbf{Với mẫu số liệu ghép nhóm}
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline Nhóm &$\left[a_1; a_2\right)$ & $\ldots$ &$\left[a_i; a_{i+1}\right)$ & $\ldots$ &$\left[a_k; a_{k+1}\right)$ \\
+			\hline Tần số & $m_1$ & $\ldots$ & $m_i$ & $\ldots$ & $m_k$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	\textbf{Các bước thực hiện:}
+	\begin{itemize}
+		\item [①] Tìm tứ phân vị $ Q_1$ và $Q_3 $ theo công thức:
+		\[Q_r=a_p+\dfrac{\dfrac{r \cdot n}{4}-\left(m_1+\cdots+m_{p-1}\right)}{m_p} \cdot\left(a_{p+1}-a_p\right),\]
+		trong đó $\left[a_p; a_{p+1}\right)$ là nhóm chứa tứ phân vị thứ $r$ với $r=1$, $3$; \quad $n$ là cỡ mẫu.
+		\item [②] Khoảng tứ phân vị của mẫu số liệu ghép nhóm là $\Delta_Q=Q_3-Q_1$.
+	\end{itemize}
+\end{phuongphap}

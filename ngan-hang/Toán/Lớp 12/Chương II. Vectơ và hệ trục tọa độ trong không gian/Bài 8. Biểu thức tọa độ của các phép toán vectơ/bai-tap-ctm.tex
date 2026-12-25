@@ -1,0 +1,1033 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 8. Biểu thức tọa độ của các phép toán vectơ
+% Số câu: 63
+% Nguồn: bộ CODE12-2024 (đã chuẩn hóa)
+
+\dangbt{Tọa độ của các phép toán vec tơ, tọa độ điểm, độ dài đoạn thẳng}
+
+\begin{bt}
+	% ID: T12C2B8-C001-TL
+	Cho $\vec{a}=(-2 ; 3 ; 2), \vec{b}=(2 ; 1 ;-1), \vec{c}=(1 ; 2 ; 3)$. Tính tọa độ của mỗi vectơ sau:
+	\begin{itemize}
+		\item $3 \vec{a}$;
+		\item $2 \vec{a}-\vec{b}$;
+		\item $\vec{a}+2 \vec{b}-\dfrac{3}{2} \vec{c}$.
+	\end{itemize}
+	\loigiai{
+		Ta có
+		\begin{itemize}\item $3 \vec{a}=(3 \cdot(-2) ; 3 \cdot 3 ; 3 \cdot 2)$. Vậy $3 \vec{a}=(-6 ; 9 ; 6)$.
+			\item Ta có $2 \vec{a}=(-4 ; 6 ; 4)$ và $\vec{b}=(2 ; 1 ;-1)$.\\ Do đó, $2 \vec{a}-\vec{b}=(-4-2 ; 6-1 ; 4-(-1))$.\\
+			Vậy $2 \vec{a}-\vec{b}=(-6 ; 5 ; 5)$.
+			\item Do $\vec{a}=(-2 ; 3 ; 2)$ và $2 \vec{b}=(4 ; 2 ;-2)$ nên
+			\[\vec{a}+2 \vec{b}=(2 ; 5 ; 0).\]
+			Ngoài ra, vì $-\dfrac{3}{2} \vec{c}=\left(-\dfrac{3}{2} ;-3 ;-\dfrac{9}{2}\right)$ nên $\vec{a}+2 \vec{b}-\dfrac{3}{2} \vec{c}=\left(\dfrac{1}{2} ; 2 ;-\dfrac{9}{2}\right)$.
+	\end{itemize}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C002-TL
+	Trong không gian $Oxyz$, cho các véc-tơ $\vec{u}=3\vec{i}-2\vec{j}+\vec{k}$, $\vec{v}=-\dfrac{3}{2}\vec{i}+\vec{j}-\dfrac{1}{2}\vec{k}$, $\vec{w}=6\vec{i}+m\vec{j}-n\vec{k}$.
+	\begin{enumerate}
+		\item Chứng minh $\vec{u}$ và $\vec{v}$ cùng phương.
+		\item Tìm giá trị của $m$ và $n$ để véc-tơ $\vec{u}$ và $\vec{w}$ cùng phương.
+	\end{enumerate}
+	\loigiai{
+		Ta có $\vec{u}=(3;-2;1)$, $\vec{v}=\left(-\dfrac{3}{2}; 1; -\dfrac{1}{2}\right)$, $\vec{w}=\left(6; m; -n\right)$.
+		\begin{enumerate}
+			\item Hai véc-tơ $\vec{u}$ và $\vec{v}$ cùng phương khi và chỉ khi
+			\[\vec{v}=k\vec{u}\Leftrightarrow{ \left\{\begin{aligned}& -\dfrac{3}{2}=3k\\&1=-2k\\&-\dfrac{1}{2}=k\end{aligned}\right.}\Leftrightarrow k=-\dfrac{1}{2}\]
+			Như vậy $ \vec{v}=-\dfrac{1}{2}\vec{u} $ nên hai véc-tơ $\vec{u}$ và $\vec{v}$ cùng phương.
+			\item Hai véc-tơ $\vec{u}$ và $\vec{w}$ cùng phương khi và chỉ khi
+			\[\vec{w}=k\vec{u}\Leftrightarrow{ \left\{\begin{aligned}&6=3k\\&m=-2k\\&-n=k\end{aligned}\right.}\Leftrightarrow { \left\{\begin{aligned}&k=2\\&m=-4\\&n=-2\end{aligned}\right.}\]
+			Như vậy $ m=-4$ và $ n=-2 $ thì hai véc-tơ $\vec{u}$ và $\vec{w}$ cùng phương. Khi đó $\vec{w}=\left(6; -4; 2\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C003-TL
+	Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(3;-1;2)$, $B(1;2;3)$, $C(4;-2;1)$.
+	\begin{enumerate}[a)]\item Chứng minh ba điểm $A, B, C$ không thẳng hàng. Xác định tọa độ trọng tâm tam giác $ABC$.
+		\item Tìm tọa độ điểm $D$ biết $ABCD$ là hình bình hành.
+		\item Tìm tọa độ giao điểm $E$ của đường thẳng $BC$ với mặt phẳng tọa độ $\left(Oxz\right)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Ta có $\vec{AB}=(-2;3;1)$, $\vec{AC}=(1;-1;-1)$.
+			Vì $\dfrac{-2}{1}\neq \dfrac{-3}{-1}$ nên hai véc-tơ $\vec{AB}$, $\vec{AC}$ không cùng phương.\\
+			Hay ba điểm $A$, $B$, $C$ không thẳng hàng. Suy ra, tọa độ trọng tâm là $G\left(\dfrac{8}{3};-\dfrac{1}{3};2 \right)$.
+			\item
+			\immini{Tứ giác $ABCD$ là hình bình hành khi và chỉ khi
+				\[\vec{DC}=\vec{AB}\Leftrightarrow{ \left\{\begin{aligned}&4-x_D=-2\\&-2-y_D=3\\&1-z_D=1\end{aligned}\right.}\Leftrightarrow {\left\{\begin{aligned}&x_D=6\\&y_D=-5\\&z_D=0\end{aligned}\right.}\]
+				Vậy $D(6;-5;0)$.
+			}{
+				\includegraphics{images/T12C2B8-5bd27f56d6.png}}
+			\item Vì $E$ thuộc mặt phẳng $Oxz$ nên $E=(x;0;z)$.\\
+			Ta có $\vec{AE}=(x-3;1;z-2)$.\\
+			Mặt khác $A, B, E$ thẳng hàng nên hai véc-tơ $\vec{AB}$, $\vec{AE}$ cùng phương, do đó:
+			\[\vec{AE}=k\vec{AB}\Leftrightarrow{ \left\{\begin{aligned}&x-3=-2k\\&1=3k\\&z-2=k\end{aligned}\right.}\Leftrightarrow {\left\{\begin{aligned}&x=\dfrac{7}{3}\\&k=\dfrac{1}{3}\\&z=\dfrac{7}{3}\end{aligned}\right.}\]
+			Vậy $E=\left(\dfrac{7}{3}; 0; \dfrac{7}{3}\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C004-TL
+	Trong không gian $Oxyz$, cho ba điểm $A(5;-3;0)$, $B(2;1;-1)$, $C(4;1;2)$.
+	\begin{enumerate}
+		\item Tìm tọa độ của vectơ $\vec{u}=2\vec{AB}+\vec{AC}-5\vec{BC}$.
+		\item Tìm tọa độ điểm $N$ sao cho $2\vec{NA}=-\vec{NB}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Ta có $\left\{\begin{aligned}&A(5;-3;0)\\ &B(2;1;-1)\\&C(4;1;2)\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&\vec{AB}=(-3;4;-1)\\&\vec{AC}=(-1;4;2)\\&\vec{BC}=(2;0;3)\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&2\vec{AB}=(-6;8;-2)\\&\vec{AC}=(-1;4;2)\\&-5\vec{BC}=(-10;0;-15)\end{aligned}\right.\Rightarrow \vec{u}=(-17;12;-15)$.
+			\item Gọi $N(x;y;z)$, khi đó $\left\{\begin{aligned}&\vec{NA}=(5-x;-3-y;-z)\\&\vec{NB}=(2-x;1-y;-1-z)\end{aligned}\right.$\\
+			\[2\vec{NA}=-\vec{NB}\Leftrightarrow \left\{\begin{aligned}&2(5-x)=-2+x\\&2(-3-y)=-1+y\\&-2z=1+z\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x=4\\&y=-\dfrac{5}{3}\\&z=-\dfrac{1}{3}\end{aligned}\right.\Rightarrow N\left(4;-\dfrac{5}{3};-\dfrac{1}{3}\right).\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C005-TL
+	% Mức: TH
+	% ID6: [2H2H2-6]
+	\immini{Một phòng học có thiết kế dạng hình hộp chữ nhật với chiều dài là $8$ m, chiều rộng là $6$ m và chiều cao là $3$ m. Một chiếc đèn được treo tại chính giữa trần nhà của phòng học. Xét hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với một góc phòng và mặt phẳng $(Oxy)$ trùng với mặt sàn, đơn vị đo được lấy theo mét (\textit{Hình minh họa bên}). Hãy tìm toạ độ của điểm treo đèn.}{
+
+		\includegraphics{images/T12C2B8-df33088e27.png}
+	}
+	\loigiai{
+		\immini{Gọi các điểm $B(3;0;0)$, $C(3;6;0)$, $D(0;6;0)$ như hình vẽ.\\
+			$N$ là trung điểm $OC$, $N'$ là hình chiếu của $N$ lên mặt phẳng trần nhà.\\
+			Suy ra $N'$ là điểm treo đèn.\\
+			Ta có $N$ có tọa độ là $\left(\dfrac{0+3}{2};\dfrac{0+6}{2};\dfrac{0+0}{2}\right)$, suy ra $N\left(\dfrac{3}{2};3;0\right)$.\\
+			Suy ra $N'\left(\dfrac{3}{2};3;3\right)$.\\
+			Vậy tọa độ của điểm treo đèn là $\left(\dfrac{3}{2};3;3\right)$.
+		}
+		{\includegraphics{images/T12C2B8-17769fdb2d.png}}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B8-C006-TN
+	Cho $\vec{a}=(1;2;-3),\vec{b}=(-2;-4;6)$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\vec{a}=2\vec{b}$}
+	{$\vec{b}=2\vec{a}$}
+	{\True $\vec{b}=-2\vec{a}$}
+	{$\vec{a}=-2\vec{b}$}
+	\loigiai{
+		Ta có: $-2\vec{a}=\left(-2;-4;6\right)=\vec{b}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C007-TN
+	Cho hai véc-tơ $\vec{x}=(2;1;-3),\vec{y}=(1;0;-1)$. Tìm tọa độ của véc-tơ $\vec{a}=\vec{x}+2\vec{y}$.
+	\choice
+	{\True $\vec{a}(4;1;-5)$}
+	{$\vec{a}(4;1;-1)$}
+	{$\vec{a}(3;1;-4)$}
+	{$\vec{a}(0;1;-1)$}
+	\loigiai{
+		Ta có $\vec{a}=(2;1;-3)+2\cdot (1;0;-1)=(4;1;-5)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C008-TN
+	Cho $\vec{a}=(1;-1;3)$, $\vec{b}=(2;0;-1)$. Tìm tọa độ véc-tơ $\vec{u}=2\vec{a}-3\vec{b}$.
+	\choice
+	{\True $\vec{u}=(-4;-2;9)$}
+	{$\vec{u}=(4;2;-9)$}
+	{$\vec{u}=(-4;-5;9)$}
+	{$\vec{u}=(1;3;-11)$}
+	\loigiai{
+		$\vec{u}=2\vec{a}-3\vec{b}=(-4;-2;9)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C009-TN
+	Cho hai véc-tơ  $\vec{a}=(3;0;1)$,  $\vec{c}=(1;1;0)$. Tìm tọa độ của véc-tơ $\vec{b}$ thỏa mãn biểu thức  $\vec{b}-\vec{a}+2\vec{c}=\vec{0}$.
+	\choice
+	{$\vec{b}=(-2;1;-1)$}
+	{$\vec{b}=(-1;2;-1)$}
+	{$\vec{b}=(5;2;1)$}
+	{\True $\vec{b}=(1;-2;1)$}
+	\loigiai
+	{Gọi $\vec{b}=\left(x; y; z\right)$. Ta có
+		\[\vec{b}-\vec{a}+2\vec{c}=\vec{0}\Leftrightarrow\left\{\begin{aligned}& x-3+2\cdot 1=0 \\ & y-0+2\cdot 1=0\\ & z-1+2\cdot 0=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}& x=1 \\ & y=-2\\ & z=1.\end{aligned}\right.\]
+		Vậy $\vec{b}=(1;-2;1)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C010-TN
+	Cho vectơ $\vec{a}=(1;-3;4)$. Vectơ  nào sau đây cùng phương với $\vec{a}$?
+	\choice
+	{$\vec{b}=(-2;-6;8)$}
+	{\True $\vec{c}=(-2;6;-8)$}
+	{$\vec{d}=(-2;6;8)$}
+	{$\vec{m}=(2;-6;-8)$}
+	\loigiai
+	{
+		\[\vec{b}=(-2;6;-8)=-2\vec{a}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C011-TN
+	Hai véc-tơ $\vec{a}= (m; 2; 3)$ và $\vec{b}= (1; n; 2)$ cùng phương khi
+	\choice
+	{$\left\{\begin{aligned}&m=\dfrac{1}{2}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	{\True $\left\{\begin{aligned}&m=\dfrac{3}{2}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&m=\dfrac{3}{2}\\ &n= \dfrac{2}{3}.\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&m=\dfrac{2}{3}\\ &n= \dfrac{4}{3}.\end{aligned}\right.$}
+	\loigiai
+	{
+		YCBT $\Leftrightarrow \exists k\in {{\mathbb{R}}^{*}}:\vec{a}=k.\vec{b}\Leftrightarrow \left\{\begin{aligned}
+			& m=k.1 \\
+			& 2=k.n \\
+			& 3=k.2 \\
+		\end{aligned}\right.\Rightarrow \left\{\begin{aligned}
+			& m=\dfrac{3}{2} \\
+			& n=\dfrac{4}{3}. \\
+		\end{aligned}\right.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C012-TN
+	Cho hai điểm $A(2;3;1)$ và  $B(3;1;5)$. Tính độ dài đoạn thẳng $AB$.
+	\choice
+	{\True  $AB= \sqrt{21}$}
+	{$AB= 2\sqrt{3}$}
+	{$AB= 2\sqrt{5}$}
+	{$AB= \sqrt{13}$}
+	\loigiai{
+		$AB = \sqrt{(3-2)^2 + (1-3)^2 +(5-1)^2} = \sqrt{21}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C013-TN
+	Cho hai điểm $M(3;-2;1)$ và $N(0;1;-1)$. Tính độ dài đoạn thẳng $MN$.
+	\choice
+	{$MN=\sqrt{17}$}
+	{$MN=22$}
+	{\True $MN=\sqrt{22}$}
+	{$MN=\sqrt{19}$}
+	\loigiai
+	{
+		Ta có $\vec{MN}=(-3;3;-2)\Rightarrow MN=\sqrt{9+9+4}=\sqrt{22}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C014-TN
+	Cho hai điểm $A(-1;1;2)$ và $B(3;-5;0)$. Tọa độ trung diểm của đoạn thẳng $AB$ là
+	\choice
+	{\True $(1;-2;1)$}
+	{$(4;-6;2)$}
+	{$(2;-3;-1)$}
+	{$(2;-4;2)$}
+	\loigiai{
+		Gọi $M$ là trung điểm $AB$, khi đó tọa độ của $M$ được tính bởi
+		\[ \left\{\begin{aligned}&x_M=\dfrac{x_A+y_A}{2}=1\\ &y_M=\dfrac{y_A+y_B}{2}=-2\\ &z_M=\dfrac{z_A+z_B}{2}=1.\end{aligned}\right. \]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C015-TN
+	Cho hai điểm $A(1;1;0)$, $B(3;-1;2)$. Tọa độ điểm $C$ sao cho $B$ là trung điểm của đoạn $AC$ là
+	\choice
+	{\True $C(5;-3;4)$}
+	{$C(4;-3;5)$}
+	{$C(-1;3;-2)$}
+	{$C(2;0;1)$}
+	\loigiai{
+		Ta có $\left\{\begin{aligned}&x_B=\dfrac{x_A+x_C}{2}\\&y_B=\dfrac{y_A+y_C}{2}\\&z_B=\dfrac{z_A+z_C}{2}\end{aligned}\right.\Rightarrow \left\{\begin{aligned}&x_C=2x_B-x_A=5\\&y_C=2y_B-y_A=-3\\&z_C=2z_B-z_A=4.\end{aligned}\right.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C016-TN
+	Cho tam giác $ABC$ với $A(0;-1;3)$, $B(2;1;1)$, $C(1;0;-1)$. Tọa độ trọng tâm của tam giác $ABC$ là
+	\choice
+	{\True$(1;0;1)$}
+	{$(-1;0;1)$}
+	{$(0;1;1)$}
+	{$(1;1;0)$}
+	\loigiai{
+		Gọi $G$ là trọng tâm của tam giác $ABC$. Khi đó $\left\{\begin{aligned}&x_G=\dfrac{x_A+x_B+x_C}{3}\\&y_G=\dfrac{y_A+y_B+y_C}{3}\\&z_G=\dfrac{z_A+z_B+z_C}{3}\end{aligned}\right.$ $\Leftrightarrow \left\{\begin{aligned}&x_G=1\\&y_G=0\\&z_G=1.\end{aligned}\right.$\\
+		Vậy tọa độ trọng tâm tam giác $ABC$ là $(1;0;1)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C017-TN
+	Cho $\vec{OA}=\vec{i}-2\vec{j}+3\vec{k}$, điểm $B(3;-4;1)$ và $C(2;0;-1)$. Tọa độ trọng tâm của tam giác $ABC$ là
+	\choice
+	{$(1;-2;3)$}
+	{$(-1;2;-3)$}
+	{\True $(2;-2;1)$}
+	{$(-2;2;-1)$}
+	\loigiai{
+		Từ giả thiết: $\vec{OA}=\vec{i}-2\vec{j}+3\vec{k} \Rightarrow A(1;-2;3)$. \\
+		Gọi $G$ là trọng tâm tam giác $ABC$, ta có: $\left\{\begin{aligned}
+			&x_G=\dfrac{x_A+x_B+x_C}{3}=2\\
+			&y_G=\dfrac{y_A+y_B+y_C}{3}=-2\\
+			&z_G=\dfrac{z_A+z_B+z_C}{3}=1\\
+		\end{aligned}\right. \Rightarrow G(2;-2;1)$. \\
+		Vậy trọng tâm của tam giác $ABC$ là điểm $G(2;-2;1)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C018-TN
+	Cho tam giác $ABC$ trọng tâm $G$. Biết $A(0;2;1)$, $B(1;-1;2)$, $G(1;1;1)$. Khi đó điểm $C$ có tọa độ là
+	\choice
+	{$(2;2;4)$}
+	{$(-2;0;2)$}
+	{$(-2;-3;-2)$}
+	{\True $(2;2;0)$}
+	\loigiai{
+		\begin{itemize}
+			\item Giả sử tọa độ $C$ là $C(a;b;c)$ khi đó $\left\{\begin{aligned}&\dfrac{0+1+a}{3}=1 \\ &\dfrac{2-1+b}{3}=1 \\ &\dfrac{1+2+c}{3}=1\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&a=2 \\ &b=2 \\ &c=0.\end{aligned}\right.$
+			\item Vậy điểm $C$ có tọa độ là $(2;2;0)$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C019-TN
+	Cho bốn điểm $A(1;0;3)$, $B(2;-1;1)$, $C(-1;3;-4)$, $D(2;6;0)$ tạo thành một hình tứ diện. Gọi $M$, $N$ lần lượt là trung điểm các đoạn thẳng $AB$, $CD$. Tìm tọa độ trung điểm $G$ của đoạn $MN$.
+	\choice
+	{$G\left(\dfrac{4}{3};\dfrac{8}{3};0\right)$}
+	{$G(2;4;0)$}
+	{\True $G(1;2;0)$}
+	{$G(4;8;0)$}
+	\loigiai{
+		Gọi $M$ là trung điểm đoạn thẳng $AB\Rightarrow M\left(\dfrac{3}{2};-\dfrac{1}{2};2\right)$.\\
+		Gọi $N$ là trung điểm đoạn thẳng $CD\Rightarrow N\left(\dfrac{1}{2};\dfrac{9}{2};-2\right))$.\\
+		Gọi $G$ là trung điểm đoạn thẳng $MN\Rightarrow G(1;2;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C020-TN
+	Cho hai điểm $B(1;2;-3)$, $C(7;4;-2)$. Nếu $E$ là điểm thỏa mãn đẳng thức $\vec{CE}=2\vec{EB}$ thì tọa độ điểm $E$ là
+	\choice
+	{$\left(3;\dfrac{8}{3};\dfrac{8}{3}\right)$}
+	{$\left(1;2;\dfrac{1}{3}\right)$}
+	{$\left(3;3;-\dfrac{8}{3}\right)$}
+	{\True $\left(3;\dfrac{8}{3};-\dfrac{8}{3}\right)$}
+	\loigiai{
+		$E(x;y;z)$, từ $\vec{CE}=2\vec{EB}\Rightarrow\left\{\begin{aligned}&x=3\\&y=\dfrac{8}{3}\\&z=-\dfrac{8}{3}.\end{aligned}\right.$}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C021-TN
+	Cho các điểm $A(1;-1;0)$, $B(0;2;0)$, $C(2;1;3)$ và $M$ là điểm thỏa mãn hệ thức $\vec{MA}-\vec{MB}+\vec{MC}=\vec{0}$. Khi đó điểm $M$ có tọa độ là
+	\choice
+	{$(3;2;3)$}
+	{$(3;-2;-3)$}
+	{\True$(3;-2;3)$}
+	{$(3;2;-3)$}
+	\loigiai
+	{
+		Gọi $M(x;y;z)$, ta có $\left\{\begin{aligned}&1-x-(0-x)+(2-x)&=0\\&-1-y-(2-y)+1-y&=0\\&0-z-(0-z)+3-z&=0\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x=3\\&y=-2\\&z=3\end{aligned}\right.\Rightarrow M(3;-2;3).$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C022-TN
+	Cho tọa độ các điểm $A(-1;3);B(2;-2)$ và $C(m;1)$. Tìm $m$ để $3$ điểm $A,B,C$ thẳng hàng.
+	\choice
+	{$m=\dfrac{2}{5}$}
+	{$m=\dfrac{1}{5}$}
+	{$m=-\dfrac{1}{3}$}
+	{\True $m=-\dfrac{1}{5}$}
+	\loigiai{
+		Ta có $\vec{AB}=(3;-5);\vec{AC}=(m+1;-2)$.\\
+		$A,B,C$ thẳng hàng $\Leftrightarrow$ $\vec{AB}$ cùng phương với $\vec{AC} \Leftrightarrow \dfrac{3}{m+1}=\dfrac{-5}{-2} \Leftrightarrow m=-\dfrac{1}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C023-TN
+	Cho ba điểm $A\left(-1;1;2\right),\ B(0;1;-1),\ C(x+2;y;-2)$ thẳng hàng. Tổng $x+y$ bằng
+	\choice
+	{$\dfrac{7}{3}$}
+	{$-\dfrac{8}{3}$}
+	{\True $-\dfrac{2}{3}$}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		\begin{itemize}
+			\item Ta có $\vec{AB}=(1;0-3),\ \vec{AC}=(x+3;y-1;-4)$.
+			\item Các điểm $A,\ B,\ C$ thẳng hàng $\Leftrightarrow$ có số thực $t$ thỏa mãn $\vec{AC}=t\vec{AB}$.(1)
+			Ta có $(1)\Leftrightarrow\left\{\begin{aligned}&x+3=t\\&y-1=0\\&-4=-3t\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=-\dfrac{5}{3}\\&y=1\\&t=\dfrac{4}{3}\end{aligned}\right.\Rightarrow x+y=-\dfrac{2}{3}$.
+			\item Vậy tổng $x+y=-\dfrac{2}{3}$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C024-TN
+	Tứ giác $ABCD$ là hình bình hành, biết $A(1; 0; 1)$, $B(2; 1; 2)$, $D(1; -1; 1)$. Tìm tọa độ điểm $C$.
+	\choice
+	{$(0; -2; 0)$}
+	{$(2; 2; 2)$}
+	{\True $(2; 0; 2)$}
+	{$(2; -2; 2)$}
+	\loigiai{
+		\begin{itemize}
+			\item Tứ giác $ABCD$ là hình bình hành khi
+			\[\vec{AB}=\vec{DC} \Leftrightarrow \left\{\begin{aligned}&x_C -1=2-1\\&y_C+1=1-0\\&z_C-1=2-1\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x_C =2\\&y_C=0\\&z_C=2\end{aligned}\right..\]
+			\item Tọa độ điểm $C(2; 0; 2)$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C025-TN
+	\immini{Cho hình hộp $ABCD.A'B'C'D'$ có $A(0;0;0)$, $B(a;0;0)$, $D(0;2a;0)$, $A'(0;0;2a),a\ne 0$. Tính độ dài đoạn thẳng $AC'$.
+		\choice
+		{$|a|$}
+		{$2|a|$}
+		{\True $3|a|$}
+		{$\dfrac{3|a|}{2}$}}{
+		\includegraphics{images/T12C2B8-f7636137a2.png}}
+	\loigiai{
+		\immini{
+			Ta có: $\vec{AB}=(a;0;0); \vec{AD}=(0;2a;0); \vec{AA'}=(0;0;2a)$.
+			\[\vec{AC'}=\vec{AB}+\vec{AD}+\vec{AA'}\Rightarrow \vec{AC'}=(a;2a;2a).\]
+			Suy ra $AC'=\sqrt{a^2+4a^2+4a^2}=3|a|$.
+		}
+		{
+			\includegraphics{images/T12C2B8-f7636137a2.png}
+
+		}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C026-TN
+	\immini{Cho hình hộp $ABCD.A'B'C'D'$ có $A(0;0;1)$, $B'(1;0;0)$, $C'(1;1;0)$. Tìm tọa độ của điểm $D$.
+		\choice
+		{$D(0;-1;1)$}
+		{\True $D(0;1;1)$}
+		{$D(0;1;0)$}
+		{$D(1;1;1)$}}{
+		\includegraphics{images/T12C2B8-f7636137a2.png}}
+	\loigiai
+	{
+		\immini
+		{
+			Gọi $D(x_D;y_D;z_D)$.\\
+			Ta có $\vec{B'C'}=(0;1;0)$, $\vec{AD}=\left(x_D;y_D;z_D-1\right)$. Vì $B'C'DA$ là hình bình hành nên
+			\[\begin{aligned}
+				\vec{B'C'}=\vec{AD}\Leftrightarrow \left\{\begin{aligned}& x_D=0 \\ & y_D=1\\& z_D-1=0\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}& x_D=0 \\ & y_D=1\\& z_D=1.\end{aligned}\right.
+\end{aligned}\]
+			Vậy $D(0;1;1)$.
+		}
+		{
+			\includegraphics{images/T12C2B8-f7636137a2.png}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C027-DS
+	Cho các điểm $A(1 ;-2 ; 3), B(-2 ; 1 ; 2), C(3 ;-1 ; 2)$.
+	\choiceTF
+	{\True $\vec{A B}=(-3 ; 3 ;-1)$}
+	{$\vec{A C}=(-2 ;-1 ; 1)$}
+	{$\vec{A B}=3 \vec{A C}$}
+	{\True  Ba điểm $A, B, C$ không thẳng hàng}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\vec{A B}=\big(x_B-x_A;y_B-y_A;z_B-z_A\big)=(-3 ; 3 ;-1)$.
+			\item $\vec{A C}=\big(x_C-x_A;y_C-y_A;z_C-z_A\big)=(2 ; 1 ;-1)$
+			\item $\vec{A B}=(-3 ; 3 ;-1)$, $\vec{A C}=(2 ; 1 ;-1)$. Hai vec tơ này không cùng phương nên không tồn tại số thực $k$ để $\vec{A B}=k \vec{A C}$.
+			\item Hai vec tơ $\vec{A B}$ và $\vec{A C}$ không cùng phương nên ba điểm $A, B, C$ không thẳng hàng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C028-DS
+	\immini{Cho ba điểm $ A(3;3;-6) $, $ B(1;3;2) $ và $ C(-1;-3;1)$. Gọi $M$, $N$, $K$ lần lượt là trung điểm của $AB$, $BC$ và $CA$.
+		\choiceTF
+		{Tọa độ $M\left(2;3;2 \right)$}
+		{Với $G$ là trọng tâm tam giác $ABC$ thì $GC=2\sqrt{5}$}
+		{\True Trọng tâm tam giác $MNK$ là $E(1;1;-1)$}
+		{\True Với $D(-3;-3;9)$ thì tứ giác $ABDC$ là hình bình hành}}{
+		\includegraphics{images/T12C2B8-35c62308c9.png}}
+	\loigiai{
+		\begin{itemchoice}
+			\item $M$ là trung điểm của $AB$, suy ra $M\left(\dfrac{x_A+x_B}{2}; \dfrac{y_A+y_B}{2};\dfrac{z_A+z_B}{2}\right)$ hay $M(2;3;-2)$.
+			\item Ta có $G(1;1;-1)$. Suy ra $GC=\sqrt{(-1-1)^2+(-3-1)^2+(1+1)^2}=2\sqrt{6}$.
+			\item Hai tam giác $ABC$ và $MNK$ có cùng trọng tâm. Suy ra $E$ trùng với $G(1;1;-1)$.
+			\item Ta có $\vec{AC}=(-4;-6;7)$, $\vec{BD}=(-4;-6;7)$, suy ra $\vec{AC}=\vec{BD}$. Vậy $ABDC$ là hình bình hành.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C029-DS
+	\immini{Cho hình hộp $ ABCD.A'B'C'D' $, biết điểm $ A(0; 0; 0)$, $ B(1; 0; 0)$, $ C(1; 2; 0)$, $ D'(-1; 3; 5)$. Gọi $M$, $N$ là tâm của các hình bình hành $ABB'A'$, $ADD'A'$.
+		\choiceTF
+		{\True Tọa độ $D(0; 2; 0)$}
+		{\True Tọa độ $A'(-1; 1; 5)$}
+		{Tọa độ $\vec{MN}=(-1;1;0)$}
+		{$\big|\vec{AB}+\vec{AD}+\vec{CC'}\big|=\sqrt{29}$}}{
+		\includegraphics{images/T12C2B8-8c963e296e.png}}
+	\loigiai{
+		\immini{
+			\begin{itemchoice}
+				\item Theo qui tắc hình bình hành, ta có
+				\[\vec{AD}=\vec{AC}-\vec{AB}=(0; 2; 0)\Rightarrow D(0; 2; 0).\]
+				\item Ta có
+				\[\vec{AA'}=\vec{DD'}=(-1; 1; 5)\Rightarrow A'(-1; 1; 5).\]
+				\item Theo hình vẽ $\vec{MN}=\vec{BC}=(0;2;0)$.
+				\item Ta có $\vec{AC'}=\vec{AB}+\vec{AD}+\vec{AA'}=(0;3;5)$.\\ Xét
+				\[\begin{aligned}
+					\big|\vec{AB}+\vec{AD}+\vec{CC'}\big|
+					&= \big|\vec{AB}+\vec{AD}+\vec{AA'}\big|=\big|\vec{AC'}\big|\\
+					&=  \sqrt{0^2+3^2+5^2}=\sqrt{34}.
+\end{aligned}\]
+			\end{itemchoice}
+		}{
+			\includegraphics{images/T12C2B8-1f84107ee6.png}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C030-DS
+	\immini{Hai chiếc khinh khí cầu bay lên từ cùng một địa điểm. Chiếc thứ nhất cách điểm xuất phát $2$ km về phía nam và $1$ km về phía đông, đồng thời cách mặt đất $0{,}5$ km. Chiếc thứ hai nằm cách điểm xuất phát $1$ km về phía bắc và $1{,}5$ km về phía tây, đồng thời cách mặt đất $0{,}8$ km.\\
+		Chọn hệ trục $Oxyz$ với gốc $O$ đặt tại điểm xuất phát của hai khinh khí cầu, mặt phẳng $(Oxy)$ trùng với mặt đất với trục $Ox$ hướng về phía nam, trục $Oy$ hướng về phía đông và trục $Oz$ hướng thẳng đứng lên trời (Hình bên dưới), đơn vị đo lấy theo kilomet.
+	}{
+		\includegraphics{images/T12C2B8-b2b404601e.png}}
+	\choiceTF
+	{\True Với hệ tọa độ đã chọn, toạ độ khinh khí cầu thứ nhất là $(2;1;0{,}5)$}
+	{Với hệ tọa độ đã chọn, toạ độ khinh khí cầu thứ hai  là $(-1{,}5;-1;0{,}8)$}
+	{Khoảng cách từ điểm xuất phát đến khinh khí cầu thứ nhất bằng $\sqrt{21}$ km}
+	{\True Khoảng cách hai chiếc khinh khí cầu là $3{,}92\text{ km}$ (\textit{Kết quả làm tròn đến hàng phần trăm})}
+	\loigiai{
+		\begin{itemchoice}
+			\item Chiếc khinh khí cầu thứ nhất có tọa độ là $(2;1;0{,}5)$.
+			\item Chiếc khinh khí cầu thứ hai có tọa độ là $(-1;-1{,}5;0{,}8)$.
+			\item Khoảng cách từ điểm xuất phát đến khinh khí cầu thứ nhất bằng $\sqrt{2^2+1^2+0{,}5^2}=\dfrac{\sqrt{21}}{2}$ (km)
+			\item Khoảng cách hai chiếc khinh khí cầu là
+			$\sqrt{(-1-2)^2+(1{,}5-1)^2+(0{,}8-0{,}5)^2}=\sqrt{15{,}34}\approx3{,}92\text{ (km)}.$
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Tích vô hướng, tích có hướng hai vec tơ và ứng dụng}
+
+\begin{bt}
+	% ID: T12C2B8-C031-TL
+	Cho ba véc-tơ $\vec{a} = (3; 0; 1)$, $\vec{b} = (1; -1; -2)$, $\vec{c} = (2; 1; -1)$, $\vec{d} = (1; 7; -3)$.
+	\begin{enumerate}[a)]
+		\item Tính $\vec{a}\cdot \vec{b}$, $\vec{b}\cdot \vec{c}$.
+		\item Tính $\left| \vec{a} \right|$, $\left| \vec{b} \right|$, $\cos \left(\vec{a}, \vec{b}\right)$.
+		\item Chứng minh $\vec{d} \perp \vec{a}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Ta có $\vec{a} \cdot \vec{b} = 3\cdot 1 + 0\cdot (-1) + 1\cdot (-2) = 1$ và $\vec{b} \cdot \vec{c} = 1\cdot 2 + (-1)\cdot 1 + (-2)\cdot (-1) = 3$.
+			\item Ta có $\left| \vec{a} \right| = \sqrt{3^2 + 0^2 + 1^2} = \sqrt{10}$, $\left| \vec{b} \right| \sqrt{1^2 + (-1)^2 + (-2)^2} = \sqrt{6}$.\\
+			$\cos \left(\vec{a}, \vec{b}\right) = \dfrac{\vec{a}\cdot \vec{b}}{\left|\vec{a}\right| \cdot \left|\vec{b}\right|} = \dfrac{1}{\sqrt{10}\cdot \sqrt{6}} = \dfrac{\sqrt{15}}{60}$.
+			\item Ta có $\vec{d}\cdot \vec{a} = 1\cdot 3 + 7 \cdot 0 + (-3)\cdot 1 = 0 \Rightarrow \vec{d} \perp \vec{a}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C032-TL
+	Trong không gian $Oxyz$, cho $\vec{a}=(1;0;1)$, $\vec{b}=(1;1;0)$ và $\vec{c}=(-4;3;m)$.
+	\begin{itemize}\item Tính góc giữa hai vectơ $\vec{a}$ và $\vec{b}$.
+		\item Tìm $m$ để vectơ $\vec{d}=2\vec{a}+3\vec{b}$ vuông góc với $\vec{c}$.
+	\end{itemize}
+	\loigiai{
+		\begin{itemize}\item Ta có $\left\{\begin{aligned}&\vec{a}=(1;0;1)\\ &\vec{b}=(1;1;0)\end{aligned}\right.\Rightarrow \cos(\vec{a};\vec{b})=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot |\vec{b}|}=\dfrac{1}{2}$.
+			\item Ta có $\vec{d}=2\vec{a}+3\vec{b}=(5;3;2)$.\\
+			Ta có $\vec{d}\perp \vec{c}\Leftrightarrow \vec{d}\cdot\vec{c}=0\Leftrightarrow -20+9+2m=0\Leftrightarrow m=\dfrac{11}{2}$.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C033-TL
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(-1; 0; 2)$, $B(0; 4; 3)$ và $C(-2; 1; 2)$.
+	\begin{enumerate}[a)]\item Chỉ ra tọa độ một véc tơ (khác $\vec{0}$) vuông góc với hai véc tơ $\vec{AB}$, $\vec{AC}$.
+		\item Tính chu vi tam giác $ABC$.
+		\item Tính $\cos \widehat{BAC}$.
+		\item Tìm độ dài đường phân giác trong $AD$ của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item
+			\item Ta có $AB = \sqrt{1 + 16 + 1} = 3\sqrt{2}$ và $AC = \sqrt{1 + 1 + 0}$.
+			\item
+			\item Theo tính chất đường phân giác trong của tam giác, ta có $\dfrac{DB}{DC} = \dfrac{AB}{AC} = 3$.\\
+			Suy ra $\overrightarrow{DB} = -3\overrightarrow{DC} \Leftrightarrow \left\{\begin{aligned}&x_D = \dfrac{x_B + 3x_C}{4} = -\dfrac{3}{2} \\&y_D = \dfrac{y_B + 3y_C}{4} = \dfrac{7}{4} \\&z_D = \dfrac{z_B + 3z_C}{4} = \dfrac{9}{4}\cdot\end{aligned}\right.$\\
+			$\Rightarrow D\left(-\dfrac{3}{2}; \dfrac{7}{4}; \dfrac{9}{4}\right)$.\\
+			Vậy $AD = \sqrt{\dfrac{1}{4} + \dfrac{49}{16} + \dfrac{1}{16}} = \dfrac{3\sqrt{6}}{4}\cdot$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C034-TL
+	Trong không gian $Oxyz$, cho 3 điểm $A\left(0;1;-2\right);B\left(3;0;0\right)$ và điểm $C$ thuộc trục $Oz$. Biết $ABC$ là tam giác cân tại $C$. Tìm toạ độ điểm $C$.
+	\loigiai{
+		Gọi $C\left(0;0;z\right)$ là điểm thuộc trục $Oz$.\\
+		Tam giác $ABC$ cân tại $C$ nên $CA=CB$. \\
+		Suy ra $CA^2=CB^2 \Rightarrow 1+(z+2)^2=9+z^2\Rightarrow z=1\Rightarrow C(0;0;1)$.}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C035-TL
+	Trong không gian $Oxyz$, cho ba điểm $M\left(2;3;-1\right)$, $N\left(-1;1;1\right)$, $P\left(1;m-1;2\right)$. Với những giá trị nào của $m$ thì tam giác $MNP$ vuông tại $N$?
+	\loigiai{Ta có $\vec{NM}=\left(3;2;-2\right)$ và $\vec{NP}=\left(2;m-2;1\right)$.\\
+		Vì tam giác $MNP$ vuông tại $N$ nên ta có $\vec{NM} \perp \vec{NP} \Leftrightarrow \vec{NM}.\vec{NP} =0 \Leftrightarrow 2m=0 \Leftrightarrow m=0$.\\
+		Vậy $m=0$ thỏa yêu cầu bài toán.}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C036-TL
+	Cho hai điểm $A\left(2;-1;1\right);B\left(3;-2;-1\right)$. Tìm điểm $N$ trên trục  $Ox$ cách đều $A$ và $B$.
+	\loigiai{$N$ nằm trên trục $Ox$ nên $N\left(x;0;0\right).$\\
+		Khi đó, ta có $\overrightarrow {AN}  = \left({x-2;1;-1}\right)$;\quad $\overrightarrow {BN}  = \left({x-3;2;1}\right)$.\\
+		Vì $N$ cách đều $A$ và $B$ nên $AN=BN\Leftrightarrow \sqrt {{(x-2)^2}+1+1}  = \sqrt {{(x-3)^2}+4+1} \Leftrightarrow x = 4.$\\
+		Suy ra $N(4;0;0)$.}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C037-TL
+	\immini{Trong Hóa học, cấu tạo của phân tử ammoniac ($\mathrm{NH}_3$) có dạng hình chóp tam giác đều mà đỉnh là nguyên tử nitrogen ($\mathrm{N}$) và đáy là tam giác $H_1H_2H_3$ với $H_1$, $H_2$, $H_3$ là vị trí của ba nguyên tử hydrogen ($\mathrm{H}$). Góc tạo bởi liên kết $\mathrm{H}-\mathrm{N}-\mathrm{H}$, có hai cạnh là hai đoạn thẳng nối $N$ với hai trong ba điểm $H_1$, $H_2$, $H_3$ (chẳng hạn $\widehat{H_1NH_2}$), gọi là góc liên kết của phân tử $\mathrm{NH}_3$. Góc này xấp xỉ $107^{\circ}$.\\
+		Trong không gian $Oxyz$, cho một phân tử $\mathrm{NH}_3$ được biểu diễn bởi hình chóp tam giác đều $N.H_1H_2H_3$ với $O$ là tâm của đáy. Nguyên tử nitrogen được biểu diễn bởi điểm $N$ thuộc trục $Oz$, ba nguyên tử hydrogen ở các vị trí $H_1$, $H_2$, $H_3$ trong đó $H_1(0;-2;0)$ và $H_2H_3$ song song với trục $Ox$ (Hình bên).}{
+		\includegraphics{images/T12C2B8-e592581b3e.png}}
+	\begin{itemize}\item Tính khoảng cách giữa hai nguyên tử hydrogen.
+		\item Tính khoảng cách giữa hai nguyên tử nitrogen với mỗi nguyên tử hydrogen.
+	\end{itemize}
+	\loigiai{
+		\begin{itemize}\item Gọi $x=H_1H_2$, khi đó độ dài $OH_1=x\dfrac{\sqrt{3}}{3}\Leftrightarrow 2=x\dfrac{\sqrt{3}}{3}\Leftrightarrow x=2\sqrt{3}$.
+			\item Gọi $y$ là khoảng cách giữa hai nguyên tử nitrogen với mỗi nguyên tử hydrogen; khi đó $NH_2=y$.\\
+			Áp dụng định lí cosin ta có \[H_1H_2^2=NH_1^2+NH_2^2-2\cdot NH_1\cdot NH_2\cos \widehat{H_1NH_2}\Leftrightarrow 2y^2-2y^2\cos 107^\circ=12\] \[\Leftrightarrow y^2=\dfrac{12}{2-2\cos 107}\Leftrightarrow y=2{,}155\]
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B8-C038-TL
+	% Mức: VD
+	% ID6: [2H2V2-6]
+	\immini{
+		Một chậu cây được đặt trên một giá đỡ có bốn chân với điểm đặt $S(0; 0; 20)$ và các điểm chạm mặt đất của bốn chân lần lượt là $A(20; 0; 0)$, $B(0; 20; 0)$, $C(-20; 0; 0)$, $D(0; -20; 0)$ (đơn vị cm). Cho biết trọng lực tác dụng lên chậu cây có độ lớn $40$(N) và được phân bố thành bốn lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$, $\overrightarrow{F_3}$, $\overrightarrow{F_4}$ có độ lớn bằng nhau như Hình 4.  Tìm toạ độ của các lực
+		nói trên (mỗi centimét biểu diễn 1 N).
+	}{
+		\includegraphics{images/luc-1.png}
+	}
+	\loigiai{
+		Tứ giác $ABCD$ có hai đường chéo bằng nhau và vuông góc với nhau tại trung điểm của mỗi đường nên là hình vuông.
+		\begin{center}
+			\includegraphics{images/T12C2B8-c69ac13c50.png}
+		\end{center}
+		Ta có $\overrightarrow{SA} = (20; 0; -20)$, $\overrightarrow{SB} = (0; 20; -20)$, $\overrightarrow{SC} = (-20; 0; -20)$ , $\overrightarrow{SD} = (0; -20; -20)$.\\
+		Suy ra $SA = SB = SC = SD = 20\sqrt{2}$. Do đó $S.ABCD$ là hình chóp tứ giác đều.
+		Các véctơ $\overrightarrow{F_1}$, $\overrightarrow{F_2}$, $\overrightarrow{F_3}$, $\overrightarrow{F_4}$ có điểm đầu tại $S$ và điểm cuối lần lượt là $A'$, $B'$, $C'$, $D'$.\\
+			Ta có $SA' = SB' = SC' = SD'$ nên $S.A'B'C'D'$ cũng là hình chóp tứ giác đều.\\
+			Gọi $\overrightarrow{F} $ là trọng lực tác dụng lên chậu cây và $O'$ là tâm của hình vuông $A'B'C'D'$. Ta có
+			\[ \overrightarrow{F} =\overrightarrow{F_1} + \overrightarrow{F_2}+ \overrightarrow{F_3}+ \overrightarrow{F_4} = \overrightarrow{SA'} + \overrightarrow{SB'}+ \overrightarrow{SC'}+ \overrightarrow{SD'} = 4\overrightarrow{SO'}.\]
+			Ta có $\left| \overrightarrow{F} \right| =40$, suy ra $\left| \overrightarrow{SO'} \right| = SO' = 10$.
+			Do tam giác $SO'A'$ vuông cân nên $SA' = \sqrt{2}SO' = 10\sqrt{2}$.\\
+		Suy ra $\overrightarrow{F_1} = \overrightarrow{SA'} = \dfrac{1}{2}\overrightarrow{SA}  = (10; 0; -10)$.
+		Chứng minh tương tự ta cũng có\\
+		\[ \overrightarrow{F_2} = \dfrac{1}{2}\overrightarrow{SB}  = (0; 10; -10), \overrightarrow{F_3} = \dfrac{1}{2}\overrightarrow{SC}  = (-10; 0; -10), \overrightarrow{F_4} = \dfrac{1}{2}\overrightarrow{SD}  = (0; -10; -10). \]
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B8-C039-TN
+	Tích vô hướng của hai vectơ $\vec{u}=(3;0;1)$ và $\vec{v}=(2;1;0)$ là
+	\choice
+	{$0$}
+	{\True$6$}
+	{$8$}
+	{$-6$}
+	\loigiai
+	{
+		\[\vec{u}\cdot\vec{v}=6+0+0=6.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C040-TN
+	Tích vô hướng của hai vectơ $\vec{u} = \vec{i} + 2 \vec{j} - \vec{k}$ và $ \vec{v} = (0;1; -2)$ bằng
+	\choice
+	{$ -4 $}
+	{$ 0 $}
+	{\True $ 4 $}
+	{$ -2 $}
+	\loigiai{
+		Ta có $ \vec{u}=(1;2;-1) $.\\
+		Suy ra $ \vec{u}\cdot \vec{v}=1\cdot0+2\cdot1+(-1)\cdot(-2)=4 $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C041-TN
+	Cho các véc-tơ $\vec{a}=(1;2;1)$ và $\vec{b}=(2;2;1)$. Tính tích vô hướng $\vec{a} \cdot \left(\vec{a}-\vec{b}\right)$.
+	\choice
+	{\True $-1$}
+	{$-2$}
+	{$2$}
+	{$1$}
+	\loigiai{
+		Ta có: $\left(\vec{a}-\vec{b}\right)=(-1;0;0) \Rightarrow \vec{a} \cdot \left(\vec{a}-\vec{b}\right)=1 \cdot (-1)+2 \cdot 0+1 \cdot 0=-1$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C042-TN
+	Một thiết bị thăm dò đáy biển được đẩy bởi một lực $\overrightarrow{f} = (5; 4; -2)$ (đơn vị: N) giúp thiết bị thực hiện độ dời $\overrightarrow{a} = (70; 20; -40)$ (đơn vị: m). Tính công sinh bởi lực $\overrightarrow{f}$.
+	\choice
+	{$480\,(\text{J})$}
+	{$530\,(\text{J})$}
+	{\True $510\,(\text{J})$}
+	{$500\,(\text{J})$}
+	\loigiai{
+		Công sinh bởi lực $\overrightarrow{f}$ là
+		\[ A = \left| \overrightarrow{f} \right| \cdot \left| \overrightarrow{a} \right|\cdot \cos \left(\overrightarrow{f}, \overrightarrow{a}\right) = \overrightarrow{f} \cdot \overrightarrow{a} = 5\cdot 70 + 4\cdot 20 + (-2)\cdot (-40) = 510(\text{J}).\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C043-TN
+	Góc giữa hai véc-tơ $ \vec{i} $ và $ \vec{u}=(-\sqrt{3};0;1) $ bằng
+	\choice
+	{$ 60^\circ $}
+	{$ 120^\circ $}
+	{\True $ 150^\circ $}
+	{$ 30^\circ $}
+	\loigiai{
+		$\cos \left(\vec{i},\vec{u}\right)=\dfrac{\vec{i}\cdot \vec{u}}{\vert \vec{i} \vert \cdot \vert \vec{u} \vert}=\dfrac{1\cdot (-\sqrt3)}{1\cdot\sqrt{3+1}}=-\dfrac{\sqrt{3}}{2}$.\\
+		Vậy góc của hai véc-tơ đã cho bằng $ 150^\circ $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C044-TN
+	Cho hai véc-tơ $ \vec{u}=(-1;1;0) $ và $ \vec{v}=(0;-1;0) $. Góc hợp bởi hai véc-tơ $ \vec{u} $ và $ \vec{v} $ bằng
+	\choice
+	{$ 60^\circ $}
+	{$ 45^\circ $}
+	{\True $ 135^\circ $}
+	{$ 120^\circ $}
+	\loigiai{
+		$\cos \left(\vec{u},\vec{v}\right)=\dfrac{\vec{u}\cdot \vec{v}}{\vert \vec{u} \vert \cdot \vert \vec{v} \vert}=\dfrac{(-1)\cdot 0+1\cdot (-1)+0 \cdot 0}{\sqrt{(-1)^2+1^2+0^2}\sqrt{0^2+(-1)^2+0^2}}=-\dfrac{1}{\sqrt{2}}$.\\
+		Vậy góc của hai véc-tơ đã cho bằng $ 135^\circ $.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C045-TN
+	Cho hai véc-tơ $ \vec{a}(-2;-3;1) $ và $ \vec{b}(1;0;1) $. Tính $ \cos(\vec{a},\vec{b}) $.
+	\choice
+	{\True $ \cos(\vec{a},\vec{b})=-\dfrac{1}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=-\dfrac{3}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=\dfrac{1}{2\sqrt{7}} $}
+	{$ \cos(\vec{a},\vec{b})=\dfrac{3}{2\sqrt{7}} $}
+	\loigiai{
+		Ta có $ \cos(\vec{a},\vec{b})=\dfrac{(-2)\cdot 1+(-3)\cdot 0+1\cdot 1}{\sqrt{14}\cdot \sqrt{2}}=-\dfrac{1}{2\sqrt{7}} $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C046-TN
+	Cho $\vec{a}=(3;2;1)$, $\vec{b}=(-2;2;-4)$. Giá trị của $\left| \vec{a}-\vec{b} \right|$ bằng
+	\choice
+	{\True$5\sqrt{2}$}
+	{$50$}
+	{$2\sqrt{5}$}
+	{$3$}
+	\loigiai
+	{
+		Gọi $\vec{c}=\vec{a}-\vec{b}=(5;0-5)\Rightarrow \left| \vec{c} \right|=\sqrt{5^2+(-5)^2}=5\sqrt{2}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C047-TN
+	Cho hai véc-tơ $\vec{u}=(-1;0;2)$ và $\vec{v}=(x;-2;1)$. Biết rằng $\vec{u}\cdot \vec{v}=4$. Khi đó $|\vec{v}|$ bằng
+	\choice
+	{$\sqrt{21}$}
+	{$2$}
+	{\True $3$}
+	{$5$}
+	\loigiai{
+		Ta có $\vec{u}\cdot \vec{v}=-x+2=4\Leftrightarrow x=-2$.\\
+		Vậy $|\vec{v}|=3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C048-TN
+	% Mức: NB
+	% ID6: [2H3Y1-2]
+	Tìm số thực $a$ để vec-tơ $\vec{u}=(a;0;1)$ vuông góc với vec-tơ $\vec{v}=(2;-1;4)$.
+	\choice
+	{\True $a=-2$}
+	{$a=-4$}
+	{$a=4$}
+	{$a=2$}
+	\loigiai{
+		Ta có $\vec{u}\perp\vec{v}\Leftrightarrow \vec{u}\cdot\vec{v}=0\Leftrightarrow 2a+0(-1)+4=0\Leftrightarrow a=-2.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C049-TN
+	Tìm $x$ để hai véc-tơ $\vec{a}=(x;x-2;2)$ và $\vec{b}=(x;1;-2)$ vuông góc với nhau.
+	\choice
+	{$x=3$}
+	{$x=1$}
+	{\True $\left[\begin{aligned}&x=2\\ &x=-3\end{aligned}\right.$}
+	{$\left[\begin{aligned}&x=-2\\&x=3\end{aligned}\right.$}
+	\loigiai{
+		Hai véc-tơ đã cho vuông góc khi $0=\vec{a}\cdot \vec{b}=x^2+x-2-4$ hay $x=2\ \text{hoặc}\ x=-3$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C050-TN
+	Cho hai véc-tơ $\vec{u}=(1;-2;1)$ và $\vec{v}=(2;1;-1)$. Véc-tơ nào dưới đây vuông góc với cả hai véc-tơ $\vec{u}$ và $\vec{v}$?
+	\choice
+	{\True $\vec{w_2}=(1;3;5)$}
+	{$\vec{w_3}=(1;-4;7)$}
+	{$\vec{w_4}=(1;4;7)$}
+	{$\vec{w_1}=(1;-3;5)$}
+	\loigiai{
+		Ta có $\vec{u}\cdot\vec{w_2}=0$, $\vec{v}\cdot\vec{w_2}=0$. Do đó $\vec{w_2}$ thỏa mãn đề bài.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C051-TN
+	Tích có hướng của hai véc-tơ $\vec{a}=(-1;2;0)$ và $\vec{b}=(0;4;-3)$ có tọa độ là
+	\choice
+	{$(-6;3;-4)$}
+	{$(6;-3;4)$}
+	{$(6;3;4)$}
+	{\True $(-6;-3;-4)$}
+	\loigiai{
+		Ta có
+		$\left[\vec{a},\vec{b}\right]=\left(\left|\begin{array}{lr}
+			2 & 0 \\ 4 & -3
+		\end{array}\right|;\left|\begin{array}{lr}
+			0 & -1 \\ -3 & 0
+		\end{array}\right|; \left|\begin{array}{lr}
+			-1 & 2 \\ 0 & 4
+		\end{array}\right|\right)=(-6;-3;-4)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C052-TN
+	Cho $ A(2;1;4), B(-2;2;-6), C(6;0;-1) $. Tính tích vô hướng $ \vec{AB}\cdot \vec{AC} $.
+	\choice
+	{$\vec{AB}\cdot \vec{AC}=67$}
+	{$\vec{AB}\cdot \vec{AC}=-67$}
+	{\True$\vec{AB}\cdot \vec{AC}=33$}
+	{$\vec{AB}\cdot \vec{AC}=65$}
+	\loigiai{
+		Ta có: $ \left\{\begin{aligned}& \vec{AB}=(-4;1;-10) \\ & \vec{AC}=(4;-1;-5).\end{aligned}\right. $\\
+		$ \vec{AB}\cdot \vec{AC}=(-4)\cdot6+1\cdot (-1)+(-10)\cdot (-5)=33 $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C053-TN
+	Cho $ A(1;-2; 3)$, $ B(2;-4; 1)$, $ C(2; 0; 2)$, khi đó tích vô hướng $\vec{AB}\cdot\vec{AC}$ bằng
+	\choice
+	{$4$}
+	{\True $-1$}
+	{$7$}
+	{$-5$}
+	\loigiai
+	{
+		Ta có $\vec{AB}=(1;-2;-2)$ và $\vec{AC}=(1; 2;-1)$.\\
+		Vì vậy $\vec{AB}\cdot\vec{AC}=1\cdot 1+(-2)\cdot 2+(-2)\cdot (-1)=-1 $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C054-TN
+	Cho tam giác $ABC$ với $A(8; 9; 2)$, $B(3; 5; 1)$, $C(11; 10; 4)$. Số đo góc $A$ của tam giác $ABC$ là
+	\choice
+	{$60^\circ$}
+	{\True $150^\circ$}
+	{$30^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		Ta có $\widehat{BAC} = \left( \vec{AB}; \vec{AC} \right)$, $\vec{AB} = (-5; -4; -1)$, $\vec{AC} = (3;1;2)$. Ta có
+		\[\cos \left( \vec{AB}; \vec{AC} \right) = \dfrac{\vec{AB} \cdot \vec{AC}}{\left| \vec{AB} \right| \cdot \left| \vec{AC} \right|} = \dfrac{-21}{\sqrt{42} \cdot \sqrt{14}} = - \dfrac{\sqrt{3}}{2} \Rightarrow \widehat{BAC} = \left( \vec{AB}; \vec{AC} \right) = 150^\circ.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C055-TN
+	Cho điểm $A(3;-1;5)$, $B(m;2;7)$. Tìm tất cả các giá trị của $m$ để độ dài đoạn $AB=7$.
+	\choice
+	{$m=3$ hoặc $m=-3$}
+	{\True $m=9$ hoặc $m=-3$}
+	{$m=-3$ hoặc $m=-9$}
+	{$m=9$ hoặc $m=3$}
+	\loigiai{
+		\[AB=7\Leftrightarrow \sqrt{\left(m-3\right)^2+3^2+2^2}=7\Leftrightarrow (m-3)^2=36\Leftrightarrow \left[\begin{aligned}&m-3=6\\&m-3=-6\end{aligned}\right.\Leftrightarrow \left[\begin{aligned}&m=9\\&m=-3.\end{aligned}\right.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C056-TN
+	Cho ba điểm $A(3;2;8)$, $B(0;1;3)$ và $C(2;m;4)$. Tìm $m$ để tam giác $ABC$ vuông tại $B$.
+	\choice
+	{$m=4$}
+	{\True $m=-10$}
+	{$m=25$}
+	{$m=-1$}
+	\loigiai{
+		Tam giác $ABC$ vuông tại $B$ tương đương với $\vec{BA}\cdot\vec{BC}=0$.\\
+		Ta có $\vec{BA}=(3;1;5)$, $\vec{BC}=(2;m-1;1)$.\\
+		Nên $\vec{BA}\cdot\vec{BC}=0\Leftrightarrow 3\cdot 2+(m-1)+5\cdot 1=0\Leftrightarrow m=-10$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C057-TN
+	Cho ba điểm $M(2;3;-1)$, $N(-1;1;1)$ và $P(1;m-1;2)$. Tìm $m$ để tam giác $MNP$ vuông tại $N$.
+	\choice
+	{\True $ m=0 $  }
+	{ $ m=-4 $}
+	{$ m=2 $ }
+	{ $ m=-6 $}
+	\loigiai{
+		$\vec{MN}(-3;-2;2)$; $\vec{NP}(2;m-2;1)$.\\
+		Tam giác $MNP$ vuông tại $N \Leftrightarrow \vec{MN} \cdot \vec{NP}=0 \Leftrightarrow -6-2(m-2)+2=0 \Leftrightarrow m-2=-2 \Leftrightarrow m=0$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C058-TN
+	% Mức: VD
+	% ID6: [2H2V2-4][2H2H2-4]
+	Cho tam giác $ABC$ có $A(7; 3; 3)$, $B(1; 2; 4)$, $C(2; 3; 5)$. Tìm toạ độ điểm $H$ là chân đường cao kẻ từ $A$ của tam giác $ABC$.
+	\choice
+	{\True $H(3; 4; 6)$}
+	{$H(-3; 4; 7)$}
+	{$H(2; 4; 1)$}
+	{$H(2; -4; 3)$}
+	\loigiai{
+		Ta có $\overrightarrow{BC} = (1; 1; 1)$.\\
+		Gọi $H(x; y; z)$ là chân đường cao của tam giác $ABC$ kẻ từ $A$.\\
+		Suy ra $\overrightarrow{BH} = (x-1; y-2; z-4)$.\\
+		$\overrightarrow{BH}$ cùng phương với $\overrightarrow{BC}$, do đó $x-1 = t$; $y-2 = t$; $z-4=t$. Suy ra $H(1+t; 2+t; 4+t)$.\\
+		Ta có $\overrightarrow{AH} = (x_H-x_A; y_H-y_A; z_H-z_A) = (t-6; t-1; t+1)$.\\
+		$\overrightarrow{AH} \perp \overrightarrow{BC} \Leftrightarrow \overrightarrow{AH}\cdot \overrightarrow{BC} = 0 \Leftrightarrow t-6 + t-1 + t+ 1 =0\Leftrightarrow 3t =6 \Leftrightarrow t =2$.\\
+		Suy ra $H(3; 4; 6)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C059-TN
+	Cho hai điểm $A(1;1;0)$, $B(2;-1;2)$. Gọi $M(0;0;z)$ là điểm thuộc trục $Oz$ sao cho $MA^2+MB^2$ nhỏ nhất. Khẳng định nào sau đây là đúng?
+	\choice
+	{\True $z \in (0;1]$}
+	{$z \in (1;2]$}
+	{$z \in (-1;0]$}
+	{$z \in (-2;-1]$}
+	\loigiai{Gọi $M(0;0; z)$.Khi đó $MA^2+MB^2=2z^2-4z+11=2(z-1)^2+9 \geq 9$.\\
+		Dấu $"="$ xảy ra khi và chỉ khi $z=1$. Do đó, $ M(0;0;1)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C060-DS
+	Cho ba vec-tơ $ \overrightarrow a=(-1;1;0)$, $ \overrightarrow b=(1;1;0)$ và $ \overrightarrow c=(1;1;1)$.
+	\choiceTF
+	{$\left| {\overrightarrow a } \right| = 2$}
+	{\True $\left| {\overrightarrow c } \right| = \sqrt 3 $}
+	{$\cos\left(\vec{a},\vec{c} \right)=\dfrac{2}{\sqrt{5}}$}
+	{ $\overrightarrow b \perp \overrightarrow c$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\left| \overrightarrow {a} \right| = \sqrt{(-1)^2+1^2}=\sqrt{2}$.
+			\item $\left|\overrightarrow {c} \right| = \sqrt{1^2+1^2+1^2}=\sqrt{3}$
+			\item $\cos\left(\vec{a},\vec{c} \right)=\dfrac{\vec{a}\cdot \vec{c}}{|\vec{a}|.|\vec{c}|}=0$
+			\item $\vec{b} \cdot \vec{c}=2$, suy ra $\vec{b}$ không vuông $\vec{c}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C061-DS
+	Cho hai véctơ $\vec{u}=(0;2;3)$ và $\vec{v}=(m-1;2m;3)$.
+	\choiceTF
+	{\True $\big|\vec{u}\big|=\sqrt{13}$}
+	{$\big|\vec{u}\big|=\big|\vec{v}\big| \Leftrightarrow m=-\dfrac{3}{5}$}
+	{\True $\vec{u}=\vec{v} \Leftrightarrow m=1$}
+	{$\vec{u}\perp\vec{v} \Leftrightarrow m=\dfrac{9}{4}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\big|\vec{u}\big|=\sqrt{0^2+2^2+3^2}=\sqrt{13}$
+			\item $\big|\vec{u}\big|=\big|\vec{v}\big|\Leftrightarrow \sqrt{13}=\sqrt{(m-1)^2+4m^2+9} \Leftrightarrow 5m^2-2m-3=0 \Leftrightarrow m=1$ hoặc $m=-\dfrac{3}{5}$.
+			\item khi $m=1$ thì $\vec{v}=(0;2;3)$. Suy ra $\vec{u}=\vec{v}$.
+			\item $\vec{u} \perp \vec{u} \Leftrightarrow 4m+9=0 \Leftrightarrow m=-\dfrac{9}{4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C062-DS
+	Cho tam giác $ABC$ có $ A(1;2;0) $, $ B(0;1;1) $, $ C(2;1;0) $.
+	\choiceTF
+	{\True  Tam giác $ABC$ vuông tại $A$}
+	{Chu vi tam giác là $ \sqrt{7}+\sqrt{3}+\sqrt{2} $}
+	{Diện tích tam giác $ ABC $ là $ \sqrt{6} $}
+	{\True Tâm đường tròn ngoại tiếp tam giác $ ABC $ là $ I\left(1;1;\dfrac{1}{2}\right) $}
+	\loigiai{
+		Ta có $ \overrightarrow{AB}=(-1;-1;1) \Rightarrow AB=\sqrt{3}$, $ \overrightarrow{AC}=(1;-1;0) \Rightarrow AC=\sqrt{2}$,\\ $\overrightarrow{BC}=(2;0;-1) \Rightarrow BC=\sqrt{5}$.
+		\begin{itemchoice}
+			\item $ \overrightarrow{AB}\cdot \overrightarrow{AC}=0 $ do đó $ AB\perp AC $, tam giác $ ABC $ vuông tại $ A $.
+			\item Chu vi của tam giác là $ AB+AC+BC=\sqrt{3}+\sqrt{2}+\sqrt{5} $.
+			\item Diện tích là\\ $ S=\dfrac{1}{2}\cdot AB\cdot AC=\dfrac{\sqrt{6}}{2} $
+			\item Tâm đường tròn ngoại tiếp là trung điểm của $ BC $ có tọa độ $ I\left(1;1;\dfrac{1}{2}\right)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B8-C063-DS
+	\immini{Hình minh họa sơ đồ một ngôi nhà trong hệ trục tọa độ $Oxyz$, trong đó nền nhà, bốn bức tường và hai mái nhà đều là hình chữ nhật.
+		\choiceTF
+		{Tọa độ của các điểm $A(5;0;0)$}
+		{\True Tọa độ của các điểm $H(0;5;3)$}
+		{\True Góc nhị diện có cạnh là đường thẳng $FG$, hai mặt lần lượt là $(FGQP)$ và $(FGHE)$ gọi là góc dốc của mái nhà. Số đo của góc dốc của mái nhà bằng $26{,}6^\circ$ (làm tròn kết quả đến hàng phần mười của độ)}
+		{\True Chiều cao của ngôi nhà là 4}
+	}{
+		\includegraphics{images/T12C2B8-a22a18f0a5.png}
+	}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì nền nhà là hình chữ nhật nên tứ giác $OABC$ là hình chữ nhật, suy ra $x_A=x_B=4$, $y_C=y_B=5$. Do $A$ nằm trên trục $Ox$ nên tọa độ điểm $A$ là $(4;0;0)$.
+			\item Tường nhà là hình chữ nhật, suy ra $y_H=y_C=5$, $z_H=z_E=3$. Do $H$ nằm trên mặt phẳng $(Oyz)$ nên tọa độ điểm $H$ là $(0;5;3)$.\\
+			\item Để tính góc dốc của mái nhà, ta đi tính số đo góc nhị diện có cạnh là đường thẳng $FG$, hai mặt phẳng lần lượt là $(FGQP)$ và $(FGHE)$. Do mặt phẳng $(Ozx)$ vuông góc với hai mặt phẳng $(FGQP)$ và $(FGHE)$ nên góc $PFE$ là góc phẳng nhị diện ứng với góc nhị diện đó. \\
+			Ta có $\vec{FP}=(-2;0;1)$, $\vec{FE}=(-4;0;0)$.\\
+			Suy ra
+			\[\begin{aligned}
+				\cos \widehat{PFE}&= \cos \left(\vec{FP},\vec{FE}\right)=\dfrac{\vec{FP}\cdot \vec{FE}}{\left|\vec{FP}\right|\cdot \left|\vec{FE}\right|}\\
+				&= \dfrac{(-2)\cdot (-4)+0\cdot 0+1\cdot 0}{\sqrt{(-2)^2+0^2+1^2}\cdot \sqrt{(-4)^2+0^2+0^2}}=\dfrac{2\sqrt{5}}{5}.
+\end{aligned}\]
+			Do đó, $\widehat{PFE}\approx 26{,}6^\circ$. Vậy góc dốc của mái nhà khoảng $26{,}6^\circ$.
+			\item Chiều cao bằng cao độ của điểm $P$. Suy ra $h=4$.
+		\end{itemchoice}
+	}
+\end{ex}

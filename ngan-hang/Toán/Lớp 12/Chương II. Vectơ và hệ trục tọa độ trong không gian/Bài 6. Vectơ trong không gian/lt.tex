@@ -1,0 +1,136 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 6. Vectơ trong không gian
+% Loại: Lý thuyết
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Lý thuyết}
+\subsubsection{Tổng của hai véc tơ}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:}
+	\immini{Trong không gian, cho hai véctơ $\vec{a}$ và $\vec{b}$. Lấy ba điểm $O$, $A$, $B$ sao cho $\vec{OA}=\vec{a}$, $\vec{AB}=\vec{b}$. Ta gọi $\vec{OB}$ là \textbf{tổng của hai véctơ} $\vec{a}$ và $\vec{b}$, ký hiệu $\vec{a}+\vec{b}$.\\
+		Phép lấy tổng của hai véctơ $\vec{a}$ và $\vec{b}$ được gọi là \textbf{phép cộng véctơ}.}
+	{
+	\includegraphics{images/T12C2B6-d18833bf4e.png}}
+		\item \textbf{Các quy tắc cần nhớ:}
+	\begin{itemize}
+	\immini{\item [①] Quy tắc ba điểm: Với ba điểm $A$, $B$, $C$, ta có
+		$\vec{AB}  + \vec{BC}  = \vec{AC}$
+		\item [②] Quy tắc hình bình hành: Cho $ABCD$ là hình bình hành, ta có
+	$\vec{AB}  + \vec{AD}  = \vec{AC}$}{
+	\includegraphics{images/T12C2B6-8f5a4e458b.png}}
+		\immini{ \item [③] Quy tắc hình hộp:
+	Cho hình hộp $ABCD.A'B'C'D'$. Ta có
+			$\vec{AB}  + \vec{AD}  + \vec{AA'}  = \vec{AC'}$
+			\luuy{Hệ thức tương tự: \quad $\vec{BA}  + \vec{BC}  + \vec{BB'}  = \vec{BD'}$.}
+		}{
+			\includegraphics{images/T12C2B6-e22686f4ca.png}
+		}
+	\end{itemize}
+	\item \textbf{Tính chất:}
+
+		\begin{itemize}
+			\item[①]Tính chất giao hoán: $\vec{a}+\vec{b}=\vec{b}+\vec{a}$;
+			\item[②] Tính chất kết hợp: $\left(\vec{a}+\vec{b}\right)+\vec{c}=\vec{a}+\left(\vec{b}+\vec{c}\right)$;
+			\item[③] Với mọi véctơ $\vec{a}$, ta luôn có: $\vec{a}+\vec{0}=\vec{0}+\vec{a}=\vec{a}$.
+			\item[④] Tổng của ba véctơ $\vec{a}$, $\vec{b}$, $\vec{c}$:\quad $\vec{a}+\vec{b}+\vec{c}=\left(\vec{a}+\vec{b}\right)+\vec{c}.$
+		\end{itemize}
+
+\end{enumerate}
+\subsubsection{Hiệu của hai véc tơ}
+\begin{enumerate}
+	\item \textbf{Véctơ đối:}
+	\begin{itemize}
+		\item [①] Vectơ đối của $\vec{a}$ kí hiệu là $-\vec{a}$.
+		\item [②] Vectơ đối của $\vec{AB}$ là $\vec{BA}$, nghĩa là $-\vec{AB}=\vec{BA}$ (\textit{dùng để làm mất dấu trừ trước vectơ}).
+		\item [③] Vectơ $\vec{0}$ được coi là vectơ đối của chính nó.
+	\end{itemize}
+
+\immini{
+	\item \textbf{Định nghĩa hiệu của hai véctơ:} Trong không gian, cho hai véctơ $\vec{a}$, $\vec{b}$. Ta gọi $\vec{a}+\left(-\vec{b}\right)$ là \textbf{hiệu của hai véctơ} $\vec{a}$ và $\vec{b}$, ký hiệu $\vec{a}-\vec{b}$.\\
+	Phép lấy hiệu của hai véctơ được gọi là \textbf{phép trừ véctơ}.
+	\item \textbf{Các quy tắc cần nhớ:}\\
+
+		\begin{itemize}
+			\item [①] Với ba điểm $A$, $B$, $C$ ta có $\vec{AB}-\vec{AC}=\vec{CB}$.
+			\item [②] Hai véc tơ $\vec{a}$ và $\vec{b}$ đối nhau thì $\vec{a}+\vec{b}=\vec{0}$.
+		\end{itemize}
+
+}{
+\includegraphics{images/T12C2B6-9d0bb949ed.png}}
+\end{enumerate}
+\subsubsection{Tích của một số với một véc-tơ}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:} Cho số thực $k\ne 0$ và vectơ $\vec{a} \ne \vec{0}$. Tích của một số $k$ với vectơ $\vec{a}$ là một vectơ, kí hiệu là $k\vec{a}$, được xác định như sau:
+	\begin{itemize}
+		\item Cùng hướng với vectơ $\vec{a}$ nếu $k>0$, ngược hướng với vectơ $\vec{a}$ nếu $k<0$.
+		\item Có độ dài bằng $|k| \cdot |\vec{a}|$.
+	\end{itemize}
+	\luuy{$0\cdot \vec{a}=\vec{0}$ và $k\cdot \vec{0}=\vec{0}$.}
+\immini{\textbf{Ví dụ:} Theo hình vẽ bên, thì $\vec{b}=3\vec{a}$; $\vec{c}=-2\vec{a}$; $\vec{c}=-\dfrac{2}{3}\vec{b}$.
+}{
+	\includegraphics{images/T12C2B6-7350b8f92a.png}}
+	\item \textbf{Hệ thức trung điểm, trọng tâm:}
+	\immini{
+	\begin{itemize}
+		\item [①] $I$ là trung điểm của đoạn thẳng $AB$ thì
+		\begin{itemize}
+			\item $\vec{IA}  + \vec{IB}  = \vec 0$;
+			\item $\vec{IA}=-\vec{IB}$; $\vec{AI}=\dfrac{1}{2}\vec{AB}$;...
+		\end{itemize}
+		\item [②] $G$ là trọng tâm của tam giác $ABC$ thì
+		\begin{itemize}
+			\item $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$;
+			\item $\vec{GA}=-\dfrac{2}{3}\vec{AK}$; $\vec{GA}=-2\vec{GK}$;...
+		\end{itemize}
+\end{itemize}}{
+	\includegraphics{images/T12C2B6-12ea5bdb92.png}}
+	\item \textbf{Nhận xét:}
+	\begin{itemize}
+		\item[①] Với hai véctơ $\vec{a}$ và $\vec{b}$ bất kỳ, với mọi số $h$ và $k$, ta luôn có
+		\begin{enumerate}[$\bullet$]
+			\item $k\left(\vec{a}+\vec{b}\right)=k\vec{a}+k\vec{b}$;
+			\item $\left(h+k\right)\vec{a}=h\vec{a}+k\vec{a}$;
+			\item $h\left(k\vec{a}\right)=\left(hk\right)\vec{a}$;
+			\item $1\cdot \vec{a}=\vec{a}$;
+			\item $\left(-1\right)\cdot\vec{a}=-\vec{a}$;
+			\item $k\vec{a}=\vec{0} \Leftrightarrow \left[\begin{aligned}&\vec{a}=\vec{0}\\& k=0\end{aligned}\right.$.
+		\end{enumerate}
+		\item[②] Hai véctơ $\vec{a}$ và $\vec{b}$ ($\vec{b}$ khác $\vec{0}$) cùng phương khi và chỉ khi có số $k$ sao cho $\vec{a}=k\vec{b}$.
+		\item[③] Ba điểm phân biệt $A$, $B$, $C$ thẳng hàng khi và chỉ khi có số $k \neq 0$ để $\vec{AB}=k\vec{AC}$.
+	\end{itemize}
+\end{enumerate}
+\subsubsection{Tích vô hướng của hai véc-tơ}
+\begin{enumerate}
+	\item \textbf{Góc giữa hai véctơ:}
+	\immini{
+			Trong không gian, cho $\vec{u}$ và $\vec{v}$ là hai véctơ khác $\vec{0}$. Lấy một điểm $A$ bất kỳ, gọi $B$ và $C$ là hai điểm sao cho $\vec{AB}=\vec{u}$, $\vec{AC}=\vec{v}$. Khi đó, ta gọi $\widehat{BAC}$ là góc giữa hai véctơ $\vec{u}$ và $\vec{v}$, ký hiệu $\left(\vec{u}, \vec{v}\right)$.
+			\luuy{$0^{\circ} \leq \left(\vec{u},\vec{v}\right) \leq 180^{\circ}$.}
+
+				\begin{itemize}
+					\item Nếu $\vec{u}$ cùng hướng với $\vec{v}$ thì $\left(\vec{u}, \vec{v}\right)=0^\circ$;
+					\item Nếu $\vec{u}$ ngược hướng với $\vec{v}$ thì $\left(\vec{u}, \vec{v}\right)=180^\circ$;
+					\item Nếu $\vec{u}$ vuông góc với $\vec{v}$ thì $\left(\vec{u}, \vec{v}\right)=90^\circ$.
+				\end{itemize}
+
+}{
+		\includegraphics{images/T12C2B6-d6c2ed7472.png}}
+	\item \textbf{Định nghĩa tích vô hướng của hai véc tơ:}
+	Trong không gian, cho hai véctơ $\vec{u}$ và $\vec{v}$ khác $\vec{0}$.\\
+	Tích vô hướng của hai véctơ $\vec{u}$ và $\vec{v}$ là một số, kí hiệu $\vec{u} \cdot \vec{v}$, được xác định bởi công thức
+	$\vec{u} \cdot \vec{v}=|\vec{u}| \cdot |\vec{v}| \cdot \cos (\vec{u}, \vec{v})$
+
+	\luuy{\begin{itemize}
+			\item[①] Trong trường hợp $\vec{u}=0$ hoặc $\vec{v}=0$, ta quy ước $\vec{u} \cdot \vec{v}=0$.
+			\item[②]  $\vec{u} \cdot \vec{u}=\vec{u}^2=|\vec{u}|^2$; \quad $\vec{u}^2 \geqslant 0$. $ \vec{u}^2 = 0 \Leftrightarrow \vec{u}=\vec{0}$.
+			\item[③]  Với hai véctơ $\vec{u}$, $\vec{v}$ khác $\vec{0}$, ta có $\cos (\vec{u},\vec{v}) = \dfrac{\vec{u} \cdot \vec{v}}{|\vec{u}| \cdot |\vec{v}|}$
+			\item[④]  Với hai véctơ $\vec{u}$, $\vec{v}$ khác $\vec{0}$, ta có $\vec{u} \perp \vec{v}  \Leftrightarrow \vec{u} \cdot \vec{v}= \vec{0}$.
+		\end{itemize}}
+	\item \textbf{TÍnh chất:} Với ba véctơ $\vec{a}$, $\vec{b}$, $\vec{c}$ và số thực $k$, ta có:
+	\begin{enumerate}[$\bullet$]
+		\item $\vec{a}  \cdot \vec{b}= \vec{b} \cdot \vec{a}$;
+		\item $\vec{a} \cdot \left( {\vec{b} + \vec{c}} \right) = \vec{a}  \cdot \vec{b} + \vec{a} \cdot \vec{c}$;
+		\item $(k\vec{a}) \cdot \vec{b}= k(\vec{a}  \cdot \vec{b}) = \vec{a} \cdot (k\vec{b})$.
+	\end{enumerate}
+\end{enumerate}

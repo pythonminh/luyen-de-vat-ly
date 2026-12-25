@@ -3,18 +3,54 @@
 % Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
 % Bài: Bài 1. Tính đơn điệu và cực trị của hàm số
 % Loại: Lý thuyết
-% File riêng, không trộn vào de.tex — thay nội dung khi soạn xong
 \input{../../../../_lenh/lythuyet.tex}
 
 \subsection{Lý thuyết}
-\subsubsection{Nội dung}
-\textit{Chưa soạn. Viết LaTeX vào file lt.tex này (cùng thư mục với de.tex).}
+\subsubsection{Tính đơn điệu của hàm số}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:} Cho hàm số $y=f(x)$ xác định trên $K$ ($K$ là khoảng, đoạn hoặc nửa khoảng).
+
 \begin{kienthuc}
-Các ý kiến thức cốt lõi của bài.
+\textbf{Ghi nhớ 1.} 
+	Hàm số đồng biến trên $K$ nếu
+	\[\forall x_1,\,x_2 \in K\colon x_1<x_2 \Rightarrow f(x_1)<f(x_2)\]
+	\begin{center}\includegraphics{images/T12C1B1-c7d46626a5.png}\end{center}\\
+Trên $K$, đồ thị là một "\textbf{đường đi lên}" khi xét từ trái sang phải.
 \end{kienthuc}
-\begin{emdahoc}
-\begin{itemize}\item \end{itemize}
-\end{emdahoc}
-\begin{emcothe}
-\begin{itemize}\item \end{itemize}
-\end{emcothe}
+
+\begin{kienthuc}
+\textbf{Ghi nhớ 2.} 
+		Hàm số nghịch biến trên $K$ nếu
+		\[\forall x_1,\,x_2 \in K\colon x_1<x_2 \Rightarrow f(x_1)>f(x_2)\]
+		\begin{center}\includegraphics{images/T12C1B1-33ff29cf97.png}\end{center}\\
+	Trên $K$, đồ thị là một "\textbf{đường đi xuống}" khi xét từ trái sang phải.
+\end{kienthuc}
+
+	\item \textbf{Liên hệ giữa đạo hàm và tính đơn điệu:}
+	Cho hàm số $y=f(x)$ có đạo hàm trên khoảng $(a;b)$.
+
+	\begin{itemize}
+		\item Nếu $y'\ge 0$, $\forall x \in (a;b)$ và dấu bằng chỉ xảy ra tại hữu hạn điểm thì hàm số $y=f(x)$ đồng biến trên $(a;b)$.
+		\item Nếu $y'\le 0$, $\forall x \in (a;b)$ và dấu bằng chỉ xảy ra tại hữu hạn điểm thì hàm số  $y=f(x)$ nghịch biến trên $(a;b)$.
+	\end{itemize}
+
+\end{enumerate}
+\subsubsection{Cực trị của hàm số}
+\begin{enumerate}
+	\item \textbf{Định nghĩa:} Cho hàm số $y=f(x)$ xác định và liên tục trên khoảng $(a ; b)$ ( $a$ có thể là $-\infty, b$ có thể là $+\infty)$ và điểm $x_0 \in(a ; b)$.
+
+	\begin{itemize}
+		\item Nếu tồn tại số $h>0$ sao cho $f(x)<f\left(x_0\right)$ với mọi $x \in\left(x_0-h ; x_0+h\right) \subset(a ; b)$ và $x \neq x_0$ thì ta nói hàm số $f(x)$ đạt cực đại tại $x_0$.
+		\item Nếu tồn tại số $h>0$ sao cho $f(x)>f\left(x_0\right)$ với mọi $x \in\left(x_0-h ; x_0+h\right) \subset(a ; b)$ và $x \neq x_0$ thì ta nói hàm số $f(x)$ đạt cực tiểu tại $x_0$.
+	\end{itemize}
+
+	\item \textbf{Định lý:} Giả sử hàm số $y=f(x)$ liên tục trên khoảng $(a ; b)$ chứa điểm $x_0$ và có đạo hàm trên các khoảng $\left(a ; x_0\right)$ và $\left(x_0 ; b\right)$. Khi đó:
+
+	\begin{itemize}
+		\item Nếu $f^{\prime}(x)<0$ với mọi $x \in\left(a ; x_0\right)$ và $f^{\prime}(x)>0$ với mọi $x \in\left(x_0 ; b\right)$ thì $x_0$ là một điểm cực tiểu của hàm số $f(x)$.
+		\item Nếu $f^{\prime}(x)>0$ với mọi $x \in\left(a ; x_0\right)$ và $f^{\prime}(x)<0$ với mọi $x \in\left(x_0 ; b\right)$ thì $x_0$ là một điểm cực đại của hàm số $f(x)$.
+	\end{itemize}
+
+	\item \textbf{Các tên gọi:}\\
+		\includegraphics{images/T12C1B1-76d98c7a7a.png}
+\end{enumerate}
