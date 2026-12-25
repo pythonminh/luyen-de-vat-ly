@@ -1,0 +1,46 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Loại: Lý thuyết
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Lý thuyết}
+Cho hàm số $y=f(x)$ xác định trên tập $\mathscr{D}$. Ta có
+\immini{\begin{itemize}
+		\item[①] $M$ là giá trị lớn nhất của hàm số nếu $\left\{\begin{aligned}&f(x) \le M,\forall x \in \mathscr{D}\\& \exists x_0 \in \mathscr{D}: f(x_0)=M.\end{aligned}\right.$\\
+		Kí hiệu $\max_{x \in \mathscr{D}}f(x)=M$
+		\vskip 0.5cm
+		\item[②] $n$ là giá trị nhỏ nhất của hàm số nếu $\left\{\begin{aligned}&f(x) \ge n,\forall x \in \mathscr{D}\\& \exists x_0 \in \mathscr{D}: f(x_0)=n.\end{aligned}\right.$\\
+		Kí hiệu $\min_{x \in \mathscr{D}}f(x)=n$
+\end{itemize}
+}{
+\includegraphics{images/T12C1B2-e689fbbdc0.png}}
+\luuy{\begin{itemize}
+		\item [①] Khi yêu cầu tìm max min của hàm số mà không nói rõ xét trên tập nào, thì ta hiểu là tìm max min trên miền xác định của hàm số đó.
+		\item [②] Để tìm max min của hàm số $y=f(x)$ trên miền $\mathscr{D}$, ta thường lập bảng biến thiên của hàm số $y=f(x)$ trên $\mathscr{D}$. Từ bảng biến thiên, ta kết luận:
+		\begin{itemize}
+			\item Điểm ở vị trí cao nhất $\longrightarrow$ Kết luận max;
+			\item Điểm ở vị trí thấp nhất $\longrightarrow$ Kết luận min.
+		\end{itemize}
+		\item [③] Để tìm max min của hàm số $y=f(x)$ trên đoạn $[a;b]$ (\textit{$f(x)$ liên tục trên đoạn $[a ; b]$ và có đạo hàm trên $(a ; b)$ (có thể trừ một số hữu hạn các điểm) và $f^{\prime}(x)=0$ chỉ tại một số hữu hạn các điểm trong $(a ; b)$}), thì ta có thể giải như sau:
+		\begin{itemize}
+			\item Giải $f'(x)=0$ tìm các nghiệm $x_0 \in (a;b)$;
+			\item Tìm các điểm $x_i\in (a;b)$ mà tại đó đạo hàm không xác định (nếu có).
+			\item Tính toán $f(a)$, $f(x_0)$, $f(x_i)$, $f(b)$ \quad ($\star$)
+			\item  Gọi $M$, $n$ lần lượt là số lớn nhất và số nhỏ nhất của các kết quả tính toán ở bước ($\star$) thì
+			\[M=\max_{[a;b]}f(x); \quad n=\min_{[a;b]}f(x)\]
+		\end{itemize}
+	\item [④] Ta có thể dùng các bất đẳng thức có sẵn để đánh giá biểu thức cần tìm max, min.
+	\begin{itemize}
+		\item Bất đẳng thức Cô-si cho hai số không âm $a$, $b$:
+		\[a+b \ge 2\sqrt{ab}\]
+		Dấu "=" xảy ra khi $a=b$.
+		\item  Bất đẳng thức Cô-si cho ba số không âm $a$, $b$, $c$:
+		\[a+b +c\ge 3\sqrt[3]{abc}\]
+		Dấu "=" xảy ra khi $a=b=c$.
+		\item  Bất đẳng thức Cô-si cho $n$ số không âm $a_1$, $a_2$,..., $a_n$:
+		\[a_1+a_2 +...+a_n \ge n\sqrt[n]{a_1a_2...a_n}\]
+		Dấu "=" xảy ra khi $a_1=a_2=...=a_n$.
+	\end{itemize}
+	\end{itemize}}

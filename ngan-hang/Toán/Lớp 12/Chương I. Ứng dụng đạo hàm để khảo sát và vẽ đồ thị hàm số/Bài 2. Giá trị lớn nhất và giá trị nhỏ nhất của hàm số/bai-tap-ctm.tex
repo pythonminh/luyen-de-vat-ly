@@ -1,0 +1,1234 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+% Số câu: 59
+% Nguồn: bộ CODE12-2024 (đã chuẩn hóa)
+
+\dangbt{Bài toán tìm max, min của hàm số $y=f(x)$ trên miền $\mathscr{D}$}
+
+\begin{bt}
+	% ID: T12C1B2-C001-TL
+	Tìm giá trị lớn nhất và nhỏ nhất (nếu có) của hàm số sau trên đoạn đã chỉ ra.
+	\begin{enumerate}[a)]
+		\item $f(x)=-x^3+3x^2+10$ trên đoạn $[-3;1]$.
+		\item $f(x)=\dfrac{x^3}{3}-2x^2+3x+1$ trên đoạn $[-3;2]$.
+		\item $f(x) = - 2x^4 + 4x^2 + 3$ trên đoạn $\left[0;2\right]$
+		\item $f(x)=\dfrac{2x+3}{x+1}$ trên đoạn $[0;4]$.
+		\item $f(x)=x+\dfrac{4}{x}$ trên khoảng $(0;+\infty)$;
+		\item $f(x)=3x+\dfrac{4}{x^2}$ trên $(0;+\infty)$.
+		\item $f(x)=\dfrac{2x^2+4x+5}{x^2+1}$ trên $\mathbb{R}$.
+		\item $f(x)=\sqrt{-x^2+2x}$ trên miền xác định.
+	\end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+	\item Hàm số liên tục trên $[-3;1]$. Ta có $f'(x)=-3x^2+6x$; $f'(x)=0 \,\Leftrightarrow \left[\begin{aligned}&x=0 \in [-3;1]\\&x=2 \notin [-3;1]\end{aligned}\right.$.\\
+	Ta có $f(-3)=64$, $f(0)=10$, $f(1)=12$. Suy ra, $\max\limits_{[-3;1]} f(x)=f(-3)=64$; $\min\limits_{[-3;1]} f(x)=f(0)=10$.
+
+	\item Hàm số liên tục trên $[-3;2]$
+	Ta có $f^{\prime}(x)=x^2-4x+3$; $f^{\prime}(x)=0\Leftrightarrow \left\{\begin{aligned}&x=1\\x=3\notin[-3;2]\end{aligned}\right.$.\\
+	$f(1)=\dfrac{7}{3}$, $f(3)=-35$, $f(2)=\dfrac{5}{3}$.\\
+	Vậy
+	$\max\limits_{[-3;2]}f(x)=\dfrac{7}{3}$ và
+	$\min\limits_{[-3;2]}f(x)=-35$.
+	\item Ta có $f'(x)=- 8x^3 + 8x =- 8x(x^2 - 1) =- 8x(x - 1)(x + 1)$.\\
+	Xét $f(0) = 3$, $f(1) = 5$ và $f(2) =- 13$.\\
+	Vậy
+	$\max\limits_{[0;2]}f(x)=5$ và
+	$\min\limits_{[0;2]}f(x)=-13$.
+	\item Hàm số đã cho liên tục trên đoạn $[0;4]$.\\
+	Ta có $y'=-\dfrac{1}{(x+1)^2} < 0$, $\forall x \in [0;4]$. Suy ra hàm số đã cho nghịch biến trên đoạn $[0;4]$.\\
+	Vậy $\max\limits_{[0;4]} y = y(0) = 3$ và $\min\limits_{[0;4]} y = y(4) = \dfrac{11}{5}$.
+
+	\item Xét hàm số $f(x)=x+\dfrac{4}{x}$ trên khoảng $(0;+\infty)$.\\
+	Đạo hàm $f'(x)=1-\dfrac{4}{x^2}=\dfrac{x^2-4}{x^2}$.\\
+	Cho $f'(x)=0 \Leftrightarrow x^2-4=0 \Leftrightarrow \left[\begin{aligned}&x=2\in(0;+\infty)\\&x=-2\notin(0;+\infty).\end{aligned}\right.$\\
+	Bảng biến thiên
+	\begin{center}
+		\includegraphics{images/T12C1B2-fa5ad9176b.png}
+	\end{center}
+	Căn cứ vào bảng biến thiên, ta có $\min\limits_{(0;+\infty)}f(x)=4$.
+
+	\item Áp dụng bất đẳng thức Cauchy cho $3$ số dương, ta có
+	\[y=\dfrac{3x}{2}+\dfrac{3x}{2}+\dfrac{4}{x^2} \geq 3\sqrt[3]{\dfrac{3x}{2}\cdot \dfrac{3x}{2}\cdot \dfrac{4}{x^2}}=3\sqrt[3]{9}.\]
+	Đẳng thức xảy ra khi $\dfrac{3x}{2}=\dfrac{4}{x^2} \Leftrightarrow x=\dfrac{2}{\sqrt[3]{2}}=2\sqrt[3]{2}$.
+
+	\item Tập xác định $\mathscr{D}= \mathbb{R}$.\\
+	Ta có $y'= \dfrac{-4x^2-6x+4}{(x^2+1)^2}$, \; $y'=0 \Leftrightarrow -4x^2-6x+4=0\Leftrightarrow \left[\begin{aligned}&x=-2\\&x=\dfrac{1}{2}.\end{aligned}\right.$
+	\begin{center}
+		\includegraphics{images/T12C1B2-4694da8d16.png}
+	\end{center}
+	Suy ra $M=6$ và $m=1$.
+
+	\item Hàm số $f(x)=\sqrt{-x^2+2x}$ liên tục trên $[0;2]$.\\
+	$f'(x)=\dfrac{1-x}{\sqrt{-x^2+2x}}$, $f'(x)=0 \Leftrightarrow x=1$.\\
+	Ta có $f(0)=0$, $f(2)=0$, $f(1)=1$.\\
+	Vậy $\max_{x\in [0;2]}f(x)=1$ và $\min_{x\in [0;2]}f(x)=0$.
+\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C002-TL
+	Tìm giá trị lớn nhất và nhỏ nhất của hàm số sau trên miền đã chỉ ra.
+	\begin{enumerate}[a)]
+		\item $y=x-\sin 2x$ trên đoạn $\left[-\dfrac{\pi}{2};\pi\right]$
+		\item $y = \mathrm{e}^{x^3 - 3x + 3}$ trên đoạn $[0; 2]$
+		\item $y=\mathrm{e}^{x}(x^{2}-3)$ trên đoạn $[-2;2]$
+		\item $y=\dfrac{\ln^2x}{x}$ trên đoạn $\left[1;\mathrm{e}^5\right]$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có
+			\begin{itemize}
+				\item $y'=1-2\cos 2x$.
+				\item $\left\{\begin{aligned}&x\in \left(-\dfrac{\pi}{2};\pi\right)\\& y'=0\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x\in \left(-\dfrac{\pi}{2};\pi\right)\\&\cos 2x=\dfrac{1}{2}\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x\in \left(-\dfrac{\pi}{2};\pi\right)\\&x=\pm \dfrac{\pi}{6}+k\pi\end{aligned}\right. \Leftrightarrow \left[\begin{aligned}&x=\pm\dfrac{\pi}{6}\\& x=\dfrac{5\pi}{6}.\end{aligned}\right.$
+				\item $f\left(-\dfrac{\pi}{2}\right)=-\dfrac{\pi}{2}$,  $f(\pi)=\pi$,
+				$f\left(-\dfrac{\pi}{6}\right)=-\dfrac{\pi}{6}+\dfrac{\sqrt{3}}{2}$,  $f\left(\dfrac{\pi}{6}\right)=\dfrac{\pi}{6}-\dfrac{\sqrt{3}}{2}$,  $f\left(\dfrac{5\pi}{2}\right)=\dfrac{5\pi}{6}+\dfrac{\sqrt{3}}{2}$.
+			\end{itemize}
+			Vậy giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=x-\sin 2x$ trên đoạn $\left[-\dfrac{\pi}{2};\pi\right]$ lần lượt là $\dfrac{5\pi+3\sqrt{3}}{6}$ và $-\dfrac{\pi}{2}$.
+			\item Ta có $y' = (3x^2 - 3)\cdot \mathrm{e}^{x^3 - 3x + 3}$.\\
+			$y' = 0 \Leftrightarrow 3x^2 - 3 = 0 \Leftrightarrow x = 1$ do $x \in [0;2]$.\\
+			Khi đó $y(0) = \mathrm{e}^3$; $y(2) = \mathrm{e}^5$; $y(1) = \mathrm{e}$.
+			Vậy $ \max \limits_{[0; 2]} y = \mathrm{e}^5 $ khi $x = 2$.
+			\item Ta có $y'=\mathrm{e}^x(x^2+2x-3)=0\Leftrightarrow \left[\begin{aligned}&x=-3\\ &x=1\end{aligned}\right.$.
+			Xét các giá trị: $f(-2)=\mathrm{e}^{-2}$; $f(1)=-2\mathrm{e}$; $f(2)=\mathrm{e}^2$, từ đó suy ra $y_{\min}=-2\mathrm{e}$.
+			\item $y'=\dfrac{2\ln x-\ln^2x}{x^2}$, $y'=0\Leftrightarrow \left[\begin{aligned}
+				& \ln x=0 \\
+				& \ln x=2 \\\end{aligned}\right. \Leftrightarrow \left[\begin{aligned}
+				& x=1 \\
+				& x=\mathrm{e}^2. \\\end{aligned}\right.$\\
+			Tính $y(1)=0$, $y(\mathrm{e}^2)=\dfrac{4}{\mathrm{e}^2}\approx 0{,}54$, $y(\mathrm{e}^5)=\dfrac{9}{\mathrm{e}^5}\approx 0{,}16$.\\
+			Vậy $\max\limits_{x \in \left[1;\mathrm{e}^5\right]}y=\dfrac{4}{\mathrm{e}^2}$
+	\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C003-TL
+	Tìm giá trị lớn nhất và nhỏ nhất (nếu có) của hàm số sau trên miền đã chỉ ra.
+	\begin{enumerate}[a)]
+		\item $f(x)=\dfrac{5\sin x+1}{\sin x+2}$ trên đoạn $\left[0;\dfrac{\pi}{6}\right]$.
+		\item $ y=\cos^3x +2\sin^2x+\cos x$ trên miền xác định.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Đặt $t=\sin x,\; x\in \left[0;\dfrac{\pi}{6}\right]\Rightarrow t \in \left[0;\dfrac{1}{2}\right]$.\\
+			Ta được hàm số $y=g(t)=\dfrac{5t+1}{t+2}$.\\
+			$g'(t)=\dfrac{9}{(t+2)^2}>0,\forall t \in \left[0;\dfrac{1}{2}\right]$.\\
+			Vì $g(0)=\dfrac{1}{2}$, $g\left(\dfrac{1}{2}\right)=\dfrac{7}{5}$ nên $\min\limits_{\left[0;\tfrac{1}{2}\right]}g(t)=g(0)=\dfrac{1}{2}.$\\
+			Vậy $\min\limits_{\left[0;\tfrac{\pi}{6}\right]}f(x)=\min\limits_{\left[0;\tfrac{1}{2}\right]}g(t)=\dfrac{1}{2}$
+			\item Ta có $ y=\cos^3x +2\sin^2x+\cos x =\cos^3x +2(1-\cos^2x)+\cos x =\cos^3x-2\cos^2x+\cos x+2$.\\
+			Đặt $ t=\cos x,\, t\in [-1;1] $. Ta được $ f(t)=t^3-2t^2 +t+2$.\\
+			Ta có $ f'(t)=3t^2-4t+1;\,y'=0\Leftrightarrow \left[\begin{aligned}&t=1\in[-1;1]\\&t=\dfrac{1}{3}\in[-1;1].\end{aligned}\right. $\\
+			Mà $f\left(-1\right)=-2$, $ f\left(\dfrac{1}{3}\right)=\dfrac{58}{27} $, $f(1)=2$ nên $\max\limits_{x\in \mathbb{R}}y=\max\limits_{\left[-1;1\right]}f(t)=\dfrac{58}{27}$
+			\item
+			\item
+	\end{enumerate}}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B2-C004-TN
+	\immini
+	{Hàm số $y=f(x)$ liên tục trên đoạn $[-1;3]$ và có bảng biến thiên như sau.\\
+		Gọi $M$ là giá trị lớn nhất của hàm số $y=f(x)$ trên đoạn $[-1;3]$. Khẳng định nào sau đây là khẳng định đúng?
+		\choice
+		{\True $M=f(0)$}
+		{$M=f(-1)$}
+		{$M=f(3)$}
+		{$M=f(2)$}
+	}
+	{\includegraphics{images/T12C1B2-a040e3e2b6.png}}
+	\loigiai
+	{Dựa vào bảng biến thiên ta có $M=f(0)=5$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C005-TN
+	\immini{Cho hàm số $f(x)$ liên tục trên đoạn $[-1;5]$ và có đồ thị như hình vẽ bên. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên $[-1;5]$. Giá trị của $M+m$ bằng
+		\choice
+		{$5$}
+		{$6$}
+		{$3$}
+		{\True $1$}
+	}{
+		\includegraphics{images/T12C1B2-71fb7cd4be.png}
+	}
+	\loigiai{
+		Dựa vào đồ thị, suy ra $m=\min\limits_{[-1;5]} f(x)=f(-1)=-2$, $M=\max\limits_{[-1;5]} f(x)=f(4)=3$.\\
+		Do đó $M+m=3-2=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C006-TN
+	\immini{Cho hàm số $y=f(x)$ có đồ thị là đường cong ở hình bên. Tìm giá trị nhỏ nhất $m$ của hàm số $y=f(x)$ trên đoạn $[-1;1] $.
+		\choice
+		{$m=2 $}
+		{\True $m=-2 $}
+		{$m=1 $}
+		{$m=-1 $}}{
+		\includegraphics{images/T12C1B2-c38ecc533f.png}}
+	\loigiai{
+		Dựa vào đồ thị ta có giá trị nhỏ nhất của hàm số trên đoạn $[-1;1] $ bằng $-2$.
+
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C007-TN
+	Cho hàm số $y=f(x)$ có bảng biến thiên trên đoạn $[-2;3]$ như hình bên dưới.
+	\begin{center}
+		\includegraphics{images/T12C1B2-96cfb72a94.png}
+	\end{center}
+	Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên đoạn $[-1;3]$. Giá trị của biểu thức $M-m$ là
+	\choice
+	{$5$}
+	{\True $7$}
+	{$-1$}
+	{$3$}
+	\loigiai{
+		Dựa vào bảng biến thiên ta thấy giá trị lớn nhất của hàm số là $M=5$ và giá trị nhỏ nhất của hàm số là $m=-2$ nên $M-m=7$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C008-TN
+	Giá trị lớn nhất và nhỏ nhất của hàm số $y=x^3-12x+1$ trên đoạn $[-2;3]$ lần lượt là
+	\choice
+	{\True $17$, $-15$}
+	{$10$, $-26$}
+	{$-15$, $17$}
+	{$6$, $-26$}
+	\loigiai{
+		Ta có $y'=3x^2-12$, do đó $y'=0\Leftrightarrow 3x^2-12=0\Leftrightarrow x=\pm 2\in [-2;3]$.\\
+		Mặt khác $f(-2)=17$, $f(2)=-15$, $f(3)=-8$.\\
+		Vậy giá trị lớn nhất và nhỏ nhất cần tìm lần lượt là $17$, $-15$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C009-TN
+	Gọi $ M, m $ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $ y = x^3 + 3x^2 - 9x + 1 $ trên $ [-4;4] $. Tính tổng $ M + m. $
+	\choice
+	{$ 12 $}
+	{$ 98 $}
+	{$ 17 $}
+	{\True $ 73 $}
+	\loigiai
+	{
+		Ta có $ y' = 3x^2 + 6x - 9 = 0 \Leftrightarrow \left[\begin{aligned}&x = 1\\ &x = -3.\end{aligned}\right. $\\
+		Khi đó: $ y(-4) = 21 $,\, $ y(-3) = 28, $
+		\, $ y(1) = -4, $
+		\, $ y(4) = 77. $\\
+		Do đó $ M + m = 77 + (-4) = 73. $
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C010-TN
+	Giá trị lớn nhất của hàm số $f(x)=-x^4+12x^2+1$ trên đoạn $\left[ -1;2\right] $ bằng
+	\choice
+	{\True $33$}
+	{$37$}
+	{$12$}
+	{$1$}
+	\loigiai{
+		Hàm số $f(x)=-x^4+12x^2+1$ liên tục trên đoạn $\left[ -1;2\right] $.\\
+		Ta có $f'(x)=-4x^3+24x=-4x(x^2-6)$.\\
+		$f'(x)=0 \Leftrightarrow \left[\begin{aligned}& x=-\sqrt{6} \notin \left[ -1;2\right] \\ &x=0 \in \left[ -1;2\right] \\&x=\sqrt{6} \notin \left[ -1;2\right]. \end{aligned}\right.$\\
+		Ta có $f(-1)=12; f(0)=1; f(2)=33$.\\
+		Vậy $\max\limits_{\left[ -1;2\right] } f(x)=33$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C011-TN
+	Giá trị lớn nhất của hàm số $y=x^4-3x^2+2$ trên đoạn $\left[ 0;3\right] $ bằng
+	\choice
+	{ $ 57 $}
+	{\True $ 56 $}
+	{$ 54$}
+	{$ 55 $}
+	\loigiai{
+		Hàm số $y$ liên tục trên đoạn $\left[ 0;3\right] $ và có đạo hàm $y'=4x^3-6x$.\\
+		Ta có $y'=0 \Leftrightarrow 4x^3-6x=0 \Leftrightarrow \left[\begin{aligned}& x=0 \in \left[ 0;3\right]  \\&x=\sqrt{\dfrac{3}{2}} \in \left[ 0;3\right]\\ & x=- \sqrt{\dfrac{3}{2}}\notin \left[ 0;3\right].\end{aligned}\right.$\\
+		Ta có $y(0)=2$, $y(3)=56$, $y\left(\sqrt{\dfrac{3}{2}}\right) =-\dfrac{1}{4} $.\\
+		Do đó giá trị lớn nhất của hàm số $y=x^4-3x^2+2$ trên đoạn $\left[ 0;3\right] $ bằng $56$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C012-TN
+	% Mức: NB
+	% ID6: [2D1Y3-1]
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{x-1}{x+1}$ trên đoạn $[0;3]$ là
+	\choice
+	{$\min\limits_{[0;3]}y=\dfrac{1}{2}$}
+	{$\min\limits_{[0;3]}y=-3$}
+	{$\min\limits_{[0;3]}y=1$}
+	{\True $\min\limits_{[0;3]}y=-1$}
+	\loigiai{
+		Trên đoạn $[0;3]$ hàm số luôn xác định.\\
+		Ta có $y'=\dfrac{2}{(x+1)^2}>0$, $\forall x \in [0;3]$ nên hàm số đã cho đồng biến trên đoạn $[0;3]$.\\
+		Do đó $\min\limits_{[0;3]}y=y(0)=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C013-TN
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{2x+3}{x+1}$ trên đoạn $[0;4]$ là
+	\choice
+	{$2$}
+	{$\dfrac{7}{5}$}
+	{$3$}
+	{\True $\dfrac{11}{5}$}
+	\loigiai
+	{
+		Ta có $y'=\dfrac{-1}{(x+1)^2}<0$ nên $\min\limits_{[0;4]} y=y(4)=\dfrac{11}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C014-TN
+	% Mức: TH
+	Giá trị lớn nhất của hàm số $y=\dfrac{x^2-3x+3}{x-1}$ trên đoạn $\left[-2;\dfrac{1}{2}\right]$ bằng
+	\choice
+	{$4$}
+	{\True $-3$}
+	{$-\dfrac{7}{2}$}
+	{$-\dfrac{13}{3}$}
+	\loigiai{
+		Ta có $y'=\dfrac{x^2-2x}{(x-1)^2}$. Xét $y'=0\Leftrightarrow  x^2-2x=0\Leftrightarrow \left[\begin{aligned}&x=0\in \left[-2;\dfrac{1}{2}\right]\\&x=2\notin\left[-2;\dfrac{1}{2}\right]\end{aligned}\right.$.\\
+		Ta có $y(0)=-3$, $y(-2)=\dfrac{-13}{3}$, $y\left(\dfrac{1}{2}\right)=\dfrac{-7}{2}$.\\
+		Suy ra $\underset{x\in \left[-2;\dfrac{1}{2}\right]}{\max y}=-3$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C015-TN
+	Giá trị lớn nhất của hàm số $y=\sqrt{4-x^2}$ là
+	\choice
+	{$M=-2$}
+	{\True $M=2$ }
+	{$M=4$}
+	{$M=0$}
+	\loigiai
+	{
+		Tập xác định: $\mathscr{D}=\left[-2;2\right]$.\\
+		Đạo hàm $y'=\dfrac{-x}{\sqrt{4-x^{2}}}$; $y'=0 \Leftrightarrow x=0 \in \left[-2;2\right]$.\\
+		Ta có $y(2)=y(-2)=0$; $y(0)=2$.\\
+		Vậy giá trị lớn nhất của hàm số đã cho bằng $2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C016-TN
+	% Mức: TH
+	% ID6: [2D1B3-1]
+	Tìm giá trị lớn nhất $M$ của hàm số $y=\sqrt{7+6x-x^2}$.
+	\choice
+	{\True $M=4$}
+	{$M=\sqrt{7}$}
+	{$M=7$}
+	{$M=3$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=[-1;7]$.\\
+		$y'=\dfrac{-x+3}{\sqrt{7+6x-x^2}}$.\\
+		Cho $y'=0\Leftrightarrow x= 3\in \mathscr{D}$.\\
+		Có $y(3)=4, y(-1)=0, y(7)=0$. Vậy $M=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C017-TN
+	% Mức: TH
+	% ID6: [2D2B4-4]
+	Tính giá trị lớn nhất của hàm số $y=x-\ln x$ trên $\left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+	\choice
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=1$}
+	{\True $\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}-1$}
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}$}
+	{$\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\dfrac{1}{2}+\ln 2$}
+	\loigiai{
+		Hàm số $y=x-\ln x$liên tục trên đoạn $\left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+		Ta có $y'=1-\dfrac{1}{x}\Rightarrow y'=0\Leftrightarrow x=1\in \left[\dfrac{1}{2};\mathrm{e}\right]$.\\
+		Do $y\left(\dfrac{1}{2}\right)=\dfrac{1}{2}+\ln 2$; $y(\mathrm{e})=\mathrm{e}-1$; $y(1)=1$ nên $\max\limits_{x \in \left[\frac{1}{2};\mathrm{e}\right]}y=\mathrm{e}-1$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C018-TN
+	Gọi $M, N$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số $y = x^2 - 4\ln (1 - x)$ trên đoạn $[-2;0]$. Tính $M - N$.
+	\choice
+	{$M - N = 4\ln 2$}
+	{$M - N = -1$}
+	{\True $M - N = 4\ln 2 -1$}
+	{$M - N = 4\ln 3 -4$}
+	\loigiai{
+		Tập xác định: $\mathscr{D} = (-\infty;1)$.\\
+		Ta có $y' = 2x + \dfrac{4}{1 - x} = \dfrac{-2x^2 + 2x + 4}{1 - x}$.\\
+		Khi đó $y' = 0 \Leftrightarrow -2x^2 + 2x + 4 = 0 \Leftrightarrow \left[\begin{aligned}&x = -1 \quad \text{(nhận)} \\&x = 2 \quad \text{(loại)}. \end{aligned}\right.$\\
+		Khi đó $\left\{\begin{aligned}& y(-2) = 4 - 4\ln 3 \approx -0{,}4 \\& y(-1) = 1 - 4\ln 2  \approx -1{,}7\\& y(0) = 0.\end{aligned}\right. \Rightarrow M = 0, N = 1 -4\ln 2$\\
+		Vậy $M - N = 4\ln 2 -1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C019-TN
+	Cho hàm số $f(x)$ nghịch biến trên $\mathbb{R}$. Giá trị nhỏ nhất của hàm số $g(x)=\mathrm{e}^{3x^2-2x^3}-f(x)$ trên đoạn $[0;1]$ bằng
+	\choice
+	{$\mathrm{e}-f(1)$}
+	{$f(1)$}
+	{$f(0)$}
+	{\True $1-f(0)$}
+	\loigiai{
+		Ta có $g'(x)=(6x-6x^2)\mathrm{e}^{3x^2-2x^3}-f'(x)$.\\
+		Trên đoạn $[0;1]$ thì $6x-6x^2\ge 0$, $f'(x)\le 0$ nên $g'(x)\ge 0$, suy ra hàm số $g(x)$ đồng biến, suy ra giá trị nhỏ nhất là $g(0)=1-f(0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C020-TN
+	\immini{Cho hàm số $y=f(x)$ xác định và liên tục trên đoạn $\left[0;\dfrac{7}{2}\right]$, có
+		đồ thị của hàm số $y=f'(x)$ như hình vẽ. Hỏi hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[0;\dfrac{7}{2}\right]$ tại điểm $x_0$ nào dưới đây?
+		\choice
+		{\True $x_0=3$}
+		{$x_0=2$}
+		{$x_0=1$}
+		{$x_0=0$}
+	}
+	{\includegraphics{images/T12C1B2-83df65d3d2.png}}
+	\loigiai{
+		Từ đồ thị hàm số ta có $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=1\\&x=3.\end{aligned}\right.$\\
+		Bảng biến thiên của hàm số $y=f(x)$ trên đoạn $\left[0;\dfrac{7}{2}\right]$
+		\begin{center}
+			\includegraphics{images/T12C1B2-0f176429c4.png}
+		\end{center}
+		Từ bảng biến thiên ta có hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[0;\dfrac{7}{2}\right]$ tại điểm $x_0=3.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C021-TN
+	% Mức: VD
+	% ID6: [2D1K3-1]
+	\immini{Cho hàm số $y=f(x)$, biết hàm số $y=f'(x)$ có đồ thị như hình vẽ dưới đây. Hàm số $y=f(x)$ đạt giá trị nhỏ nhất trên đoạn $\left[\dfrac{1}{2};\dfrac{3}{2} \right]$ tại điểm nào sau đây?
+
+		\choice
+		{$x=\dfrac{3}{2}$}
+		{$x=\dfrac{1}{2}$}
+		{\True $x=1$}
+		{$x=0$}}{\includegraphics{images/T12C1B2-45298535bf.png}}
+	\loigiai{
+		Dựa vào đồ thị hàm số $y=f'(x)$. Ta có bảng biến thiên
+		\begin{center}\includegraphics{images/T12C1B2-dc1a499304.png}
+		\end{center}
+		Suy ra hàm số đạt giá trị nhỏ nhất trên $\left[\dfrac{1}{2};\dfrac{3}{2} \right]$ tại $x=1$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C022-TN
+	\immini{ Cho hàm số $f(x)$ có đồ thị của hàm số $y=f'(x)$ như hình vẽ. Biết $f(0)+f(1)-2f(2)=f(4)-f(3)$. Giá trị nhỏ nhất $m$, giá trị lớn nhất $M$ của hàm số $f(x)$ trên đoạn $[0;4]$ là
+		\choice
+		{$m=f(4)$, $M=f(1)$}
+		{\True $m=f(4)$, $M=f(2)$}
+		{$m=f(1)$, $M=f(2)$}
+		{$m=f(0)$, $M=f(2)$}
+	}{
+		\includegraphics{images/T12C1B2-7ecf701151.png}
+	}
+	\loigiai{
+		Từ đồ thị hàm số $y=f'(x)$ ta suy ra $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=0\\&x=2.\end{aligned}\right.$\\
+		Ta có bảng biến thiên:
+		\begin{center}\includegraphics{images/T12C1B2-2af9abfc73.png}\end{center}
+		Từ bảng biến thiên ta thấy $M=f(2)$.\\
+		Mặt khác, từ bảng biến thiên ta có $\left\{\begin{aligned}&f(1)<f(2)\\&f(3)<f(2)\end{aligned}\right.\Rightarrow f(1)+f(3)<2f(2)$.\\
+		Do đó $f(4)=f(0)+f(1)+f(3)-2f(2)<f(0)+f(2)+f(2)-2f(2)=f(0) \Rightarrow m=f(4)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C023-TN
+	Giá trị lớn nhất, giá trị nhỏ nhất của hàm số $y={\sin}^3x-3{\sin}^2x+2$ lần lượt là $M$, $m$. Tổng $M+m$ bằng
+	\choice
+	{\True $0$}
+	{$4$}
+	{$1$}
+	{$3$}
+	\loigiai{
+		Đặt $t=\sin x \, (-1\le t\le 1)$. Ta có $y=f(t)=t^3-3t^2+2 \, (-1\le t\le 1)$.\\
+		$y'=3t^2-6t=0\Leftrightarrow\left[\begin{aligned}&t=0\in \left[-1;1\right]\\&t=2\notin \left[-1;1\right].\end{aligned}\right.$\\
+		Ta có $f(-1)=-2,\,f(1)=0, \,f(0)=2$. Vậy $M=2$ và $m=-2\Rightarrow M+m=0$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C024-TN
+	Giá trị nhỏ nhất của hàm số $f(x)=(x+1)(x+2)(x+3)(x+4)+2019$ là
+	\choice
+	{$2017$}
+	{$2020$}
+	{\True $2018$}
+	{$2019$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}$.\\
+		Biến đổi $f(x)=(x+1)(x+2)(x+3)(x+4)+2019=(x^2+5x+4)(x^2+5x+6)+2019$.\\
+		Đặt $t=x^2+5x+4\Rightarrow t=\left( x+\dfrac{5}{2} \right)^2-\dfrac{9}{4}\Rightarrow t\ge-\dfrac{9}{4}\,\forall x\,\in \,\mathbb{R}$.\\
+		Hàm số đã cho trở thành $f(x)=t^2+2t+2019=(t+1)^2+2018\ge 2018 \,\forall t\ge -\dfrac{9}{4}$.\\
+		Vậy giá trị nhỏ nhất của hàm số đã cho bằng $2018$ tại $t=-1\in \left[-\dfrac{9}{4};+\infty \right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C025-DS
+	% Mức: NB
+	Cho hàm số $y=f(x)$ là hàm số liên tục trên $\mathbb{R}$ và có bảng biến thiên như hình vẽ dưới đây.
+		\begin{center}
+			\includegraphics{images/T12C1B2-e6c1d51d63.png}
+		\end{center}
+	Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{\True Cực đại của hàm số là $4$}
+		{\True Cực tiểu của hàm số là $3$}
+		{\True $\max\limits_{\mathbb{R}}{y}=4$}
+		{$\min\limits_{\mathbb{R}}{y}=3$}
+	\loigiai{
+		Từ bảng biến thiên ta thấy $\lim\limits_{x\to+\infty}f(x)=-\infty$ nên hàm số không có giá trị nhỏ nhất trên $\mathbb{R}.$}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C026-DS
+	\immini{Hình bên cho biết sự thay đổi của nhiệt độ ở một thành phố trong một ngày. Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{Nhiệt độ cao nhất trong ngày là $28^{\circ} \mathrm{C}$}
+		{\True Nhiệt độ thấp nhất trong ngày là $20^{\circ} \mathrm{C}$}
+		{\True Thời điểm có nhiệt độ cao nhất trong ngày là lúc $16$ giờ}
+		{\True Thời điểm có nhiệt độ thấp nhất trong ngày là lúc $4$ giờ}
+	}{\includegraphics{images/T12C1B2-115f1abcde.png}
+	}
+	\loigiai{}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C027-DS
+	\immini{Cho hàm số $y=f\left(x\right)$ có đạo hàm $y=f'\left(x\right)$ liên tục trên $\mathbb{R}$ và đồ thị của hàm số $f'\left(x\right)$ trên đoạn $\left[-2;6\right]$ như hình vẽ bên. 	Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{$\max\limits_{\left[-2;6\right]}f\left(x\right)=f\left(-1\right)$}
+		{$\max\limits_{\left[-2;6\right]}f\left(x\right)=f\left(6\right)$}
+		{$\max\limits_{\left[-2;6\right]}f\left(x\right)=f\left(-2\right)$}
+		{\True $\max\limits_{\left[-2;6\right]}f\left(x\right)=\max\left\{ f\left(-1\right),f\left(6\right)\right\}$}
+	}{
+		\includegraphics{images/T12C1B2-1252bec149.png}
+	}
+	\loigiai{
+		\begin{center}
+			\includegraphics{images/T12C1B2-4e5890754d.png}
+		\end{center}
+		Dựa vào bảng biến thiên, ta thấy
+		\begin{itemize}
+			\item Hàm số đồng biến trên $\left( { - 2; - 1} \right)$ và $\left( {2;6} \right)$ do $f'\left( x \right) > 0$, suy ra
+			\begin{center}
+				$f\left( { - 1} \right) > f\left( { - 2} \right)$ và $f\left( 6 \right) > f\left( 2 \right)$ (1).
+			\end{center}
+			\item Hàm số nghịch biến trên $\left( { - 1;2} \right)$ do $f'\left( x \right) < 0$, suy ra
+			\begin{center}
+				$f\left( { - 1} \right) > f\left( 2 \right)$  $ (2) $.
+			\end{center}
+		\end{itemize}
+		Từ $ (1) $, $ (2) $ suy ra $\mathop {\max }\limits_{\left[ { - 2;6} \right]} f\left( x \right) = \max \left\{ {f\left( { - 2} \right),f\left( { - 1} \right),f\left( 2 \right),f\left( 6 \right)} \right\} = \max \left\{ {f\left( { - 1} \right),f\left( 6 \right)} \right\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C028-DS
+	\immini
+	{
+		Cho hàm số $f(x)$ có đạo hàm là $f'(x)$. Đồ thị $y=f'(x)$ được cho như hình vẽ. Biết rằng $f(0)+f(3)=f(2)+f(5)$. Xét tính đúng, sai của các khẳng định sau:
+		\choiceTF
+		{Hàm số nghịch biến trên khoảng $(-\infty;0)$}
+		{\True Hàm số nghịch biến trên khoảng $(0;2)$}
+		{$\min\limits_{[0;5]}f(x)=f(0)$ và $\max\limits_{[0;5]}f(x)=f(5)$}
+		{\True $\min\limits_{[0;5]}f(x)=f(2)$ và $\max\limits_{[0;5]}f(x)=f(5)$}
+	}
+	{
+		\includegraphics{images/T12C1B2-24b1da5f37.png}
+	}
+	\loigiai
+	{
+		Bảng biến thiên của hàm số trên đoạn $[0;5]$
+		\begin{center}
+			\includegraphics{images/T12C1B2-996ef418a2.png}
+		\end{center}
+		Từ bảng biến thiên suy ra $\min\limits_{[0;5]}f(x)=f(2)$ và $\max\limits_{[0;5]}f(x)=\max\{f(0);f(5)\}$.\\
+		Theo bảng biến thiên thì $f(3)>f(2)$ nên $f(3)-f(2)>0$.\\
+		Theo giả thiết, ta có
+		\[f(0)+f(3)=f(2)+f(5) \Leftrightarrow f(5)=f(0)+\left[f(3)-f(2)\right]>f(0).\]
+		Suy ra $\max\limits_{[0;5]}f(x)=f(5)$.\\
+		Vậy $\min\limits_{[0;5]}f(x)=f(2)$ và $\max\limits_{[0;5]}f(x)=f(5)$.
+	}
+\end{ex}
+
+\dangbt{Bài toán max, min có chứa tham số $m$}
+
+\begin{bt}
+	% ID: T12C1B2-C029-TL
+	Tìm tất cả giá trị của tham số $m$ để
+	\begin{enumerate}[a)]\item giá trị lớn nhất của hàm số $f(x)= - x^3 -3x^2 +m$ trên $[-1;1]$ bằng $0$.
+		\item giá trị nhỏ nhất của hàm số $ f(x)=\dfrac{x+5m}{x-3} $ trên $[1;2]$ bằng $4$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Hàm số liên tục và xác định trên đoạn $[-1;1]$.\\
+			Ta có $f'(x)= -3x^2 -6x$.\\
+			Cho $f'(x)=0 \Leftrightarrow \left[\begin{aligned}& x=0 \in [-1;1]\\& x= -2 \notin [-1;1].\end{aligned}\right.$\\
+			Xét $f(-1)= -2 + m $; $f(1)= -4 + m$.\\
+			Suy ra $\max_{[-1;1]} f(x) = -2 + m$.\\
+			Theo đề bài, $-2+ m=0 \Leftrightarrow m=2.$
+			\item Ta có $ y'=\dfrac{-3-5m}{(x-3)^2} $.
+			\begin{itemize}
+				\item Trường hợp $ -3-5m>0\Leftrightarrow m<-\dfrac{3}{5}$\\
+				$\Rightarrow y'>0 $ thì $ \min_{[1;2]}y=y(1)\Leftrightarrow -\dfrac{1}{2}(1+5m)=4\Leftrightarrow m=-\dfrac{9}{5}$ (nhận vì $ -\dfrac{9}{5}<-\dfrac{3}{5} $).
+				\item Trường hợp $ -3-5m<0\Leftrightarrow m>-\dfrac{3}{5}$\\
+				$ \Rightarrow y'<0 $ thì $ \min_{[1;4]}y=y(2)\Leftrightarrow -(2+5m)=4\Leftrightarrow m=-\dfrac{6}{5} $ (loại vì $ -\dfrac{6}{5}<-\dfrac{3}{5} $).
+			\end{itemize}
+			Vậy  $m=-\dfrac{9}{5}$.
+		\end{enumerate}
+		}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B2-C030-TN
+	Cho hàm số $f(x) = 2x^3 -3x^2 + m$ thoả mãn $\min_{[0;5]} f(x) = 5$. Khi đó giá trị của $m$ bằng
+	\choice
+	{$10 $}
+	{$ 5$}
+	{\True $ 6$}
+	{$ 7$}
+	\loigiai{
+		Ta có $f'(x)= 6x^2 -6x$.\\
+		Cho $f'(x)=0 \Leftrightarrow \left[\begin{aligned}&x=0 \in [0;5] \\& x=1 \in [0;5].\end{aligned}\right.$\\
+		Xét $f(0)= m$; $f(1)= -1+ m$; $f(5)= 175 +m$.\\
+		Suy ra $\min_{[0;5]} f(x)= -1+m$.\\
+		Theo giả thiết $-1+ m= 5 \Leftrightarrow m=6$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C031-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x) = 3x^3 - 4x^2 + 2(m - 10)$ trên đoạn $[1; 3]$ bằng $-5$.
+	\choice
+	{$m = \dfrac{15}{2}$}
+	{$m = - 15$}
+	{\True $m = 8$}
+	{$m = -8$}
+	\loigiai{
+		$\bullet$ $f'(x) = 9x^2-8x$. Ta có $f'(x) = 0 \Leftrightarrow \left[\begin{aligned}&x = 0\\&x = \dfrac{8}{9}.\end{aligned}\right.$\\
+		$\bullet$ Ta có bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-c7836c0ef8.png}
+		\end{center}
+		$\bullet$ Giá trị nhỏ nhất của $f(x)$ trên đoạn $[1;3]$ bằng $-5 \Leftrightarrow 2m - 21 = -5 \Leftrightarrow m= 8$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C032-TN
+	Tìm $m$ để giá trị nhỏ nhất của hàm số $f(x)=\dfrac{x-m^2+m}{x+1}$ trên đoạn $[0;1]$ bằng $-2$.
+	\choice
+	{$\left[\begin{aligned}&m=1\\&m=-2\end{aligned}\right.$}
+	{$\left[\begin{aligned}&m=1\\&m=2\end{aligned}\right.$}
+	{$m=\dfrac{1\pm\sqrt{21}}{2}$}
+	{\True $\left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$}
+	\loigiai{
+		$\mathscr{D}=\mathbb{R}\setminus\{-1\}$.\\
+		Ta có $f'(x)=\dfrac{m^2-m+1}{(x+1)^2}>0$, $\forall x\in\mathscr{D}$.\\
+		Khi đó $\min\limits_{x\in[0;1]}f(x)=f(0)\Leftrightarrow -2=-m^2+m\Leftrightarrow \left[\begin{aligned}&m=-1\\&m=2\end{aligned}\right.$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C033-TN
+	Hàm số $y=\dfrac{x-m}{x+2}$ thỏa mãn $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=\dfrac{7}{6}$. Hỏi giá trị $m$ thuộc khoảng nào trong các khoảng dưới đây?
+	\choice
+	{$(2;+\infty)$}
+	{$(0;2)$}
+	{$(-\infty;-1)$}
+	{\True $(-1;0)$}
+	\loigiai{
+		Do hàm số $y=\dfrac{x-m}{x+2}$ luôn đơn điệu trên đoạn $[0;3]$.\\
+		Do đó $\min \limits_{x\in[0;3]}y+\max \limits_{x\in[0;3]}y=y(0)+y(3)=\dfrac{-m}{2}+\dfrac{3-m}{5}=\dfrac{7}{6}\Leftrightarrow\dfrac{-7m}{10}=\dfrac{17}{30}\Leftrightarrow m=\dfrac{-17}{21}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C034-TN
+	Cho hàm số $y=\dfrac{x+m}{x+1}$ ($m$ là tham số thực) thỏa mãn $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{\True $m>4$}
+	{$m\le 0$}
+	{$0<m\le 2$}
+	{$2<m\le 4$}
+	\loigiai{
+		Tập xác định $\mathscr{D}=\mathbb{R}$.\\
+		Ta có $y'=\dfrac{1-m}{(x+1)^2}$.
+		\begin{itemize}
+			\item Với $m=1$ thì $y=1$ nên $\min\limits_{[1;2]} y+\max\limits_{[1;2]} y=2$ (không thỏa mãn).
+			\item Với $m\neq 1$ thì hàm số đơn điệu trên $[1;2]$ nên
+			\[\begin{aligned}
+				&& \min\limits_{[1;2]} y+\max\limits_{[1;2]} y=\dfrac{16}{3}\\
+				&\Leftrightarrow  y(1)+y(2)=\dfrac{16}{3}\\
+				&\Leftrightarrow  \dfrac{m+1}{2}+\dfrac{m+2}{3}=\dfrac{16}{3}\\
+				&\Leftrightarrow  m=5>4.
+\end{aligned}\]
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C035-TN
+	Cho hàm số $ f(x)=\dfrac{x+m}{x-1} $ ($ m $ là tham số thực) thỏa mãn $ \min\limits_{[2 ; 4]} f(x)=3 $. Mệnh đề nào dưới đây đúng ?
+	\choice
+	{$1\leq m<3$}
+	{$m < -1$}
+	{$3<m\leq 4$}
+	{\True$m>4$}
+	\loigiai{
+		Tập xác định $ \mathscr{D} = \mathbb{R} \setminus\{1\}$.\\
+		Ta có $ f'(x)=\dfrac{-1-m}{(x-1)^{2}} $.\\
+		\underline{\textbf{TH1}}: $ -1-m<0 \Leftrightarrow m >-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(4)=\dfrac{4+m}{4-1}=3\Leftrightarrow m=5$ (thỏa mãn).\\
+		\underline{\textbf{TH2}}: $  -1-m>0 \Leftrightarrow m <-1 $.\\
+		Ta có $ \min\limits_{[2 ; 4]}y=y(2)=\dfrac{2+m}{2-1}=3\Leftrightarrow m=1$ (loại).\\
+		Vậy $ m=5>4 $.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C036-TN
+	Gọi $S$ là tổng giá trị của $m$ để hàm số $f(x) = \dfrac{x - m^2 - m}{x+1}$ có giá trị nhỏ nhất trên $[0;1]$ bằng $-2$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $S=-1 $}
+	{$S=1 $}
+	{$S=-2 $}
+	{$ S=-3$}
+	\loigiai{
+		Ta có $f'(x)= \dfrac{m^2 + m -1 }{(x+1)^2}$.
+		\begin{itemize}
+			\item Trường hợp $1$: $y'<0 \Leftrightarrow m^2 + m -1 <0$.\\
+			Khi đó hàm số nghịch biến trên $[0;1]$.\\
+			Suy ra $\min_{[0;1]} f(x) = f(1)= \dfrac{-m^2 -m +1}{2}$.\\
+			Theo giả thiết $\dfrac{-m^2 -m +1}{2} = -2 \Leftrightarrow m^2 + m =5$ (không thoả điều kiện $m^2 +m <1$).
+			\item Trường hợp $2$: $y'>0 \Leftrightarrow m^2 + m -1>0$.\\
+			Khi đó $\min_{[0;1]} f(x) = f(0)=-m^2 -m$.\\
+			Theo giả thiết $-m^2 -m =-2  \Leftrightarrow \left[\begin{aligned}&m= 1 \text{ (nhận) }\\& m=-2 \text{ (nhận).}\end{aligned}\right.$
+		\end{itemize}
+		Vậy tổng các giá trị của $m$ là $-2+1 =-1.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C037-TN
+	Cho hàm số $f(x)=x^3+m x^2-m^2x+2$ với tham số $m>0$. Biết $\min\limits_{[-m ; m]}f(x)=\dfrac{14}{ 27}$. Mệnh đề nào dưới đây đúng
+	\choice
+	{$m\in (-\infty;-3)$}
+	{$m\in (3;+\infty)$}
+	{\True $m\in (1;3)$}
+	{$m\in (-3;-1)$}
+	\loigiai{
+		Ta có $f'(x)=3x^2+2mx-m^2=(x+m)(3x-m)$.\\
+		$f'(x)=0\Leftrightarrow \left[\begin{aligned}& x=-m \\ & x=\dfrac{m}{3}\end{aligned}\right.$. Suy ra $\left\{\begin{aligned}& f(-m)=m^3 +2\\ & f(m)=m^3+2\\ &f\left(\dfrac{m}{3}\right)=-\dfrac{5m^3}{27}+2.\end{aligned}\right.$\\
+		Vì $m>0$ nên $f(m)=f(-m)>f\left(\dfrac{m}{3}\right)$, suy ra $\min\limits_{  [-m;m]} f(x)=f\left(\dfrac{m}{3}\right)=\dfrac{14}{27}$.\\
+		Do đó $m=2$, vậy $m\in(1;3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C038-TN
+	% Mức: VD
+	% ID6: [2D1K3-1]
+	Có tất cả bao nhiêu giá trị nguyên của tham số $m$ để giá trị nhỏ nhất của hàm số $y=x^3+\left(m^2-m+1\right)x+m^3-4m^2+m+2025$ trên đoạn $[0;2]$ bằng $2019$?
+	\choice
+	{$0$}
+	{$1$}
+	{$2$}
+	{\True $3$}
+	\loigiai{
+		Ta có $y'=f'(x)=3x^2+\left(m^2-m+1\right)$ trên đoạn $[0;2]$.\\
+		Ta có $y'=3x^2+\left(m-\dfrac{1}{2}\right)^2+\dfrac{3}{4}>0,\forall x\in\mathbb{R}$.\\
+		Do đó hàm số đồng biến trên $\mathbb{R}\Rightarrow$ ta có $\min\limits_{[0;2]}y=f(0)=m^3-4m^2+m+2025$.\\
+		Ta có $f(0)=2019\Leftrightarrow m^3-4m^2+m+2025=2019\Leftrightarrow m^3-4m^2+m+6=0\Leftrightarrow\left[\begin{aligned}&m=-1\\&m=2\\&m=3.\end{aligned}\right.$\\
+		Vậy tập các giá trị $m$ thỏa mãn là $\{-1;2;3\}$. Hay có tất cả $3$ giá trị $m$ thỏa mãn.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C039-TN
+	Gọi $S$ là tập tất cả các giá trị của $m$ sao cho giá trị nhỏ nhất của hàm số $y=\left(x^3-3x+m \right)^2 $ trên
+	đoạn $[-1;1]$ bằng $4$. Tính tổng các phần tử của $S$.
+	\choice
+	{\True  $ 0 $}
+	{$ 6 $}
+	{$ -5 $}
+	{$ 3 $}
+	\loigiai{
+		\immini{Ta có  $\min\limits_{[-1;1]}\left(x^3-3x+m \right)^2=4  \Leftrightarrow \min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$.\\Xét hàm số $y=f(x)=x^3-3x+m$ trên $[-1;1]$.\\
+			Ta có $y'=3x^2-3=3(x^2-1)$, $y'=0\Leftrightarrow x=\pm1$.\\
+			Bảng biến thiên hàm số như hình bên.
+		}{\includegraphics{images/T12C1B2-8020f36b93.png}}
+		Từ bảng biến thiên của hàm số $y=f(x)$, ta có $\min\limits_{[-1;1]}\left|x^3-3x+m \right|=2$ khi và chỉ khi
+		\begin{enumerate}[TH1.]
+			\item $\left\{\begin{aligned}&m+2<0\\&m+2=-2\end{aligned}\right.\Leftrightarrow m=-4$.
+			\item $\left\{\begin{aligned}&m-2>0\\&m-2=2\end{aligned}\right.\Leftrightarrow m=4$.
+		\end{enumerate}
+		Vậy $S=\{-4;4\}\Rightarrow $ Tổng các phần tử của $S$ bằng $0$.
+	}
+\end{ex}
+
+\dangbt{Bài toán vận dụng, thực tiễn có liên quan đến max min}
+
+\begin{bt}
+	% ID: T12C1B2-C040-TL
+	% Mức: TH
+	% ID6: [2D1B3-6]
+	Một chất điểm chuyển động có vận tốc tức thời $v(t)$ phụ thuộc vào thời gian $t$ theo hàm số $v(t)=-t^4+24t^2+500$ (m/s). Trong khoảng thời gian từ $t=0$ (s) đến $t=5$ (s) chất điểm đạt vận tốc lớn nhất tại thời điểm nào?
+	\loigiai{Ta có $v'(t)=-4t^3+48t=-4t(t^2-12)$\\
+		$v'(t)=0\Leftrightarrow \left[\begin{aligned}&t=0\\&t=\pm 2\sqrt{3}\end{aligned}\right.$.\\
+		Bài toán trở thành tìm giá trị lớn nhất của hàm số $v(t)$ trên đoạn $[0;10]$, ta có:\\
+		$v(0)=500$, $v(2\sqrt{3})=664$, $v(5)=475$.\\
+		Vậy vận tốc lớn nhất khi $t=2\sqrt{3}\approx 4$ (s).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C041-TL
+	\immini{
+		Sự phân huỷ của rác thải hữu cơ có trong nước sẽ làm tiêu hao oxygen hoà tan trong nước. Nồng độ oxygen (mg/l) trong một hồ nước sau $t$ giờ $(t \geq 0)$ khi một lượng rác thải hữu cơ bị xả vào hồ được xấp xỉ bởi hàm số (có đồ thị như đường màu đỏ ở hình bên)
+		\[y(t)=5-\frac{15 t}{9 t^2+1}.\]
+	}{
+		\includegraphics{images/T12C1B2-36635a21c7.png}
+	}
+
+	Vào các thời điểm nào nồng độ oxygen trong nước cao nhất và thấp nhất?\
+	\loigiai{
+		Xét hàm số $y(t)=5-\dfrac{15t}{9t^2+1}$ xác định và liên tục trên khoảng $[0;+\infty)$ .\\
+		Ta có $y'(t)=\dfrac{135t^2-15}{(9t^2+1)^2}=0\Leftrightarrow t=\dfrac{1}{3}$ (giờ).\\
+		Mặt khác $\lim\limits_{t\to+\infty}y(t)=\lim\limits_{t\to+\infty}\left[5-\dfrac{15t}{9t^2+1}\right]=5$ và $\lim\limits_{t\to 0}y(t)=\lim\limits_{t\to 0}\left[5-\dfrac{15t}{9t^2+1}\right]=5$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-ccb9eab0bc.png}
+		\end{center}
+		Từ bảng biến thiên, ta thấy $\min\limits_{[0;+\infty)}y(x)=0$ và $\max\limits_{[0;+\infty)}y(x)=5$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C042-TL
+	% ID6: [2D1T3-6]
+	\immini{
+		Tính diện tích lớn nhất $S_{\max}$ của một hình chữ nhật nội tiếp trong nửa đường tròn bán kính $R=6$ cm nếu một cạnh của hình chữ nhật nằm dọc theo đường kính của hình tròn mà hình chữ nhật đó nội tiếp.
+	}{
+		\includegraphics{images/T12C1B2-3538ed42c6.png}
+	}
+	\loigiai{
+		\immini{
+			\textbf{Cách 1.}\\
+			Gọi chiều dài $AD=2x$ ($0<x<6$)\\
+			$\Rightarrow AB=\sqrt{36-x^{2}}$.\\
+			Diện tích hình chữ nhật là $S=2x\sqrt{36-x^{2}}$.\\
+			Xét $f(x)=x\sqrt{36-x^{2}}$ trên $(0;6)$, ta có \[f'(x)=\sqrt{36-x^{2}}-\dfrac{x^{2}}{\sqrt{36-x^{2}}}=0\Leftrightarrow x=\pm 3\sqrt{2}.\]
+		}{
+			\includegraphics{images/T12C1B2-3f2502a656.png}
+		}
+		Bảng biến thiên hàm số $f(x)$ trên $(0;6)$ ở hình bên\\
+		Vậy giá trị lớn nhất của diện tích hình chữ nhật $ABCD$ là $36$ cm$^2$.\\
+		\textbf{Cách 2.}\\
+		Đặt $AB=CD=2x$ ($0<x<6$). Khi đó $AD=\sqrt{DO^2-AO^2}=\sqrt{36-x^2}$. Suy ra
+		\[\begin{aligned}
+			S_{ABCD}=2x\sqrt{36-x^2}\le 2\cdot \dfrac{x^2+36-x^2}{2}=36.
+\end{aligned}\]
+		Dấu bằng xảy ra khi $x=\sqrt{36-x^2}$ hay $x=3\sqrt{2}$.\\
+		Vậy giá trị lớn nhất của diện tích hình chữ nhật $ABCD$ là $36$ cm$^2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C043-TL
+	% Mức: VD
+	% ID6: [2D1K3-6]
+	\immini{Một người muốn xây một cái bể chứa nước, dạng một khối hộp chữ nhật không nắp có thể tích
+	bằng $288$ dm$^3$. Đáy bể là hình chữ nhật có chiều dài gấp đôi chiều rộng, giá thuê nhân công để xây bể là
+	$500000$ đồng/ m$^2$. Nếu người đó biết xác định các kích thước của bể hợp lí thì chi phí thuê nhân công sẽ
+	thấp nhất. Hỏi người đó trả chi phí thấp nhất để thuê nhân công xây dựng bể đó là bao nhiêu?}{
+	\includegraphics{images/T12C1B2-ef4fdade85.png}}
+	\loigiai{
+		Gọi $x(x>0)$ là chiều rộng của đáy bể. Khi đó, chiều dài của bể là $2x$ và chiều cao của bể là $\dfrac{0{,}144}{x^2}$.\\
+		Diện tích cần xây $2x^2+\dfrac{0{,}864}{x}$\\
+		Xét $f(x) = 2x^2 + \dfrac{0{,}864}{x}$, có
+		$f'(x) = 4x - \dfrac{0{,}864}{x^2}$\\
+		$f'(x) = 0 \Leftrightarrow 4x - \dfrac{0{,}864}{x^2} \Leftrightarrow x=0{,}6.$\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-89fc6717ef.png}
+		\end{center}
+		Từ bảng biến thiên ta có $\min f(x)= 2{,}16.$\\
+		Vậy chi phí thấp nhất để thuê nhân công xây bể là $2{,}16 \times 500000 = 1080000$ đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C1B2-C044-TL
+	% ID6: [2D1T3-2]
+	\immini{Một nhà sản xuất cần làm ra những chiếc bình có dạng hình trụ với dung tích $1000\mathrm{~cm}^3$. Mặt trên và mặt dưới của bình được làm bằng vật liệu có giá 1,2 nghìn đồng$/\mathrm{cm}^2$, trong khi mặt bên của bình được làm bằng vật liệu có giá $0{,}75$ nghìn đồng$/\mathrm{cm}^2$. Tìm các kích thước của bình để chi phí vật liệu sản xuất mỗi chiếc bình là nhỏ nhất.}{
+	\includegraphics{images/T12C1B2-06ff171a2f.png}}
+	\loigiai{
+			Gọi bán kính đáy của bình là $x$ (cm), ($x > 0$).\\
+			Chiều cao của bình là $\dfrac{1000}{\pi \cdot x^2}$ (cm).\\
+			Chi phí để sản xuất một chiếc bình là
+			\[
+			T(x)=2\cdot1{,}2\cdot\pi \cdot x^2+0{,}75\cdot \dfrac{2000}{x}=2{,}4\pi \cdot x^2+\dfrac{1500}{x}~\text{(nghìn đồng)}.
+			\]
+			Để chi phí sản xuất mỗi chiếc bình là thấp nhất thì $T(x)$ là nhỏ nhất.\\
+			$T^{\prime}(x)=4{,}8\pi x-\dfrac{1500}{x^2}, T^{\prime}(x)=0\Leftrightarrow x=\sqrt[3]{\dfrac{625}{2\pi}}$ (thỏa mãn).\\
+			Bảng biến thiên:
+			\begin{center}
+				\includegraphics{images/T12C1B2-02524709ca.png}
+			\end{center}
+			Để chi phí sản xuất mỗi chiếc bình là nhỏ nhất thì bán kính đáy của bình là $\sqrt[3]{\dfrac{625}{2\pi}}$ cm và chiều cao của bình là $\dfrac{1000}{\pi \cdot\left(\sqrt[3]{\dfrac{625}{2\pi}}\right)^2}$ cm.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C1B2-C045-TN
+	% Mức: VD
+	Một chất điểm chuyển động với quãng đường $s(t)$ cho bởi công thức $s(t)=6t^2-t^3$, $t$ (giây) là thời gian. Hỏi trong khoảng thời gian từ $0$ đến $4$ giây, vận tốc tức thời của chất điểm đạt giá trị lớn nhất tại thời điểm  $t$ (giây) bằng bao nhiêu?
+	\choice
+	{$t=3$ s}
+	{$t=4$ s}
+	{\True $t=2$ s}
+	{$t=6$ s}
+	\loigiai{Ta có $v(t)=s'(t)=12t-3t^2$.\\
+		$v'(t)=12-6t$, $v'(t)=0\Leftrightarrow t=2$. \\
+		Lập bảng biến thiên ta thấy $v(t)$ đạt giá trị lớn nhất tại $t=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C046-TN
+	Trong $3$ giây đầu tiên, một chất điểm chuyển động theo phương trình $s(t)=-t^3+6t^2+t+5,$ trong đó $t$ tính bằng giây và $s$ tính bằng mét. Chất điểm có vận tốc tức thời lớn nhất bằng bao nhiêu trong $3$ giây đầu tiên đó?
+	\choice
+	{\True 13 m/s}
+	{10 m/s}
+	{9 m/s}
+	{12 m/s}
+	\loigiai{
+		Ta có $v(t)=s'(t)=-3t^2+12t+1.$ Xét hàm số $v(t)=-3t^2+12t+1$ trên đoạn $[0;5]$.\\
+		$v'(t)=-6t+12$; $v'(t)=0 \Leftrightarrow t=2$.\\
+		Tính các giá trị $v(0)=1$, $v\left(2\right)=13$, $v(3)=10$.\\
+		So sánh các giá trị, ta có $\max\limits_{[0;3]}v(t)=13$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C047-TN
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}025x^2(30-x)$, trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân là bao nhiêu để huyết áp được giảm nhanh nhất?
+	\choice
+	{$24$ mg}
+	{\True $20$ mg}
+	{$15$ mg}
+	{$10$ mg}
+	\loigiai
+	{
+		Bài toán trở thành: Tìm $x\in[0;30]$ để hàm số $G(x)=0{,}025x^2(30-x)$ đạt giá trị lớn nhất. \\
+		Ta có $G(x)=0{,}025\left(30x^2-x^3\right) \Rightarrow G'(x)=0{,}025\left(60x-3x^2\right)$. \\
+		Xét $G'(x)=0 \Leftrightarrow \left[\begin{aligned} & x=0 \\ & x=20.\end{aligned}\right.$ \\
+		Bảng biến thiên hàm số $G(x)$
+		\begin{center}
+			\includegraphics{images/T12C1B2-4367396315.png}
+		\end{center}
+		Từ bảng biến thiên ta có $\max\limits_{[0;30]} G(x)=G(20)=100$. \\
+		Vậy liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhanh nhất là $20$ mg.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C048-TN
+	Trong thí nghiệm y học, người ta cấy $1\,000$ vi khuẩn vào môi trường dinh dưỡng. Bằng thực nghiệm, người ta xác định số lượng vi khuẩn thay đổi theo thời gian bởi công thức \[N(t)=1\,000+\dfrac{100t}{100+t^2}\,\text{ (con)}.\]
+	trong đó $t$ là thời gian tính bằng giây. Tính số lượng vi khuẩn lớn nhất kể từ khi thực hiện cấy vi khuẩn vào môi trường dinh dưỡng.
+	\choice
+	{$1\,008$ con}
+	{$1\,012$ con}
+	{\True $1\,005$ con}
+	{$1\,020$ con}
+	\loigiai{
+		Xét hàm số $N(t)=1\,000+\dfrac{100t}{100+t^2}$ ($t>0$).\\
+		Ta có $N'(t)=\dfrac{100\cdot (100+t^2)-100t\cdot 2t}{\left(100+t^2\right)^2}=\dfrac{100\cdot (100-t^2)}{\left(100+t^2\right)^2}$.\\
+		Khi đó, với $t>0$, $N'(t)=0\Leftrightarrow 100-t^2=0\Leftrightarrow t^2=100\Leftrightarrow t=10$.\\
+		Bảng biến thiên của hàm số $N(t)$ như sau
+		\begin{center}
+			\includegraphics{images/T12C1B2-d9fe1bbac1.png}
+		\end{center}
+		Căn cứ vào bảng biến thiên, ta thấy trên khoảng $(0;+\infty)$, hàm số $N(t)$ đạt giá trị lớn nhất bằng $1\,005$ tại $t=10$.\\
+		Vậy số lượng vi khuẩn lớn nhất kể từ khi thực hiện nuôi cấy vi khuẩn vào môi trường dinh dưỡng là $1\,005$ con.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C049-TLN
+	Tam giác vuông có cạnh huyền bằng $5 \mathrm{~cm}$ có thể có diện tích lớn nhất bằng bao nhiêu $\mathrm{cm}^2$?
+	\shortans{6{,}25}
+	\loigiai{Gọi một cạnh góc vuông là $x$ ($0<x<5$) thì cạnh góc vuông còn lại là $\sqrt{25-x^2}$.\\ Như vậy, diện tích tam giác là $S=\dfrac{x\cdot\sqrt{25-x^2}}{2}$.
+		Đặt $f(x)=25x^2-x^4$.
+		\\Ta có $f'(x)=50x-4x^3$. Khi đó
+		$f'(x)=0 \Leftrightarrow x=\dfrac{5\sqrt{2}}{2}$.\\
+		Vì vậy $\max _{(0;5)} f(x)=f\left( \dfrac{5\sqrt{2}}{2}\right) =\dfrac{625}{4}$.\\
+		Vậy tam giác vuông có cạnh huyền bằng $5 \mathrm{~cm}$ có thể có diện tích lớn nhất bằng $\dfrac{1}{2}\sqrt{\dfrac{625}{4}}=\dfrac{25}{4}=6{,}25\ \mathrm{cm}^2$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C050-TN
+	\immini{
+		Từ một tấm tôn có hình dạng là nửa hình tròn bán kính $R=3$, người ta muốn cắt ra một hình chữ nhật (hình vẽ bên). Diện tích lớn nhất có thể của tấm tôn hình chữ nhật là
+		\choice
+		{$\dfrac{9}{2}$}
+		{$6\sqrt2$}
+		{\True $9$}
+		{$9\sqrt2$}
+	}
+	{
+		\includegraphics{images/T12C1B2-934752ff07.png}
+	}
+	\loigiai{
+		Đặt $OQ=x,\ (0<x<3) \Rightarrow MQ=\sqrt{MO^2-OQ^2}=\sqrt{9-x^2}$.\\
+		Ta có  $S_{MNPQ}=PQ\cdot MQ=2x\cdot\sqrt{9-x^2}\le 2\cdot\dfrac{x^2+9-x^2}{2}=9.$\\
+		Dấu $=$ xảy ra khi $x=\dfrac{3\sqrt2}{2}.$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C051-TN
+	% Mức: VD
+	% ID6: [2D1K3-6]
+	Cho một tấm tôn hình chữ nhật có kích thước $10$ cm $\times$ $16$ cm. Người ta cắt bỏ $4$ góc của tấm tôn $4$ miếng hình vuông bằng nhau rồi gò lại thành một hình hộp chữ nhật không có nắp. Để thể tích của hình hộp đó lớn nhất thì độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng
+	\choice
+	{$3$ m}
+	{$4$ m}
+	{$5$ m}
+	{\True $2$ m}
+	\loigiai{
+		\immini
+		{Giả sử độ dài cạnh hình vuông của các miếng tôn bị cắt bỏ bằng $x$ $(0<2x<10\Leftrightarrow 0<x<5)$. Khi đó hình hộp chữ nhật có chiều cao bằng $x$, chiều rộng bằng $10-2x$ và chiều dài bằng $16-2x$. Suy ra hình hộp chữ nhật có thể tích $V=x(10-2x)(16-2x)=4x^3-52x^2+160x$.}
+		{
+			\includegraphics{images/T12C1B2-12f31ed424.png}
+		}
+		Xét hàm $f(x)=4x^3-52x^2+160x$ trên $(0; 5)$. Tập xác định $\mathscr{D}=\mathbb{R}$,\\ $f'(x)=12x^2-104x+160=0\Leftrightarrow\left[\begin{aligned}&x=2\\&x=\dfrac{20}{3}.\end{aligned}\right.$
+		Bảng biến thiên hàm số $f(x)$ trên $(0; 5)$:
+		\begin{center}
+			\includegraphics{images/T12C1B2-674ccb32e3.png}
+		\end{center}
+		Dựa vào bảng biến thiên ta có hàm số đạt giá trị lớn nhất trên $(0; 5)$ tại $x=2$ hay hình hộp chữ nhật có thể tích lớn nhất khi độ dài cạnh hình vuông của miếng tôn bị cắt bỏ bằng $2$ m.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C052-TN
+	% Mức: VD
+	% ID6: [2H1K3-6]
+	Ông Bình dự định sử dụng hết $5{,}5\,\mathrm{m^2}$ kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Bể cá có dung tích lớn nhất bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+	\choice
+	{ $1{,}01\,\mathrm{m^3}$}
+	{\True $1{,}17\,\mathrm{m^3}$}
+	{ $1{,}51\,\mathrm{m^3}$}
+	{ $1{,}40\,\mathrm{m^3}$}
+	\loigiai{
+		\immini{
+			Gọi $x,2x,y$ với $x,y>0$  lần lượt là chiều rộng, chiều dài, chiều cao của bể cá.
+			Theo giả thiết ta có: \[2\cdot 2xy+2\cdot xy+2x^2=5{,}5\Leftrightarrow 6xy+2x^2=5{,}5\Rightarrow y=\dfrac{5{,}5-2x^2}{6x}.\]
+			Do $y>0$ nên $5{,}5 - 2x^2 >0 \Rightarrow 0<x<\dfrac{\sqrt{11}}{2}$.\\
+			Thể tích bể cá là \[V(x)=2x^2y=2x^2\cdot \dfrac{5{,}5-2x^2}{6x}=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x.\]
+			Khảo sát hàm số $V(x)=-\dfrac{2}{3}{x^3}+\dfrac{11}{6}x$ trên khoảng $\left( 0;\dfrac{\sqrt{11}}{2} \right) $
+			\begin{itemize}
+				\item $V'(x)=-2x^2+\dfrac{11}{6}$; $V'(x)=0\Leftrightarrow x=\sqrt{\dfrac{11}{12}}$.
+				\item Bảng biến thiên:
+				\begin{center}
+					\includegraphics{images/T12C1B2-f1aed2bae8.png}
+				\end{center}
+			\end{itemize}
+			Thể tích lớn nhất của bể cá là $V\left( \sqrt{\dfrac{11}{12}} \right)=1{,}17\,\mathrm{m^3}$.}{
+			\includegraphics{images/T12C1B2-e6708f6314.png}}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C053-TN
+	% ID6: [2D1T3-6]
+	Người ta muốn xây một chiếc bể nước có hình dạng là	một khối hộp chữ nhật không nắp có thể tích bằng $\dfrac {500}{3}$ m$^3$. Biết đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng và giá thuê thợ xây là $700\,000$ đồng/m$^2$. Để chi phí thuê nhân công ít nhất thì chi phí thuê nhân công là
+	\choice
+	{$120$ triệu đồng}
+	{\True $105$ triệu đồng}
+	{$115$ triệu đồng}
+	{$110$ triệu đồng}
+	\loigiai{
+		Gọi $x,y$ lần lượt là chiều rộng và chiều cao của bể cá (điều kiện $x,y>0$ ).
+		\immini{Với giả thiết của bài toán, thể tích bể cá là \[V=2x^2y=\dfrac {500}{3}\Rightarrow y=\dfrac {250}{3x^2}.\]
+			Để chi phí thuê nhân công ít nhất thì tổng diện tích các mặt của bể cá phải nhỏ nhất. Tổng diện tích các mặt của bể cá}
+		{\includegraphics{images/T12C1B2-3d4fed7d0d.png}}
+		$S=2xy+2\cdot 2xy+2x^2=6xy+2x^2=\dfrac {500}{x}+2x^2$.\\
+		Xét hàm số $S(x)=\dfrac {500}{x}+2x^2$ trên khoảng $(0;+\infty)$.\\
+		$\Rightarrow S'(x)=-\dfrac {500}{x^2}+4x$.\\
+		$S'(x)=0\Leftrightarrow -500+4x^3=0\Leftrightarrow x=5$.\\
+		Bảng biến thiên
+		\begin{center}
+			\includegraphics{images/T12C1B2-3cd25ee41e.png}
+		\end{center}
+		Do đó $\min S=150$ tại $x=5$. \\
+		Khi đó, chi phí thuê nhân công là $150\cdot 700\,000=105\,000\,000$ đồng $=105$ triệu đồng.\\Vậy chi phí thuê nhân công ít nhất là $105$ triệu đồng.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C054-TN
+	% Mức: VD
+	% ID6: [2D1V3-6]
+	Từ một tấm bìa hình chữ nhật có chiều rộng $30 \mathrm{~cm}$ và chiều dài $80 \mathrm{~cm}$ (Hình a), người ta cắt ở bốn góc bốn hình vuông có cạnh $x(\mathrm{~cm})$ với $5 \leq x \leq 10$ và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như Hình b. Tìm $x$ để thể tích chiếc hộp là lớn nhất (kết quả làm tròn đến hàng phần trăm).
+	\begin{center}
+		\includegraphics{images/T12C1B2-476aab44eb.png}
+
+		\includegraphics{images/T12C1B2-a93a8dcaac.png}
+	\end{center}
+	\choice
+	{\True $x=\dfrac{20}{3} \mathrm{~cm}$}
+	{$x=\dfrac{20}{7} \mathrm{~cm}$}
+	{$x=\dfrac{25}{3} \mathrm{~cm}$}
+	{$x=\dfrac{25}{7} \mathrm{~cm}$}
+	\loigiai{
+		Thể tích chiếc hộp là $V(x)=x(30-2 x)(80-2 x)=2400 x-220 x^2+4 x^3$ với $5 \leq x \leq 10$.\\
+		Ta có: $V'(x)=12 x^2-440 x+2400$;\\
+		$V'(x)=0 \Leftrightarrow x=\dfrac{20}{3}$ hoặc $x=30$ (loại vì không thuộc $[5 ; 10]$);
+		\begin{center}
+			$V(5)=7000 ; V\left(\dfrac{20}{3}\right)=\dfrac{200000}{27} ; V(10)=6000$.
+		\end{center}
+		Do đó $\max \limits_{[5 ; 10]} V(x)=\dfrac{200000}{27}$ khi $x=\dfrac{20}{3}$.
+		Vậy để thể tích chiếc hộp là lớn nhất thì $x=\dfrac{20}{3} \mathrm{~cm}$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C055-TN
+	% Mức: VD
+	Một sợi dây có chiều dài là $6$ m, được chia thành $2$ phần. Phần thứ nhất được uốn thành hình tam giác đều, phần thứ hai uốn thành hình vuông. Hỏi độ dài của cạnh hình tam giác đều bằng bao nhiêu để tổng diện tích $2$ hình thu được là nhỏ nhất?
+	\begin{center}
+		\includegraphics{images/T12C1B2-5dbb7196d2.png}
+	\end{center}
+	\choice
+	{$\dfrac{12}{4+\sqrt{3}}$ m}
+	{$\dfrac{18\sqrt{3}}{4+\sqrt{3}}$ m}
+	{$\dfrac{36\sqrt{3}}{4+\sqrt{3}}$ m}
+	{\True $\dfrac{18}{9+4\sqrt{3}}$ m}
+	\loigiai{
+		Gọi độ dài cạnh hình tam giác đều là $x$ (m). Khi đó độ dài cạnh hình vuông là $\dfrac{6-3x}{4}$.\\
+		Tổng diện tích khi đó là $S =\dfrac{\sqrt{3}}{4}x^2 + \left(\dfrac{{6 - 3x}}{4}\right)^2 =\dfrac{1}{16}\left[\left(9+4\sqrt{3}\right)x^2 - 36x + 36 \right)]$.\\
+		Xét hàm số $f(x)=\left(9+4\sqrt{3}\right)x^2-36x+36, x\in(0;6)$.\\
+		Ta có $f(x)$ là tam thức bậc $2$ có $-\dfrac{b}{2a}=\dfrac{18}{9+4\sqrt{3}} \in (0;6)$ và $a>0$.\\
+		Suy ra $f(x)$ đạt giá trị nhỏ nhất tại
+		$x=-\dfrac{b}{2a}\dfrac{18}{9+4\sqrt{3}}$.\\
+		Vậy diện tích nhỏ nhất khi $x=\dfrac{18}{9+4\sqrt{3}}$ m.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C056-TN
+	Một doanh nghiệp tư nhân $A$ chuyên kinh doanh xe gắn máy các loại. Hiện nay doanh nghiệp đang tập trung vào chiến lược kinh doanh xe $X$ với chi phí mua vào một chiếc là 27 triệu đồng và bán ra với giá 31 triệu đồng. Với giá bán này, số lượng xe mà khách hàng đã mua trong một năm là 600 chiếc. Nhằm mục tiêu đẩy mạnh hơn nữa lượng tiêu thụ dòng xe đang bán chạy này, doanh nghiệp dự định giảm giá bán. Bộ phận nghiên cứu thị trường ước tính rằng nếu giảm 1 triệu đồng mỗi chiếc xe thì số lượng xe bán ra trong một năm sẽ tăng thêm 200 chiếc. Hỏi theo đó, giá bán mới là bao nhiêu thì lợi nhuận thu được cao nhất?
+	\choice
+	{$30$ triệu đồng}
+	{\True $30{,}5$ triệu đồng}
+	{$29{,}5$ triệu đồng}
+	{$32$ triệu đồng}
+	\loigiai{
+		Gọi giá bán mới là $x$ (triệu đồng) với $x \in [27;31]$.\\
+		Khi đó số xe bán ra là $600+(31-x) \cdot 200$.\\
+		Lợi nhuận thu được là
+		\[\begin{aligned}
+			f(x) &=  [600+(31-x) \cdot 200](x-27)\\
+			&=  (-200x+6800)(x-27)\\
+			&=  -200x^2+12200x-183600\\
+			&=  -200\left(x-\dfrac{61}{2}\right)^2+2450\\
+			&\leq&2450.
+\end{aligned}\]
+		Vậy giá bán mới là $30{,}5$ triệu đồng thì lợi nhuận thu được là lớn nhất là $2\,450$ (triệu đông).
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C057-DS
+	Người ta bơm xăng vào bình xăng của một xe ô tô. Biết rằng thể tích $V$ (lít) của lượng xăng trong bình xăng tính theo thời gian bơm xăng $t$ (phút) được cho bởi công thức \[V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.\]
+Gọi $V'(t)$ là tốc độ tăng thể tích tại thời điểm $t$ với $0\le t\le 0{,}5$.
+\choiceTF
+{Lượng xăng trong bình ban đầu là $1$ lít}
+{\True Lượng xăng lớn nhất bơm vào bình xăng là $41{,}5$ lít}
+{$V'(t)=300(2t-3t^2)+4$, với $0\le t\le 0{,}5$}
+{\True Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Số xăng trong bình ban đầu là $V(0)=4$ lít.
+			\item Lượng xăng lớn nhất bơm vào bình xăng là $V=V\left(\dfrac{1}{2}\right)=41{,}5$ lít.
+			\item Xét hàm số $V(t)=300(t^2-t^3)+4 \text{ với } 0\le t\le 0{,}5.$\\
+			Đạo hàm $V'(t)=300t(2-3t)$.\\
+			\item Cho $V'(t)=0 \Leftrightarrow 300t(t-3t)=0 \Leftrightarrow \left[\begin{aligned}&t=0\in[0;0{,}5]\\&t=\dfrac{2}{3}\notin[0;0{,5}].\end{aligned}\right.$\\
+			Các giá trị $V(0)=4$, $V\left(\dfrac{1}{2}\right)=41{,}5$.\\
+			Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C058-DS
+	Tại một xí nghiệp chuyên sản xuất vật liệu xây dựng, nếu trong một ngày xí nghiệp sản xuất $x$ (m$^3$) sản phẩm thì phải bỏ ra các khoản chi phí bao gồm: $4$ triệu đồng chi phí cố định; $0{,}2$ triệu đồng chi phí cho mỗi mét khối sản phẩm và $0{,}001 x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết rằng, mỗi ngày xí nghiệp sản xuất được tối đa $100$ m$^3$ sản phẩm. Goi $C(x)$ là tổng chi phí để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày và $\overline{C}$ là chi phí trung bình  trên mỗi mét khối sản phẩm.
+	\choiceTF
+	{$C=0{,}2 x+0{,}001 x^2 \quad \text { với } 0 \leq x \leq 100$}
+	{\True Tổng chi phí khi sản xuất 100 m$^3$ sản phẩm là 34 triệu đồng}
+	{\True $\overline{C}=0{,}001 x+\dfrac{4}{x}+0{,}2 \quad\text { với } 0<x \leq 100$}
+	{\True $\overline{C}$ có giá trị thấp nhất bằng 0,326 triệu đồng (\textit{kết quả làm tròn 3 chữ số thập phân})}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tổng chi phí (triệu đồng) để xí nghiệp sản xuất $x$ (m$^3$) sản phẩm trong một ngày là
+			\[C=C(x)=4+0{,}2 x+0{,}001 x^2 \text { với } 0 \leq x \leq 100.\]
+			\item Thay $x=100$ vào hàm $C(x)$, ta được kết quả 34 (triệu đồng).
+			\item Chi phí trung bình (triệu đồng) trên mỗi mét khối sản phẩm là
+			\[\overline{C}=\overline{C}(x)=\dfrac{C(x)}{x}=\dfrac{4+0{,}2 x+0{,}001 x^2}{x}=0{,}001 x+\dfrac{4}{x}+0{,}2 \text { với } 0<x \leq 100.\]
+			\item Ta có $\bar{C}'(x)=0{,}001-\dfrac{4}{x^2}$;
+			\[\overline{C}'(x)=0 \Leftrightarrow 0{,}001-\dfrac{4}{x^2}=0 \Leftrightarrow x^2=4\,000 \Leftrightarrow x=20 \sqrt{10} \in(0 ; 100].\]
+
+			Ta có $\overline{C}(20 \sqrt{10})=\dfrac{\sqrt{10}}{25}+\dfrac{1}{5} \approx 0{,}326$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B2-10098c95c4.png}
+			\end{center}
+			Từ bảng biến thiên, ta thấy chi phí trung bình thấp nhất là $\bar{C}(20 \sqrt{10}) \approx 0{,}326$ (triệu đồng/m$^3$ sản phẩm), đạt được khi $x=20 \sqrt{10} \approx 63$ (m$^3$).
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C1B2-C059-DS
+	Nhà máy $A$ chuyên sản xuất một loại sản phẩm cung cấp cho nhà máy $B$. Hai nhà máy thoả thuận rằng, hằng tháng $A$ cung cấp cho $B$ số lượng sản phẩm theo đơn đặt hàng của $B$ (tối đa $100$ tấn sản phẩm). Nếu số lượng đặt hàng là $x$ tấn sản phẩm thì giá bán cho mỗi tấn sản phẩm là $P(x)=45-0{,}001 x^2$ (triệu đồng). Chi phí để $A$ sản xuất $x$ tấn sản phẩm trong một tháng là $C(x)=100+30 x$ (triệu đồng) (gồm $100$ triệu đồng chi phí cố định và $30$ triệu đồng cho mỗi tấn sản phẩm).
+	\choiceTF
+	{\True Chi phí để  A sản xuất 10 tấn sảm phẩm trong một tháng là 400 triệu đồng}
+	{Số tiền  A thu được khi bán 10 tấn sản phẩm cho B là 600 triệu đồng}
+	{\True Lợi nhuận mà A thu được khi bán $x$ tấn sản phẩm ($0\le x \le 100)$ cho  B là $-0{,}001 x^3+15 x-100$}
+	{\True A bán cho $B$ khoảng 70,7 tấn sản phẩm mỗi tháng thì thu được lợi nhuận lớn nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Chi phí để  A sản xuất 10 tấn sảm phẩm trong một tháng là $C(10)=100+30\cdot 10=400$ (triệu)
+			\item Số tiền mà $A$ thu được (gọi là doanh thu) từ việc bán $x$ tấn sản phẩm $(0 \leq x \leq 100)$ cho $B$ là
+			\[R(x)=x \cdot P(x)=x\left(45-0{,}001 x^2\right)=45 x-0{,}001 x^3 \text { (triệu đồng). }\]
+			Thay $x=10$, ta được $R(10)=449$ (triệu đồng).
+			\item Lợi nhuận (triệu đồng) mà $A$ thu được là
+			\[P(x)=R(x)-C(x)=x\left(45-0{,}001 x^2\right)-(100+30 x)=-0{,}001 x^3+15 x-100.\]
+			\item Xét hàm số $P(x)=-0{,}001 x^3+15 x-100$ với $0 \leq x \leq 100$, ta có
+			\[\begin{aligned}
+				& P'(x)=-0{,}003 x^2+15; \\
+				& P'(x)=0 \Leftrightarrow-0{,}003 x^2+15=0 \Leftrightarrow x^2=5\,000 \Leftrightarrow x=50 \sqrt{2} \in[0 ; 100].
+			\end{aligned}\]
+
+			Ta có $P(0)=-100$; $P(50 \sqrt{2})=500 \sqrt{2}-100 \approx 607$; $P(100)=400$.\\
+			Bảng biến thiên
+			\begin{center}
+				\includegraphics{images/T12C1B2-46b7e5d9a6.png}
+			\end{center}
+
+			Từ bảng biến thiên, ta có $\max \limits_{[0 ; 100]} P=P(50 \sqrt{2})=500 \sqrt{2}-100 \approx 607$.\\
+			Vậy $A$ thu được lợi nhuận lớn nhất khi bán $50 \sqrt{2} \approx 70{,}7$ tấn sản phẩm cho $B$ mỗi tháng và lợi nhuận lớn nhất thu được khoảng $607$ triệu đồng.
+		\end{itemchoice}
+	}
+\end{ex}

@@ -1,0 +1,641 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương II. Vectơ và hệ trục tọa độ trong không gian
+% Bài: Bài 7. Hệ trục tọa độ trong không gian
+% Số câu: 40
+% Nguồn: bộ CODE12-2024 (đã chuẩn hóa)
+
+\dangbt{Tọa độ điểm, tọa độ vec tơ}
+
+\begin{bt}
+	% ID: T12C2B7-C001-TL
+	Trong không gian $Oxyz$, cho $A(3 ;-2 ;-1)$. Gọi $ A_1, A_2, A_3$ lần lượt là hình chiếu của điểm $A$ trên các mặt phẳng toạ độ $(Oxy),(Oyz),(Oxz)$. Tìm toạ độ của các điểm $ A_1, A_2, A_3$.
+	\loigiai{
+		Toạ độ của các điểm $ A_1=(3 ;-2 ;0)$.\\
+		Toạ độ của các điểm $ A_2=(3 ;0 ;-1)$.\\
+		Toạ độ của các điểm $ A_3=(0 ;-2 ;-1)$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C002-TL
+	Trong không gian $Oxyz$, cho $A(-2;3;4)$. Gọi $H, K, P$ lần lượt là hình chiếu của điểm $A$ trên các trục $Ox, Oy, Oz$. Tìm tọa độ của các điểm $H,K,P$.
+	\loigiai{
+		Tìm tọa độ của các điểm $H=(-2;0;0)$.\\
+		Tìm tọa độ của các điểm $K=(0;3;0)$.\\
+		Tìm tọa độ của các điểm $P=(0;0;4)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C003-TL
+	Trong không gian $Oxyz$, cho $A(1; 1;-2)$, $B(4; 3; 1)$ và $C(-1;-2; 2)$.
+	\begin{enumerate}[a)]\item Tìm tọa độ của véctơ $\overrightarrow{A B}$.
+		\item Tìm toạ độ của điểm $D$ sao cho $ABCD$ là hình bình hành.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Ta có $
+			\overrightarrow{AB}=(4-1; 3-1; 1-(-2))=(3; 2; 3) .
+			$
+			\item Gọi tọa độ của điểm $D$ là $\left(x_D; y_D; z_D\right)$, ta có
+			$
+			\overrightarrow{DC}=\left(-1-x_D;-2-y_D; 2-z_D\right) .
+			$\\
+			Tứ giác $A B C D$ là hình bình hành khi và chỉ khi
+			\[\overrightarrow{DC}=\overrightarrow{A B} \Leftrightarrow\left\{\begin{aligned}&
+				- 1 - x _ { D } = 3 \\&
+				- 2 - y _ { D } = 2 \\&
+				2 - z _ { D } = 3.\end{aligned}\right.
+			\Leftrightarrow \left\{\begin{aligned}&
+				x_D=-4 \\&
+				y_D=-4 \\&
+				z_D=-1.\end{aligned}\right.\]
+			Vậy $D(-4;-4;-1)$.
+	\end{enumerate}}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C004-TL
+	Trong không gian $Oxyz$, cho hình hộp $ABCD \cdot A'B'C'D'$ có $A(4;6;-5)$, $B(5;7;-4)$, $C(5;6;-4)$, $D'(2;0;2)$. Tìm tọa độ các đỉnh còn lại của hình hộp $ABCD\cdot A'B'C'D'$.
+	\loigiai{
+		\begin{center}
+			\includegraphics{images/T12C2B7-ba35d43d5d.png}
+		\end{center}
+		Ta có  $\overrightarrow{AD}=\overrightarrow{BC}\Leftrightarrow \left\{\begin{aligned}x_D&=x_A-x_B+x_C\\y_D&=y_A-y_B+y_C\\z_D&=z_A-z_B+z_C\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}x_D&=4\\y_D&=5\\z_D&=-5\end{aligned}\right.$. Suy ra $D(4;5;-5)$.\\
+		Do đó $\overrightarrow{DD'}=(2-4;0-5;2-(-5)) =(-2;-5;7)$.\\
+		Theo tính chất của hình hộp ta có $\overrightarrow{AA'}=\overrightarrow{BB'}=\overrightarrow{CC'}=\overrightarrow{DD'}=(-2;-5;7)$. Suy ra tọa độ đỉnh còn lại của hình hộp là $A'=(2;1;2)$, $B'(3;2;3)$, $C'(3;1;3)$.
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C005-TN
+	Trong không gian $Oxyz$, cho $\overrightarrow{a}=-2\overrightarrow{i}+3\overrightarrow{j}+5\overrightarrow{k}$. Toạ độ của véc-tơ $\overrightarrow{a}$ là
+	\choice
+	{$(2;-3;-5)$}
+	{$(2;3;-5)$}
+	{\True $(-2;3;5)$}
+	{$(2;3;5)$}
+	\loigiai{
+		Toạ độ của véc-tơ $\overrightarrow{a}$ là $(-2;3;5)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C006-TN
+	Trong không gian $Oxyz$, cho véc-tơ $\overrightarrow{u}=3\overrightarrow{i}+4\overrightarrow{k}-\overrightarrow{j}$. Tọa độ của véc-tơ $\overrightarrow{u}$ là
+	\choice
+	{\True $(3;-1;4)$}
+	{$(3;4;-1)$}
+	{$(4;-1;3)$}
+	{$(4;3;-1)$}
+	\loigiai
+	{
+		Tọa độ của véc-tơ $\overrightarrow{u}$ là $(3;-1;4)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C007-TN
+	Trong không gian $Oxyz$, điểm nào sau đây thuộc trục $Oz$?
+	\choice
+	{$M(1;0;0)$}
+	{$M(1;0;2)$}
+	{$M(1;2;0)$}
+	{\True $M(0;0;-2)$}
+	\loigiai{
+		Ta có $M(0;0;-2) \in Oz$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C008-TN
+	% Mức: NB
+	% ID6: [2H3Y1-1]
+	Trong không gian $Oxyz$, cho điểm $M$ thỏa $\vec{OM} = 2\vec{i} + \vec{j}$. Tọa độ điểm $M$ là
+	\choice
+	{$M(0;2;1)$}
+	{$M(1;2;0)$}
+	{$M(2;0;1)$}
+	{\True$M(2;1;0)$}
+	\loigiai{
+		Tọa độ $\vec{OM} = 2\vec{i} + \vec{j} = (2;0;0) + (0;1;0) = (2;1;0)$.\\
+		Vậy $M (2;1;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C009-TN
+	% Mức: NB
+	% ID6: [2H3Y1-1]
+	Trong không gian $Oxyz$, cho vectơ $\overrightarrow{OA}=\overrightarrow{j}-2\overrightarrow{k}$. Tọa độ điểm $A$ là
+	\choice
+	{$(1;0;-2)$}
+	{\True $(0;1;-2)$}
+	{$(0;-1;2)$}
+	{$(1;-2;0)$}
+	\loigiai{
+		Ta có $\overrightarrow{OA}=\vec{j}-2\vec{k}\Leftrightarrow A(0;1;-2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C010-TN
+	Trong không gian $O x y z$, xác định toạ độ của điểm $A$ biết $A$ nằm trên tia $O x$ và $O A=2$.
+	\choice
+	{$A(0;0;2)$}
+	{$A(2;2;0)$}
+	{$A(0;2;0)$}
+	{\True $A(2;0;0)$}
+	\loigiai{$A$ nằm trên tia $O x$ và $O A=2$ nên $A(2;0;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C011-TN
+	Trong không gian $O x y z$, xác định toạ độ của điểm $A$ biết $A$ nằm trên tia đối của tia $O y$ và $O A=3$.
+	\choice
+	{$A(0;3;0)$}
+	{\True $A(0;-3;0)$}
+	{$A(0;-9;0)$}
+	{$A(3;-3;0)$}
+	\loigiai{
+		$A$ nằm trên tia đối của tia $O y$ và $O A=3$ nên $A(0;-3;0)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C012-TN
+	Trong không gian $Oxyz$, cho hai điểm $A(1;-1;2)$ và $B(2;1;-4)$. Véc-tơ $\vec{AB}$ có tọa độ là
+	\choice
+	{$(-1;-2;6)$}
+	{$(3;0;-2)$}
+	{$(1;0;-6)$}
+	{\True $(1;2;-6)$}
+	\loigiai{
+		Ta có $\vec{AB} = (1;2;-6)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C013-TN
+	Trong không gian $ Oxyz $, cho hai điểm $ A(1;3;-2) $, $ B(3;-2;4) $. Véc-tơ $ \overrightarrow{AB} $ có tọa độ là
+	\choice
+	{$ (2;5;6) $}
+	{$ (4;1;2) $}
+	{\True $ (2;-5;6) $}
+	{$ (-2;5;6) $}
+	\loigiai{
+		Véc-tơ $ \overrightarrow{AB} $ có tọa độ là $ (2;-5;6) $.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C014-TN
+	Cho hai điểm $A$, $B$ thỏa mãn $\vec{OA} = (2;-1; 3)$ và  $\vec{OB}= (5;2;-1)$. Tìm tọa độ véc-tơ $\vec{AB}$.
+	\choice
+	{$\vec{AB} =(2;-1;3)$}
+	{\True  $\vec{AB} =(3;3;-4)$}
+	{$\vec{AB} = (7;1;2)$}
+	{$\vec{AB} =(3;-3;4)$}
+	\loigiai{
+		$\vec{AB} = \vec{OB} - \vec{OA} = (5-2;2+1;-1-3)=(3;3;-4)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C015-TN
+	Trong không gian $Oxyz$, cho hai điểm $M$ và $N$ biết $M(2;1;-1)$ và $\overrightarrow{MN}=(-1;2;-3)$. Tọa độ $N$ là
+	\choice
+	{$N(1;-3;-4)$}
+	{\True $N(1;3;-4)$}
+	{$N(-1;3;-4)$}
+	{$N(1;3;4)$}
+	\loigiai
+	{
+		Gọi $N(x,y,z)$, khi đó ta có $\left\{\begin{aligned}&x-2=-1\\&y-1=2\\&z+1=-3\end{aligned}\right.\Leftrightarrow \left\{\begin{aligned}&x=1\\&y=3\\&z=-4\end{aligned}\right.\Rightarrow N(1;3;-4)$.\\
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C016-TN
+	Hình chiếu vuông góc của điểm $A(3;-4;5)$ trên mặt phẳng $(Oxz)$ là điểm
+	\choice
+	{$M(3;0;0)$}
+	{$M(0;-4;5)$}
+	{$M(0;0;5)$}
+	{\True $M(3;0;5)$}
+	\loigiai{
+		Hình chiếu vuông góc của điểm $A(3;-4;5)$ trên mặt phẳng $(Oxz)$ là điểm $M(3;0;5)$.}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C017-TN
+	Hình chiếu vuông góc của điểm $A(1;2;3)$ trên mặt phẳng $(Oxy)$ là điểm
+	\choice
+	{$M(0;0;3)$}
+	{\True $N(1;2;0)$}
+	{$Q(0;2;0)$}
+	{$P(1;0;0)$}
+	\loigiai
+	{
+		Hình chiếu vuông góc của điểm $A(1;2;3)$ trên mặt phẳng $(Oxy)$ là điểm $N(1;2;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C018-TN
+	Hình chiếu vuông góc của điểm $M(2;1;-3)$ lên mặt phẳng $(Oyz)$ có tọa độ là
+	\choice
+	{$(2;0;0)$}
+	{$(2;1;0)$}
+	{\True $(0;1;-3)$}
+	{$(2;0;-3)$}
+	\loigiai{
+		Điểm thuộc $(Oyz)$ có tọa độ $(0;y;z)$ nên hình chiếu của $M$ lên $(Oyz)$ có tọa độ là $(0;1;-3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C019-TN
+	Hình chiếu vuông góc của điểm $A(3;2;1)$ trên trục $Ox$ có tọa độ là
+	\choice
+	{$(0;2;1)$}
+	{$(0;2;0)$}
+	{\True $(3;0;0)$}
+	{$(0;0;1)$}
+	\loigiai{
+		Hình chiếu vuông góc của điểm $A(3;2;1)$ lên trục $Ox$ là $A'(3;0;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C020-TN
+	Hình chiếu của điểm $M(2;3;-2)$ trên trục $Oy$ có tọa độ là
+	\choice
+	{$ (2;0;0) $}
+	{\True $ (0;3;0) $}
+	{$ (0;0;-2) $}
+	{$ (2;0;-2) $}
+	\loigiai{
+		Hình chiếu của điểm $M(2;3;-2)$ trên trục $Oy$ có tọa độ là $(0;3;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C021-TN
+	\immini{Trong không gian $Oxyz$, cho hình bình hành $ABCD$ với $A(-2;3;1)$, $B(3;0;-1)$, $C(6;5;0)$. Tọa độ đỉnh $D$ là
+	\choice
+	{$D(11;2;2)$}
+	{\True $D(1;8;2)$}
+	{$D(11;2;-2)$}
+	{$D(1;8;-2)$}}{
+\includegraphics{images/T12C2B7-b594923a75.png}
+}
+	\loigiai{
+		Ta có $\left\{\begin{aligned}& x_D = x_A+x_C-x_B = 1 \\ & y_D = y_A +y_C -y_B = 8 \\ & z_D = z_A + z_C - z_B = 2\end{aligned}\right.\Rightarrow D(1;8;2)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C022-TN
+	\immini{Trong không gian $Oxyz$, cho các điểm $A(1;0;3)$, $B(2;3;-4)$,$C(-3;1;2)$. Tìm tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+	\choice
+	{$D(4;2;9) $}
+	{$D(-2;4;-5) $}
+	{$D(6;2;-3) $}
+	{\True $(-4;-2;9) $}}{
+\includegraphics{images/T12C2B7-b594923a75.png}}
+	\loigiai{
+		Gọi $D(x;y;z) \Rightarrow \vec{CD}=(x+3;y-1;z-2)$ và $\vec{BA}=(-1;-3;7)$.\\
+		Để tứ giác $ABCD$ là hình bình hành ta có $\vec{BA}=\vec{CD}$ $\Rightarrow \left\{\begin{aligned}&x+3=-1\\&y-1=-3\\&z-2=7\end{aligned}\right. \Rightarrow D(-4;-2;9)$.
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B7-C023-TL
+	\immini{Cho hình hộp $A B C D . A' B' C' D'$ có $A(1 ; 0 ; 1)$, $B(2 ; 1 ; 2)$, $D(1 ;-1 ; 1), C'(4 ; 5 ;-5)$. Tìm tọa độ đỉnh $C$ của hình hộp.}{
+\includegraphics{images/T12C2B7-3cd392187f.png}}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow \left\{\begin{aligned}& 2-1=x_C-1\\ & 1-0=y_C-(-1) \\ & 2-1=z_C-1\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&x_C = 2 \\ & y_C = 0 \\ & z_C=2\end{aligned}\right.\Rightarrow C(2;0;2)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C024-TL
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	Cho hình hộp $A B C D . A' B' C' D'$ có $A(1 ; 0 ; 1)$, $B(2 ; 1 ; 2)$, $D(1 ;-1 ; 1), C'(4 ; 5 ;-5)$. Tìm tọa độ đỉnh $A'$ của hình hộp.
+	\loigiai{
+		Ta có
+		\begin{itemize}
+			\item $\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow \left\{\begin{aligned}& 2-1=x_C-1\\ & 1-0=y_C-(-1) \\ & 2-1=z_C-1\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&x_C = 2 \\ & y_C = 0 \\ & z_C=2\end{aligned}\right.\Rightarrow C(2;0;2)$;
+			\item $\overrightarrow{AA'}=\overrightarrow{CC'}\Leftrightarrow \left\{\begin{aligned}& x_{A'}-1=2-4\\ & y_{A'}-0=0-5 \\ & z_{A'}-1=2-(-5)\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}& x_{A'} = -1 \\ & y_{A'} = -5 \\ & z_{A'}=8\end{aligned}\right.\Rightarrow A'(-1;-5;8)$;
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C025-TL
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	\immini{Cho hình hộp $A B C D . A' B' C' D'$ có $A(1 ; 0 ; 1)$, $B(2 ; 1 ; 2)$, $D(1 ;-1 ; 1), C'(4 ; 5 ;-5)$. Tìm tọa độ đỉnh $D'$ của hình hộp.}{
+	\includegraphics{images/T12C2B7-3cd392187f.png}}
+	\loigiai{
+		Ta có
+		\begin{itemize}
+			\item $\overrightarrow{AB}=\overrightarrow{DC}\Leftrightarrow \left\{\begin{aligned}& 2-1=x_C-1\\ & 1-0=y_C-(-1) \\ & 2-1=z_C-1\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&x_C = 2 \\ & y_C = 0 \\ & z_C=2\end{aligned}\right.\Rightarrow C(2;0;2)$;
+			\item $\overrightarrow{DD'}=\overrightarrow{CC'}\Leftrightarrow \left\{\begin{aligned}& x_{D'}-1=2-4\\ & y_{D'}-(-1)=0-5 \\ & z_{D'}-1=2-(-5)\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}& x_{D'} = -1 \\ & y_{D'} = -6 \\ & z_{D'}=8\end{aligned}\right.\Rightarrow D'(-1;-6;8)$.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C026-DS
+	Trong không gian $Oxyz$, cho $\vec{a}=\vec{i}+3\vec{k}-4\vec{j}$ và $\vec{b}=\big(m-n;4m-6n;n^2-3m+2\big)$, với $m$, $n$ là tham số.
+	\choiceTF
+	{Tọa độ $\vec{a}=\big(1;3;-4\big)$}
+	{\True Dựng điểm $A$ thỏa $\vec{OA}=\vec{a}$ thì $A(1;-4;3)$}
+	{Tồn tại giá trị của $m$ và $n$ để $\vec{b}=\vec{0}$}
+	{\True Nếu $\vec{a}=\vec{b}$ thì $m+n=9$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Tọa độ $\vec{a}=\big(1;-4;3\big)$.
+			\item Khi $\vec{OA}=\vec{a}$ thì tọa độ $\vec{a}$ cũng là tọa độ điểm $A$. Suy ra $A(1;-4;3)$.
+			\item $\vec{b}=\vec{0} \Leftrightarrow \left\{\begin{aligned}&m-n=0\\&4m-6n=0\\&n^2-3m+2=0\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&m=0\\&n=0\\&n^2-3m+2=0\end{aligned}\right.$ (vô nghiệm).\\
+			Vậy, không tồn tại $m$, $n$ để $\vec{b}=\vec{0}$.
+			\item $\vec{a}=\vec{b} \Leftrightarrow \left\{\begin{aligned}&m-n=1\\&4m-6n=-4\\&n^2-3m+2=3\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&m=5\\&n=4\end{aligned}\right.$.\\
+			Suy ra $m+n=9$.
+	\end{itemchoice}}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C027-DS
+	\immini{Trong không gian $Oxyz$, cho $\vec{a}=(2;2;0)$, $\vec{b}=2\vec{j}+2\vec{k}$. Dựng $\vec{OA}=\vec{a}$ và $\vec{OB}=\vec{b}$.
+		\choiceTF
+		{$\vec{a}=2\vec{i}+2\vec{k}$}
+		{\True Toạ độ $\vec{b}=(0;2;2)$}
+		{\True Toạ độ $\vec{AB}=(-2;2;0)$}
+		{Góc $\widehat{AOB}=45^\circ$}}{
+		\includegraphics{images/T12C2B7-f8761c8930.png}}
+	\loigiai{
+		\immini{
+			\begin{itemchoice}
+				\item Ta có $\vec{a}=(2;0;2)\Rightarrow \vec{a}=2\vec{i}+2\vec{k} $.
+				\item Ta có $\vec{b}=2\vec{j}+2\vec{k} \Rightarrow \vec{b}=(0;2;2)$.
+				\item Ta có $\vec{OA}=\vec{a}$ thì toạ độ véc tơ $\vec{a}$ cũng chính là toạ độ $A$. Suy ra $A(2;0;2)$. Tương tự $B(0;2;2)$. Từ đây, ta tính được
+				\[\vec{AB}=(-2;2;0).\]
+				\item Nhận xét $OHMK.PANB$ là hình lập phương. Suy ra $\triangle OAB$ đều. Vậy $\widehat{AOB}=60^\circ$.
+		\end{itemchoice}}{
+			\includegraphics{images/T12C2B7-0486e2c43c.png}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C028-DS
+	\immini{Trong không gian $O x y z$, cho hình hộp $O A B C . O' A' B' C'$ có $A(1 ; 1 ;-1)$, $B(0 ; 3 ; 0)$, $\vec{BC'}=(2 ;-6 ; 6)$. Gọi $H$, $K$ lần lượt là trọng tâm của tam giác $OA'O'$ và $CB'C'$.
+		\choiceTF
+		{\True Tọa độ điểm $C'$ là $(2;-3;6)$}
+		{\True Tọa độ điểm $O'$ là $(3;-5;5)$}
+		{Tọa độ véc tơ $\vec{AB'}=(-2;3;-6)$}
+		{Tọa độ véc tơ $\vec{HK}=(-1;2;-1)$}
+	}{
+		\includegraphics{images/T12C2B7-79f25c96c4.png}}
+	\loigiai{
+		\begin{itemchoice}
+			\item Gọi $C'(x;y;z)$. Ta có \[\vec{BC'}=(2 ;-6 ; 6) \Rightarrow \left\{\begin{aligned}&x-0=2\\&y-3=-6\\&z-0=6\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&x=2\\&y=-3\\&z=6\end{aligned}\right.\]
+			Vậy $C(2;-3;6)$.
+			\item Gọi $O'(x;y;z)$. Theo hình vẽ thì
+			\[\vec{AO'}=\vec{BC'} \Leftrightarrow \left\{\begin{aligned}&x-1=2\\&y-1=-6\\&z+1=6\end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}&x=3\\&y=-5\\&z=5\end{aligned}\right.\]
+			Vậy $O'(3;-5;5)$.
+			\item Theo hình vẽ thì $\vec{AB'}=\vec{OC'}=(2;-3;6)$.
+			\item Ta có $\vec{HK}=\vec{AB}=(-1;2;1)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Tọa độ hóa một số hình không gian}
+
+\begin{bt}
+	% ID: T12C2B7-C029-TL
+	\immini{Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có cạnh $AB=AA'=2$, $AD=4$. Gọi $E$ là tâm của hình chữ nhật $ABCD$, $F$ là trung điểm $AC'$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với $A$), hãy xác định tọa độ các đỉnh của hình hộp chữ nhật và tọa độ hai điểm $E$, $F$.
+	}{
+		\includegraphics{images/T12C2B7-7dbebce7ee.png}}
+	\loigiai{}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C030-TL
+	% Mức: VD
+	% ID6: [2H2V2-2]
+	\immini{
+		Một máy bay $M$ đang cất cánh từ phi trường. Với hệ toạ độ $Oxyz$ được thiết lập như Hình bên, cho biết $M$ là vị trí của máy bay với $OM=14$, $\widehat{NOB}=32^\circ$, $\widehat{MOC}=65^\circ$. Tính toạ độ điểm $M$.
+	}{
+		\includegraphics{images/T12C2B7-660820beb0.png}
+	}
+	\loigiai{
+		\immini{
+			Ta có:\\
+			$OC=OM\cos 65^\circ\approx 5{,}9$.\\
+			$ON=CN=OM\sin 65^\circ\approx 12{,}7$.\\
+			$OB=ON\cos 32^\circ\approx 10{,}8$.\\
+			$OA=BN=ON\sin 32^\circ\approx 6{,}7$.\\
+			Vì $OANB$ là hình chữ nhật nên $\vec{ON}=\vec{OA}+\vec{OB}$.\\
+			Vì $OCMN$ là hình chữ nhật nên \[\vec{OM}=\vec{OC}+\vec{ON}=\vec{OA}+\vec{OB}+\vec{OC}=6{,}7\vec{i}+10{,}8\vec{j}+5{,}9\vec{k}.\]
+			Do đó $M(6{,}7; 10{,}8; 5{,}9)$.
+		}{
+			\includegraphics{images/T12C2B7-94b384e192.png}
+		}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C031-TN
+	\immini{Hình bên mô tả một sân cầu lông với kích thước theo tiêu chuẩn quốc tế. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (đơn vị trên mỗi trục là mét), giả sử $AB$ là một trụ cầu lông để căng lưới, hãy xác định tọa độ của $B$.
+		\choice
+		{$\big(6{,}1\,;\,6{,}7\,;\,1{,}55\big)$}
+		{\True $\big(6{,}7\,;\,6{,}1\,;\,1{,}55\big)$}
+		{$\big(6{,}1\,;\,0\,;\,1{,}55\big)$}
+		{$\big(0\,;\,6{,}7\,;\,1{,}55\big)$}
+	}{
+		\includegraphics{images/T12C2B7-e1e0c3fa22.png}}
+	\loigiai{
+		\begin{itemize}
+			\item Gọi toạ độ điểm $A$ là $\left(x_A;y_A;z_A\right)$. Vì chiều rộng của sân là $6{,}1 \mathrm{~m}$ nên $y_A=6{,}1$. Do một nửa chiều dài của sân là $6{,}7 \mathrm{~m}$ nên $x_A=6{,}7$. Điểm $A$ thuộc mặt phẳng $(Oxy)$ nên $z_A=0$. Vì vậy, điểm $A$ có tọa độ là $(6{,}7;6{,}1;0)$.
+			\item Độ dài đoạn thẳng $AB$ là $1{,}55 \mathrm{~m}$ nên điểm $B$ có toạ độ là $(6{,}7;6{,}1;1{,}55)$.
+		\end{itemize}
+		Vậy ta có: $\overrightarrow{AB}=(6{,}7-6{,}7;6{,}1-6{,}1;1{,}55-0)$, tức là $\overrightarrow{AB}=(0;0;1{,}55)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C032-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 2. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $A$), tọa độ điểm $B'$ là
+		\choice
+		{$B(0;2;0)$}
+		{$B(2;2;2)$}
+		{$B(2;2;0)$}
+		{\True $B(2;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-0dafb78c63.png}
+	}
+	\loigiai{
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C033-TN
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng 2. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $A$), tọa độ điểm $C'$ là
+		\choice
+		{$C'(2;2;0)$}
+		{\True $C'(2;2;2)$}
+		{$C'(2;2;0)$}
+		{$C'(2;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-67b1c196f5.png}
+	}
+	\loigiai{
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C034-TN
+	\immini{Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a\sqrt{2}$, cạnh bên bằng $a\sqrt{5}$. Gọi $O$ là tâm của hình vuông $ABCD$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với tâm hình vuông $ABCD$), tọa độ $\vec{SC}$ là
+		\choice
+		{$\vec{SC}=(2a;0;-2a)$}
+		{$\vec{SC}=(2a;-a;-2a)$}
+		{\True $\vec{SC}=(a;0;-2a)$}
+		{$\vec{SC}=(a;0;2a)$}}{
+		\includegraphics{images/T12C2B7-d9b9688b4e.png}}
+	\loigiai{
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C035-TN
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	\immini{
+		Cho tứ diện $SABC$ có $ABC$ là tam giác vuông tại $B$, $BC=3$, $BA=2$, $SA$ vuông góc với mặt phẳng $(ABC)$ và có độ dài bằng $2$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với điểm $B$), tìm khẳng định \textbf{sai}.
+		\choice
+		{$A(0; 2; 0)$}
+		{$B(0; 0; 0)$}
+		{$C(0; 0; 3)$}
+		{\True $S(-2; 2; 2)$}
+	}{
+		\includegraphics{images/T12C2B7-5a539feeb4.png}
+	}
+	\loigiai{
+	}
+\end{ex}
+
+\begin{bt}
+	% ID: T12C2B7-C036-TL
+	% Mức: TH
+	% ID6: [2H2H2-2]
+	\immini{Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh bằng $2$, $SA$ vuông góc với đáy và $SA =1$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với trung điểm của đoạn $BC$), hãy tìm toạ độ điểm $S$.
+	}{
+		\includegraphics{images/T12C2B7-ae2bdc6ab8.png}
+	}
+	\loigiai{
+		Tam giác $ABC$ đều cạnh $2$ nên đường cao $OA=\dfrac{2\sqrt{3}}{2}=\sqrt{3}$. Điểm $A$ thuộc tia $Oy$ nên $A(0;\sqrt{3};0)$.\\
+		Vì $SA\perp (ABC)$ và $SA=1$ nên $S(0;\sqrt{3};1)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T12C2B7-C037-TL
+	% Mức: VD
+	% ID6: [2H2V2-6]
+	\immini{Ở một sân bay, vị trí của máy bay được xác định bởi điểm $M$ trong không gian $Oxyz$ như hình bên. Gọi $H$ là hình chiếu vuông góc của $M$ xuống mặt phẳng $(Oxy)$. Cho biết $OM = 50$, $\left(\overrightarrow{i},\overrightarrow{OH}\right) = 64^\circ$, $\left(\overrightarrow{OH},\overrightarrow{OM}\right) = 48^\circ$. Tìm toạ độ của điểm $M$.
+	}{
+		\includegraphics{images/T12C2B7-a53e284f8c.png}
+	}
+	\loigiai{
+		\immini{
+			Tam giác $OMH$ vuông tại $H$, $OM = 50$; $\widehat{MOH} = 48^\circ$ nên ta có
+			\begin{itemize}
+				\item $OH = OM\cdot \cos 48 \approx 33{,}5$
+				\item $OC = MH = OM \cdot \sin 48 \approx 37{,}2$.
+			\end{itemize}
+			Tam giác $OAH$ vuông tại $A$, $OH = 33{,}5$; $\widehat{AOH} = 64^\circ$ nên ta có
+			\begin{itemize}
+				\item $OA = OH\cdot \cos 64 \approx 14{,}7$,
+				\item $OB = AH = OH\cdot \sin 64 \approx 30{,}1$.
+			\end{itemize}
+		Suy ra
+			\[\begin{aligned}
+				\overrightarrow{OM} &=  \overrightarrow{OC} + \overrightarrow{OH} = \overrightarrow{OC} + \overrightarrow{OA}+\overrightarrow{OB} \\
+				&=  14{,}7\overrightarrow{i}+30{,}1\overrightarrow{j}+37{,}2\overrightarrow{k}.
+\end{aligned}\]
+			Vậy $M(14{,}7; 30{,}1; 37{,}2)$.
+		}{
+			\includegraphics{images/T12C2B7-a53e284f8c.png}
+		}
+	}
+\end{bt}
+
+\begin{ex}
+	% ID: T12C2B7-C038-DS
+	\immini{Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=1$, $AD=2$, $SA$ vuông góc với mặt đáy và $SA=3$. Với hệ toạ độ $Oxyz$ được thiết lập như sau: Gốc tọa độ $O$ trùng với điểm $A$, các véc tơ $\vec{AB}$, $\vec{AD}$, $\vec{AS}$ lần lượt cùng hướng với $\vec{i}$, $\vec{j}$ và $\vec{k}$. Xét tính đúng sai của các khẳng định sau
+		\choiceTF
+		{\True Tọa độ $D(0;2;0)$}
+		{Tọa độ $C(1;2;3)$}
+		{\True Tọa độ $S(2;0;0)$}
+		{Tọa độ $I(1;1;0)$}
+	}{
+		\includegraphics{images/T12C2B7-a12aea3329.png}	}
+	\loigiai{
+	\immini{
+		Với hệ trục đã chọn như hình vẽ thì
+	\begin{itemchoice}
+		\item Điểm $D \in Oy$ và $AD=2$ nên $D(0;2;0)$.
+		\item Điểm $C \in (Oxy)$ và có hình chiếu lên $Ox$, $Oy$ lần lượt là điểm $B$ và $D$.\\
+		Do $AB=1$ và $AD=2$ nên $C(2;2;0)$.
+		\item Điểm $S \in Oz$ và $AS=3$ nên $S(0;0;3)$.
+		\item Điểm $I \in (Oxy)$ và và có hình chiếu lên $Ox$, $Oy$ lần lượt là trung điểm của $AB$ và $AD$ nên $I(0{,}5;1;0)$.
+	\end{itemchoice}}{
+	\includegraphics{images/T12C2B7-543b0df8f5.png}}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C039-DS
+	\immini{Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $2$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với tâm hình vuông $ABCD$), hãy xét tính đúng sai của các khẳng định sau:
+		\choiceTF
+		{Tọa độ $A(-1;0;0)$}
+		{\True $\vec{AC'}=(2\sqrt{2};0;2)$}
+		{\True Tọa độ $D'(0;\sqrt{2};2)$}
+		{$\vec{BD'}=(0;0;2)$}
+	}{
+		\includegraphics{images/T12C2B7-6eac75d0ca.png}
+	}
+	\loigiai{
+	Độ dài $AC=2\sqrt{2}$. Với hệ trục $Oxyz$ đã chọn như hình vẽ thì
+	\begin{itemchoice}
+		\item Điểm $A \in Ox$, nằm ngược chiều dương và $OA=\sqrt{2}$ nên $A(-\sqrt{2};0;0)$.
+		\item Tọa độ $C'(\sqrt{2};0;2)$. Suy ra $\vec{AC'}=(2\sqrt{2};0;2)$.
+		\item Điểm $D'$ có hình chiếu vuông góc xuống $(Oxy)$ là điểm $D(0;\sqrt{2};0)$ và $DD'=2$ nên $D'(0;\sqrt{2};2)$.
+		\item Tọa độ $B(0;-\sqrt{2};0)$, $D'(0;\sqrt{2};2)$. Suy ra $\vec{BD'}=(0;2\sqrt{2};2)$.
+	\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T12C2B7-C040-DS
+	\immini{Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh bằng $2$ như hình vẽ. Hình chiếu vuông góc của $A'$ lên $(ABC)$ trùng với trung điểm cạnh $AB$, góc $\widehat{A'AO}=60^\circ$. Với hệ toạ độ $Oxyz$ được thiết lập như hình bên (gốc tọa độ $O$ trùng với trung điểm của đoạn $BC$), hãy xét tính đúng sai của các khẳng định sau:
+		\choiceTF
+		{\True Tọa độ điểm $A(-1;0;0)$}
+		{\True Tọa độ điểm $C(0;\sqrt{3};0)$}
+		{Tọa độ điểm $A'(0;-1;\sqrt{3})$}
+		{\True Tọa độ điểm $C'\big(1;\sqrt{3};\sqrt{3}\big)$}
+	}{
+		\includegraphics{images/T12C2B7-89d1f0156e.png}}
+	\loigiai{
+		Độ dài $OC=2.\dfrac{\sqrt{3}}{2}=\sqrt{3}$. $OA'=OA.\tan60^\circ=\sqrt{3}$. Với hệ trục $Oxyz$ đã chọn như hình vẽ trên thì
+	\begin{itemchoice}
+		\item Điểm $A \in Ox$, nằm ngược chiều dương và $OA=1$ nên $A(-1;0;0)$.
+		\item Điểm $A' \in Oy$, nằm cùng chiều dương và $OC=\sqrt{3}$ nên $C(0;\sqrt{3};0)$.
+		\item $A' \in Oz$, nằm cùng chiều dương và $OA'=\sqrt{3}$ nên $A'(0;0;\sqrt{3})$.
+		\item Gọi $C'(x;y;z)$. Ta có
+		\[\vec{A'C'}=\vec{AC} \Leftrightarrow\left\{\begin{aligned}&x-0=1\\&y-0=\sqrt{3}\\&z-\sqrt{3}=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=1\\&y=\sqrt{3}\\&z=\sqrt{3}\end{aligned}\right..\]
+	\end{itemchoice}
+	}
+\end{ex}

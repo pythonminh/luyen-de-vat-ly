@@ -1,0 +1,83 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+% Loại: Lý thuyết
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Lý thuyết}
+\subsubsection{Sơ đồ khảo sát hàm số y= f(x)}
+
+		\begin{itemize}
+		\item \textbf{Bước 1.} Tìm tập xác định của hàm số.
+		\item \textbf{Bước 2.} Khảo sát sự biến thiên của hàm số
+		\begin{itemize}
+			\item Tính đạo hàm $y'$. Tìm các điểm mà tại đó $y'$ bằng $0$ hoặc đạo hàm không tồn tại.
+			\item Tìm các giới hạn tại vô cực, giới hạn vô cực và tìm tiệm cận của đồ thị hàm số.
+			\item Lập bảng biến thiên; xác định chiều biến thiên và cực trị của hàm số.
+		\end{itemize}
+		\item \textbf{Bước 3.} Cho thêm điểm và vẽ đồ thị của hàm số dựa vào bảng biến thiên.
+	\end{itemize}
+
+\subsubsection{Hàm số bậc ba $\mathbf{y=ax^3+bx^2+cx+d}$}
+\	
+		\begin{enumerate}
+			\item \textbf{TH1.} $y'=0$ có hai nghiệm phân biệt $x_1$ và $x_2$. Khi đó, hàm số có hai điểm cực trị $x=x_1$ và $x=x_2$.\\
+			\includegraphics{images/T12C1B4-3e92449039.png}
+
+			\includegraphics{images/T12C1B4-ae1c339e33.png}
+			\item \textbf{TH2.} $y'=0$ có nghiệm kép $x_0$. Khi đó, hàm số không có cực trị.\\
+			\includegraphics{images/T12C1B4-173588315f.png}
+
+			\includegraphics{images/T12C1B4-2a7abdaf73.png}
+			\item \textbf{TH3.} $y'=0$ vô nghiệm. Khi đó, hàm số không có cực trị.\\
+			\includegraphics{images/T12C1B4-6fa15025b5.png}
+
+			\includegraphics{images/T12C1B4-1b69540a21.png}
+		\end{enumerate}
+
+		\begin{kienthuc}
+\textbf{GHI NHỚ.} 
+			① Hàm số không có điểm cực trị
+			\[b^2-3ac\le 0 \text{ hoặc } \left\{\begin{aligned}&a=0 \\&b=0.\end{aligned}\right.\]
+			② Hàm số có hai điểm cực trị
+			\[\left\{\begin{aligned}&a \ne 0\\&b^2-3ac >0.\end{aligned}\right.\]
+			③ Liên hệ tổng tích hai nghiệm
+			\[\left\{\begin{aligned}&x_1+x_2=-\dfrac{2b}{3a}\\&x_1x_2=\dfrac{c}{3a}\end{aligned}\right.\]
+			④ Tọa độ tâm đối xứng của đồ thị, nó chính là trung điểm của đoạn nối 2 điểm cực trị. Hoành độ tâm đối xứng là nghiệm phương trình $y''=0 \Leftrightarrow x=-\dfrac{b}{3a}$.
+			⑤ Tiếp tuyến tại tâm đối xứng sẽ có hệ số góc nhỏ nhất nếu $a>0$ và lớn nhất nếu $a<0$.
+		\end{kienthuc}
+
+\subsubsection{Hàm số $\mathbf{y = \dfrac{{ax + b}}{{cx + d}}\left( {c \ne 0,ad - bc \ne 0} \right)}$}
+
+	\begin{enumerate}
+		\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{d}{c}\right\}$; Đạo hàm $y'=\dfrac{ad-cb}{(cx+d)^2}$.
+		\item Đồ thị nhận giao điểm của hai đường tiệm cận làm tâm đối xứng.
+		\item Hình dạng đồ thị:\\
+		\includegraphics{images/T12C1B4-815dacc142.png}
+
+		\includegraphics{images/T12C1B4-67e9c88220.png}
+	\end{enumerate}
+
+	\begin{kienthuc}
+\textbf{GHI NHỚ.} 
+		① Tiệm cận đứng $x=-\dfrac{d}{c}$.\\
+		② Tiệm cận ngang $y=\dfrac{a}{c}$.\\
+		③ Giao với $Ox$: $y=0 \Rightarrow x=-\dfrac{b}{a}$.\\
+		④ Giao với $Oy$: $x=0 \Rightarrow y=\dfrac{b}{d}$.\\
+	\end{kienthuc}
+
+\subsubsection{Hàm số $\mathbf{y = \dfrac{{a{x^2} + bx + c}}{{mx + n}}\left( {a \ne 0,m \ne 0} \right)}$ (đa thức tử không chia hết cho đa thức mẫu)}
+\begin{enumerate}
+	\item Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{n}{m}\right\}$; Đạo hàm $y'=\dfrac{am\cdot x^2+2an\cdot x + b.n - m.c}{(mx+n)^2}$.
+	\item Hàm số $2$ điểm cực trị khi $y'=0$ có $2$ nghiệm phân biệt; Hàm số không có cực trị khi $y'=0$ vô nghiệm.
+	\item Đồ thị nhận giao điểm của tiệm cận đứng và tiệm cận xiên làm tâm đối xứng.
+	\item Hình dạng đồ thị:\\
+	\includegraphics{images/T12C1B4-1e2b4d6ab0.png}
+
+	\includegraphics{images/T12C1B4-f699079ec8.png}
+
+	\includegraphics{images/T12C1B4-6abead18c3.png}
+
+	\includegraphics{images/T12C1B4-f9ab4e6def.png}
+\end{enumerate}

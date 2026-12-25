@@ -1,0 +1,66 @@
+% Môn: Toán
+% Lớp: 12
+% Chương: Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+% Bài: Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+% Loại: Dạng mẫu · phương pháp giải
+\input{../../../../_lenh/lythuyet.tex}
+
+\subsection{Dạng bài tập mẫu}
+\subsubsection{Dạng 1. Khảo sát và vẽ đồ thị hàm số bậc ba}
+\begin{phuongphap}
+Ta khảo sát theo sơ đồ đã nhắc đến ở phần lý thuyết.
+\end{phuongphap}
+
+\subsubsection{Dạng 2. Khảo sát và vẽ đồ thị hàm số phân thức hữu tỉ $y=\dfrac{ax+b}{cx+d}$}
+\begin{phuongphap}
+Ta khảo sát theo sơ đồ
+	\begin{itemize}
+		\item \textbf{Bước 1.} Tìm tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{d}{c}\right\}$.
+		\item \textbf{Bước 2.} Khảo sát sự biến thiên của hàm số
+		\begin{itemize}
+			\item Tính đạo hàm $y'=\dfrac{ad-cb}{(cx+d)^2}$.
+			\item Tìm các giới hạn tại vô cực, giới hạn vô cực và tìm tiệm cận của đồ thị hàm số.
+			\item Lập bảng biến thiên; xác định chiều biến thiên và cực trị của hàm số.
+		\end{itemize}
+		\item \textbf{Bước 3.} Cho thêm điểm và vẽ đồ thị của hàm số dựa vào bảng biến thiên.
+	\end{itemize}
+\end{phuongphap}
+
+\subsubsection{Dạng 3. Khảo sát và vẽ đồ thị hàm số phân thức hữu tỉ $y=\dfrac{ax^2+bx+c}{mx+n}$}
+\begin{phuongphap}
+\begin{itemize}
+		\item \textbf{Bước 1.} Tập xác định $D=\mathbb{R}\setminus \left\{-\dfrac{n}{m}\right\}$.
+		\item \textbf{Bước 2.} Khảo sát sự biến thiên của hàm số
+		\begin{itemize}
+			\item Tính đạo hàm $y'=\dfrac{am\cdot x^2+2an\cdot x + b.n - m.c}{(mx+n)^2}$. Giải $y'=0 \Leftrightarrow am\cdot x^2+2an\cdot x + b.n - m.c=0$, tìm nghiệm.
+			\item Tìm các giới hạn tại vô cực, giới hạn vô cực và tìm tiệm cận của đồ thị hàm số.
+			\item Lập bảng biến thiên; xác định chiều biến thiên và cực trị của hàm số.
+		\end{itemize}
+		\item \textbf{Bước 3.} Cho thêm điểm và vẽ đồ thị của hàm số dựa vào bảng biến thiên.
+	\end{itemize}
+\end{phuongphap}
+
+\subsubsection{Dạng 4. Sự tương giao của hai đồ thị}
+\begin{phuongphap}
+\begin{enumerate}
+		\item \textbf{Xác định tọa độ giao điểm của hai đồ thị $y=f(x)$ và $y=g(x)$:}
+		\begin{itemize}
+			\item [①] Giải phương trình hoành độ giao điểm $f(x)=g(x)$, tìm các nghiệm $x_0 \in \mathscr{D}_f \cap \mathscr{D}_g$.
+			\item [②] Với $x_0$ vừa tìm, thay vào một trong hai hàm số ban đầu để tìm $y_0$.
+			\item [③] Kết luận giao điểm $(x_0;y_0)$.
+		\end{itemize}
+		\item \textbf{Ứng dụng đồ thị để biện luận nghiệm phương trình:}
+		\immini{
+		\begin{enumerate}[]
+			\item Xét phương trình $f(x)=m$, với $m$ là tham số. Nghiệm của phương trình này có thể coi là hoành độ giao điểm của đồ thị $y=f(x)$ (cố định) với đường thẳng $y=m$ (nằm ngang).
+			\item Từ đó, để biện luận nghiệm phương trình $f(x)=m$, ta có thể thực hiện các bước như sau:
+
+				\begin{itemize}
+					\item Lập bảng biến thiên của hàm số $y=f(x)$ trên miền xác định mà đề bài yêu cầu.
+					\item Tịnh tiến đường thẳng $y=m$ theo hướng "\textit{lên, xuống}". Quan sát số giao điểm để quy ra số nghiệm tương ứng.
+				\end{itemize}
+
+		\end{enumerate}}{
+	\includegraphics{images/T12C1B4-f57ed60201.png}}
+	\end{enumerate}
+\end{phuongphap}
