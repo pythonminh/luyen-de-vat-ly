@@ -1,0 +1,1352 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+% Bài: Bài 4. Hệ bất phương trình bậc nhất hai ẩn
+% Số câu: 65
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C2B4-W001-TL
+	Xét biểu thức $F(x;y)=2x+3y$ với $(x;y)$ thuộc miền tam giác $OAB$ ở HĐ2. Tọa độ ba đỉnh là $O(0;0)$, $A(150;0)$ và $B(0;150)$ (H.2.5).
+	\begin{enumerate}[a)]
+		\item Tính giá trị của biểu thức $F(x;y)$ tại mỗi đỉnh $O$, $A$ và $B$.
+		\item Nêu nhận xét về dấu của hoành độ $x$ và tung độ $y$ của điểm $(x;y)$ nằm trong miền tam giác $OAB$. Từ đó suy ra giá trị nhỏ nhất của $F(x;y)$ trên miền tam giác $OAB$.
+		\item Nêu nhận xét về tổng $x+y$ của điểm $(x;y)$ nằm trong miền tam giác $OAB$. Từ đó suy ra giá trị lớn nhất của $F(x;y)$ trên miền tam giác $OAB$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $F(0;0)=0$, $F(150;0)=300$, $F(0;150)=450$.
+			\item Điểm $(x;y)$ nằm trong miền tam giác $OAB$ thì $x\ge0$, $y\ge0$. Do đó giá trị nhỏ nhất của $F(x;y)$ trên miền tam giác $OAB$ là $F(0;0)=0$.
+			\item Điểm $(x;y)$ nằm trong miền tam giác $OAB$ thì $x+y\le150$. Do đó giá trị lớn nhất của $F(x;y)$ trên miền tam giác $OAB$ là $F(0;150)=450$.\\
+				Nhận xét. Tổng quát, người ta chứng minh được rằng giá trị lớn nhất (hay nhỏ nhất) của biểu thức $F(x;y)=ax+by$, với $(x;y)$ là tọa độ các điểm thuộc miền đa giác $A_{1}A_{2}\ldots A_{n}$, tức là các điểm nằm bên trong hay nằm trên các cạnh của đa giác, đạt được tại một trong các đỉnh của đa giác đó.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W002-TL
+	Giải bài toán ở tình huống mở đầu.
+	\loigiai{
+		Giả sử cửa hàng cần nhập số máy điều hòa hai chiều là $x$ và số máy điều hòa một chiều là $y$. Khi đó ta có $x\ge0$, $y\ge0$.\\
+		Vì nhu cầu của thị trường không quá 100 máy nên $x+y\le100$.\\
+		Số tiền để nhập hai loại máy điều hòa với số lượng như trên là: $20x+10y$ (triệu đồng).\\
+		Số tiền tối đa để đầu tư cho hai loại máy là $1{,}2$ tỉ đồng, nên ta có $20x+10y\le1\,200$ hay $2x+y\le120$.\\
+		Từ đó ta thu được hệ bất phương trình bậc nhất hai ẩn sau: $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&x+y\le100\\&2x+y\le120.\end{aligned}\right.$\\
+		Lợi nhuận thu được khi bán được $x$ máy điều hòa hai chiều và $y$ máy điều hòa một chiều là $F(x;y)=3{,}5x+2y$.\\
+		Ta cần tìm giá trị lớn nhất của $F(x;y)$ khi $(x;y)$ thỏa mãn hệ bất phương trình trên.
+		\begin{center}
+		\includegraphics[width=7.5cm]{images/C2B4_image32.png}\ \includegraphics[width=5.7cm]{images/C2B4_image33.png}
+		\end{center}
+		Bước 1. Xác định miền nghiệm của hệ bất phương trình trên. Miền nghiệm là miền tứ giác $OABC$ với tọa độ các đỉnh $O(0;0)$, $A(0;10\ 0)$, $B(20;80)$ và $C(60;0)$ (H.2.7).\\
+		Bước 2. Tính giá trị của biểu thức $F$ tại các đỉnh của tứ giác này: $F(0;0)=0$, $F(0;100)=200$, $F(20;80)=230$, $F(60;0)=210$.\\
+		Bước 3. So sánh các giá trị thu được của $F$ ở Bước 2, ta được giá trị lớn nhất cần tìm là $F(20;80)=230$.\\
+		Vậy cửa hàng cần đầu tư kinh doanh 20 máy điều hòa hai chiều và 80 máy điều hòa một chiều để lợi nhuận thu được là lớn nhất.
+	}
+\end{bt}
+
+\dangbt{Dạng 1. Hệ bất phương trình bậc nhất hai ẩn}
+
+\begin{bt}
+	% ID: T10C2B4-W003-TL
+	Tìm hệ bất phương trình bậc nhất hai ẩn trong các hệ sau:
+	\begin{enumerate}[a)]
+		\item $\left\{\begin{aligned}&3x+y-1\le0\\&2x-y+2\ge0;\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&5x+y-9=0\\&4x-7y+3=0;\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&y-1<0\\&x+2\ge0;\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&x+y-3\le0\\&-2x+y+3\ge0\\&x\ge0\\&y\ge0\end{aligned}\right.$
+	\end{enumerate}
+	\loigiai{
+		Các hệ a), c), d) là các hệ bất phương trình bậc nhất hai ẩn.\\
+		Hệ b) không phải hệ bất phương trình bậc nhất hai ẩn vì hệ này chỉ gồm các phương trình
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W004-TL
+	Cho hệ bất phương trình sau: $\left\{\begin{array}{cc}x-y<3 & \text{ (1) }\\x+2y>-2 &\ (2)\end{array}\right.$
+	\begin{enumerate}[a)]
+		\item Mỗi bất phương trình (1) và (2) có là bất phương trình bậc nhất hai ẩn không?
+		\item Chỉ ra một nghiệm chung của hai bất phương trình (1) và (2) trong hệ trên
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Hai bất phương trình bài cho là bất phương trình bậc nhất hai ẩn.
+			\item (1; 1) là một nghiệm chung của hai BPT (1) và (2) vì:\\
+				Thay $x=1;y=1$ vào (1) ta được: 1-1<3(Luôn đúng)\\
+				Thay $x=1;y=1$ vào (2) ta được: $1+2\cdot1>-2$ (Luôn đúng)
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W005-TL
+	Chỉ ra một nghiệm của hệ bất phương trình sau: $\left\{\begin{aligned}&2x+y>0\\&x-3y<6\\&x-y\ge-4\end{aligned}\right.$
+	\loigiai{
+		Thay cặp số $(1;1)$ vào 3 bất phương trình.\\
+		Thay $x=1;y=1$ vào 3 bất phương trình ta được:\\
+		$2\cdot1+1>0$ (Đúng)\\
+		$1-3\cdot1<6$ (Đúng)\\
+		$1-1\ge-4$ (Đúng)\\
+		Vậy $(1;1)$ là một nghiệm của hệ bất phương trình đã cho.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W006-TL
+	Xác định miền nghiệm của hệ bất phương trình sau $\left\{\begin{aligned}&x+y-2\ge0\\&x-3y+3\le0.\end{aligned}\right.$
+	\loigiai{
+		Vẽ các đường thẳng $d:x+y-2=0$, $d':x-3y+3=0$ trên mặt phẳng toạ độ $Oxy$.\\
+		Xét điểm $O(0;0)$, ta thấy $(0;0)$ không phải là nghiệm của bất phương trình $x+y-2\ge0$ và $x-3y+3\le0$ do đó miền nghiệm cần tìm là phần mặt phẳng không được tô đậm trên hình vẽ kể cả hai đường $d$ và $d'$.
+		\begin{center}
+		\includegraphics[width=8.2cm]{images/C2B4_image78.png}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W007-TL
+	Xác định miền nghiệm của hệ bất phương trình sau: $\left\{\begin{aligned}&x+y>0\\&2x-3y+6>0\\&x-2y+1\ge0\end{aligned}\right.$.
+	\loigiai{
+		Vẽ các đường thẳng $d:x+y=0,d':2x-3y+6=0$ và $d'':x-2y+1=0$ trên mặt phẳng toạ độ $Oxy$.
+		\begin{center}
+		\includegraphics[width=9.8cm]{images/C2B4_image83.png}
+		\end{center}
+		Xét điểm $O(0;0)$, ta có $(0;0)$ là nghiệm của bất phương trình $2x-3y+6>0$ và $x-2y+1\ge0$. Do đó $O(0;0)$ thuộc miền nghiệm của các bất phương trình $2x-3y+6>0$ và $x-2y+1\ge0$. Xét điểm $M(1;0)$ là nghiệm của bất phương trình $x+y>0$ do đó điểm $M(1;0)$ thuộc miền nghiệm của bất phương trình $x+y>0$. Vậy miền nghiệm cần tìm là phần mặt phẳng không được tô đậm trên hình vẽ kể cả đường thẳng $d''$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W008-TL
+	Biểu diễn miền nghiệm của hệ bất phương trình: $\left\{\begin{aligned}&3x+y\le6\\&x+y\le4\\&x\ge0\\&y\ge0\end{aligned}\right.$
+	\loigiai{
+		Biểu diễn từng miền nghiệm của mỗi bất phương trình trên mặt phẳng Oxy.\\
+		Miền không gạch chéo (miền tứ giác OABC, bao gồm cả các cạnh) trong Hình 3 là phần giao của các miền nghiệm và cũng là phần biểu diễn miền nghiệm của hệ bất phương trình đã cho.
+		\begin{center}
+		\includegraphics[width=5.5cm]{images/C2B4_image97.png}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W009-TL
+	Xác định miền nghiệm của bất phương trình $(x-y)\left(x^{3}+y^{3}\right)\ge0$.
+	\loigiai{
+		Ta có
+		\[(x-y)\left(x^{3}+y^{3}\right)\ge0\Leftrightarrow(x-y)(x+y)\left(x^{2}-xy+y^{2}\right)\ge0\Leftrightarrow(x-y)(x+y)\ge0\]
+		$\Leftrightarrow(x-y)(x+y)\ge0\Leftrightarrow\left\{\begin{aligned}&x-y\ge0\\&x+y\ge0\end{aligned}\right.(1)$ hoặc $\left\{\begin{aligned}&x-y\le0\\&x+y\le0\end{aligned}\right.$ (2).\\
+		Như vậy miền nghiệm của hệ bất phương trình đã cho là gồm hai miền nghiệm của hệ bất phương trình (1) và (2).\\
+		Vẽ các đường thẳng $d:x+y=0$ và $d':x-y=0$ trên mặt phẳng toạ độ $Oxy$. Xét điểm $M(1;0)$, ta có $(1;0)$ là nghiệm của các bất phương trình của hệ (1) do đó $M(1;0)$ thuộc miền nghiệm của hệ bất phương trình (1). Xét điểm $N(-1;0)$, ta có $(-1;0)$ là nghiệm của các bất phương trình của hệ (2) do đó $N(-1;0)$ thuộc miền nghiệm của hệ bất phương trình (2). Vậy miền nghiệm cần tìm là phần mặt phẳng không được tô đậm trên hình vẽ kể cả hai đường thẳng $d$ và $d'$.
+		\begin{center}
+		\includegraphics[width=7.6cm]{images/C2B4_image111.png}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W010-TL
+	Cho biểu thức $F(x;y)=2x+y$ trên miền xác định bởi hệ $\left\{\begin{aligned}&2x+y-9\le0\\&x-y\le0\\&y-1\le0\end{aligned}\right.$. Tìm giá trị lớn nhất của $F$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.8cm]{images/C2B4_image115.png}
+		\end{center}
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C2B4_image115.png}
+		\end{center}
+		Trong mặt phẳng $Oxy$ ta vẽ các đường thẳng có phương trình:
+		\[2x+y-9=0;x-y=0;y-1=0.\]
+		Khi đó miền nghiệm của hệ là miền tam giác $ABC$ kể cả biên, được tô đậm, với $A(3;3),B(4;1),C(1;1)$.\\
+		Ta có $F(3;3)=9;F(4;1)=9;F(1;1)=3$.\\
+		Vậy giá trị lớn nhất là $F_{\max}=9$ khi $x=4;y=1$ hoặc $x=3;y=3$.
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Bài toán tối ưu}
+
+\begin{bt}
+	% ID: T10C2B4-W011-TL
+	Bác Năm dự định trồng ngô và đậu xanh trên một mảnh đất có diện tích 8 ha. Nếu trồng 1 ha ngô thì cần 20 ngày công và thu được 40 triệu đồng. Nếu trồng 1 ha đậu xanh thì cần 30 ngày công và thu được 50 triệu đồng. Bác Năm cần trồng bao nhiêu hecta cho mỗi loại cây để thu được nhiều tiền nhất? Biết rằng, bác Năm chỉ có thể sử dụng không quá 180 ngày công cho việc trồng ngô và đậu xanh
+	\loigiai{
+		Gọi x là số hecta đất trồng ngô và y là số hecta đất trồng đậu xanh.\\
+		Ta có các điều kiện ràng buộc đối với x, y như sau:\\
+		Hiển nhiên x $\ge$ 0, y $\ge$ 0.\\
+		Diện tích canh tác không vượt quá 8 ha nên x + y $\le$ 8.\\
+		Số ngày công sử dụng không vượt quá 180 nên 20x + 30y $\le$ 180.\\
+		Từ đó, ta có hệ bất phương trình mô tả các điều kiện ràng buộc: $\left\{\begin{aligned}&x+y\le8\\&20x+30y\le180\\&x\ge0\\&y\ge0\end{aligned}\right.$
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C2B4_image127.png}
+		\end{center}
+		Biểu diễn miền nghiệm của hệ bất phương trình này trên hệ trục toạ độ Oxy, ta được miền tứ giác OABC (Hình 4).\\
+		Toạ độ các đỉnh của tứ giác đó là: O(0; 0); A(0; 6); B(6; 2); C(8; 0).\\
+		Gọi F là số tiền (đơn vị: triệu đồng) bác Năm thu được, ta có: F = 40x + 50y.\\
+		Ta phải tìm x, y thoả mãn hệ bất phương trình sao cho F đạt giá trị lớn nhất, nghĩa là tìm giá trị lớn nhất của biểu thức F = 40x +50y trên miền tứ giác OABC.\\
+		Tính các giá trị của biểu thức F tại các đỉnh của đa giác, ta có:\\
+		Tại O(0; 0): F = 40.0 +50.0 = 0; Tại A(0; 6): F = 40.0 + 50.6 = 300;\\
+		Tại B(6; 2): F = 40.6 + 50.2 = 340; Tại C(8; 0): F = 40.8 + 50.0 = 320.\\
+		F đạt giá trị lớn nhất bằng 340 tại B(6; 2).\\
+		Vậy để thu được nhiều tiền nhất, bác Năm cần trồng 6 ha ngô và 2 ha đậu xanh.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W012-TL
+	Một người dùng ba loại nguyên liệu A, B, C để sản xuất ra hai loại sản phẩm P và Q. Để sản xuất $1\ \mathrm{kg}$ mỗi loại sản phẩm P hoặc Q phải dùng một số kilôgam nguyên liệu khác nhau. Tổng số kilôgam nguyên liệu mỗi loại mà người đó có và số kilôgam từng loại nguyên liệu cần thiết để sản xuất ra $1\ \mathrm{kg}$ sản phẩm mỗi loại được cho trong bảng sau:
+	\begin{center}
+	\includegraphics[width=9.8cm]{images/C2B4_image128.png}
+	\end{center}
+	Biết $1\ \mathrm{kg}$ sản phẩm P có lợi nhuận 3 triệu đồng và $1\ \mathrm{kg}$ sản phẩm Q có lợi nhuận 5 triệu đồng. Hãy lập phương án sản xuất hai loại sản phẩm trên sao cho có lãi cao nhất.
+	\loigiai{
+		Gọi x là số kilôgam sản phẩm P, y là số kilôgam sản phẩm Q cần sản xuất.\\
+		Ta có hệ bất phương trình: $\left\{\begin{aligned}&2x+2y\le10\\&2y\le4\\&2x+4y\le12\\&x\ge0\\&y\ge0\end{aligned}\right.$
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C2B4_image130.png}
+		\end{center}
+		Biểu diễn miền nghiệm của hệ bất phương trình trên hệ trục toạ độ Oxy, ta được như Hình 5.\\
+		Miền nghiệm là miền ngũ giác OCBAD (Hình 5) với các đỉnh: O(0; 0); C(0; 2); B(2; 2); A(4; 1); D(5; 0).\\
+		Gọi F là số tiền lãi (đơn vị: triệu đồng) thu được, ta có: F = 3x + 5y.\\
+		Tính giá trị của F tại các đỉnh của ngũ giác:\\
+		Tại O(0; 0): F = 3.0 + 5.0 = 0;\\
+		Tại C(0; 2): F = 3.0 + 5.2 = 10;\\
+		Tại B(2; 2): F = 3.2 + 5.2 = 16;\\
+		Tại A(4, 1): F = 3.4 + 5.1 = 17;\\
+		Tại D(5; 0): F = 3.5 + 5.0 = 15.\\
+		F đạt giá trị lớn nhất bằng 17 tại A(4; 1).\\
+		Vậy người đó cần sản xuất $4\ \mathrm{kg}$ sản phẩm P và $1\ \mathrm{kg}$ sản phẩm Q để có lãi cao nhất là 17 triệu đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W013-TL
+	Một người bán nước giải khát đang có $24\ \mathrm{g}$ bột cam, 9 l nước và $210\ \mathrm{g}$ đường để pha chế hai loại nước cam A và B. Để pha chế 1 l nước cam loại A cần $30\ \mathrm{g}$ đường, 1 l nước và $1\ \mathrm{g}$ bột cam, để pha chế 1 l nước cam loại B cần $10\ \mathrm{g}$ đường, 1 l nước và $4\ \mathrm{g}$ bột cam. Mỗi lít nước cam loại A bán được 60 nghìn đồng, mỗi lít nước cam loại B bán được 80 nghìn đồng. Người đó nên pha chế bao nhiêu lít nước cam mỗi loại để có doanh thu cao nhất?
+	\loigiai{
+		Gọi x là số lít nước cam loại $A,y$ là là số lít nước cam loại $B$ nên pha.\\
+		Ta có hệ bất phương trình: $\left\{\begin{aligned}&30x+10y\le210\\&x+4y\le24\\&x+y\le9\\&x\ge0\\&y\ge0\end{aligned}\right.$\\
+		Biểu diễn từng miền nghiệm của hệ bất phương trình trên hệ trục tọa độ Oxy, ta được như hình dưới.
+		\begin{center}
+		\includegraphics[width=10.1cm]{images/C2B4_image134.png}
+		\end{center}
+		Miền nghiệm là miền không gạch chéo (miền ngũ giác $\text{OABCD}$) với các đỉnh $\text{O}(0;0),\text{A}(0;6),\text{B}(4;5),\text{C}(6;3),\text{D}(7;0)$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W014-TL
+	Một gia đình cần ít nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi kg thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi kg thịt lợn chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng mỗi ngày gia đình này chỉ mua tối đa 1.5kg thịt bò và $1\ \mathrm{kg}$ thịt lợn, giá tiền $1\ \mathrm{kg}$ thịt bò là 200 nghìn đồng, $1\ \mathrm{kg}$ thịt lợn là 100 nghìn đồng. Hỏi gia đình đó phải mua bao nhiêu kg thịt mỗi loại để số tiền bỏ ra là ít nhất.
+	\loigiai{
+		Gọi số kg thịt bò cần mua là: $x$ (kg); số kg thịt lợn cần mua là: $y$ (kg). Đk: $0\le x\le1, 5, 0\le y\le1$.\\
+		Khi đó số đơn vị protein là: $800x+600y$.\\
+		Số đơn vị lipit là: $200x+400y$.\\
+		Ta có hệ bất phương trình: $\left\{\begin{aligned}&0\le x\le1{,}5\\&0\le y\le1\\&800x+600y\ge900\\&200x+400y\ge200\end{aligned}\right.$ $\Leftrightarrow$ $\left\{\begin{aligned}&0\le x\le1{,}5\\&0\le y\le1\\&8x+6y\ge9\\&x+2y\ge2\end{aligned}\right.$.\\
+		Vẽ các đường thẳng: $\left(d_{1}\right):x=1{,}5$, $\left(d_{2}\right):\mathrm{y}=1$, $\left(d_{3}\right):8x+6y=9$, $\left(d_{4}\right):x+2y=2$. Ta được miền nghiệm của hệ bất phương trình là phần tô đậm trong hình vẽ.
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C2B4_image149.png}
+		\end{center}
+		$A\left(\dfrac{3}{8};1\right)=\left(d_{3}\right)\cap\left(d_{2}\right)$, $B(1{,}5;1)=\left(d_{1}\right)\cap\left(d_{2}\right)$, $C(1{,}5;0{,}25)=\left(d_{1}\right)\cap\left(d_{4}\right)$ $D\left(\dfrac{3}{5};\dfrac{7}{10}\right)=\left(d_{3}\right)\cap\left(d_{4}\right)$.\\
+		Số tiền bỏ ra là: $f(x;y)=200x+100y$ (nghìn đồng ).
+		\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		$M(x;y)$ & $A$ & $B$ & $C$ & $D$ \\ \hline
+		$f(x;y)=200x+100y$ & $175$ & $400$ & $325$ & $190$ \\ \hline
+		\end{tabular}
+		\end{center}
+		Do đó $f(x;y)$ đạt giá trị nhỏ nhất tại $A\left(\dfrac{3}{8};1\right)$.\\
+		Vậy để số tiền bỏ ra nhỏ nhất thì cần mua $\dfrac{3}{8}kg$ và $1\ \mathrm{kg}$ thịt lợn.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W015-TL
+	Một hộ nông dân dự định trồng đậu và cà trên diện tích 8 ha. Nếu trồng đậu thì cần 20 công và thu 3 triệu đồng trên diện tích mỗi ha, nếu trồng cà thì cần 30 công và thu 4 triệu đồng trên diện tích mỗi ha. Hỏi cần trồng mỗi loại cây trên với diện tích là bao nhiêu để thu về được nhiều tiền nhất, biết rằng tổng số công không quá 180.
+	\loigiai{
+		Gọi diện tích để trồng đậu là: $x$ (ha); diện tích để trồng cà là: $y$ (ha). (Đk: $0\le x,y\le8$)\\
+		Tổng số diện tích sử dụng là: $x+y$.\\
+		Tổng số công cần sử dụng là: $20x+30y$\\
+		Ta có hệ bất phương trình: $\left\{\begin{aligned}&0\le x\le8\\&0\le y\le8\\&x+y\le8\\&20x+30y\le180\end{aligned}\right.$ $\Leftrightarrow$ $\left\{\begin{aligned}&0\le x\le8\\&0\le y\le8\\&x+y\le8\\&2x+3y\le18\end{aligned}\right.$\\
+		Vẽ các đường thẳng $\left(d_{1}\right):x+y=8,\left(d_{2}\right):2\text{x}+3y=18$, $\left(d_{3}\right):x=8,\left(d_{4}\right):y=8$ ta được miền nghiệm của hệ bất phương trình là phần tô đậm như hình vẽ
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C2B4_image177.png}
+		\end{center}
+		\[\begin{aligned}&A(0;6)=\left(d_{2}\right)\cap Oy,B(6;2)=\left(d_{1}\right)\cap\left(d_{2}\right)\\&C(8;0)=\left(d_{1}\right)\cap Ox,D\equiv O(0;0)\end{aligned}\]
+		Số tiền thu về là: $f(x;y)=3x+4y$ (triệu đồng)
+		\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		$M(x;y)$ & $A$ & $B$ & $C$ & $D$ \\ \hline
+		$f(x,y)=3x+4y$ & $24$ & $26$ & $24$ & $0$ \\ \hline
+		\end{tabular}
+		\end{center}
+		Do đó $f(x;y)$ đạt giá trị lớn nhất tại $B(6;2)$.\\
+		Vậy để thu được nhiều tiền nhất thì cần trồng 6 ha đậu và 2 ha cà.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W016-TL
+	Người ta dự định dùng hai loại nguyên liệu để chiết xuất ít nhất $140\ \mathrm{kg}$ chất $A$ và $9\ \mathrm{kg}$ chất $B$.\\
+	Từ mỗi tấn nguyên liệu loại $I$ giá 4 triệu đồng, có thể chiết xuất được $20\ \mathrm{kg}$ chất $A$ và $0{,}6\ \mathrm{kg}$ chất $B$. Từ mỗi tấn nguyên liệu loại $II$ giá $3$ triệu đồng, có thể chiết xuất được $10\ \mathrm{kg}$ chất $A$ và $1{,}5\ \mathrm{kg}$ chất $B$. Hỏi phải dùng bao nhiêu tấn nguyên liệu mỗi loại để chỉ phí mua nguyên liệu là ít nhất? Biết rằng cơ sở cung cấp nguyên liệu chỉ có thể cung cấp không quá $10$ tấn nguyên liệu loại I và không quá $9$ tấn nguyên liệu loại II.
+	\loigiai{
+		Gọi $x,y$ lần lượt là số tấn nguyên liệu loại I, loại II cần sử dụng.\\
+		Khi đó, ta chiết xuất được $20x+10y$ (kg) chất $A$ và $0{,}6x+1{,}5y$ (kg) chất $B$.\\
+		Theo giả thiết, $x$ và $y$ phải thoả mãn các điều kiện:
+		\begin{center}
+		\includegraphics[width=7.3cm]{images/C2B4_image205.png}
+		\end{center}
+		\[0\le x\le10{,}0\le y\le9;\]
+		$20x+10y\ge140$ hay $2x+y\ge14$;\\
+		$0{,}6x+1{,}5y\ge9$ hay $2x+5y\ge30$.\\
+		Tổng số tiền cần mua nguyên liệu là
+		\[T=4x+3y.\]
+		Bài toán đưa về: Tìm $x,y$ là nghiệm của hệ bất phương trình
+		\[\left\{\begin{aligned}&0\le x\le10\\&0\le y\le9\\&2x+y\ge14\\&2x+5y\ge30\end{aligned}\right.\ (II)\]
+		sao cho $T=4x+3y$ có giá trị nhỏ nhất.\\
+		Trước hết, ta xác định miền nghiệm của hệ bất phương trình (II).\\
+		Miền nghiệm của hệ bất phương trình (II) là miền tứ giác $ABCD$ với $A(5;4),B(10;2),C(10;9),D\left(\dfrac{5}{2};9\right)$ (Hình 11).\\
+		Người ta chứng minh được: Biểu thức $T=4x+3y$ có giá trị nhỏ nhất tại một trong các đỉnh của tứ giác $ABCD$.\\
+		Tính giá trị của biểu thức $T=4x+3y$ tại cặp số $(x;y)$ là tọa độ các đỉnh của tứ giác $ABCD$ rồi so sánh các giá trị đó. Ta được $T$ đạt giá trị nhỏ nhất bằng 32 khi $x=5,y=4$ ứng với tọa độ đỉnh $A$.\\
+		Vậy để chi phí nguyên liệu là ít nhất, cần sử dụng 5 tấn nguyên liệu loại I và 4 tấn nguyên liệu loại II; khi đó chi phí là 32 triệu đồng.
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C2B4-W017-TL
+	Hệ bất phương trình nào sau đây là hệ bất phương trình bậc nhất hai ẩn?
+	\begin{enumerate}[a)]
+		\item $\left\{\begin{aligned}&x<0\\&y\ge0\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&x+y^{2}<0\\&y-x>1\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&x+y+z<0\\&y<0\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&-2x+y<3^{2}\\&4^{2}x+3y<1\end{aligned}\right.$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta thấy hệ $\left\{\begin{aligned}&x<0\\&y\ge0\end{aligned}\right.$ gồm hai bất phương trình bậc nhất hai ẩn là $x<0$ và $y\ge0$\\
+				=> Hệ trên là hệ bất phương trình bậc nhất hai ẩn.
+			\item Ta thấy hệ $\left\{\begin{aligned}&x+y^{2}<0\\&y-x>1\end{aligned}\right.$ không là hệ bất phương trình bậc nhất hai ẩn vì $x+y^{2}<0$ không là bất phương trình bậc nhất hai ẩn (chứa $y^{2}$)
+			\item Ta thấy hệ $\left\{\begin{aligned}&x+y+z<0\\&y<0\end{aligned}\right.$ không là hệ bất phương trình bậc nhất hai ẩn vì $x+y+z<0$ không là bất phương trình bậc nhất hai ẩn (có\\
+				3 ẩn)
+			\item Ta có:
+				\[\left\{\begin{aligned}&-2x+y<3^{2}\\&4^{2}x+3y<1\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-2x+y<9\\&16x+3y<1\end{aligned}\right.\]
+				Đây là hệ bất phương trình bậc nhất hai ẩn và gồm hai bất phương trình bậc nhất hai ẩn là $-2x+y<9$ và $16x+3y<1$\\
+				Chú ý\\
+				Bất phương trình dạng $ax<0$ cũng là bất phương trình bậc nhất hai ẩn vì ở đây ta có hệ số $b=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W018-TL
+	Biểu diễn miền nghiệm của mỗi hệ bất phương trình sau trên mặt phẳng tọa độ:
+	\begin{enumerate}[a)]
+		\item $\left\{\begin{aligned}&y-x<-1\\&x>0\\&y<0\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&2x+y\le4\end{aligned}\right.$
+		\item $\left\{\begin{aligned}&x\ge0\\&x+y>5\\&x-y>0\end{aligned}\right.$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Xác định miền nghiệm của bất phương trình $y-x<-1$
+				\begin{itemize}
+					\item Vẽ đường thẳng $d:-x+y=-1$
+					\item Vì $-0+0=0>-1$ nên tọa độ điểm $O(0;0)$ không thỏa mãn bất phương trình $y-x<-1$
+				\end{itemize}
+				Do đó, miền nghiệm của bất phương trình $y-x<-1$ là nửa mặt phẳng bờ $d$ không chứa gốc tọa độ $O$.\\
+				Miền nghiệm của bất phương trình $x>0$ là nửa mặt phẳng bờ Oy chứa điểm $(1;0)$ không kể trục $Oy$.\\
+				Miền nghiệm của bất phương trình $y<0$ là nửa mặt phẳng bờ $Ox$ chứa điểm (0;-1) không kể trục $Ox$.\\
+				Khi đó miền nghiệm của hệ bất phương trình đã cho là miền màu xanh (Không kể đoạn thẳng AB và các trục tọa độ).
+				\begin{center}
+				\includegraphics[width=5.3cm]{images/C2B4_image259.png}
+				\end{center}
+			\item Miền nghiệm của bất phương trình $x\ge0$ là nửa mặt phẳng bờ $Oy$ chứa điểm $(1;0)$ kể cả trục $Oy$.\\
+				Miền nghiệm của bất phương trình $y\ge0$ là nửa mặt phẳng bờ $Ox$ chứa điểm $(0;1)$ kể cả trục $Ox$.\\
+				Xác định miền nghiệm của bất phương trình $2x+y\le4$
+				\begin{itemize}
+					\item Vẽ đường thẳng d: $2x+y=4$
+					\item Vị $2\cdot0+0=0<4$ nên tọa độ điểm $O(0;0)$ thỏa mãn bất phương trình $2x+y\le4$
+				\end{itemize}
+				Do đó, miền nghiệm của bất phương trình $2x+y\le4$ là nửa mặt phẳng bờ $d$ chứa gốc tọa độ $O$.\\
+				Vậy miền nghiệm của hệ bất phương trình đã cho là miền tam giác $OAB$ (kể cả các đoạn thẳng $OA,OB,AB$ ).
+				\begin{center}
+				\includegraphics[width=4.5cm]{images/C2B4_image278.png}
+				\end{center}
+			\item Miền nghiệm của bất phương trình $x\ge0$ là nửa mặt phẳng bờ $Oy$ chứa điểm $(1;0)$ kể cả trục $Oy$. Xác định miền nghiệm của bất phương trình $x+y>5$\\
+				$+$ Vẽ đường thẳng $d:x+y=5$\\
+				$+$ Vì $0+0=0<5$ nên tọa độ điểm $O(0;0)$ không thỏa mãn bất phương trình $x+y>5$. Do đó, miền nghiệm của bất phương trình $x+y>5$ là nửa mặt phẳng bờ $d$ không chứa gốc tọa độ $O$. Xác định miền nghiệm của bất phương trình $x-y<0$
+				\begin{itemize}
+					\item Vẽ đường thẳng $d:x-y=0$
+					\item Vì $1-0=1>0$ nên tọa độ điểm $(1;0)$ không thỏa mãn bất phương trình $x-y<0$
+				\end{itemize}
+				Do đó, miền nghiệm của bất phương trình $x-y<0$ là nửa mặt phẳng bờ d' không chứa điểm (1;0).\\
+				Vậy miền nghiệm của hệ bất phương trình đã cho là miền màu nâu (không kể d và d')
+				\begin{center}
+				\includegraphics[width=5.6cm]{images/C2B4_image299.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W019-TL
+	Một gia đình cần it nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi kilôgam thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi kilôgam thịt lợn chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất là $1{,}6\ \mathrm{kg}$ thịt bò và $1{,}1\ \mathrm{kg}$ thịt lợn; giá tiền $1\ \mathrm{kg}$ thịt bò là 250 nghìn đồng; $1\ \mathrm{kg}$ thịt lợn là 160 nghìn đồng. Giả sử gia đình đó mua $x$ kilôgam thịt bò và $y$ kilôgam thịt lợn.
+	\begin{enumerate}[a)]
+		\item Viết các bất phương trình biểu thị các điều kiện của bài toán thành một hệ bất phương trình rồi xác định miền nghiệm của hệ đó.
+		\item Gọi $F$ (nghìn đồng) là số tiền phải trả cho $x$ kilôgam thịt bò và $y$ kilôgam thịt lợn. Hãy biểu diễn $F$ theo $x$ và $y$.
+		\item Tìm số kilôgam thịt mỗi loại mà gia đình cần mua để chi phí là ít nhất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item \begin{center}
+				\begin{tabular}{|c|c|c|}
+				\hline
+				 & Thịt bò & Thịt lợn \\ \hline
+				Protein & $800/1\ \mathrm{kg}$ & $600/1\ \mathrm{kg}$ \\ \hline
+				Lipit & $200/1\ \mathrm{kg}$ & $400/1\ \mathrm{kg}$ \\ \hline
+				\end{tabular}
+				\end{center}
+				Giả sử gia đình đó mua x kilôgam thịt bò và y kilôgam thịt lợn.\\
+				Số lượng thịt bò và thịt lợn phải là một số không âm nên ta có: $x\ge0,y\ge0$.\\
+				Một gia đình cần ít nhất 900 đơn vị protein trong thức ăn mỗi ngày nên ta có: $800x+600y\ge900\Leftrightarrow8x+6y\ge9$\\
+				Một gia đình cần ít nhất 400 đơn vị protein trong thức ăn mỗi ngày nên ta có: $200x+400y\ge400\Leftrightarrow x+2y\ge2$\\
+				Vì gia đình này chỉ mua nhiều nhất là $1{,}6\ \mathrm{kg}$ thịt bò và $1{,}1\ \mathrm{kg}$ thịt lợn nên ta có:\\
+				$x\le1{,}6$ và $y\le1{,}1$\\
+				Vậy ta có hệ: $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&8x+6y\ge9\\&x+2y\ge2\\&x\le1{,}6\\&y\le1{,}1\end{aligned}\right.$\\
+				Miền nghiệm của hệ là tứ giác $ABCD$ với\\
+				$A(1{,}6;0{,}2)$ (giao của d' và đường thẳng $x=1{,}6)$\\
+				$B(1{,}6;1{,}1)$ (giao của đường thẳng $x=1{,}6$ và đường thẳng $y=1{,}1$)\\
+				$C(0{,}3;1{,}1)$ (giao của $d$ và đường thẳng $y=1{,}1$)\\
+				$D(0{,}6;0{,}7)$ (giao của d và d')
+			\item Vì số tiền mỗi kg thịt bò và thịt lợn lần lượt là 250 nghìn đồng và 160 nghìn đồng nên ta có\\
+				$F(x;y)=250x+160y$ (nghìn đồng)
+			\item Ta cần tìm giá trị lớn nhất của $F(x;y)$ khi (x;y) thỏa mãn hệ bất phương trình $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&8x+6y\ge9\\&x+2y\ge2\\&x\le1{,}6\\&y\le1{,}1\end{aligned}\right.$\\
+				Ta có $F(1{,}6;0{,}2)=250\cdot1{,}6+160\cdot0{,}2=432$.
+				\[F(1{,}6;1{,}1)=250\cdot1{,}6+160\cdot1{,}1=576\]
+				\[F(0{,}3;1{,}1)=251\]
+				\[F(0{,}6;0{,}7)=262\]
+				Giá trị nhỏ nhất là $F(0{,}3;1{,}1)=251$.\\
+				Vậy để chi phí ít nhất thì cần mua $0{,}3\ \mathrm{kg}$ thịt bò và $1{,}1$ thịt lợn.\\
+				Chú ý\\
+				Đơn vị của F phải là nghìn đồng.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C2B4-W020-TN
+	Cho hệ bất phương trình $\left\{\begin{aligned}&x+3y-2\ge0\\&2x+y+1\le0\end{aligned}\right.$. Trong các điểm sau, điểm nào thuộc miền nghiệm của hệ bất phương trình?
+	\choice
+	{$M(0;1)$}
+	{\True $N(-1;1)$}
+	{$P(1;3)$}
+	{$Q(-1;0)$}
+	\loigiai{
+		Ta thay lần lượt tọa độ các điểm vào hệ bất phương trình.\\
+		Với $M(0;1)\Rightarrow$ $\left\{\begin{aligned}&0+3\cdot1-2\ge0\\&2\cdot0+1+1\le0\end{aligned}\right.$. Bất phương trình thứ hai sai nên A sai.\\
+		Với $N(-1;1)\Rightarrow$ $\left\{\begin{aligned}&-1+3\cdot1-2\ge0\\&2\cdot(-1)+1+1\le0\end{aligned}\right.$: Đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W021-TN
+	Cho hệ bất phương trình $\left\{\begin{aligned}&2x-5y-1>0\\&2x+y+5>0\\&x+y+1<0\end{aligned}\right.$. Trong các điểm sau, điểm nào thuộc miền nghiệm của hệ bất phương trình?
+	\choice
+	{$O(0;0)$}
+	{$M(1;0)$}
+	{\True $N(0;-2)$}
+	{$P(0;2)$}
+	\loigiai{
+		Ta thay lần lượt tọa độ các điểm vào hệ bất phương trình.\\
+		Với $O(0;0)\Rightarrow$ $\left\{\begin{aligned}&2\cdot0-5\cdot0-1>0\\&2\cdot0+0+5>0\\&0+0+1<0\end{aligned}\right.$. Bất phương trình thứ nhất và thứ ba sai nên A sai.\\
+		Với $M(1;0)\Rightarrow$ $\left\{\begin{aligned}&2\cdot1-5\cdot0-1>0\\&2\cdot1+0+5>0\\&1+0+1<0\end{aligned}\right.$. Bất phương trình thứ ba sai nên B sai.\\
+		Với $N(0;-3)\Rightarrow$ $\left\{\begin{aligned}&2\cdot0-5\cdot(-3)-1>0\\&2\cdot0+(-2)+5>0\\&0+(-2)+1<0\end{aligned}\right.$: Đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W022-TN
+	Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&\dfrac{x}{2}+\dfrac{y}{3}-1\ge0\\&x\ge0\\&x+\dfrac{1}{2}-\dfrac{3y}{2}\le2\end{aligned}\right.$ chứa điểm nào trong các điểm sau đây?
+	\choice
+	{$O(0;0)$}
+	{\True $M(2;1)$}
+	{$N(1;1)$}
+	{$P(5;1)$}
+	\loigiai{
+		Ta thay lần lượt tọa độ các điểm vào hệ bất phương trình.\\
+		Với $O(0;0)\Rightarrow$ $\left\{\begin{aligned}&\dfrac{0}{2}+\dfrac{0}{3}-1\ge0\\&0\ge0\\&0+\dfrac{1}{2}-\dfrac{3\cdot0}{2}\le2\end{aligned}\right.$. Bất phương trình thứ nhất sai nên A sai.\\
+		Với $M(2;1)\Rightarrow$ $\left\{\begin{aligned}&\dfrac{2}{2}+\dfrac{1}{3}-1\ge0\\&2\ge0\\&2+\dfrac{1}{2}-\dfrac{3\cdot1}{2}\le2\end{aligned}\right.$: Đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W023-TN
+	Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&3x+y\ge9\\&x\ge y-3\\&2y\ge8-x\\&y\le6\end{aligned}\right.$ chứa điểm nào trong các điểm sau đây?
+	\choice
+	{$O(0;0)$}
+	{$M(1;2)$}
+	{$N(2;1)$}
+	{\True $P(8;4)$}
+	\loigiai{
+		Thay lần lượt tọa độ các điểm vào hệ bất phương trình.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W024-TN
+	Điểm $M(0;-3)$ thuộc miền nghiệm của hệ bất phương trìnhnào sau đây?
+	\choice
+	{\True $\left\{\begin{aligned}&2x-y\le3\\&2x+5y\le12x+8\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&2x-y>3\\&2x+5y\le12x+8\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&2x-y>-3\\&2x+5y\le12x+8\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&2x-y\le-3\\&2x+5y\ge12x+8\end{aligned}\right.$}
+	\loigiai{
+		Thay tọa độ $M(0;-3)$ lần lượt vào từng hệ bất phương trình.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W025-TN
+	Cho hệ bất phương trình $\left\{\begin{aligned}&x+y-2\le0\\&2x-3y+2>0\end{aligned}\right.$. Trong các điểm sau, điểm nào không thuộc miền nghiệm của hệ bất phương trình?
+	\choice
+	{$O(0;0)$}
+	{$M(1;1)$}
+	{\True $N(-1;1)$}
+	{$P(-1;-1)$}
+	\loigiai{
+		Thay lần lượt tọa độ các điểm vào hệ bất phương trình.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W026-TN
+	Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x-2y<0\\&x+3y>-2\\&y-x<3\end{aligned}\right.$ là phần không tô đậm của hình vẽ nào trong các hình vẽ sau?
+	\choice
+	{\True \includegraphics[width=3.8cm]{images/C2B4_image387.png}}
+	{\includegraphics[width=3.7cm]{images/C2B4_image388.png}}
+	{\includegraphics[width=3.8cm]{images/C2B4_image389.png}}
+	{\includegraphics[width=3.7cm]{images/C2B4_image390.png}}
+	\loigiai{
+		Chọn điểm $M(0;1)$ thử vào các bất phương trình của hệ thấy thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W027-TN
+	Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+y-1>0\\&y\ge2\\&-x+2y>3\end{aligned}\right.$ là phần không tô đậm của hình vẽ nào trong các hình vẽ sau?
+	\choice
+	{\includegraphics[width=4.1cm]{images/C2B4_image393_v.png}}
+	{\True \includegraphics[width=4.1cm]{images/C2B4_image394_v.png}}
+	{\includegraphics[width=4.1cm]{images/C2B4_image395_v.png}}
+	{\includegraphics[width=4.1cm]{images/C2B4_image396_v.png}}
+	\loigiai{
+		Chọn điểm $M(0;4)$ thử vào các bất phương trình của hệ thấy thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W028-TN
+	Phần không tô đậm trong hình vẽ dưới đây, biểu diễn tập nghiệm của hệ bất phương trình nào trong các hệ bất phương trình sau?
+	\begin{center}
+	\includegraphics[width=4.4cm]{images/C2B4_image398_v.png}
+	\end{center}
+	\choice
+	{$\left\{\begin{aligned}&x-2y\le0\\&x+3y\ge-2\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x-2y>0\\&x+3y<-2\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x-2y\le0\\&x+3y\le-2\end{aligned}\right.$}
+	{\True $\left\{\begin{aligned}&x-2y<0\\&x+3y>-2\end{aligned}\right.$}
+	\loigiai{
+		Do miền nghiệm không chứa biên nên ta loại đáp án A và C\\
+		Chọn điểm $M(0;1)$ thử vào các hệ bất phương trình.\\
+		Xét đáp án B, ta có $\left\{\begin{aligned}&0-2\cdot1>0\\&0+3\cdot1<-2\end{aligned}\right.$: Sai.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W029-TN
+	Cho hệ $\left\{\begin{aligned}&2x+3y<5\ (1)\\&x+\dfrac{3}{2}y<5\ (2)\end{aligned}\right.$. Gọi $S_{1}$ là tập nghiệm của bất phương trình (1), $S_{2}$ là tập nghiệm của bất phương trình (2) và $S$ là tập nghiệm của hệ thì
+	\choice
+	{$S_{1}\subset S_{2}$}
+	{\True $S_{2}\subset S_{1}$}
+	{$S_{2}=S$}
+	{$S_{1}\ne S$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C2B4_image413_v.png}
+		\end{center}
+		Trước hết, ta vẽ hai đường thẳng:
+		\[\left(d_{1}\right):2x+3y=5\]
+		\[\left(d_{2}\right):x+\dfrac{3}{2}y=5\]
+		Ta thấy $(0;0)$ là nghiệm của cả hai bất phương trình. Điều đó có nghĩa gốc tọa độ thuộc cả hai miền nghiệm của hai bất phương trình. Say khi gạch bỏ các miền không thích hợp, miền không bị gạch là miền nghiệm của hệ.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W030-TN
+	Phần không gạch chéo ở hình sau đây là biểu diễn miền nghiệm của hệ bất phương trình nào trong bốn hệ A, B, C, D?\\
+	$O$ $2$ $3$ $y$ $x$
+	\choice
+	{\True $\left\{\begin{aligned}&y>0\\&3x+2y<6\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&y>0\\&3x+2y<-6\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x>0\\&3x+2y<6\end{aligned}\right.$}
+	{$\left\{\begin{aligned}&x>0\\&3x+2y>-6\end{aligned}\right.$}
+	\loigiai{
+		Dựa vào hình vẽ ta thấy đồ thị gồm hai đường thẳng $\left(d_{1}\right):y=0$ và đường thẳng $\left(d_{2}\right):3x+2y=6$.\\
+		Miền nghiệm gồm phần $y$ nhận giá trị dương.\\
+		Lại có $(0;0)$ thỏa mãn bất phương trình $3x+2y<6$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W031-TN
+	Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x-1\le0\\&-3x+5\le0\end{aligned}\right.$ chứa điểm nào sau đây?
+	\choice
+	{\True Không có}
+	{$B\left(\dfrac{5}{3};2\right)$}
+	{$C(-3;1)$}
+	{$D\left(\dfrac{1}{2};10\right)$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.2cm]{images/C2B4_image436_v.png}
+		\end{center}
+		Trước hết, ta vẽ hai đường thẳng:
+		\[\left(d_{1}\right):2x-1=0\]
+		\[\left(d_{2}\right):-3x+5=0\]
+		Ta thấy $(1;0)$ là không nghiệm của cả hai bất phương trình. Điều đó có nghĩa điểm $(1;0)$ không thuộc cả hai miền nghiệm của hai bất phương trình. Vậy không có điểm nằm trên mặt phẳng tọa độ thỏa mãn hệ bất phương trình.
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C2B4-W032-DS
+	Cho hệ bất phương trình $\left\{\begin{aligned}&x+7y>4\\&x<5\\&-x-y\ge-3\end{aligned}\right.$. Khi đó:
+	\choiceTF
+	{\True $(-1;-1)$ không là một nghiệm của hệ bất phương trình}
+	{\True $(-2;5)$ là một nghiệm của hệ bất phương trình}
+	{$(3;-1)$ là một nghiệm của hệ bất phương trình}
+	{\True $(-1;2)$ là một nghiệm của hệ bất phương trình}
+	\loigiai{
+		\begin{itemchoice}
+			\item Thay $(-1;-1)$ vào hệ bất phương trình $\left\{\begin{aligned}&x+7y>4\\&x<5\\&-x-y\ge-3\end{aligned}\right.$ ta được:\\
+				$\left\{\begin{aligned}&-1+7(-1)>4\\&-1<5\\&-(-1)-(-1)\ge-3\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-8>4\\&-1<5\text{ (vô li'). }\\&2\ge-3\end{aligned}\right.$ Vậy $(-1;-1)$ không là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Thay $(-2;5)$ vào hệ bất phương trình $\left\{\begin{aligned}&x+7y>4\\&x<5\\&-x-y\ge-3\end{aligned}\right.$ ta được:\\
+				$\left\{\begin{aligned}&-2+7\cdot5>4\\&-2<5\\&-(-2)-5\ge-3\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&33>4\\&-2<5\\&-3\ge-3\end{aligned}\right.$ (đúng). Vậy $(-2;5)$ là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item $(3;-1)$ không là một nghiệm của hệ bất phương trình. Mệnh đề sai.
+			\item $(-1;2)$ là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W033-DS
+	Xét tính đúng, sai của các mệnh đề sau?
+	\choiceTF
+	{\True $(3;-1)$ là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+5y<5\\&-3x-y\le-7\end{aligned}\right.$}
+	{\True $(3;-1)$ không là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x>5\\&y<4\\&x+y\le10\end{aligned}\right.$}
+	{\True $(3;-1)$ không là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&-x+5y>1\\&3x+y>5\end{aligned}\right.$}
+	{$(0;0)$ là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x+y>3\\&-x+3y\le5\\&3x-y\ge7\end{aligned}\right.$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Thay (3;-1) vào hệ bất phương trình $\left\{\begin{aligned}&x+5y<5\\&-3x-y\le-7\end{aligned}\right.$ ta được:\\
+				$\left\{\begin{aligned}&3+5(-1)<5\\&-3\cdot3-(-1)\le-7\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&-2<5\\&-8\le-7\end{aligned}\right.$ (đúng). Vậy (3;-1) là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Thay ($3;-1)$ vào hệ bất phương trình $\left\{\begin{aligned}&x>5\\&y<4\\&x+y\le10\end{aligned}\right.$ ta được: $\left\{\begin{aligned}&3>5\\&-1<4\\&3-1\le10\end{aligned}\right.$ (vô lí). Vậy $(3;-1)$ không là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&-x+5y>1\\&3x+y>5\end{aligned}\right.$ là miền không bị gạch ở hình sau (không kể bờ $\left.d_{1},d_{2}\right)$:
+				\begin{center}
+				\includegraphics[width=6.5cm]{images/C2B4_image466.png}
+				\end{center}
+				Mệnh đề đúng.
+			\item Miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x+y>3\\&-x+3y\le5\\&3x-y\ge7\end{aligned}\right.$ là miền không bị gạch ở hình sau (không kể bờ $d_{1}$):
+				\begin{center}
+				\includegraphics[width=6.5cm]{images/C2B4_image468.png}
+				\end{center}
+				Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W034-DS
+	Xét tính đúng, sai của các mệnh đề sau:
+	\choiceTF
+	{$(1;0)$ không là nghiệm của hệ phương trình $\left\{\begin{aligned}&x+3y>0\\&y-2x<0\\&3x+3y-1>0\end{aligned}\right.$}
+	{$(-1;2)$ là nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+3y>0\\&y-2x<0\\&3x+3y-1>0\end{aligned}\right.$}
+	{\True $(2;-3)$ là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x-y>1\\&x\geqslant0\\&y\leqslant0\end{aligned}\right.$}
+	{\True $(2;-3)$ không là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x+y\ge0\\&x+y<0\\&x+2y>2\end{aligned}\right.$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Thay $x=1,y=0$ vào hệ bất phương trình đã cho, ta được: $\left\{\begin{aligned}&1+3\cdot0>0\\&0-2\cdot1<0\\&3\cdot1+3\cdot0-1>0\end{aligned}\right.$ (đúng), suy ra cặp số $(1;0)$ là một nghiệm của hệ phương trình đã cho. Mệnh đề sai.
+			\item Thay $x=-1,y=2$ vào hệ bất phương trình đã cho, ta được: $\left\{\begin{aligned}&-1+3\cdot2>0\\&2-2(-1)<0\\&3(-1)+3\cdot2-1>0\end{aligned}\right.$ (sai)\\
+				Suy ra cặp số $(-1;2)$ không là nghiệm của hệ bất phương trình đã cho. Mệnh đề sai.
+			\item Thay $x=2,y=-3$ vào hệ bất phương trình, ta được: $\left\{\begin{aligned}&2\cdot2-(-3)>1\\&2\geqslant0\\&-3\leqslant0\end{aligned}\right.$ (đúng), Do vậy $(2;-3)$ là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Thay $x=2,y=-3$ vào hệ bất phương trình đã cho, ta được: $\left\{\begin{aligned}&2\cdot2+(-3)\geqslant0\\&2+(-3)<0\\&2+2\cdot(-3)>2\end{aligned}\right.$ (sai)\\
+				Do vậy $(2;-3)$ không là một nghiệm của hệ đã cho. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W035-DS
+	Xét tính, đúng sai của các mệnh đề sau:
+	\choiceTF
+	{Điểm $M(1;2)$ không thuộc miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+3y-6>0\\&2x+y+4>0\end{aligned}\right.$}
+	{\True Điểm $M(1;2)$ không thuộc miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+3y-6<0\\&2x+y-4<0\end{aligned}\right.$}
+	{\True Điểm $(0;0)$ là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+y-2\le0\\&2x-3y+2>0\end{aligned}\right.$?}
+	{\True Điểm $(1;1)$ là một nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x+y-2\le0\\&2x-3y+2>0\end{aligned}\right.$?}
+	\loigiai{
+		\begin{itemchoice}
+			\item Thay $x=1,y=2$ vào hệ bất phương trình, ta được: $\left\{\begin{aligned}&1+3\cdot2-6>0\\&2\cdot1+2+4>0\end{aligned}\right.$ (đúng), suy ra điểm $M(1;2)$ thuộc miền nghiệm của hệ đã cho. Mệnh đề sai.
+			\item Thay $x=1,y=2$ vào hệ bất phương trình, ta được: $\left\{\begin{aligned}&1+3\cdot2-6<0\\&2\cdot1+2-4<0\end{aligned}\right.$ (sai), suy ra điểm $M(1;2)$ không thuộc miền nghiệm của hệ đã cho. Mệnh đề đúng.
+			\item Thay $x=0,y=0$ vào hệ bất phương trình, ta được: $\left\{\begin{aligned}&0+0-2\leqslant0\\&2\cdot0-3\cdot0+2>0\end{aligned}\right.$ (đúng), do đó cặp số $(0;0)$ là một nghiệm của hệ đã cho. Mệnh đề đúng.
+			\item Thay $x=1,y=1$ vào hệ bất phương trình, ta được: $\left\{\begin{aligned}&1+1-2\leqslant0\\&2\cdot1-3\cdot1+2>0\end{aligned}\right.$ (đúng), do đó cặp số $(1;1)$ là một nghiệm của hệ đã cho. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W036-DS
+	Cho hệ bất phương trình: $\left\{\begin{aligned}&3x+2y\ge9\\&x-2y\le3\\&x+y\le6\\&x\quad\ge1\end{aligned}\right.(I)$. Khi đó:
+	\choiceTF
+	{Miền nghiệm của hệ bất phương trình là miền tam giác}
+	{\True $(3;2)$ là một nghiệm của hệ bất phương trình}
+	{$x=1,y=3$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị lớn nhất}
+	{\True $x=1,y=5$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị nhỏ nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Miền nghiệm của hệ (I) là miền tứ giác $ABCD$ với $A(3;0),B(5;1),C(1;5),D(1;3)$ (Hình).
+				\begin{center}
+				\includegraphics[width=5.0cm]{images/C2B4_image508.png}
+				\end{center}
+				Mệnh đề sai.
+			\item $(3;2)$ là một nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Tính giá trị của $F=3x-y$ tại các cặp số $(x;y)$ là toạ độ của các đỉnh tứ giác $ABCD$ rồi so sánh các giá trị đó, ta được $F$ đạt giá trị lớn nhất bằng 14 tại $x=5,y=1$. Mệnh đề sai.
+			\item $x=1,y=5$ là nghiệm của hệ bất phương trình (I) sao cho $F=3x-y$ đạt giá trị nhỏ nhất. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W037-DS
+	Bác Minh có kế hoạch đầu tư không quá 240 triệu đồng vào hai khoản $X$ và khoản Y. Để đạt được lợi nhuận thì khoản $Y$ phải đầu tư ít nhất 40 triệu đồng và số tiền đầu tư cho khoản $X$ phải ít nhất gấp ba lần số tiền cho khoản $Y$. Khi đó:
+	\choiceTF
+	{\True Gọi $x,y$ (đơn vị: triệu đồng) tiền bác Minh đầu tư vào kho ta có hệ bất phương trình: $\left\{\begin{aligned}&x+y\le240\\&y\ge40\\&x\ge3y\end{aligned}\right.$}
+	{Miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho là một tứ giác}
+	{Điểm $C(200;40)$ không thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho}
+	{\True Điểm $A(180;60)$ là điểm có tung độ lớn nhất thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho}
+	\loigiai{
+		\begin{itemchoice}
+			\item Gọi $x,y$ (đơn vị: triệu đồng) tiền bác Minh đầu tư vào kho Ta có hệ bất phương trình:
+				\[\left\{\begin{aligned}&x+y\le240\\&y\ge40\\&x\ge3y\end{aligned}\right.\]
+				Mệnh đề đúng.
+			\item Miền nghiệm của hệ trên là miền tam giác $ABC$ với $A(180;60),B(120;40)$, $C(200;40)$ ở Hình.
+				\begin{center}
+				\includegraphics[width=5.4cm]{images/C2B4_image524.png}
+				\end{center}
+				Mệnh đề sai.
+			\item Điểm $C(200;40)$ thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho. Mệnh đề sai.
+			\item Điểm $A(180;60)$ là điểm có tung độ lớn nhất thuộc miền nghiệm của hệ bất phương trình tiền bác Minh đầu tư vào kho. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W038-DS
+	Trong 1 lạng thịt bò chứa $26\ \mathrm{g}$ protein, 1 lạng cá chứa $22\ \mathrm{g}$ protein. Trung bình trong một ngày, một người đàn ông cần từ 56 đến $91\ \mathrm{g}$ protein. Theo lời khuyên của bác sĩ, để tốt cho sức khỏe thì không nên ăn thịt nhiều hơn cá. Gọi $x,y$ lần lượt là số lạng thịt bò, lạng cá mà một người đàn ông ăn trong một ngày. Khi đó:
+	\choiceTF
+	{\True Hệ bất phương trình bậc nhất hai ẩn $x,y$ để biểu diễn lượng protein cần thiết trong một ngày cho một người đàn ông là $\left\{\begin{aligned}&26x+22y\ge56\\&26x+22y\le91\\&x\le y\\&x\ge0\\&y\ge0\end{aligned}\right.$}
+	{Biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn $x,y$ để biểu diễn lượng protein cần thiết trong một ngày cho một người đàn ông là một ngũ giác}
+	{\True $(1;2)$ thuộc miền nghiệm của hệ bất phương trình bậc nhất hai ẩn $x,y$ để biểu diễn lượng protein cần thiết trong một ngày cho một người đàn ông}
+	{Điểm $B\left(\dfrac{91}{48};\dfrac{91}{48}\right)$ là điểm có hoành độ bé nhất thuộc miền nghiệm của hệ bất phương trình bậc nhất hai ẩn $x,y$ để biểu diễn lượng protein cần thiết trong một ngày cho một người đàn ông}
+	\loigiai{
+		\begin{itemchoice}
+			\item Hệ bất phương trình bậc nhất hai ẩn $x,y$ để biểu diễn lượng protein cần thiết trong một ngày cho một người đàn ông là: $\left\{\begin{aligned}&26x+22y\ge56\\&26x+22y\le91\\&x\le y\\&x\ge0\\&y\ge0\end{aligned}\right.$. Mệnh đề đúng.
+			\item Miền nghiệm của hệ trên là miền tứ giác $ABCD$ với $A\left(\dfrac{7}{6};\dfrac{7}{6}\right),B\left(\dfrac{91}{48};\dfrac{91}{48}\right)$, $C\left(0;\dfrac{91}{22}\right),D\left(0;\dfrac{28}{11}\right)$ ở Hình
+				\begin{center}
+				\includegraphics[width=5.2cm]{images/C2B4_image537.png}
+				\end{center}
+				Mệnh đề sai.
+			\item Một nghiệm $\left(x_{0};y_{0}\right)$ của hệ bất phương trình với $x_{0},y_{0}$ là $\left(x_{0};y_{0}\right)=(1;2)$. Mệnh đề đúng.
+			\item Điểm $B\left(\dfrac{91}{48};\dfrac{91}{48}\right)$ là điểm có hoành độ lớn nhất. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W039-DS
+	Bà Lan được tư vấn bổ sung chế độ ăn kiêng đặc biệt bằng cách sử dụng hai loại thực phẩm khác nhau là $X$ và $Y$. Mỗi gói thực phẩm $X$ chứa 20 đơn vị canxi, 20 đơn vị sắt và 10 đơn vị vitamin $B$. Mỗi gói thực phẩm $Y$ chứa 20 đơn vị canxi, 10 đơn vị sắt và 20 đơn vị vitamin $B$. Yêu cầu hằng ngày tối thiểu trong chế độ ăn uống là 240 đơn vị canxi, 160 đơn vị sắt và 140 đơn vị vitamin $B$. Mỗi ngày không được dùng quá 12 gói mỗi loại. Khi đó:
+	\choiceTF
+	{\True Hệ bất phương mô tả số gói thực phẩm $X$ và thực phẩm $Y$ mà bà Lan cần dùng mỗi ngày trong chế độ ăn kiêng để đáp ứng đủ nhu cầu cần thiết đối với canxi, sắt và vitamin $B$ là $\left\{\begin{aligned}&x+y\ge12\\&2x+y\ge16\\&x+2y\ge14\\&0\le x\le12\\&0\le y\le12\end{aligned}\right.$}
+	{\True Miền nghiệm của hệ bất phương mô tả số gói thực phẩm $X$ và thực phẩm $Y$ mà bà Lan cần dùng mỗi ngày trong chế độ ăn kiêng để đáp ứng đủ nhu cầu cần thiết đối với canxi, sắt và vitamin $B$ là một ngũ giác}
+	{\True Biết 1 gói thực phẩm loại $X$ giá $20\,000$ đồng, 1 gói thực phẩm loại $Y$ giá $25\,000$ đồng. Bà Lan cần dùng 10 gói thực phẩm loại $X$ và 2 gói thực phẩm loại $Y$ để chi phí mua là ít nhất}
+	{Điểm $(10;8)$ không thuộc miền nghiệm của hệ bất phương mô tả số gói thực phẩm $X$ và thực phẩm $Y$ mà bà Lan cần dùng mỗi ngày trong chế độ ăn kiêng để đáp ứng đủ nhu cầu cần thiết đối với canxi, sắt và vitamin $B$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Gọi $x,y$ lần lượt là số gói thực phẩm loại $X$, loại $Y$ mà bà Lan cần dùng trong một ngày. Ta có: $0\le x\le12{,}0\le y\le12$.\\
+				Số đơn vị canxi được cung cấp là: $20x+20y$. Ta có: $20x+20y\ge240$ hay $x+y\ge12$.\\
+				Số đơn vị sắt được cung cấp là: $20x+10y$. Ta có: $20x+10y\ge160$ hay $2x+y\ge16$.\\
+				Số đơn vị vitamin $B$ được cung cấp là: $10x+20y$. Ta có: $10x+20y\ge140$ hay $x+2y\ge14$.\\
+				Ta có hệ bất phương trình: $\left\{\begin{aligned}&x+y\ge12\\&2x+y\ge16\\&x+2y\ge14\\&0\le x\le12\\&0\le y\le12\end{aligned}\right.$
+				\begin{center}
+				\includegraphics[width=5.8cm]{images/C2B4_image571.png}
+				\end{center}
+				Mệnh đề đúng.
+			\item Miền nghiệm của hệ bất phương trình là miền ngũ giác $ABCDE$ với $A(12;12)$, $B(2;12),C(4;8),D(10;2),E(12;1)$. Mệnh đề đúng.
+			\item Số tiền bà Lan dùng để mua các gói thực phẩm $X,Y$ trong một ngày là: $T=20x+25y$ (nghìn đồng).\\
+				Tính giá trị của $T$ tại các cặp số $(x;y)$ là toạ độ các đỉnh trên rồi so sánh các giá trị đó, ta được $T$ đạt giá trị nhỏ nhất bằng 250 nghìn đồng tại $x=10;y=2$.\\
+				Vậy để đáp ứng đủ nhu cầu cần thiết đối với canxi, sắt và vitamin $B$ nhưng với chi phí thấp nhất thì mỗi ngày bà Lan cần dùng 10 gói thực phẩm loại $X$ và 2 gói thực phẩm loại $Y$. Mệnh đề đúng.
+			\item Điểm $(10;8)$ thuộc miền nghiệm của hệ bất phương mô tả số gói thực phẩm $X$ và thực phẩm $Y$ mà bà Lan cần dùng mỗi ngày trong chế độ ăn kiêng để đáp ứng đủ nhu cầu cần thiết đối với canxi, sắt và vitamin $B$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W040-DS
+	Một gia đình cần ít nhất $900\ \mathrm{g}$ chất protein và $400\ \mathrm{g}$ chất lipit trong thức ăn mỗi ngày. Biết rằng thịt bò chứa $80\%$ protein và $20\%$ lipit. Thịt lợn chứa $60\%$ protein và $40\%$ lipit. Biết rằng gia đình này chỉ mua nhiều nhất là $1\,600\ \mathrm{g}$ thịt bò, $1\,100\ \mathrm{g}$ thịt lợn, giá tiền $1\ \mathrm{kg}$ thịt bò là $45\,000$ đồng, $1\ \mathrm{kg}$ thịt lợn là $35\,000$ đồng. Giả sử gia đình mua $x$ kg thịt bò và $y$ kg thịt lợn. Khi đó:
+	\choiceTF
+	{\True $\left\{\begin{aligned}&0\leqslant x\leqslant1{,}6\\&0\leqslant y\leqslant1{,}1\\&4x+3y\geqslant4{,}5\\&x+2y\geqslant2\end{aligned}\right.$ là hệ bất phương trình biểu thị các điều kiện của bài toán}
+	{Miền nghiệm của hệ trên là miền của tam giác}
+	{Gọi $T$ (nghìn đồng) là số tiền phải trả cho $x$ (kilogam) thịt bò và $y$ (kilogam) thịt lợn. Khi đó, chi phí để mua $x\ (\mathrm{kg})$ thịt bò và $y\ (\mathrm{kg})$ thịt lợn là: $T=35x+45y$ (nghìn đồng)}
+	{\True Gia đình đó mua $0{,}6\ \mathrm{kg}$ thịt bò và $0{,}7\ \mathrm{kg}$ thịt lợn thì chi phí là ít nhất}
+	\loigiai{
+		\begin{itemchoice}
+			\item Giả sử gia đình đó mua $x\ (\mathrm{kg})$ thịt bò và $y\ (\mathrm{kg})$ thịt lợn.\\
+				Điều kiện: $0\le x\le1{,}6;0\le y\le1{,}1$.\\
+				Khi đó lượng protein có được là $80\%x+60\%y$ và lượng lipit có được là $20\%x+40\%y$.\\
+				Vì gia đình đó cần ít nhất $0{,}9\ \mathrm{kg}$ protein và $0{,}4\ \mathrm{kg}$ lipit trong thức ăn mỗi ngày nên điều kiện tương ứng là: $80\%x+60\%y\ge0{,}9;20\%x+40\%y\ge0{,}4\cdot$\\
+				Ta có hệ bất phương trình: $\left\{\begin{aligned}&0\leqslant x\leqslant1{,}6\\&0\leqslant y\leqslant1{,}1\\&4x+3y\geqslant4{,}5\\&x+2y\geqslant2\end{aligned}\right.$.
+				\begin{center}
+				\includegraphics[width=6.5cm]{images/C2B4_image611.png}
+				\end{center}
+				Mệnh đề đúng.
+			\item Miền nghiệm của hệ trên là miền của tứ giác lồi $ABCD$ (kể cả biên) được mô tả ở hình bên. Mệnh đề sai.
+			\item Chi phí để mua $x\ (\mathrm{kg})$ thịt bò và $y\ (\mathrm{kg})$ thịt lợn là: $T=45x+35y$ (nghìn đồng). Mệnh đề sai.
+			\item Ta đã biết $T$ đạt giá trị nhỏ nhất tại một trong các đỉnh tứ giác $ABCD$ trong đó $A(0{,}3;1{,}1),B(1{,}6;1{,}1),C(1{,}6;0{,}2),D(0{,}6;0{,}7)$.\\
+				Xét $A(0{,}3;1{,}1)$, ta có $T=45\cdot0{,}3+35\cdot1{,}1=52$; xét $B(1{,}6;1{,}1)$, ta có $T=45\cdot1{,}6+35\cdot1{,}1=110{,}5$; xét $C(1{,}6;0{,}2)$, ta có $T=45\cdot1{,}6+35\cdot0{,}2=79$; xét $D(0{,}6;0{,}7)$, ta có $T=45\cdot0{,}6+35\cdot0{,}7=51{,}5$.\\
+				So sánh các giá trị trên, ta thấy được $T$ đạt giá trị nhỏ nhất bằng $51{,}5$ (nghìn đồng), khi đó $\left\{\begin{aligned}&x=0{,}6\\&y=0{,}7\end{aligned}\right.$ (tức là gia đình đó mua $0{,}6\ \mathrm{kg}$ thịt bò và $0{,}7\ \mathrm{kg}$ thịt lợn thì chi phí là ít nhất). Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W041-DS
+	Cho hệ phương trình bậc nhất hai ẩn $\left\{\begin{aligned}&0\le\ x\le\ 10\\&0\le\ y\le\ 9\\&2x+y\ge\ 14\\&2x+5y\ge\ 30\end{aligned}\right.$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Điểm $K(7;7)$ thuộc miền nghiệm của hệ bất phương trình}
+	{Miền nghiệm của hệ bất phương trình chứa gốc toạ độ}
+	{\True Miền nghiệm của hệ bất phương trình là miền tứ giác}
+	{Diện tích miền nghiệm của hệ bất phương trình là một số nguyên}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.8cm]{images/C2B4_image629.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Điểm $K(7;7)$ thuộc miền nghiệm của hệ bất phương trình. Mệnh đề đúng.
+			\item Miền nghiệm của hệ bất phương trình chứa gốc toạ độ. Mệnh đề sai.
+			\item Miền nghiệm của hệ bất phương trình là miền tứ giác. Mệnh đề đúng.
+			\item Diện tích miền nghiệm của hệ bất phương trình không là số nguyên\\
+				Ta có miền nghiệm của hệ $\left\{\begin{aligned}&x+2y-10\le0\\&2x+y-8\le0\\&x\ge0\\&y\ge0\end{aligned}\right.$ là miền tứ giác $ABCD$.\\
+				Với $A(5;4),B\left(\dfrac{5}{2};9\right),C(10;9),D(10;2)$.\\
+				Gọi $M,N$ lần lượt là hình chiếu của $A$ lên $DC,BC$ ta có $M(10;4),N(5;9)$\\
+				Ta có $S_{ABCD}=S_{AMCN}+S_{ABN}+S_{ADM}=5\cdot5+\dfrac{1}{2}\cdot\dfrac{5}{2}\cdot5+\dfrac{1}{2}\cdot2\cdot5=\dfrac{145}{4}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W042-DS
+	Cho hệ bất phương trình $\left\{\begin{aligned}&2x-\dfrac{3}{2}y\ge1\\&4x-3y\le2\end{aligned}\right.$ có tập nghiệm $S$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$\left(-\dfrac{1}{4};-1\right)\notin S$}
+	{\True $S=\{(x;y)|4x-3y=2\}$}
+	{Miền nghiệm của hệ bất phương trình là phần không bị gạch chéo như hình vẽ dưới đây:
+	\begin{center}
+	\includegraphics[width=7.2cm]{images/C2B4_image642.png}
+	\end{center}}
+	{Biểu diễn hình học của $S$ là nửa mặt phẳng không chứa gốc tọa độ và kể cả bờ $d$, với $d$ là là đường thẳng $4x-3y=2$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\left(-\dfrac{1}{4};-1\right)\in S$. Mệnh đề sai.
+			\item $S=\{(x;y)|4x-3y=2\}$. Mệnh đề đúng.
+			\item Biểu diễn miền nghiệm của hệ bấp phương trình.
+				\begin{center}
+				\includegraphics[width=7.2cm]{images/C2B4_image648.png}
+				\end{center}
+				Trước hết, ta vẽ hai đường thẳng: $\left(d_{1}\right):2x-\dfrac{3}{2}y=1$; $\left(d_{2}\right):4x-3y=2$\\
+				Thử trực tiếp ta thấy $(0;0)$ là nghiệm của phương trình $(2)$ nhưng không phải là nghiệm của phương trình $(1)$. Mệnh đề sai.
+			\item Sau khi gạch bỏ các miền không thích hợp, tập hợp nghiệm của bất phương trình chính là các điểm thuộc đường thẳng $(d):4x-3y=2$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C2B4-W043-DS
+	Trong một cuộc thi pha chế, hai đội A, B được sử dụng tối đa $24g$ hương liệu, $9$ lít nước và $210\ \mathrm{g}$ đường để pha chế nước cam và nước táo. Để pha chế $1$ lít nước cam cần $30\ \mathrm{g}$ đường, $1$ lít nước và $1\ \mathrm{g}$ hương liệu; pha chế $1$ lít nước táo cần $10\ \mathrm{g}$ đường, $1$ lít nước và $4\ \mathrm{g}$ hương liệu. Gọi $x,y$ lần lượt là số lít nước cam và nước táo mà mỗi đội cần pha chế
+	\begin{center}
+	\includegraphics[width=8.6cm]{images/C2B4_image670.png}
+	\end{center}
+	\choiceTF
+	{Hệ phương trình thoả mãn các yêu cầu đề bài là $\left\{\begin{aligned}&30x+10y>210\\&x+y\le9\\&x+4y\le24\\&x\ge0;y\ge0\end{aligned}\right.$}
+	{\True Miền nghiệm của hệ bất phương trình chứa gốc toạ độ $O(0;0)$}
+	{Điểm $M(4;3)$ không thuộc miền nghiệm của hệ bất phương trình}
+	{\True Biểu diễn miền nghiệm của hệ phương trình là phần không bị gạch chéo như hình dưới đây:}
+	\loigiai{
+		\begin{itemchoice}
+			\item Để pha chế $x$ lít nước cam cần $30x$ g đường, $x$ lít nước và $x$ g hương liệu.\\
+				Để pha chế $y$ lít nước táo cần $10y$ g đường, $y$ lít nước và $4y$ g hương liệu.\\
+				Theo bài ra ta có hệ bất phương trình: $\left\{\begin{aligned}&30x+10y\le210\\&x+y\le9\\&x+4y\le24\\&x\ge0\\&y\ge0\end{aligned}\right.\quad(*)$. Mệnh đề sai.
+			\item Miền nghiệm của hệ bất phương trình chứa gốc toạ độ $O(0;0)$. Mệnh đề đúng.
+			\item Điểm $M(4;3)$ thuộc miền nghiệm của hệ bất phương trình. Mệnh đề sai.
+			\item Ta biểu diễn miền nghiệm của hệ $(*)$ trên mặt phẳng tọa độ như sau:
+				\begin{center}
+				\includegraphics[width=8.6cm]{images/C2B4_image670.png}
+				\end{center}
+				Miền nghiệm là ngũ giác $ABCDE$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C2B4-W044-TLN
+	Tìm GTLN của $f(x,y)=x+2y$ với điều kiện $\left\{\begin{aligned}&0\le y\le4	\left(d_{1}\right)\\&0\le x		\left(d_{2}\right)\\&x-y-1\le0	\left(d_{3}\right)\\&x+2y-10\le0	\left(d_{4}\right)\end{aligned}\right.$
+	\shortans[oly]{10}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.4cm]{images/C2B4_image687.png}
+		\end{center}
+		$\{M(x;y)\}$ thoả mãn (I) là miền bên trong đa giác $OABCD$\\
+		Tìm toạ độ $A,B,C,D$ bằng phương pháp đồ thị hay phương trình hoành độ giao điểm.\\
+		Thay toạ độ $O,A,B,C,D$ vào $f(x;y)=x+2y$ ta có
+		\begin{center}
+		\includegraphics[width=15.0cm]{images/C2B4_image693.png}
+		\end{center}
+		\[\Rightarrow\max(f(x;y))=10\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W045-TLN
+	Cho biểu thức $T=3x-2y-4$ với $x$ và $y$ thỏa mãn hệ bất phương trình: $\left\{\begin{aligned}&x-y-1\le0\\&x+4y+9\ge0\\&x-2y+3\ge0\end{aligned}\right.$.\\
+	Biết $T$ đạt giá trị nhỏ nhất khi $x=x_{0}$ và $y=y_{0}$. Tính $x_{0}^{2}+y_{0}^{2}$.
+	\shortans[oly]{26}
+	\loigiai{
+		Miền nghiệm của hệ là miền tam giác $ABC$ với $A(-5;-1),B(-1;-2)$ và $C(5;4)$. Lập bảng:
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C2B4_image706.png}
+		\end{center}
+		\begin{center}
+		\includegraphics[width=15.0cm]{images/C2B4_image707.png}
+		\end{center}
+		Vậy $T$ đạt giá trị nhỏ nhất bằng $-17$ khi $x=-5$ và $y=-1$.\\
+		Do đó $x_{0}=-5$ và $y_{0}=-1\Rightarrow x_{0}^{2}+y_{0}^{2}=26$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W046-TLN
+	Tìm giá trị nhỏ nhất của biểu thức $F=3y-2x$ trên miền xác định bởi hệ $\left\{\begin{aligned}&x-y\le6\\&y-2x\ge2\\&x+y\le4\end{aligned}\right.$.
+	\shortans[oly]{-16}
+	\loigiai{
+		Tìm giá trị nhỏ nhất của biểu thức $F=3y-2x$ trên miền xác định bởi hệ $\left\{\begin{aligned}&x-y\le6\\&x\ge2\\&x+y\le4\end{aligned}\right.$. Vẽ đường thẳng $d_{1}:x-y-6=0$ đi qua hai điểm $(0;-6)$ và $(6;0)$.\\
+		Vẽ đường thẳng $d_{2}:x-2=0$ đi qua hai điểm $(2;0)$ và $(2;2)$.\\
+		Vẽ đường thẳng $d_{3}:x+y-4=0$ đi qua hai điểm $(0;4)$ và $(4;0)$.\\
+		Xét điểm $M(3;0)$. Ta thấy tọa độ $M$ thỏa mãn tất cả các bất phương trình trong hệ.\\
+		Do đó, miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x-y\le6\\&x\ge2\\&x+y\le4\end{aligned}\right.$ là miền không bị tô đậm (hình tam giác $ABC$ bao gồm cả các cạnh $AB,BC$ và $AC$ trên hình vẽ).
+		\begin{center}
+		\includegraphics[width=8.0cm]{images/C2B4_image733.png}
+		\end{center}
+		Tìm tọa độ các điểm $A,B,C$.\\
+		Điểm $A=d_{2}\cap d_{3}$ nên tọa độ điểm $A$ là nghiệm của hệ $\left\{\begin{aligned}&x=2\\&x+y-4=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=2\\&y=2\end{aligned}\right.$. Vậy $A(2;2)$.\\
+		Điểm $B=d_{1}\cap d_{3}$ nên tọa độ điểm $B$ là nghiệm của hệ $\left\{\begin{aligned}&x-y-6=0\\&x+y-4=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=5\\&y=-1\end{aligned}\right.$. Vậy $B(5;-1)$\\
+		Điểm $C=d_{1}\cap d_{2}$ nên tọa độ điểm $C$ là nghiệm của hệ $\left\{\begin{aligned}&x=2\\&x-y-6=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=2\\&y=-4\end{aligned}\right.$. Vậy $C(2;-4)$.\\
+		Ta thấy $F=3y-2x$ đạt giá trị nhỏ nhất chỉ có thể tại các điểm $A,B,C$.\\
+		Tại $A(2;2)$ thì $F=2$.\\
+		Tại $B(5;-1)$ thì $F=-13$\\
+		Tại $C(2;-4)$ thì $F=-16$\\
+		Vậy giá trị nhỏ nhất của biểu thức $F=3y-2x$ trên miền xác định bởi hệ $\left\{\begin{aligned}&x-y\le6\\&x\ge2\\&x+y\le4\end{aligned}\right.$ là -16 khi $x=2,y=-4$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W047-TLN
+	Tìm giá trị lớn nhất của biểu thức $F=x-3y+1$ trên miền xác định bởi hệ $\left\{\begin{aligned}&2x-y\le4\\&y-x\le1\\&x+y\ge2\end{aligned}\right.$.
+	\shortans[oly]{3}
+	\loigiai{
+		Tìm giá trị lớn nhất của biểu thức $F=x-3y+1$ trên miền xác định bởi hệ
+		\[\left\{\begin{aligned}&2x-y\le4\\&y-x\le1\\&x+y\ge2\end{aligned}\right.\]
+		Vẽ đường thẳng $d_{1}:2x-y-4=0$ đi qua hai điểm $(0;-4)$ và $(2;0)$.\\
+		Vẽ đường thẳng $d_{2}:-x+y-1=0$ đi qua hai điểm $(0;1)$ và $(-1;0)$.\\
+		Vẽ đường thẳng $d_{3}:x+y-2=0$ đi qua hai điểm $(0;2)$ và $(2;0)$.\\
+		Xét điểm $M(2;2)$. Ta thấy tọa độ $M$ thỏa mãn tất cả các bất phương trình trong hệ.\\
+		Do đó, miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x-y\le4\\&y-x\le1\\&x+y\ge2\end{aligned}\right.$ là miền không bị tô đậm (hình tam giác $ABC$ bao gồm cả các cạnh $AB,BC$ và $AC$ trên hình vẽ).
+		\begin{center}
+		\includegraphics[width=9.3cm]{images/C2B4_image775.png}
+		\end{center}
+		Tìm tọa độ các điểm $A,B,C$.\\
+		Điểm $A=d_{2}\cap d_{3}$ nên tọa độ điểm $A$ là nghiệm của hệ $\left\{\begin{aligned}&-x+y=1\\&x+y=2\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=\dfrac{1}{?}\\&y=\dfrac{3}{2}\end{aligned}\right.$.\\
+		Vậy $A\left(\dfrac{1}{2};\dfrac{3}{2}\right)$.\\
+		Điểm $B=d_{1}\cap d_{2}$ nên tọa độ điềm $B$ là nghiệm của hệ $\left\{\begin{aligned}&2x-y-4=0\\&-x+y-1=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=5\\&y=6\end{aligned}\right.$. Vậy $B(5;6)$.\\
+		Điểm $C=d_{1}\cap d_{3}$ nên tọa độ điểm $C$ là nghiệm của hệ $\left\{\begin{aligned}&2x-y-4=0\\&x+y-2=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=2\\&y=0\end{aligned}\right.$. Vậy $C(2;0)$.\\
+		Ta thấy $F=x-3y+1$ đạt giá trị lớn nhất chỉ có thể tại các điểm $A,B,C$.\\
+		Tại $A\left(\dfrac{1}{2};\dfrac{3}{2}\right)$ thì $F=-3$.\\
+		Tại $B(5;6)$ thì $F=-12$\\
+		Tại $C(2;0)$ thì $F=3$\\
+		Vậy giá trị lớn nhất của biểu thức $F=x-3y+1$ trên miền xác định bởi hệ $\left\{\begin{aligned}&2x-y\le4\\&y-x\le1\text{ là }3\\&x+y\ge2\end{aligned}\right.$ khi $x=2,y=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W048-TLN
+	Tìm giá trị nhỏ nhất của biểu thức $F(x;y)=x-y$ với điều kiện $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&x+y-3\le0\end{aligned}\right.$.
+	\shortans[oly]{-3}
+	\loigiai{
+		Tìm giá trị nhỏ nhất của biểu thức $F(x;y)=x-y$ với điều kiện $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&x+y-3\le0\end{aligned}\right.$.\\
+		Vẽ đường thẳng $d_{1}:x=0$ đi qua hai điểm $(0;0)$ và $(0;1)$.\\
+		Vẽ đường thẳng $d_{2}:y=0$ đi qua hai điểm $(0;0)$ và $(1;0)$.\\
+		Vẽ đường thẳng $d_{3}:x+y-3=0$ đi qua hai điểm $(0;3)$ và $(3;0)$.\\
+		Xét điểm $M(1;1)$. Ta thấy tọa độ $M$ thỏa mãn tất cả các bất phương trình trong hệ.\\
+		Do đó, miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&x+y-3\le0\end{aligned}\right.$ là miền không bị tô đậm (hình tam giác $OAB$ bao gồm cả các cạnh $OA,OB$ và $AB$ trên hình vẽ).
+		\begin{center}
+		\includegraphics[width=8.5cm]{images/C2B4_image817.png}
+		\end{center}
+		Tìm tọa độ các điểm $O,A,B$.\\
+		Điểm $O=d_{1}\cap d_{2}$ nên tọa độ điểm $O$ là nghiệm của hệ $\left\{\begin{aligned}&x=0\\&y=0\end{aligned}\right.$. Vậy $O(0;0)$.\\
+		Điểm $A=d_{1}\cap d_{3}$ nên tọa độ điểm $A$ là nghiệm của hệ $\left\{\begin{aligned}&x=0\\&x+y-3=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=0\\&y=3\end{aligned}\right.$. Vậy $A(0;3)$.\\
+		Điểm $B=d_{2}\cap d_{3}$ nên tọa độ điểm $B$ là nghiệm của hệ $\left\{\begin{aligned}&y=0\\&x+y-3=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=3\\&y=0\end{aligned}\right.$. Vậy $B(3;0)$.\\
+		Ta thấy $F=x-y$ đạt giá trị nhỏ nhất chỉ có thể tại các điểm $O,A,B$.\\
+		Tại $O(0;0)$ thì $F=0$.\\
+		Tại $A(0;3)$ thì $F=-3$\\
+		Tại $B(3;0)$ thì $F=3$\\
+		Vậy giá trị nhỏ nhất của biểu thức $F=x-y$ trên miền xác định bởi hệ $\left\{\begin{aligned}&x\ge0\\&y\ge0\\&x+y-3\le0\end{aligned}\right.$ là -3 khi $x=0,y=3$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W049-TLN
+	Tìm giá trị lớn nhất củ $m$ để $m\le-x+y$ với mọi cặp số $(x;y)$ thoả mãn hệ bất phương trình sau: $\left\{\begin{aligned}&-2x+y\le2\\&-x+2y\le4\\&x+y\le5\\&y\ge0\end{aligned}\right.$
+	\shortans[oly]{-5}
+	\loigiai{
+		Miền nghiệm của hệ bất phương trình là miền tứ giác $ABCD$ với $A(-1;0),B(5;0),C(2;3)$, $D(0;2)($ Hinh). Ta có: $x-y+m\ge0\Leftrightarrow m\ge-x+y$.
+		\begin{center}
+		\includegraphics[width=5.5cm]{images/C2B4_image850.png}
+		\end{center}
+		Đặt $F=-x+y$. Tính giá trị của $F=-x+y$ tại các cặp số $(x;y)$ là toạ độ của các đỉnh tứ giác $ABCD$ rồi so sánh bằng $-5$ tại $x=5,y=0$.\\
+		Để $m\le-x+y$ với mọi $x,y$ thoả mãn hệ bất phương trình đã cho thì $m\le\mathrm{Min}F$ trên miền nghiệm của hệ bất phương trình đó hay $m\le-5$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W050-TLN
+	Cho hệ bất phương trình: $\left\{\begin{aligned}&x+y\ge5\\&x-2y\le2\\&\ y\le3.\end{aligned}\right.(II)$. Tìm giá trị nhỏ nhất của tham số $m$ để bất phương trình $2x-5y+m\ge0$ nghiệm đúng với mọi cặp số $(x;y)$ thoả mãn hệ bất phương trình (II).
+	\shortans[oly]{11}
+	\loigiai{
+		Miền nghiệm của hệ bất phương trình (II) là miền tam giác $ABC$ với $A(4;1)$, $B(8;3),C(2;3)$ (Hình).
+		\begin{center}
+		\includegraphics[width=5.8cm]{images/C2B4_image869.png}
+		\end{center}
+		Ta có: $2x-5y+m\ge0\Leftrightarrow m\ge-2x+5y$.\\
+		Đặt $F=-2x+5y$. Tính giá trị của $F=-2x+5y$ tại các cặp số $(x;y)$ là toạ độ của các đỉnh tam giác $ABC$ rồi so sánh các giá trị đó, ta được $F$ đạt giá trị lớn nhất bằng 11 tại $x=2,y=3$.\\
+		Để bất phương trình $2x-5y+m\ge0$ nghiệm đúng với mọi $x,y$ thoả mãn hệ bất phương trình đã cho thì $m\ge\mathrm{Max}F$ trên miền nghiệm của hệ bất phương trình đó hay $m\ge11$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W051-TLN
+	Trong mặt phẳng $Oxy$, cho tứ giác $ABCD$ có $A(-3;0);B(0;2);C(3;1);D(3;-2)$. Tìm giá tri lớn nhất $m$ sao cho điểm $M(m;m-1)$ nằm trong hình tứ giác $ABCD$ kể cả 4 cạnh.
+	\shortans[oly]{2{,}25}
+	\loigiai{
+		Trong mặt phẳng $Oxy$, cho tứ giác $ABCD$ có $A(-3;0);B(0;2);C(3;1);D(3;-2)$. Tìm tất cả các giá trị của $m$ sao cho điểm $M(m;m-1)$ nằm trong hình tứ giác $ABCD$ kể cả 4 cạnh.
+		\begin{center}
+		\includegraphics[width=7.8cm]{images/C2B4_image891.png}
+		\end{center}
+		Nhận thấy hình tứ giác $ABCD$ tính cả 4 cạnh của nó là miền nghiệm của hệ bất phương trình gồm 4 bất phương trình có miền nghiệm là nửa mặt phẳng chứa điểm $O(0;0)$ và lần lượt có các bờ là các đường thẳng $AB,BC,CD$ và $DA$.\\
+		Phương trình đường thẳng $AB$:
+		\[\dfrac{x+3}{0-(-3)}=\dfrac{y-0}{2-0}\Leftrightarrow2x-3y+6=0\cdot\]
+		Bất phương trình có miền nghiệm là là nửa mặt phẳng bờ $AB$ (tính cả bờ $AB$) và chứa điểm $O$ là $2x-3y+6\ge0$.\\
+		Phương trình đường thẳng $BC:\dfrac{x-0}{3-0}=\dfrac{y-2}{1-2}\Leftrightarrow x+3y-6=0$. Bất phương trình có miền nghiệm là là nửa mặt phẳng bờ $BC$ (tính cả bờ $BC$) và chứa điểm $O$ là $x+3y-6\le0$.\\
+		Phương trình đường thẳng $CD:x-3=0$. Bất phương trình có miền nghiệm là là nửa mặt phẳng bờ $CD$ (tính cả bờ $CD$) và chứa điểm $O$ là $x-3\le0$.\\
+		Phương trình đường thẳng $DA:\dfrac{x+3}{3-(-3)}=\dfrac{y-0}{-2-0}\Leftrightarrow x+3y+3=0$. Bất phương trình có miền nghiệm là là nửa mặt phẳng bờ $DA$ (tính cả bờ $DA$) và chứa điểm $O$ là $x+3y+3\ge0$.\\
+		Hình tứ giác $ABCD$ tính cả 4 cạnh của nó là miền nghiệm của hệ bất phương trình $\left\{\begin{aligned}&2x-3y+6\ge0\\&x+3y-6\le0\\&x-3\le0\\&x+3y+3\ge0\end{aligned}\right.(1)$\\
+		Điểm $M(m;m-1)$ nằm trong hình tứ giác $ABCD$ tính cả 4 cạnh của nó khi và chỉ khi $(m;m-1)$ là một nghiệm của hệ $(1)$, tức là
+		\[\left\{\begin{aligned}&2m-3(m-1)+6\ge0\\&m+3(m-1)-6\le0\\&m-3\le0\\&m+3(m-1)+3\ge0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&m\le9\\&m\le\dfrac{9}{4}\\&m\le3\\&m\ge0\end{aligned}\right.\Leftrightarrow0\le m\le\dfrac{9}{4}\]
+		Vậy các giá trị của $m$ thỏa mãn là $0\le m\le\dfrac{9}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W052-TLN
+	Một gia đình cần ít nhất $1\,200$ đơn vị protein và 800 đơn vị lipit trong thức ăn mỗi ngày. Mỗi kilogam thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit. Mỗi kilogam thịt lợn chứa 600 đơn vị protein và 400 đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất $2{,}0\ \mathrm{kg}$ thịt bò và $1{,}5\ \mathrm{kg}$ thịt lợn. Giá tiền $1\ \mathrm{kg}$ thịt bò là 200 nghìn đồng, $1\ \mathrm{kg}$ thịt lợn là 100 nghìn đồng. Gọi $x,y$ lần lượt là số $kg$ thịt bò và thịt lợn mà gia đình đó cần mua để tổng số tiền họ phải trả là ít nhất mà vẫn đảm bảo lượng protein và lipit trong thức ăn. Tính $4x^{2}+y^{2}$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{2{,}81}
+	\loigiai{
+		Điều kiện: $0\le x\le2;0\le y\le1{,}5$\\
+		Khi đó số protein có được là $800x+600y$ và số lipit có được là $200x+400y$\\
+		Vì gia đình đó cần ít nhất $1\,200$ đơn vị protein và 800 đơn vị lipit trong thức ăn mỗi ngày nên điều kiện tương ứng là:
+		\[800x+600y\ge1\,200\Leftrightarrow4x+3y\ge6\text{ và }200x+400y\ge800\Leftrightarrow x+2y\ge4\]
+		Ta có hệ bất phương trình sau:\\
+		$\left\{\begin{aligned}&0\le x\le2\\&0\le y\le1{,}5\\&4x+3y\ge6\\&x+2y\ge4\end{aligned}\right.$ (*)
+		\begin{center}
+		\includegraphics[width=8.6cm]{images/C2B4_image928.png}
+		\end{center}
+		Miền nghiệm của hệ trên là miền ngũ giác $ABCDE$ kể cả các cạnh của ngũ giác.\\
+		Chi phí để mua $x\ kg$ thịt bò và $y\ kg$ thịt lợn là $T=200x+100y$ (nghìn đồng).\\
+		Bài toán trở thành tìm giá trị nhỏ nhất của $T(x;y)=200x+100y$ trên miền nghiệm của hệ $(*)$.\\
+		Tìm tọa độ các điểm $A,B,C,D,E$.\\
+		Tọa độ điểm $A$ là nghiệm của hệ $\left\{\begin{aligned}&4x+5y-6=0\\&y=\dfrac{3}{2}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=\dfrac{3}{8}\\&y=\dfrac{3}{2}\end{aligned}\right.$. Vậy $A\left(\dfrac{3}{8};\dfrac{3}{2}\right)$.\\
+		Tọa độ điềm $C$ là nghiệm của hệ $\left\{\begin{aligned}&x=2\\&y=0\end{aligned}\right.$. Vậy $C(2;0)$.\\
+		Tọa độ điểm $D$ là nghiệm của hệ $\left\{\begin{aligned}&x=2\\&x+2y-4=0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=2\\&y=1\end{aligned}\right.$. Vậy $D(2;1)$.\\
+		Tọa độ điểm $E$ là nghiệm của hệ $\left\{\begin{aligned}&x+2y-4=0\\&y=\dfrac{3}{2}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x=1\\&y=\dfrac{3}{2}\end{aligned}\right.$. Vậy $E\left(1;\dfrac{3}{2}\right)$.\\
+		Ta thấy $T(x;y)=200x+100y$ đạt giá trị nhỏ nhất chỉ có thể tại các điểm $A,B,C,D,E$.\\
+		Tại $A\left(\dfrac{3}{8};\dfrac{3}{2}\right)$ thì $T=200\cdot\dfrac{3}{8}+100\cdot\dfrac{3}{2}=225$ (nghìn đồng).\\
+		Tại $B\left(\dfrac{3}{2};0\right)$ thì $T=200\cdot\dfrac{3}{2}+100\cdot0=300$ (nghìn đồng).\\
+		Tại $C(2;0)$ thì $T=200\cdot2+100\cdot0=400$ (nghìn đồng).\\
+		Tại $D(2;1)$ thì $T=200\cdot2+100\cdot1=500$ (nghìn đồng).\\
+		Tại $E\left(1;\dfrac{3}{2}\right)$ thì $T=200\cdot1+100\cdot\dfrac{3}{2}=350$ (nghìn đồng).\\
+		Như vậy để chi phí bỏ ra thấp nhất mà vẫn đảm bảo nhu cầu dinh dưỡng khi $x=\dfrac{3}{8}$ và $y=\dfrac{3}{2}\Rightarrow4x^{2}+y^{2}=4\cdot\left(\dfrac{3}{8}\right)^{2}+\left(\dfrac{3}{2}\right)^{2}=\dfrac{45}{16}\approx2{,}81$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W053-TLN
+	Một công ty $X$ có 2 phân xưởng $A,B$ cùng sản xuất 2 loại sản phẩm $M,N$. Số đơn vị sản phẩm các loại được sản xuất ra và chi phí mỗi giờ hoạt động của $A,B$ như sau:
+	\begin{center}
+	\includegraphics[width=15.0cm]{images/C2B4_image964.png}
+	\end{center}
+	Công ty nhận được yêu cầu đặt hàng là $5\,000$ đơn vị sản phẩm $M$ và $3\,000$ đơn vị sản phẩm $N$.\\
+	Công ty đã tìm được cách phân phối thời gian cho mỗi phân xưởng hoạt động thỏa mãn yêu cầu đơn đặt hàng và chi phí thấp nhất. Hỏi chi phí thấp nhất bằng bao nhiêu triệu đồng?
+	\shortans[oly]{16}
+	\loigiai{
+		Gọi x, y lần lượt là số giờ nên cho phân xưởng $A$ và $B$. Ta có bài toán $F=600\,000x+1\,000\,000y\to\min F$ thỏa $\left\{\begin{aligned}&250x+250y\ge5\,000\ 	(1)\\&100x+200y\ge3\,000\ 	(2)\\&x\ge0,y\ge0		(3)\end{aligned}\right.$\\
+		Miền ràng buộc $D$ của bài toán được biểu diễn bằng cách vẽ đồ thị bất phương trình (1) và $(2)$ và (3) tạo thành miền kín rồi lấy các điểm giao nhau làm tọa độ điểm đỉnh. Đỉnh nào làm cho $F$ nhỏ nhất thì thỏa yêu cầu bài toán.
+		\begin{center}
+		\includegraphics[width=6.9cm]{images/C2B4_image974.png}
+		\end{center}
+		Qua vẽ hình ta tình được phương án tối ưu là $x=10,y=10$\\
+		Vậy để thõa mãn yêu cầu đặt hằng với chi phí thấp nhất công ty cần cho phân xưởng $A$ và $B$ hoạt động 10 giờ. Chí phí thấp nhất là $16\,000\,000$ đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W054-TLN
+	Một người dùng ba loại nguyên liệu $A,B,C$ để sản xuất ra hai loại sản phẩm $P$ và $Q$. Để sản xuất $1\ \mathrm{kg}$ mỗi loại sản phẩm $P$ hoặc $Q$ phải dùng một số kilôgam nguyên liệu khác nhau. Tổng số kilôgam nguyên liệu mỗi loại mà người đó có và số kilôgam từng loại nguyên liệu cần thiết để sản xuất ra $1\ \mathrm{kg}$ sản phẩm mỗi loại được cho trong bảng sau:
+	\begin{center}
+	\includegraphics[width=15.0cm]{images/C2B4_image984.png}
+	\end{center}
+	Biết $1\ \mathrm{kg}$ sản phẩm $P$ có lợi nhuận 3 triệu đồng và $1\ \mathrm{kg}$ sản phẩm $Q$ có lợi nhuận 5 triệu đồng. Người đó đã lập được phương án sản xuất hai loại sản phẩm trên sao cho có lãi cao nhất. Hỏi lãi cao nhất bằng bao nhiêu?
+	\shortans[oly]{17}
+	\loigiai{
+		Gọi x là số kilôgam sản phẩm $P$, y là số kilôgam sản phẩm $Q$ cân sản xuất. Ta có hệ bất phương trình: $2x+2y\le10;2y\le4;2x+4y\le12;x\ge0;y\ge0$.\\
+		Biểu diễn miền nghiệm của hệ bất phương trình trên hệ trục toạ độ Oxy, ta được như hình trên.
+		\begin{center}
+		\includegraphics[width=8.0cm]{images/C2B4_image992.png}
+		\end{center}
+		Miền nghiệm là miền ngũ giác $OCBAD$, các đỉnh: $O(0;0);C(0;2);B(2;2);A(4;1)$; $D(5;0)$\\
+		Gọi F là số tiên lãi (đơn vị: triệu đồng) thu được, ta có: $F=3x+5y$.\\
+		Tính giá trị của $F$ tại các đỉnh của ngũ giác:\\
+		Tại $O(0;0):F=3\cdot0+5\cdot0=0;\quad$ Tại $C(0;2):F=3\cdot0+5\cdot2=10$;\\
+		Tại $B(2;2):F=3\cdot2+5\cdot2=16;\quad$ Tại $A(4{,}1):F=3\cdot4+5\cdot1=17$;\\
+		Tại $D(5;0):F=3\cdot5+5\cdot0=15$. $\quad F$ đạt giá trị lớn nhất bằng 17 tại $A(4;1)$.\\
+		Vậy cân sản xuất $4\ \mathrm{kg}$ sản phẩm $P$ và $1\ \mathrm{kg}$ sản phẩm $Q$ để có lãi cao nhất là 17 triệu đồng.
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C2B4-W055-TL
+	Tìm giá trị nhỏ nhất của biểu thức $F=y-x$ trên miền xác định bởi hệ $\left\{\begin{aligned}&y-2x\le2\\&2y-x\ge4\\&x+y\le5\end{aligned}\right.$
+	\loigiai{
+		Miền nghiệm của hệ $\left\{\begin{aligned}&y-2x\le2\\&2y-x\ge4\\&x+y\le5\end{aligned}\right.$ là miền trong của tam giác $ABC$ kể cả biên
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C2B4_image1012.png}
+		\end{center}
+		Ta thấy $F=y-x$ đạt giá trị nhỏ nhất chỉ có thể tại các điểm $A$, $B$, $C$.\\
+		Tại $A(0; 2)$ thì $F=2$.\\
+		Tại $B(1; 4)$ thì $F=3$\\
+		Tại $A(2; 3)$ thì $F=1$.\\
+		Vậy $\min F=1$ khi $x=2$, $y=3$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W056-TL
+	Tìm giá trị nhỏ nhất $F_{\min}$ của biểu thức $F(x;y)=4x+3y$ trên miền xác định bởi hệ $\left\{\begin{aligned}&0\le x\le10\\&0\le y\le9\\&2x+y\ge14\\&2x+5y\ge30\end{aligned}\right.$
+	\loigiai{
+		Trong mặt phẳng tọa độ $Oxy$,vẽ các đường thẳng
+		\[d_{1}:2x+y-14=0,d_{2}:2x+5y-30=0,\Delta:y=9,\Delta':x=10.\]
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C2B4_image1031_v.png}
+		\end{center}
+		Khi đó miền nghiệm của hệ bất phương trình là phần mặt phẳng tô màu như hình vẽ.\\
+		Xét các đỉnh của miền khép kín tạo bởi hệ là $A(5;4),B\left(\dfrac{5}{2};9\right),C(10;9),D(10;2)$.\\
+		Ta có $\left\{\begin{aligned}&F(5;4)=32\\&F\left(\dfrac{5}{2};9\right)=37\\&F(10;9)=67\\&F(10;2)=46\end{aligned}\right.\Rightarrow F_{\min}=32$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W057-TL
+	Tìm giá trị nhỏ nhất của biểu thức $F(x;y)=y-x$ thỏa điều kiện $\left\{\begin{aligned}&2x-y\ge2\\&x-2y\le2\\&x+y\le5\\&x\ge0\end{aligned}\right.$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C2B4_image1036.png}
+		\end{center}
+		Vẽ các đường thẳng:
+		\[\begin{aligned}&\left(d_{1}\right):y=2x-2\\&\left(d_{2}\right):y=\dfrac{1}{2}x-1\\&\left(d_{3}\right):y=5-x\end{aligned}\]
+		Khi đó miền nghiệm của hệ là miền trong của tam giác $ABC$\\
+		Tọa độ các đỉnh: $A\left(\dfrac{7}{3};\dfrac{8}{3}\right);B(4;1);C\left(\dfrac{2}{3};-\dfrac{2}{3}\right)$\\
+		Ta có: $F(4;1)=-3;F\left(\dfrac{2}{3};-\dfrac{2}{3}\right)=\dfrac{-4}{3}\Rightarrow F_{\min}=-3$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W058-TL
+	Cho $x,y$ thoả mãn hệ $\left\{\begin{aligned}&x+2y-100\le0\\&2x+y-80\le0\\&x\ge0\\&y\ge0\end{aligned}\right.$ Tìm giá trị lớn nhất $P_{\max}$ của biểu thức
+	\loigiai{
+		Trong mặt phẳng tọa độ $Oxy$,vẽ các đường thẳng $d_{1}:x+2y-100=0,d_{2}:2x+y-80=0$.
+		\begin{center}
+		\includegraphics[width=7.6cm]{images/C2B4_image1045_v.png}
+		\end{center}
+		Khi đó miền nghiệm của hệ bất phương trình là phần mặt phẳng tô màu như hình vẽ.\\
+		Xét các đỉnh của miền khép kín tạo bởi hệ là
+		\[O(0;0),A\ (0;50),B(20;40),C(40;0).\]
+		Ta có $\left\{\begin{aligned}&P(0;0)=0\\&P(0;50)=1\,500\,000\\&P(20;40)=2\,000\,000\\&P(40;0)=1\,600\,000\end{aligned}\right.$ $\Rightarrow P_{\max}=2\,000\,000$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W059-TL
+	Tìm giá trị lớn nhất $F_{\max}$ của biểu thức $F(x;y)=x+2y$ trên miền xác định bởi hệ $\left\{\begin{aligned}&0\le y\le4\\&x\ge0\\&x-y-1\le0\\&x+2y-10\le0\end{aligned}\right.$
+	\loigiai{
+		Trong mặt phẳng tọa độ $Oxy$,vẽ các đường thẳng $d_{1}:x-y-1=0,d_{2}:x+2y-10=0,\Delta:y=4$.
+		\begin{center}
+		\includegraphics[width=6.7cm]{images/C2B4_image1053_v.png}
+		\end{center}
+		Khi đó miền nghiệm của hệ bất phương trình là phần mặt phẳng tô màu như hình vẽ.\\
+		Xét các đỉnh của miền khép kín tạo bởi hệ là $O(0;0),A(1;0),B(4;3),C(2;4),D(0;4)$.\\
+		Ta có $\left\{\begin{aligned}&F(0;0)=0\\&F(1;0)=1\\&F(4;3)=10\\&F(2;4)=10\\&F(0;4)=8\end{aligned}\right.\Rightarrow F_{\max}=10$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W060-TL
+	Một xưởng cơ khí có hai công nhân là Chiến và Bình. Xưởng sản xuất loại sản phẩm $I$ và $II$. Mỗi sản phẩm $I$ bán lãi $500$ nghìn đồng, mỗi sản phẩm $II$ bán lãi $400$ nghìn đồng. Để sản xuất được một sản phẩm $I$ thì Chiến phải làm việc trong $3$ giờ, Bình phải làm việc trong $1$ giờ. Để sản xuất được một sản phẩm $II$ thì Chiến phải làm việc trong $2$ giờ, Bình phải làm việc trong $6$ giờ. Một người không thể làm được đồng thời hai sản phẩm. Biết rằng trong một tháng Chiến không thể làm việc quá $180$ giờ và Bình không thể làm việc quá $220$ giờ. Số tiền lãi lớn nhất trong một tháng của xưởng là bao nhiêu?
+	\loigiai{
+		Gọi $x$, $y$ lần lượt là số sản phẩm loại $I$ và loại $II$ được sản xuất ra. Điều kiện $x$, $y$ nguyên dương.\\
+		Ta có hệ bất phương trình sau: $\left\{\begin{aligned}&3x+2y\le180\\&x+6y\le220\\&x>0\\&y>0\end{aligned}\right.$\\
+		Miền nghiệm của hệ trên là
+		\begin{center}
+		\includegraphics[width=7.3cm]{images/C2B4_image1077_v.png}
+		\end{center}
+		Tiền lãi trong một tháng của xưởng là $T=0{,}5x+0{,}4y$.\\
+		Ta thấy $T$ đạt giá trị lớn nhất chỉ có thể tại các điểm $A$, $B$, $C$. Vì $C$ có tọa độ không nguyên nên loại.\\
+		Tại $A(60; 0)$ thì $T=30$ triệu đồng.\\
+		Tại $B(40; 30)$ thì $T=32$ triệu đồng.\\
+		Vậy tiền lãi lớn nhất trong một tháng của xưởng là $32$ triệu đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W061-TL
+	Một gia đình cần ít nhất $900$ đơn vị protein và $400$ đơn vị lipit trong thức ăn mỗi ngày. Mỗi kiogam thịt bò chứa $800$ đơn vị protein và $200$ đơn vị lipit. Mỗi kilogam thịt lợn chứa $600$ đơn vị protein và $400$ đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất $1{,}6\ \mathrm{kg}$ thịt bò và $1{,}1\ \mathrm{kg}$ thịt lợn. Giá tiền một kg thịt bò là $160$ nghìn đồng, một kg thịt lợn là $110$ nghìn đồng. Gọi $x$, $y$ lần lượt là số kg thịt bò và thịt lợn mà gia đình đó cần mua. Tìm $x$, $y$ để tổng số tiền họ phải trả là ít nhất mà vẫn đảm bảo lượng protein và lipit trong thức ăn?
+	\loigiai{
+		Theo bài ra ta có số tiền gia đình cần trả là $160\cdot x+110\cdot y$ với $x$, $y$ thỏa mãn: $\left\{\begin{aligned}&0\le x\le1{,}6\\&0\le y\le1{,}1\end{aligned}\right.$.\\
+		Số đơn vị protein gia đình có là $0{,}8\cdot x+0{,}6\cdot y\ge0{,}9$ $\Leftrightarrow8x+6y\ge9$ $\left(d_{1}\right)$.\\
+		Số đơn vị lipit gia đình có là $0{,}2\cdot x+0{,}4\cdot y\ge0{,}4\Leftrightarrow\ x+2y\ge2$ $\left(d_{2}\right)$.\\
+		Bài toán trở thành: Tìm $x,y$ thỏa mãn hệ bất phương trình $\left\{\begin{aligned}&0\le x\le1{,}6\\&0\le y\le1{,}1\\&8x+6y\ge9\\&x+2y\ge2\end{aligned}\right.$ sao cho $T=160\cdot x+110\cdot y$ nhỏ nhất.\\
+		$O$ $x$ $y$ $A$ $B$ $C$ $D$ $1$ $2$ $1$ $2$ $x=1{,}6$ $y=1{,}1$ $x+2y=2$ $8x+6y=9$\\
+		Vẽ hệ trục tọa độ ta tìm được tọa độ các điểm $A(1{,}6;1{,}1)$; $B(1{,}6;0{,}2)$; $C(0{,}6;0{,}7)$; $D(0{,}3;1{,}1)$.\\
+		Nhận xét: $T(A)=377$ nghìn, $T(B)=278$ nghìn, $T(C)=173$ nghìn, $T(D)=169$ nghìn.\\
+		Vậy tổng số tiền họ phải trả là ít nhất mà vẫn đảm bảo lượng protein và lipit trong thức ăn thì $x=0{,}6$ và $y=0{,}7$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W062-TL
+	Trong một cuộc thi pha chế, mỗi đội chơi được sử dụng tối đa 24 gam hương liệu, 9 lít nước và 210 gam đường để pha chế nước ngọt loại I và nước ngọt loại II. Để pha chế 1 lít nước ngọt loại I cần 10 gam đường, 1 lít nước và 4 gam hương liệu. Để pha chế 1 lít nước ngọt loại II cần 30 gam đường, 1 lít nước và 1 gam hương liệu. Mỗi lít nước ngọt loại I được 80 điểm thưởng, mỗi lít nước ngọt loại II được 60 điểm thưởng. Hỏi số điểm thưởng cao nhất có thể của mỗi đội trong cuộc thi là bao nhiêu?
+	\loigiai{
+		Gọi số lít nước ngọt loại I là x và số lít nước ngọt loại II là y. Khi đó ta có hệ điều kiện về vật liệu ban đầu mà mỗi đội được cung cấp: $\left\{\begin{aligned}&10x+30y\le210\\&4x+y\le24\\&x+y\le9\\&x,y\ge0\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&x+3y\le210\\&4x+y\le24\\&x+y\le9\\&x,y\ge0\end{aligned}\right.$\\
+		Điểm thưởng đạt được: $P=80x+60y$\\
+		Bài toán đưa về tìm giá trị lớn nhất của biểu thức P trong miền D được cho bởi hệ điều kiện\\
+		Biến đổi biểu thức $P=80x+60y\Leftrightarrow80x+60y-P=0$ đây là họ đường thẳng $\Delta$ trong hệ tọa độ Oxy\\
+		Miền D được xác định trong hình vẽ bên dưới:\\
+		x y\\
+		O\\
+		5\\
+		6\\
+		9\\
+		4\\
+		3\\
+		6\\
+		7\\
+		9\\
+		$\Delta$ $_{(P)}$\\
+		A\\
+		Giá trị lớn nhất của P ứng với đường thẳng $\Delta$ đi qua điểm $A(5;4)$, suy ra:
+		\[80\cdot5+60\cdot4-P=0\to P=640=P_{\max}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W063-TL
+	Một gia đình cần ít nhất $900$ đơn vị protein và $400$ đơn vị lipit trong thức ăn mỗi ngày. Mỗi kiogam thịt bò chứa $800$ đơn vị protein và $200$ đơn vị lipit. Mỗi kilogam thịt lợn chứa $600$ đơn vị protein và $400$ đơn vị lipit. Biết rằng gia đình này chỉ mua nhiều nhất $1{,}6\ \mathrm{kg}$ thịt bò và $1{,}1\ \mathrm{kg}$ thịt lợn. Giá tiền một kg thịt bò là $160$ nghìn đồng, một kg thịt lợn là $110$ nghìn đồng. Gọi $x$, $y$ lần lượt là số kg thịt bò và thịt lợn mà gia đình đó cần mua. Tìm $x$, $y$ để tổng số tiền họ phải trả là ít nhất mà vẫn đảm bảo lượng protein và lipit trong thức ăn?
+	\loigiai{
+		Theo bài ra ta có số tiền gia đình cần trả là $160\cdot x+110\cdot y$ với $x$, $y$ thỏa mãn: $\left\{\begin{aligned}&0\le x\le1{,}6\\&0\le y\le1{,}1\end{aligned}\right.$.\\
+		Số đơn vị protein gia đình có là $0{,}8\cdot x+0{,}6\cdot y\ge0{,}9$ $\Leftrightarrow8x+6y\ge9$ $\left(d_{1}\right)$.\\
+		Số đơn vị lipit gia đình có là $0{,}2\cdot x+0{,}4\cdot y\ge0{,}4\Leftrightarrow\ x+2y\ge2$ $\left(d_{2}\right)$.\\
+		Bài toán trở thành: Tìm $x,y$ thỏa mãn hệ bất phương trình $\left\{\begin{aligned}&0\le x\le1{,}6\\&0\le y\le1{,}1\\&8x+6y\ge9\\&x+2y\ge2\end{aligned}\right.$ sao cho $T=160\cdot x+110\cdot y$ nhỏ nhất.\\
+		$O$ $x$ $y$ $A$ $B$ $C$ $D$ $1$ $2$ $1$ $2$ $x=1{,}6$ $y=1{,}1$ $x+2y=2$ $8x+6y=9$\\
+		Vẽ hệ trục tọa độ ta tìm được tọa độ các điểm $A(1{,}6;1{,}1)$; $B(1{,}6;0{,}2)$; $C(0{,}6;0{,}7)$; $D(0{,}3;1{,}1)$.\\
+		Nhận xét: $T(A)=377$ nghìn, $T(B)=278$ nghìn, $T(C)=173$ nghìn, $T(D)=169$ nghìn.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W064-TL
+	Người ta dự định dùng hai loại nguyên liệu để chiết xuất ít nhất $140\ \mathrm{kg}$ chất $A$ và $9\ \mathrm{kg}$ chất $B$. Từ mỗi tấn nguyên liệu loại $I$ giá 4 triệu đồng, có thể chiết xuất được $20\ \mathrm{kg}$ chất $A$ và $0{,}6\ \mathrm{kg}$ chất $B$. Từ mỗi tấn nguyên liệu loại $II$ giá $3{,}5$ triệu đồng, có thể chiết xuất được $10\ \mathrm{kg}$ chất $A$ và $1{,}5\ \mathrm{kg}$ chất $B$. Hỏi chi phí mua nguyên vật liệu ít nhất bằng bao nhiêu, biết rằng cơ sở cung cấp nguyên vật liệu chỉ có thể cung cấp không quá 10 tấn nguyên liệu loại $I$ và không quá 9 tấn nguyên liệu loại $II$?
+	\loigiai{
+		Giả sử ta dùng $x$ (tấn) nguyên liệu loại $I$ và $y$ (tấn) nguyên liệu loại $II$ để chiết xuất các chất $A$ và $B$ thỏa mãn yêu cầu đề bài.\\
+		Tổng số tiền mua nguyên vật liệu là: $T(x;y)=4x+3{,}5y$.\\
+		Bài toán đã cho trở thành: Tìm các số $x$ và $y$ thỏa mãn hệ bất phương trình:
+		\[\left\{\begin{aligned}&0\le x\le10\\&0\le y\le9\\&140\le20x+10y\\&9\le0{,}6x+1{,}5y\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&0\le x\le10\\&0\le y\le9\\&2x+y\ge14\\&2x+5y\ge30\end{aligned}\right.\quad(*).\]
+		sao cho $T(x;y)=4x+3{,}5y$ có giá trị nhỏ nhất.
+		\begin{center}
+		\includegraphics[width=8.3cm]{images/C2B4_image1165.png}
+		\end{center}
+		Ta xác định miền nghiệm $(S)$ của hệ $(*)$ là miền tứ giác $ABCD$ được đánh dấu như hình vẽ.\\
+		Trong đó: $A(5;4),B(10;2),C(10;9),D\left(\dfrac{5}{2};9\right)$.\\
+		Biểu thức $T(x;y)$ đạt giá trị nhỏ nhất tại một trong các đỉnh của tứ giác $ABCD$.\\
+		Thử trực tiếp ta thấy $T(x;y)$ đạt giá trị nhỏ nhất tại đỉnh $A(5;4)$.\\
+		Vậy, chi phí mua nguyên vật liệu ít nhất bằng: $T(5;)=4\cdot5+3{,}5\cdot4=34$ triệu đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C2B4-W065-TL
+	\nguon{TRƯỜNG THPT ĐINH TIÊN HOÀNG- GK1-NĂM 25-26}
+	Một công ty cần mua các tủ đựng hồ sơ. Có hai loại tủ: Tủ loại A chiếm $3m^{2}$ sàn, loại này có sức chứa $12m^{3}$ và có giá $7{,}5$ triệu đồng; tủ loại $B$ chiếm $6\ \mathrm{m}^{2}$ sàn, loại này có sức chứa $18\ \mathrm{m}^{3}$ và có giá 5 triệu. Cho biết công ty chỉ thu xếp được nhiều nhất là $60\ \mathrm{m}^{2}$ mặt bằng cho chỗ đựng hồ sơ và ngân sách mua tủ không quá 60 triệu đồng. Để công ty có được thể tích đựng hồ sơ lớn nhất thì công ty cần mua bao nhiêu chiếc tủ cho mỗi loại.
+	\loigiai{
+		Gọi x, y lần lượt là số tủ loại A, loại B mà công ty cần mua.\\
+		Ta có các điều kiện ràng buộc đối với x, y như' sau:
+		\begin{itemize}
+			\item Hiển nhiên $x\ge0,y\ge0$
+			\item Mặt bằng nhiều nhất là $60m^{2}$ nên $3x+6y\le60$
+			\item Ngân sách mua tủ không quá 60 triệu đồng nên $7{,}5x+5y\le60$
+		\end{itemize}
+		Từ đó ta có hệ bất phương trình:
+		\[\left\{\begin{aligned}&3x+6y\le60\\&7{,}5x+5y\le60\\&x\ge0\\&y\ge0\end{aligned}\right.\]
+		Biểu diễn từng miền nghiệm của mỗi bất phương trình trên hệ trục tọa độ Oxy.
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C2B4_image1184.png}
+		\end{center}
+		Miền không gạch chéo (miền tứ giác $OABC$, bao gồm cả các cạnh) trong hình trên là phần giao của các miền nghiệm và cũng là phần biểu diễn nghiệm của hệ bất phương trình đã cho.\\
+		Với các đỉnh $O(0;0),A(0;10),B(2;9),C(8;0)$.\\
+		Gọi $F$ là số tiền lãi (đơn vị: triệu đồng) thu về, ta có: $F=12x+18y$\\
+		Tính giá trị của $F$ tại các đỉnh của tứ giác:\\
+		Tại $O(0;0),F=12\cdot0+18\cdot0=0$\\
+		Tại $A(0;10):F=12\cdot0+18\cdot10=180$\\
+		Tại $B(2;9),F=12\cdot2+18\cdot9=186$\\
+		Tại $C(8;0)\cdot F=12\cdot8+18\cdot0=96$\\
+		F đạt giá trị lớn nhất bằng 186 tại $B(2;9)$,\\
+		Vậy công ty đó nên mua 2 tủ loại $A$ và 9 tủ loại $B$ để thể tích đựng hồ sơ là lớn nhất.
+	}
+\end{bt}

@@ -1,0 +1,1253 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương 3 Hệ thức lượng trong tam giác
+% Bài: Bài 5 Giá trị lượng giác của một góc từ 0 đến 180 độ
+% Số câu: 75
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C3B5-W001-TL
+	\begin{enumerate}[a)]
+		\item Nêu nhận xét về vị trí của điểm $M$ trên nửa đường tròn đơn vị trong mỗi trường hợp sau:
+			\begin{center}
+			\begin{tabular}{|c|c|c|}
+			\hline
+			$\alpha=90^\circ$; & $\alpha<90^\circ$; & $\alpha>90^\circ$. \\ \hline
+			\end{tabular}
+			\end{center}
+		\item Khi $0^\circ<\alpha<90^\circ$, nêu mối quan hệ giữa $\cos\alpha$, $\sin\alpha$ với hoành độ và tung độ của điểm $M$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Khi $\alpha=90^\circ$, điểm $M$ trùng với điểm $C$. (Vì $\widehat{xOC}=\widehat{AOC}=90^\circ$);\\
+				Khi $\alpha<90^\circ$, điểm $M$ thuộc vào cung $AC$ (bên phải trục tung);
+				\begin{center}
+				\includegraphics[width=5.4cm]{images/C3B5_image6_v.png}
+				\end{center}
+				\begin{center}
+				\includegraphics[width=4.9cm]{images/C3B5_image6_v.png}
+				\end{center}
+				Khi $\alpha>90^\circ$, điểm $M$ thuộc vào cung $BC$ (bên trái trục tung).
+			\item $\cos\alpha=\dfrac{\left|x_{0}\right|}{OM}=\left|x_{0}\right|=x_{0}$; $\sin\alpha=\dfrac{\left|y_{0}\right|}{OM}=\left|y_{0}\right|=y_{0}$.\\
+				Vì $OM=R=1$, $x_{0}$ thuộc tia $Ox$ nên $x_{o}>0$; $y_{0}$ thuộc tia $Oy$ nên $y_{0}>0$\\
+				Vậy $\cos\alpha$ là hoành độ của $x_{0}$ của điểm $M$, $\sin\alpha$ là tung độ $y_{0}$ của điểm $M$.\\
+				=> Mở rộng khái niệm tỉ số lượng giác của một góc nhọn cho một góc bất kì từ $0^\circ$ đến $180^\circ$, ta có định nghĩa sau:\\
+				Với mỗi góc $\alpha\ (0^\circ\le\alpha\le180^\circ)$, gọi $M(x_{0};y_{0})$ là điểm trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=\alpha$. Khi đó:\\
+				sin của góc $\alpha$ là tung độ $y_{0}$ của điểm $M$, được kí hiệu là $\sin\alpha$;\\
+				côsin của góc $\alpha$ là hoành độ $x_{0}$ của điểm $M$, được kí hiệu là $\cos\alpha$;\\
+				Khi $\alpha\ne90^\circ$ (hay là $x_{0}\ne0$), tang của $\alpha$ là $\dfrac{y_{0}}{x_{0}}$, được kí hiệu là $\tan\alpha$;\\
+				Khi $\alpha\ne0^\circ$ và $\alpha\ne180^\circ$ (hay là $y_{0}\ne0$), côtang của $\alpha$ là $\dfrac{x_{0}}{y_{0}}$, được kí hiệu là $\cot\alpha$.\\
+				Từ định nghĩa trên, ta có:\\
+				$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}(\alpha\ne90^\circ);\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}$ $\alpha\ne0^\circ$ $\alpha\ne180^\circ$ $\tan\alpha=\dfrac{1}{\cot\alpha}\left(\alpha\notin\left\{0^\circ;90^\circ;180^\circ\right\}\right)$\\
+				$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}(\alpha\ne90^\circ);\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}$ ($\alpha\ne0^\circ$ và $\alpha\ne180^\circ$); $\tan\alpha=\dfrac{1}{\cot\alpha}\left(\alpha\notin\left\{0^\circ;90^\circ;180^\circ\right\}\right)$\\
+				Sau đây là bảng giá trị lượng giác (GTLG) của một số góc đặc biệt mà em nên nhớ.
+				\begin{center}
+				\begin{tabular}{|c|c|c|c|c|c|c|c|}
+				\hline
+				$\alpha$ GTLG & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ & Trong bảng, kí hiệu || chỉ giá trị lượng giác tương ứng không xác định. Trong bảng, kí hiệu || chỉ giá trị lượng giác tương ứng không xác định. Trong bảng, kí hiệu || chỉ giá trị lượng giác tương ứng không xác định. \includegraphics[width=2.9cm]{images/C3B5_image76.jpg} \\ \hline
+				$\sin\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ & $0$ &  \\ \hline
+				$\cos\alpha$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ & $-1$ &  \\ \hline
+				$\tan\alpha$ & $0$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ & $||$ & $0$ &  \\ \hline
+				$\cot\alpha$ & $||$ & $\sqrt{3}$ & $1$ & $\dfrac{\sqrt{3}}{3}$ & $0$ & $||$ &  \\ \hline
+				Bảng 3.1 &  &  &  &  &  &  &  \\ \hline
+				\end{tabular}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W002-TL
+	Tìm các giá trị lượng giác của góc $135^\circ$.
+	\loigiai{
+		Gọi $M$ là điểm trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=135^\circ$. Gọi $N,P$ tương ứng là hình chiếu vuông góc của $M$ lên các trục $Ox, Oy$.\\
+		Vì $\widehat{xOM}=135^\circ$ nên $\widehat{MON}=45^\circ$, $\widehat{MOP}=45^\circ$. Vậy các tam giác $MON,MOP$ là vuông cân với cạnh huyền $OM=1$. Từ đó, ta có $ON=OP=\dfrac{\sqrt{2}}{2}$. Mặt khác, điểm $M$ nằm bên trái trục tung nên có tọa độ là $\left(-\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$.\\
+		Theo định nghĩa, ta có:\\
+		$\sin135^\circ=\dfrac{\sqrt{2}}{2}$; $\cos135^\circ=-\dfrac{\sqrt{2}}{2}$;\\
+		$\tan135^\circ=-1$; $\cot135^\circ=-1$.
+		\begin{center}
+		\includegraphics[width=6.0cm]{images/C3B5_image123_v.png}
+		\end{center}
+		\begin{center}
+		\includegraphics[width=6.0cm]{images/C3B5_image124_v.png}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W003-TL
+	Tìm các giá trị lượng giác của góc $120^\circ$ (H.3.4).\\
+	Ta có thể sử dụng máy tính cầm tay để tính (đúng hoặc gần đúng) các giá trị lượng giác của một góc và tính góc khi biết giá trị lượng giác của góc đó.\\
+	Chẳng hạn, với một loại máy tính cầm tay, sau khi mở máy ta cần bấm phím \includegraphics[width=1.0cm]{images/C3B5_image126.png} \includegraphics[width=1.0cm]{images/C3B5_image127.png} (SETUP) rồi bấm phím \includegraphics[width=0.4cm]{images/C3B5_image128.png} để chọn đơn vị đo góc là “độ”. Sau đó tính giá trị lượng giác của góc hoặc tính góc khi biết giá trị lượng giác của góc đó.\\
+	Tính giá trị lượng giác của một số góc:
+	\begin{center}
+	\begin{tabular}{|c|c|c|}
+	\hline
+	Tính & Bấm phím & Kết quả \\ \hline
+	$\sin48^\circ50'40$” & \includegraphics[width=0.6cm]{images/C3B5_image130.png} \includegraphics[width=0.4cm]{images/C3B5_image131.png} \includegraphics[width=0.4cm]{images/C3B5_image132.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image134.png} \includegraphics[width=0.4cm]{images/C3B5_image135.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image131.png} \includegraphics[width=0.4cm]{images/C3B5_image135.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image136.png} & $\sin48^\circ50'40"\approx0{,}7529256291$ \\ \hline
+	$\cos112^\circ12'45$” & \includegraphics[width=0.6cm]{images/C3B5_image139.png} \includegraphics[width=0.4cm]{images/C3B5_image140.png} \includegraphics[width=0.4cm]{images/C3B5_image140.png} \includegraphics[width=0.4cm]{images/C3B5_image141.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image140.png} \includegraphics[width=0.4cm]{images/C3B5_image141.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image131.png} \includegraphics[width=0.4cm]{images/C3B5_image134.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} \includegraphics[width=0.4cm]{images/C3B5_image136.png} & $\cos112^\circ12'45"\approx-0{,}3780427715$ \\ \hline
+	$\tan15^\circ$ & \includegraphics[width=0.6cm]{images/C3B5_image144.png} \includegraphics[width=0.4cm]{images/C3B5_image140.png} \includegraphics[width=0.4cm]{images/C3B5_image134.png} \includegraphics[width=0.4cm]{images/C3B5_image136.png} & $\tan15^\circ=2-\sqrt{3}$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Tìm góc khi biết một giá trị lượng giác của góc đó:
+	\begin{center}
+	\begin{tabular}{|c|c|c|}
+	\hline
+	Tìm $x$, biết & Bấm phím & Kết quả \\ \hline
+	$\sin x=0{,}3456$ & \includegraphics[width=1.1cm]{images/C3B5_image148.png} \includegraphics[width=0.6cm]{images/C3B5_image130.png} $(\sin^{-1})$ \includegraphics[width=0.4cm]{images/C3B5_image135.png} \includegraphics[width=0.4cm]{images/C3B5_image150.png} \includegraphics[width=0.4cm]{images/C3B5_image151.png} \includegraphics[width=0.4cm]{images/C3B5_image131.png} \includegraphics[width=0.4cm]{images/C3B5_image134.png} \includegraphics[width=0.4cm]{images/C3B5_image152.png} \includegraphics[width=0.4cm]{images/C3B5_image136.png} \includegraphics[width=0.7cm]{images/C3B5_image133.png} & $x\approx20^\circ13'7$” \\ \hline
+	\end{tabular}
+	\end{center}
+	Chú ý\\
+	Khi tìm $x$ biết $\sin x$, máy tính chỉ đưa ra giá trị $x\le90^\circ$.\\
+	Muốn tìm $x$ khi biết $\cos x$, $\tan x$, ta cũng làm tương tự như trên, chỉ thay phím \includegraphics[width=0.6cm]{images/C3B5_image130.png} tương ứng bởi phím \includegraphics[width=0.6cm]{images/C3B5_image139.png}, \includegraphics[width=0.6cm]{images/C3B5_image144.png}.\\
+	2. MỐI QUAN HỆ GIỮA CÁC GIÁ TRỊ LƯỢNG GIÁC CỦA HAI GÓC BÙ NHAU
+	Ở lớp 9, em đã biết mối quan hệ giữa tỷ số lượng giác của hai góc phụ nhau. Trong mục này, em hãy tìm mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau.\\
+	Đối với một góc $\alpha$ tùy ý $\left(0^\circ\le\alpha\le180^\circ\right)$, gọi $M,M'$ là hai điểm trên nửa đường tròn đơn vị tương ứng với hai góc bù nhau $\alpha$ và $180^\circ-\alpha$ $\left(\widehat{xOM}=\alpha,\widehat{xOM'}=180^\circ-\alpha\right)$ (H.3.5)
+	\begin{center}
+	\includegraphics[width=6.5cm]{images/C3B5_image166.png}
+	\end{center}
+	(Hình 3.5)
+
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W004-TL
+	Nêu nhận xét về vị trí của hai điểm $M$, $M'$ đối với trục $Oy$. Từ đó nêu các mối quan hệ giữa $\sin\alpha$ và $\sin\left(180^\circ-\alpha\right)$, giữa $\cos\alpha$ và $\cos\left(180^\circ-\alpha\right)$.\\
+	Hai điểm $M,M'$ đối xứng nhau trục $Oy$ nên $\sin\left(180^\circ-\alpha\right)=\sin\alpha,\cos\left(180^\circ-\alpha\right)=-\cos\alpha$.\\
+	Đối với hai góc bù nhau $\alpha$ và $180^\circ-\alpha$ ta có
+	\[\begin{array}{cc}\sin\left(180^\circ-\alpha\right)=\sin\alpha; & \\\begin{array}{l}\cos\left(180^\circ-\alpha\right)=-\cos\alpha\\\tan\left(180^\circ-\alpha\right)=-\tan\alpha\left(\alpha\ne90^\circ\right)\\\cot\left(180^\circ-\alpha\right)=-\cot\alpha\left(0^\circ<\alpha<180^\circ\right)\end{array} & \begin{array}{l}\\\end{array}\end{array}\]
+
+\end{bt}
+
+\dangbt{Dạng 1. Xác định giá trị lượng giác của góc đặc biệt}
+
+\begin{bt}
+	% ID: T10C3B5-W005-TL
+	Tính giá trị của các biểu thức:
+	\begin{enumerate}[a)]
+		\item $A=\sin45^\circ+2\sin60^\circ+\tan120^\circ+\cos135^\circ$
+		\item $B=\tan45^\circ\cdot\cot135^\circ-\sin30^\circ\cdot\cos120^\circ-\sin60^\circ\cdot\cos150^\circ$
+		\item $C=\cos^{2}5^\circ+\cos^{2}25^\circ+\cos^{2}45^\circ+\cos^{2}65^\circ+\cos^{2}85^\circ$
+		\item $D=\dfrac{12}{1+\tan^{2}73^\circ}-4\tan75^\circ\cdot\cot105^\circ+12\sin^{2}107^\circ$ $-2\tan40^\circ\cdot\cos60^\circ\cdot\tan50^\circ$
+		\item $E=4\tan32^\circ\cdot\cos60^\circ\cdot\cot148^\circ+\dfrac{5\cot^{2}108^\circ}{1+\tan^{2}18^\circ}+5\sin^{2}72^\circ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=0$.
+			\item $B=0$.
+			\item Do $5^\circ=90^\circ-85^\circ,25^\circ=90^\circ-65^\circ$, nên theo tính chất 4-a), ta có $\cos5^\circ=\sin85^\circ,\cos25^\circ=\sin65^\circ$.\\
+				Từ đó, theo tính chất 4-c), ta được $C=\left(\sin^{2}85^\circ+\cos^{2}85^\circ\right)+\left(\sin^{2}65^\circ+\cos^{2}65^\circ\right)+\cos^{2}45^\circ=1+1+\dfrac{1}{2}=\dfrac{5}{2}$.
+			\item Do $73^\circ+107^\circ=75^\circ+105^\circ=180^\circ$ nên theo hệ thức cơ bản, ta có:\\
+				$\dfrac{12}{1+\tan^{2}73^\circ}+12\sin^{2}107^\circ=12\left(\cos^{2}73^\circ+\sin^{2}73^\circ\right)=12$. (1)\\
+				$\tan75^\circ\cdot\cot105^\circ=\tan75^\circ\cdot\left(-\cot75^\circ\right)=-1$. (2)\\
+				Do $40^\circ+50^\circ=90^\circ$ nên theo hệ thức cơ bản, ta có\\
+				$\tan40^\circ\cdot\tan50^\circ=\tan40^\circ\cdot\cot40^\circ=1$. (3)\\
+				Từ (1), (2) và (3) suy ra $D=12-4\cdot(-1)-2\cdot1\cdot\dfrac{1}{2}=15$
+			\item Do $148^\circ+32^\circ=108^\circ+72^\circ=180^\circ$ và $72^\circ+18^\circ=90^\circ$ nên
+				\[E=4\tan32^\circ\cdot\left(-\cot32^\circ\right)\cdot\cos60^\circ+5\left(-\cot72^\circ\right)^{2}\cdot\cos^{2}18^\circ+5\cos^{2}18^\circ\]
+				\[=4\cdot(-1)\cdot\dfrac{1}{2}+5\cdot1=3.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W006-TL
+	Tính giá trị các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $A=a^{2}\sin90^\circ+b^{2}\cos90^\circ+c^{2}\cos180^\circ$
+		\item $B=3-\sin^{2}90^\circ+2\cos^{2}60^\circ-3\tan^{2}45^\circ$
+		\item $C=\sin^{2}45^\circ-2\sin^{2}50^\circ+3\cos^{2}45^\circ-2\sin^{2}40^\circ+4\tan55^\circ\cdot\tan35^\circ$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=a^{2}\cdot1+b^{2}\cdot0+c^{2}\cdot(-1)=a^{2}-c^{2}$
+			\item $B=3-(1)^{2}+2\left(\dfrac{1}{2}\right)^{2}-3\left(\dfrac{\sqrt{2}}{2}\right)^{2}=1$
+			\item $C=\sin^{2}45^\circ+3\cos^{2}45^\circ-2\left(\sin^{2}50^\circ+\sin^{2}40^\circ\right)+4\tan55^\circ\cdot\cot55^\circ$
+				\[C=\left(\dfrac{\sqrt{2}}{2}\right)^{2}+3\left(\dfrac{\sqrt{2}}{2}\right)^{2}-2\left(\sin^{2}50^\circ+\cos^{2}40^\circ\right)+4=\dfrac{1}{2}+\dfrac{3}{2}-2+4=4\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W007-TL
+	Tính giá trị các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $A=\sin^{2}3^\circ+\sin^{2}15^\circ+\sin^{2}75^\circ+\sin^{2}87^\circ$
+		\item $B=\cos0^\circ+\cos20^\circ+\cos40^\circ+\ldots +\cos160^\circ+\cos180^\circ$
+		\item $C=\tan5^\circ\tan10^\circ\tan15^\circ\ldots \tan80^\circ\tan85^\circ$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\left(\sin^{2}3^\circ+\sin^{2}87^\circ\right)+\left(\sin^{2}15^\circ+\sin^{2}75^\circ\right)$
+				\[\begin{aligned}&=\left(\sin^{2}3^\circ+\cos^{2}3^\circ\right)+\left(\sin^{2}15^\circ+\cos^{2}15^\circ\right)\\&=1+1=2\end{aligned}\]
+			\item $B=\left(\cos0^\circ+\cos180^\circ\right)+\left(\cos20^\circ+\cos160^\circ\right)+\ldots +\left(\cos80^\circ+\cos100^\circ\right)$
+				\[\begin{aligned}&=\left(\cos0^\circ-\cos0^\circ\right)+\left(\cos20^\circ-\cos20^\circ\right)+...+\left(\cos80^\circ-\cos80^\circ\right)\\&=0\end{aligned}\]
+			\item $C=\left(\tan5^\circ\tan85^\circ\right)\left(\tan15^\circ\tan75^\circ\right)\ldots \left(\tan45^\circ\tan45^\circ\right)$
+				\[\begin{aligned}&=\left(\tan5^\circ\cot5^\circ\right)\left(\tan15^\circ\cot5^\circ\right)...\left(\tan45^\circ\cot5^\circ\right)\\&=1\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Chứng minh đẳng thức}
+
+\begin{bt}
+	% ID: T10C3B5-W008-TL
+	Cho $A,B,C$ là các góc của tam giác $ABC$. Chứng minh:
+	\begin{enumerate}[a)]
+		\item $\sin A=\sin(B+C)$;
+		\item $\cos A+\cos(B+C)=0$;
+		\item $\tan A+\tan(B+C)=0\left(A\ne90^\circ\right)$;
+		\item $\cot A+\cot(B+C)=0$.
+	\end{enumerate}
+	\loigiai{
+		Ta có: $A+B+C=180^\circ\Rightarrow B+C=180^\circ-A$. Do đó:
+		\begin{enumerate}[a)]
+			\item $\sin(B+C)=\sin\left(180^\circ-A\right)=\sin A$.
+			\item $\cos(B+C)=\cos\left(180^\circ-A\right)=-\cos A\Rightarrow\cos A+\cos(B+C)=0$.
+			\item $\tan(B+C)=\tan\left(180^\circ-A\right)=-\tan A\Rightarrow\tan A+\tan(B+C)=0$.
+			\item $\cot(B+C)=\cot\left(180^\circ-A\right)=-\cot A\Rightarrow\cot A+\cot(B+C)=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W009-TL
+	Chứng minh rằng với mọi góc $x\left(0^\circ\le x\le90^\circ\right)$, ta đều có:
+	\begin{enumerate}[a)]
+		\item $\sin x=\sqrt{1-\cos^{2}x}$;
+		\item $\cos x=\sqrt{1-\sin^{2}x}$;
+		\item $\tan^{2}x=\dfrac{\sin^{2}x}{\cos^{2}x}\left(x\ne90^\circ\right)$
+		\item $\cot^{2}x=\dfrac{\cos^{2}x}{\sin^{2}x}\left(x\ne0^\circ\right)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $\sin^{2}x+\cos^{2}x=1;\sin x\ge0\Rightarrow\sin x=\sqrt{1-\cos^{2}x}$;
+			\item Ta có: $\sin^{2}x+\cos^{2}x=1;\cos x\ge0\Rightarrow\cos x=\sqrt{1-\sin^{2}x}$;
+			\item Ta có: $\tan x=\dfrac{\sin x}{\cos x}\Rightarrow\tan^{2}x=\dfrac{\sin^{2}x}{\cos^{2}x}\left(x\ne90^\circ\right)$;
+			\item Ta có: $\cot x=\dfrac{\cos x}{\sin x}\Rightarrow\cot^{2}x=\dfrac{\cos^{2}x}{\sin^{2}x}\left(x\ne0^\circ\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W010-TL
+	Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\sin^{4}\alpha+\cos^{4}\alpha=1-2\sin^{2}\alpha\cdot\cos^{2}\alpha$;
+		\item $\sin^{6}\alpha+\cos^{6}\alpha=1-3\sin^{2}\alpha\cdot\cos^{2}\alpha$;\\
+			c*) $\sqrt{\sin^{4}\alpha+6\cos^{2}\alpha+3}+\sqrt{\cos^{4}\alpha+4\sin^{2}\alpha}=4$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item HD. Sử dụng hằng đẳng thức $(a+b)^{2}=a^{2}+b^{2}+2ab$ và hệ thức cơ bản.
+			\item HD. Sử dụng hằng đẳng thức $(a+b)^{3}=a^{3}+b^{3}+3ab(a+b)$ và hệ thức cơ bản.
+			\item Sử dụng hệ thức cơ bản $\sin^{2}\alpha+\cos^{2}\alpha=1$ ta được
+				\[\begin{aligned}&\sqrt{\sin^{4}\alpha+6\cos^{2}\alpha+3}+\sqrt{\cos^{4}\alpha+4\sin^{2}\alpha}\\&=\sqrt{\left(1-\cos^{2}\alpha\right)^{2}+6\cos^{2}\alpha+3}+\sqrt{\left(1-\sin^{2}\alpha\right)^{2}+4\sin^{2}\alpha}\\&=\sqrt{4+4\cos^{2}\alpha+\cos^{4}\alpha}+\sqrt{1+2\sin^{2}\alpha+\sin^{4}\alpha}=\left(2+\cos^{2}\alpha\right)+\left(1+\sin^{2}\alpha\right)=4.\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 3. Xác định giá trị của một biểu thức lượng giác có điều kiện}
+
+\begin{bt}
+	% ID: T10C3B5-W011-TL
+	\begin{enumerate}[a)]
+		\item Cho $\sin\alpha=\dfrac{1}{3}$ với $90^\circ<\alpha<180^\circ$. Tính $\cos\alpha$ và $\tan\alpha$
+		\item Cho $\cos\alpha=-\dfrac{2}{3}$. Tính $\sin\alpha$ và $\cot\alpha$
+		\item Cho $\tan\gamma=-2\sqrt{2}$. Tính giá trị lượng giác còn lại.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Vì $90^\circ<\alpha<180^\circ$ nên $\cos\alpha<0$ mặt khác $\sin^{2}\alpha+\cos^{2}\alpha=1$ suy ra $\cos\alpha=-\sqrt{1-\sin^{2}\alpha}=-\sqrt{1-\dfrac{1}{9}}=-\dfrac{2\sqrt{2}}{3}$\\
+				Do đó $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{\dfrac{1}{3}}{-\dfrac{2\sqrt{2}}{3}}=-\dfrac{1}{2\sqrt{2}}$
+			\item Vì $\sin^{2}\alpha+\cos^{2}\alpha=1$ nên $\sin\alpha=\sqrt{1-\cos^{2}\alpha}=\sqrt{1-\dfrac{4}{9}}=\dfrac{\sqrt{5}}{3}$ và $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{-\dfrac{2}{3}}{\dfrac{\sqrt{5}}{3}}=-\dfrac{2}{\sqrt{5}}$
+			\item Vì $\tan\gamma=-2\sqrt{2}<0\Rightarrow\cos\alpha<0$ mặt khác $\tan^{2}\alpha+1=\dfrac{1}{\cos^{2}\alpha}$ nên $\cos\alpha=-\sqrt{\dfrac{1}{\tan^{2}+1}}=-\sqrt{\dfrac{1}{8+1}}=-\dfrac{1}{3}$\\
+				Ta có $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\Rightarrow\sin\alpha=\tan\alpha\cdot\cos\alpha=-2\sqrt{2}\cdot\left(-\dfrac{1}{3}\right)=\dfrac{2\sqrt{2}}{3}$
+				\[\Rightarrow\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{-\dfrac{1}{3}}{\dfrac{2\sqrt{2}}{3}}=-\dfrac{1}{2\sqrt{2}}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W012-TL
+	\begin{enumerate}[a)]
+		\item Cho $\cos\alpha=\dfrac{3}{4}$ với $0^\circ<\alpha<90^\circ$. Tính $A=\dfrac{\tan\alpha+3\cot\alpha}{\tan\alpha+\cot\alpha}$.
+		\item Cho $\tan\alpha=\sqrt{2}$. Tính $B=\dfrac{\sin\alpha-\cos\alpha}{\sin^{3}\alpha+3\cos^{3}\alpha+2\sin\alpha}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $A=\dfrac{\tan\alpha+3\dfrac{1}{\tan\alpha}}{\tan\alpha+\dfrac{1}{\tan\alpha}}=\dfrac{\tan^{2}\alpha+3}{\tan^{2}\alpha+1}=\dfrac{\dfrac{1}{\cos^{2}\alpha}+2}{\dfrac{1}{\cos^{2}\alpha}}=1+2\cos^{2}\alpha$\\
+				Suy ra $A=1+2\cdot\dfrac{9}{16}=\dfrac{17}{8}$
+			\item $B=\dfrac{\dfrac{\sin\alpha}{\cos^{3}\alpha}-\dfrac{\cos\alpha}{\cos^{3}\alpha}}{\dfrac{\sin^{3}\alpha}{\cos^{3}\alpha}+\dfrac{3\cos^{3}\alpha}{\cos^{3}\alpha}+\dfrac{2\sin\alpha}{\cos^{3}\alpha}}=\dfrac{\tan\alpha\left(\tan^{2}\alpha+1\right)-\left(\tan^{2}\alpha+1\right)}{\tan^{3}\alpha+3+2\tan\alpha\left(\tan^{2}\alpha+1\right)}$\\
+				Suy ra $B=\dfrac{\sqrt{2}(2+1)-(2+1)}{2\sqrt{2}+3+2\sqrt{2}(2+1)}=\dfrac{3\left(\sqrt{2}-1\right)}{3+8\sqrt{2}}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W013-TL
+	Cho góc $\alpha$ thoả mãn $0^\circ<\alpha<180^\circ,\tan\alpha=\sqrt{2}$. Tính giá trị của biểu thức
+	\[K=\dfrac{\sin^{3}\alpha+\sin\alpha\cdot\cos^{2}\alpha+2\sin^{2}\alpha\cdot\cos\alpha-4\cos^{3}\alpha}{\sin\alpha-\cos\alpha}.\]
+	\loigiai{
+		Do $\tan\alpha=\sqrt{2}>0$ nên $\alpha$ là góc nhọn và $\cos\alpha>0$. Chia cả tử và mẫu của $K$ cho $\cos^{3}\alpha\ne0$, ta được
+		\[
+		\begin{aligned}
+			K&=\dfrac{\tan^{3}\alpha+\tan\alpha+2\tan^{2}\alpha-4}{\tan\alpha\cdot\left(1+\tan^{2}\alpha\right)-\left(1+\tan^{2}\alpha\right)}=\dfrac{2\sqrt{2}+\sqrt{2}+4-4}{\sqrt{2}\cdot3-3}\\
+			&=\dfrac{3\sqrt{2}}{3(\sqrt{2}-1)}=\sqrt{2}(\sqrt{2}+1).
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+\dangbt{Dạng 4. Toán thực tế}
+
+\begin{bt}
+	% ID: T10C3B5-W014-TL
+	Góc nghiêng của Mặt Trời tại một vị trí trên Trái Đất là góc nghiêng giữa tia nắng lúc giữa trưa với mặt đất. Trong thực tế, để đo trực tiếp góc này, vào giữa trưa (khoảng 12 giờ), em có thể dựng một thước thẳng vuông góc với mặt đất, đo độ dài của bóng thước trên mặt đất. Khi đó, tang của góc nghiêng Mặt Trời tại vị trí đặt thước bằng tỉ số giữa độ dài của thước và độ dài của bóng thước. Góc nghiêng của Mặt Trời phụ thuộc vào vĩ độ của vị trí đo và phụ thuộc vào thời gian đo trong năm (ngày thứ mấy trong năm). Tại vị trí có vĩ độ $\varphi$ và ngày thứ $N$ trong năm, góc nghiêng của Mặt Trời $\alpha$ còn được tính theo công thức sau:
+	\[\alpha=90^\circ-\varphi-\left|\cos\left(\left(\dfrac{2(N+10)}{365}-m\right)180^\circ\right)\right|\cdot23{,}5^\circ\]
+	trong đó $m=0$ nếu $1\le N\le172,m=1$ nếu $173\le N\le355,m=2$ nếu $356\le N\le365$.
+	\begin{enumerate}[a)]
+		\item Hãy áp dụng công thức trên đề tinh góc nghiêng của Mặt Trời vào ngày $10/10$ trong năm không nhuận (năm mà tháng 2 có 28 ngày) tại vị trí có vĩ độ $\varphi=20^\circ$.
+		\item Hãy xác định vĩ độ tại nơi em sinh sống và tính góc nghiêng của Mặt Trời tại đó theo hai cách đã được đề cập trong bài toán (đo trực tiếp và tính theo công thức) và so sánh hai kết quả thu được.\\
+			Chú ý. Công thức tính toán nói trên chính xác tới $\pm0{,}5^\circ$.\\
+			Góc nghiêng của Mặt Trời có ảnh hưởng tới sự hấp thụ nhiệt từ Mặt Trời của Trái Đất, tạo nên các mùa trong năm trên Trái Đất, chẳng hạn, vào mùa hè, góc nghiêng lớn nên nhiệt độ cao.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ngày $10/10$ là ngày thứ 283 của năm không nhuận. Do đó, góc nghiêng của Mặt Trời vào ngày này tại vĩ độ $\varphi=20^\circ$ bằng
+				\[\begin{aligned}&\alpha=90^\circ-20^\circ-\left|\cos\left(\left(\dfrac{2(283+10)}{365}-1\right)\cdot180^\circ\right)\right|\cdot23{,}5^\circ\\&=70^\circ-\left|\cos\dfrac{221}{365}\cdot180^\circ\right|\cdot23{,}5^\circ\approx62{,}35^\circ\end{aligned}\]
+			\item Chú ý. Vĩ độ của nơi có góc nghiêng Mặt Trời $\alpha$ vào ngày thứ $N$ trong năm bằng $\varphi=90^\circ-\alpha-\left|\cos\left(\dfrac{2(N+10)}{365}-1\right)\cdot180^\circ\right|\cdot23{,}5^\circ$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W015-TL
+	Một chiếc đu quay có bán kính $75\ \mathrm{m}$, tâm của vòng quay ở độ cao $90\ \mathrm{m}$ như hình vẽ dưới đây. Thời gian thực hiện mỗi vòng quay là $30$ phút. Nếu một người vào cabin tại vị trí thấp nhất của vòng quay thì sau $20$ phút quay người đó ở độ cao bao nhiêu mét?
+	\begin{center}
+	\includegraphics[width=6.6cm]{images/C3B5_image305.png}
+	\end{center}
+	\loigiai{
+		Giả sử chiếc đu quay quay theo chiều kim đồng hồ.\\
+		Gọi $M$ là vị trí thấp nhất của cabin, $M'$ là vị trí của cabin sau $20$ phút và các điểm $A,A',B,H$ (như hình vẽ).
+		\begin{center}
+		\includegraphics[width=6.6cm]{images/C3B5_image310.png}
+		\end{center}
+		Vì đi cả vòng quay mất 30 phút nên sau 20 phút, cabin sẽ đi quãng đường bằng chu vi đường tròn.\\
+		Sau $15$ phút, cabin di chuyển từ điểm $M$ đến điểm $B$, đi được chu vi đường tròn.\\
+		Trong $5$ phút tiếp theo, cabin đi chuyển từ điểm $B$ đến điểm $M'$ tương ứng chu vi đường tròn hay cung tròn.\\
+		Do đó $\widehat{BOM'}=\dfrac{1}{3}\cdot180^\circ=60^\circ\Rightarrow\widehat{AOM'}=90^\circ-60^\circ=30^\circ$\\
+		Ta có: $M'H=\sin30^\circ\cdot OM'=\dfrac{1}{2}\cdot75=37{,}5$ (mét)\\
+		Do đó độ cao của người đó là: $37{,}5+90=127{,}5$ (m)\\
+		Vậy sau 20 phút quay người đó ở độ cao $127{,}5\ \mathrm{m}$.
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C3B5-W016-TL
+	Không dùng bảng số hay máy tính cầm tay, tính giá trị của các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $\left(2\sin30^\circ+\cos135^\circ-3\tan150^\circ\right)\cdot\left(\cos180^\circ-\cot60^\circ\right)$;
+		\item $\sin^{2}90^\circ+\cos^{2}120^\circ+\cos^{2}0^\circ-\tan^{2}60^\circ+\cot^{2}135^\circ$;
+		\item $\cos60^\circ\cdot\sin30^\circ+\cos^{2}30^\circ$.\\
+			Chú ý. $\sin^{2}\alpha=(\sin\alpha)^{2},\cos^{2}\alpha=(\cos\alpha)^{2},\tan^{2}\alpha=(\tan\alpha)^{2},\cot^{2}\alpha=(\cot\alpha)^{2}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\left(2\sin30^\circ+\cos135^\circ-3\tan150^\circ\right)\cdot\left(\cos180^\circ-\cot60^\circ\right)$\\
+				Đặt $A=\left(2\sin30^\circ+\cos135^\circ-3\tan150^\circ\right)\cdot\left(\cos180^\circ-\cot60^\circ\right)$\\
+				Ta có: $\left\{\begin{aligned}&\cos135^\circ=-\cos45^\circ;\cos180^\circ=-\cos0^\circ\\&\tan150^\circ=-\tan30^\circ\end{aligned}\right.$
+				\[\Rightarrow A=\left(2\sin30^\circ-\cos45^\circ+3\tan30^\circ\right)\cdot\left(-\cos0^\circ-\cot60^\circ\right)\]
+				Sử dụng bảng giá trị lượng giác của một số góc đặc biệt, ta có:
+				\[\left\{\begin{aligned}&\sin30^\circ=\dfrac{1}{2};\tan30^\circ=\dfrac{\sqrt{3}}{3}\\&\cos45^\circ=\dfrac{\sqrt{2}}{2};\cos0^\circ=1;\cot60^\circ=\dfrac{\sqrt{3}}{3}\end{aligned}\right.\]
+				\[\Rightarrow A=\left(2\cdot\dfrac{1}{2}-\dfrac{\sqrt{2}}{2}+3\cdot\dfrac{\sqrt{3}}{3}\right)\cdot\left(-1-\dfrac{\sqrt{3}}{3}\right)\]
+				\[\Leftrightarrow A=-\left(1-\dfrac{\sqrt{2}}{2}+\sqrt{3}\right)\cdot\left(1+\dfrac{\sqrt{3}}{3}\right)\]
+				\[\Leftrightarrow A=-\dfrac{2-\sqrt{2}+2\sqrt{3}}{2}\cdot\dfrac{3+\sqrt{3}}{3}\]
+				\[\Leftrightarrow A=-\dfrac{(2-\sqrt{2}+2\sqrt{3})(3+\sqrt{3})}{6}\]
+				\[\Leftrightarrow A=-\dfrac{6+2\sqrt{3}-3\sqrt{2}-\sqrt{6}+6\sqrt{3}+6}{6}\]
+				\[\Leftrightarrow A=-\dfrac{12+8\sqrt{3}-3\sqrt{2}-\sqrt{6}}{6}.\]
+			\item $\sin^{2}90^\circ+\cos^{2}120^\circ+\cos^{2}0^\circ-\tan^{2}60+\cot^{2}135^\circ$\\
+				Đặt $B=\sin^{2}90^\circ+\cos^{2}120^\circ+\cos^{2}0^\circ-\tan^{2}60+\cot^{2}135^\circ$\\
+				Ta có: $\left\{\begin{aligned}&\cos120^\circ=-\cos60^\circ\\&\cot135^\circ=-\cot45^\circ\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&\cos^{2}120^\circ=\cos^{2}60^\circ\\&\cot^{2}135^\circ=\cot^{2}45^\circ\end{aligned}\right.$
+				\[\Rightarrow B=\sin^{2}90^\circ+\cos^{2}60^\circ+\cos^{2}0^\circ-\tan^{2}60+\cot^{2}45^\circ\]
+				Sử dụng bảng giá trị lượng giác của một số góc đặc biệt, ta có:
+				\[\left\{\begin{aligned}&\cos0^\circ=1;\cot45^\circ=1;\cos60^\circ=\dfrac{1}{2}\\&\tan60^\circ=\sqrt{3};\sin90^\circ=1\end{aligned}\right.\]
+				\[\Rightarrow B=1^{2}+\left(\dfrac{1}{2}\right)^{2}+1^{2}-(\sqrt{3})^{2}+1^{2}\]
+				\[\Leftrightarrow B=1+\dfrac{1}{4}+1-3+1=\dfrac{1}{4}\]
+			\item $\cos60^\circ\cdot\sin30^\circ+\cos^{2}30^\circ$\\
+				Đặt $C=\cos60^\circ\cdot\sin30^\circ+\cos^{2}30^\circ$\\
+				Sử dụng bảng giá trị lượng giác của một số góc đặc biệt, ta có:
+				\[\sin30^\circ=\dfrac{1}{2};\quad\cos30^\circ=\dfrac{\sqrt{3}}{2};\cos60^\circ=\dfrac{1}{2}\]
+				\[\Rightarrow C=\dfrac{1}{2}\cdot\dfrac{1}{2}+\left(\dfrac{\sqrt{3}}{2}\right)^{2}=\dfrac{1}{4}+\dfrac{3}{4}=1\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W017-TL
+	Đơn giản các biểu thức sau:
+	\begin{enumerate}[a)]
+		\item $\sin100^\circ+\sin80^\circ+\cos16^\circ+\cos164^\circ$
+		\item $2\sin\left(180^\circ-\alpha\right)\cdot\cot\alpha-\cos\left(180^\circ-\alpha\right)\cdot\tan\alpha\cdot\cot\left(180^\circ-\alpha\right)$, với $0^\circ<\alpha<90^\circ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\sin100^\circ+\sin80^\circ+\cos16^\circ+\cos164^\circ$\\
+				Ta có: $\left\{\begin{aligned}&\sin100^\circ=\sin\left(180^\circ-80^\circ\right)=\sin80^\circ\\&\cos164^\circ=\cos\left(180^\circ-16^\circ\right)=-\cos16^\circ\end{aligned}\right.$
+				\[\Rightarrow\sin100^\circ+\sin80^\circ+\cos16^\circ+\cos164^\circ=\sin80^\circ+\sin80^\circ+\cos16^\circ-\cos16^\circ=2\sin80^\circ.\]
+			\item $2\sin\left(180^\circ-\alpha\right)\cdot\cot\alpha-\cos\left(180^\circ-\alpha\right)\cdot\tan\alpha\cdot\cot\left(180^\circ-\alpha\right)$ với $0^\circ<\alpha<90^\circ$.\\
+				Ta có:
+				\[\begin{array}{l}\left\{\begin{aligned}&\sin\left(180^\circ-\alpha\right)=\sin\alpha\\&\cos\left(180^\circ-\alpha\right)=-\cos\alpha\\&\tan\left(180^\circ-\alpha\right)=-\tan\alpha\\&\cot\left(180^\circ-\alpha\right)=-\cot\alpha\end{aligned}\right.\quad\left(0^\circ<\alpha<90^\circ\right)\\\Rightarrow2\sin\left(180^\circ-\alpha\right)\cdot\cot\alpha-\cos\left(180^\circ-\alpha\right)\cdot\tan\alpha\cdot\cot\left(180^\circ-\alpha\right)\\=2\sin\alpha\cdot\cot\alpha-(-\cos\alpha)\cdot\tan\alpha\cdot(-\cot\alpha)\\=2\sin\alpha\cdot\cot\alpha-\cos\alpha\cdot\tan\alpha\cdot\cot\alpha\\=2\sin\alpha\cdot\dfrac{\cos\alpha}{\sin\alpha}-\cos\alpha\cdot(\tan\alpha\cdot\cot\alpha)\\=2\cos\alpha-\cos\alpha=\cos\alpha\cdot\end{array}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W018-TL
+	Chứng minh các hệ thứ c sau:
+	\begin{enumerate}[a)]
+		\item $\sin^{2}\alpha+\cos^{2}\alpha=1$;
+		\item $1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}\left(\alpha\ne90^\circ\right)$;
+		\item $1+\cot^{2}\alpha=\dfrac{1}{\sin^{2}\alpha}\left(0^\circ<\alpha<180^\circ\right)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\sin^{2}\alpha+\cos^{2}\alpha=1$.\\
+				Gọi $M(x;y)$ là điểm trên đường tròn đơn vị sao cho $\widehat{xOM}=\alpha$. Gọi $N,P$ tương ứng là hình chiếu vuông góc của $M$ lên các trục Ox, Oy.\\
+				Ta có: $\left\{\begin{aligned}&x=\cos\alpha\\&y=\sin\alpha\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&\cos^{2}\alpha=x^{2}\\&\sin^{2}\alpha=y^{2}\end{aligned}\right.$ (1)\\
+				Mà $\left\{\begin{aligned}&|x|=ON\\&|y|=OP=MN\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&x^{2}=|x|^{2}=ON^{2}\\&y^{2}=|y|^{2}=MN^{2}\end{aligned}\right.$\\
+				Từ (1) và (2) suy ra $\sin^{2}\alpha+\cos^{2}\alpha=ON^{2}+MN^{2}=OM^{2}$ (do $\Delta OMN$ vuông tại $N$) $\Rightarrow\sin^{2}\alpha+\cos^{2}\alpha=1$ (vì OM =1). (đpcm)
+			\item $1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}\quad\left(\alpha\ne90^\circ\right)$\\
+				Ta có: $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\quad\left(\alpha\ne90^\circ\right)$
+				\[\Rightarrow1+\tan^{2}\alpha=1+\dfrac{\sin^{2}\alpha}{\cos^{2}\alpha}=\dfrac{\cos^{2}\alpha}{\cos^{2}\alpha}+\dfrac{\sin^{2}\alpha}{\cos^{2}\alpha}=\dfrac{\sin^{2}\alpha+\cos^{2}\alpha}{\cos^{2}\alpha}\]
+				Mà theo ý a) ta có $\sin^{2}\alpha+\cos^{2}\alpha=1$ với mọi góc $\alpha$\\
+				$\Rightarrow1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}$ (đpcm)
+			\item $1+\cot^{2}\alpha=\dfrac{1}{\sin^{2}\alpha}\quad\left(0^\circ<\alpha<180^\circ\right)$\\
+				Ta có: $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}\quad\left(0^\circ<\alpha<180^\circ\right)$
+				\[\Rightarrow1+\cot^{2}\alpha=1+\dfrac{\cos^{2}\alpha}{\sin^{2}\alpha}=\dfrac{\sin^{2}\alpha}{\sin^{2}\alpha}+\dfrac{\cos^{2}\alpha}{\sin^{2}\alpha}=\dfrac{\sin^{2}\alpha+\cos^{2}\alpha}{\sin^{2}\alpha}\]
+				Mà theo ý a) ta có $\sin^{2}\alpha+\cos^{2}\alpha=1$ với mọi góc $\alpha$\\
+				$\Rightarrow1+\cot^{2}\alpha=\dfrac{1}{\sin^{2}\alpha}$ (đpcm)
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W019-TL
+	Cho góc $\alpha\left(0^\circ<\alpha<180^\circ\right)$ thoả mãn $\tan\alpha=3$.\\
+	Tính giá trị của biểu thức: $P=\dfrac{2\sin\alpha-3\cos\alpha}{3\sin\alpha+2\cos\alpha}$.
+	\loigiai{
+		Cách 1. Vì $\tan\alpha=3$ nên $\cos\alpha\ne0$
+		\[\Rightarrow P=\dfrac{\dfrac{2\sin\alpha-3\cos\alpha}{\cos\alpha}}{\dfrac{3\sin\alpha+2\cos\alpha}{\cos\alpha}}=\dfrac{2\dfrac{\sin\alpha}{\cos\alpha}-3}{3\dfrac{\sin\alpha}{\cos\alpha}+2}\Leftrightarrow P=\dfrac{2\tan\alpha-3}{3\tan\alpha+2}=\dfrac{2\cdot3-3}{3\cdot3+2}=\dfrac{3}{11}\]
+		Cách 2:\\
+		Ta có: $1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}\quad\left(\alpha\ne90^\circ\right)$
+		\[\Rightarrow\dfrac{1}{\cos^{2}\alpha}=1+3^{2}=10\Leftrightarrow\cos^{2}\alpha=\dfrac{1}{10}\Leftrightarrow\cos\alpha=\pm\dfrac{\sqrt{10}}{10}\]
+		Vị $0^\circ<\alpha<180^\circ$ nên $\sin\alpha>0$.\\
+		Mà $\tan\alpha=3>0\Rightarrow\cos\alpha>0\Rightarrow\cos\alpha=\dfrac{\sqrt{10}}{10}$\\
+		Lại có: $\sin\alpha=\cos\alpha\cdot\tan\alpha=\dfrac{\sqrt{10}}{10}\cdot3=\dfrac{3\sqrt{10}}{10}$.
+		\[\Rightarrow P=\dfrac{2\cdot\dfrac{3\sqrt{10}}{10}-3\cdot\dfrac{\sqrt{10}}{10}}{3\cdot\dfrac{3\sqrt{10}}{10}+2\cdot\dfrac{\sqrt{10}}{10}}=\dfrac{\dfrac{\sqrt{10}}{10}(2\cdot3-3)}{\dfrac{\sqrt{10}}{10}(3\cdot3+2)}=\dfrac{3}{11}\cdot\]
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C3B5-W020-TN
+	Cho hai góc $\alpha$ và $\beta$ với $\alpha+\beta=90^\circ$. Tính giá trị của biểu thức $P=\sin\alpha\cos\beta+\sin\beta\cos\alpha$.
+	\choice
+	{$P=0$}
+	{\True $P=1$}
+	{$P=-1$}
+	{$P=2$}
+	\loigiai{
+		Hai góc $\alpha$ và $\beta$ phụ nhau nên $\sin\alpha=\cos\beta;\cos\alpha=\sin\beta$.\\
+		Do đó, $P=\sin\alpha\cos\beta+\sin\beta\cos\alpha=\sin^{2}\alpha+\cos^{2}\alpha=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W021-TN
+	Cho hai góc $\alpha$ và $\beta$ với $\alpha+\beta=90^\circ$. Tính giá trị của biểu thức $P=\cos\alpha\cos\beta-\sin\beta\sin\alpha$.
+	\choice
+	{\True $P=0$}
+	{$P=1$}
+	{$P=-1$}
+	{$P=2$}
+	\loigiai{
+		Hai góc $\alpha$ và $\beta$ phụ nhau nên $\sin\alpha=\cos\beta;\cos\alpha=\sin\beta$.\\
+		Do đó, $P=\cos\alpha\cos\beta-\sin\beta\sin\alpha=\cos\alpha\sin\alpha-\cos\alpha\sin\alpha=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W022-TN
+	Cho $\alpha$ là góc tù. Khẳng định nào sau đây là đúng?
+	\choice
+	{$\sin\alpha<0$}
+	{$\cos\alpha>0$}
+	{\True $\tan\alpha<0$}
+	{$\cot\alpha>0$}
+	\loigiai{
+		Lấy góc $\alpha=120^\circ$ sau đó thử ngược
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W023-TN
+	Cho hai góc nhọn $\alpha$ và $\beta$ trong đó $\alpha<\beta$. Khẳng định nào sau đây là sai?
+	\choice
+	{\True $\cos\alpha<\cos\beta$}
+	{$\sin\alpha<\sin\beta$}
+	{$\cot\alpha>\cot\beta$}
+	{$\tan\alpha+\tan\beta>0$}
+	\loigiai{
+		Lấy $\alpha=30^\circ;\beta=60^\circ$ sau đó thử ngược.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W024-TN
+	Khẳng định nào sau đây sai?
+	\choice
+	{\True $\cos75^\circ>\cos50^\circ$}
+	{$\sin80^\circ>\sin50^\circ$}
+	{$\tan45^\circ<\tan60^\circ$}
+	{$\cos30^\circ=\sin60^\circ$}
+	\loigiai{
+		Trong khoảng từ $0^\circ$ đến $90^\circ$, khi giá trị của góc tăng thì giá trị $\cos$ tương ứng của góc đó giàm.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W025-TN
+	Khẳng định nào sau đây đúng?
+	\choice
+	{$\sin90^\circ<\sin100^\circ$}
+	{\True $\cos95^\circ>\cos100^\circ$}
+	{$\tan85^\circ<\tan125^\circ$}
+	{$\cos145^\circ>\cos125^\circ$}
+	\loigiai{
+		Trong khoảng từ $90^\circ$ đến $180^\circ$, khi giá trị của góc tăng thì:
+		\begin{itemize}
+			\item Giá trị sin tương ứng của góc đó giảm.
+			\item Giá trị cos tương ứng của góc đó giảm.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W026-TN
+	Khẳng định nào sau đây đúng?
+	\choice
+	{$\sin90^\circ<\sin150^\circ$}
+	{$\sin90^\circ15'<\sin90^\circ30'$}
+	{\True $\cos90^\circ30'>\cos100^\circ$}
+	{$\cos150^\circ>\cos120^\circ$}
+	\loigiai{
+		Trong khoảng từ $90^\circ$ đến $180^\circ$, khi giá trị của góc tăng thì:
+		\begin{itemize}
+			\item Giá trị sin tương ứng của góc đó giảm.
+			\item Giá trị cos tương ứng của góc đó giảm.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W027-TN
+	Chọn hệ thức đúng được suy ra từ hệ thức $\cos^{2}\alpha+\sin^{2}\alpha=1$?
+	\choice
+	{$\cos^{2}\dfrac{\alpha}{2}+\sin^{2}\dfrac{\alpha}{2}=\dfrac{1}{2}$}
+	{$\cos^{2}\dfrac{\alpha}{3}+\sin^{2}\dfrac{\alpha}{3}=\dfrac{1}{3}$}
+	{$\cos^{2}\dfrac{\alpha}{4}+\sin^{2}\dfrac{\alpha}{4}=\dfrac{1}{4}$}
+	{\True $5\left(\cos^{2}\dfrac{\alpha}{5}+\sin^{2}\dfrac{\alpha}{5}\right)=5$}
+	\loigiai{
+		Từ biểu thức $\cos^{2}\alpha+\sin^{2}\alpha=1$ ta suy ra $\cos^{2}\dfrac{\alpha}{5}+\sin^{2}\dfrac{\alpha}{5}=1$.\\
+		Do đó ta có $5\left(\cos^{2}\dfrac{\alpha}{5}+\sin^{2}\dfrac{\alpha}{5}\right)=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W028-TN
+	Cho $\Delta ABC$ vuông tại $A$, góc $B$ bằng $30^\circ$. Khẳng định nào sau đây là sai?
+	\choice
+	{\True $\cos B=\dfrac{1}{\sqrt{3}}$}
+	{$\sin C=\dfrac{\sqrt{3}}{2}$}
+	{$\cos C=\dfrac{1}{2}$}
+	{$\sin B=\dfrac{1}{2}$}
+	\loigiai{
+		\[\cos B=\cos30^\circ=\dfrac{\sqrt{3}}{2}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W029-TN
+	Cho $\sin\alpha=\dfrac{1}{3}$, với $90^\circ<\alpha<180^\circ$. Tính $\cos\alpha$.
+	\choice
+	{$\cos\alpha=\dfrac{2}{3}$}
+	{$\cos\alpha=-\dfrac{2}{3}$}
+	{$\cos\alpha=\dfrac{2\sqrt{2}}{3}$}
+	{\True $\cos\alpha=-\dfrac{2\sqrt{2}}{3}$}
+	\loigiai{
+		Ta có $\cos^{2}\alpha=1-\sin^{2}\alpha$ $=1-\left(\dfrac{1}{3}\right)^{2}=\dfrac{8}{9}$.\\
+		Mặt khác $90^\circ<\alpha<180^\circ$ nên $\cos\alpha=-\dfrac{2\sqrt{2}}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W030-TN
+	Cho biết $\cos\alpha=-\dfrac{2}{3}$. Tính $\tan\alpha$?
+	\choice
+	{$\dfrac{5}{4}$}
+	{$-\dfrac{5}{2}$}
+	{$\dfrac{\sqrt{5}}{2}$}
+	{\True $-\dfrac{\sqrt{5}}{2}$}
+	\loigiai{
+		Do $\cos\alpha<0\Rightarrow\tan\alpha<0$.\\
+		Ta có: $1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}$ $\Leftrightarrow\tan^{2}\alpha=\dfrac{5}{4}$ $\Rightarrow\tan\alpha=-\dfrac{\sqrt{5}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W031-TN
+	Cho biết $\tan\alpha=\dfrac{1}{2}$. Tính $\cot\alpha$.
+	\choice
+	{\True $\cot\alpha=2$}
+	{$\cot\alpha=\sqrt{2}$}
+	{$\cot\alpha=\dfrac{1}{4}$}
+	{$\cot\alpha=\dfrac{1}{2}$}
+	\loigiai{
+		\[\tan\alpha\cdot\cot\alpha=1\Rightarrow\cot x=\dfrac{1}{\tan x}=2.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W032-TN
+	$\cos\alpha$ bằng bao nhiêu nếu $\cot\alpha=-\dfrac{1}{2}\ \left(0^\circ\le\alpha\le180^\circ\right)$?
+	\choice
+	{$\pm\dfrac{\sqrt{5}}{5}$}
+	{$\dfrac{\sqrt{5}}{2}$}
+	{\True $-\dfrac{\sqrt{5}}{5}$}
+	{$-\dfrac{1}{3}$}
+	\loigiai{
+		Ta có $\cot\alpha=-\dfrac{1}{2}\Rightarrow\tan\alpha=-2$.
+		\[1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}\Leftrightarrow\cos^{2}\alpha=\dfrac{1}{1+\tan^{2}\alpha}=\dfrac{1}{1+(-2)^{2}}=\dfrac{1}{5}\Rightarrow\left[\begin{aligned}&\cos\alpha=\dfrac{\sqrt{5}}{5}\\&\cos\alpha=-\dfrac{\sqrt{5}}{5}\end{aligned}\right..\]
+		Với $0^\circ\le\alpha\le180^\circ\Rightarrow\sin\alpha>0$ và $\cot\alpha=-\dfrac{1}{2}$ $\Rightarrow\cos\alpha=-\dfrac{\sqrt{5}}{5}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W033-TN
+	Nếu $\tan\alpha=3\ \left(0^\circ\le\alpha\le180^\circ\right)$ thì $\cos\alpha$ bằng bao nhiêu?
+	\choice
+	{$-\dfrac{\sqrt{10}}{10}$}
+	{$\dfrac{1}{3}$}
+	{$\pm\dfrac{\sqrt{10}}{10}$}
+	{\True $\dfrac{\sqrt{10}}{10}$}
+	\loigiai{
+		Ta có $1+\tan^{2}\alpha=\dfrac{1}{\cos^{2}\alpha}\Leftrightarrow\cos^{2}\alpha=\dfrac{1}{1+\tan^{2}\alpha}=\dfrac{1}{1+3^{2}}=\dfrac{1}{10}$.\\
+		Suy ra $\cos\alpha=\pm\dfrac{\sqrt{10}}{10}$.\\
+		Với $0^\circ\le\alpha\le180^\circ\Rightarrow\sin\alpha>0$ và $\tan\alpha=3$ $\Rightarrow\cos\alpha=\dfrac{\sqrt{10}}{10}$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W034-TN
+	Cho biết $\sin\dfrac{\alpha}{3}=\dfrac{3}{5}$. Giá trị của $P=3\sin^{2}\dfrac{\alpha}{3}+5\cos^{2}\dfrac{\alpha}{3}$ bằng bao nhiêu?
+	\choice
+	{$P=\dfrac{105}{25}$}
+	{\True $P=\dfrac{107}{25}$}
+	{$P=\dfrac{109}{25}$}
+	{$P=\dfrac{111}{25}$}
+	\loigiai{
+		Ta có biểu thức $\sin^{2}\dfrac{\alpha}{3}+\cos^{2}\dfrac{\alpha}{3}=1\Leftrightarrow\cos^{2}\dfrac{\alpha}{3}=1-\sin^{2}\dfrac{\alpha}{3}=\dfrac{16}{25}$.\\
+		Do đó ta có $P=3\sin^{2}\dfrac{\alpha}{3}+5\cos^{2}\dfrac{\alpha}{3}=3\cdot\left(\dfrac{3}{5}\right)^{2}+5\cdot\dfrac{16}{25}=\dfrac{107}{25}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W035-TN
+	Cho biết $\sin\alpha+\cos\alpha=a$. Tính giá trị của $\sin\alpha\cos\alpha$.
+	\choice
+	{$\sin\alpha\cos\alpha=a^{2}$}
+	{$\sin\alpha\cos\alpha=2a$}
+	{\True $\sin\alpha\cos\alpha=\dfrac{a^{2}-1}{2}$}
+	{$\sin\alpha\cos\alpha=\dfrac{a^{2}-11}{2}$}
+	\loigiai{
+		Ta có $\sin\alpha+\cos\alpha=a\to(\sin\alpha+\cos\alpha)^{2}=a^{2}$
+		\[\Leftrightarrow1+2\sin\alpha\cos\alpha=a^{2}\Leftrightarrow\sin\alpha\cos\alpha=\dfrac{a^{2}-1}{2}.\]
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C3B5-W036-DS
+	\nguon{TRƯỜNG THPT VIỆT NAM- BA LAN-NĂM 25-26}
+	Cho góc $\alpha$ ($90^\circ<\alpha<180^\circ$) và biểu thức $A=\dfrac{2\cos^{2}\alpha-1}{\sin\alpha+\cos\alpha}$. Khi đó:
+	\choiceTF
+	{$\sin\alpha,\cos\alpha$ cùng dấu}
+	{\True $\cos(180^\circ-\alpha)+2\sin(180^\circ-\alpha)=2\sin\alpha-\cos\alpha$}
+	{Biết $\sin\alpha=\dfrac{1}{3}$ và $\cos\alpha=\dfrac{-2\sqrt{b}}{c}$ ($b,c\in\mathbb{N}^{*}$, $\dfrac{b}{c}$ là phân số tối giản). Khi đó $b^{2}+c=6$}
+	{$A=\sin\alpha+\cos\alpha$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì $90^\circ<\alpha<180^\circ$ nên góc $\alpha$ thuộc góc phần tư thứ II trên đường tròn lượng giác.\\
+				Do đó, ta có: $\sin\alpha>0$ và $\cos\alpha<0$.\\
+				Suy ra $\sin\alpha$ và $\cos\alpha$ trái dấu. Mệnh đề sai.
+			\item Áp dụng công thức lượng giác của hai góc bù nhau, ta có:
+				\[\cos(180^\circ-\alpha)=-\cos\alpha\]
+				\[\sin(180^\circ-\alpha)=\sin\alpha\]
+				Thay vào vế trái (VT) của đẳng thức:
+				\[\text{VT}=\cos(180^\circ-\alpha)+2\sin(180^\circ-\alpha)=-\cos\alpha+2\sin\alpha=2\sin\alpha-\cos\alpha=\text{VP}.\]
+				Mệnh đề đúng.
+			\item Ta có công thức cơ bản: $\sin^{2}\alpha+\cos^{2}\alpha=1\Rightarrow\cos^{2}\alpha=1-\sin^{2}\alpha$.\\
+				Thay $\sin\alpha=\dfrac{1}{3}$ vào, ta được:
+				\[\cos^{2}\alpha=1-\left(\dfrac{1}{3}\right)^{2}=1-\dfrac{1}{9}=\dfrac{8}{9}.\]
+				Vì $90^\circ<\alpha<180^\circ$ nên $\cos\alpha<0$. Do đó:
+				\[\cos\alpha=-\sqrt{\dfrac{8}{9}}=-\dfrac{\sqrt{8}}{3}=\dfrac{-2\sqrt{2}}{3}.\]
+				Đối chiếu với giả thiết $\cos\alpha=\dfrac{-2\sqrt{b}}{c}$, ta suy ra:\\
+				$b=2$ và $c=3$.\\
+				Ta thấy $b,c\in\mathbb{N}^{*}$ và $\dfrac{b}{c}=\dfrac{2}{3}$ là phân số tối giản (thỏa mãn điều kiện).\\
+				Khi đó: $b^{2}+c=2^{2}+3=4+3=7$.\\
+				Mệnh đề đưa ra kết quả $b^{2}+c=6$ là không chính xác. Mệnh đề sai.
+			\item Ta biến đổi tử thức của biểu thức $A$:
+				\[2\cos^{2}\alpha-1=2\cos^{2}\alpha-(\sin^{2}\alpha+\cos^{2}\alpha)=\cos^{2}\alpha-\sin^{2}\alpha.\]
+				Áp dụng hằng đẳng thức hiệu hai bình phương:
+				\[2\cos^{2}\alpha-1=(\cos\alpha-\sin\alpha)(\cos\alpha+\sin\alpha).\]
+				Thay vào biểu thức $A$, ta được:\\
+				$A=\dfrac{(\cos\alpha-\sin\alpha)(\cos\alpha+\sin\alpha)}{\sin\alpha+\cos\alpha}=\cos\alpha-\sin\alpha$ (với điều kiện $\sin\alpha+\cos\alpha\ne0$).\\
+				Mệnh đề đưa ra kết quả $A=\sin\alpha+\cos\alpha$ là không chính xác. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W037-DS
+	Xét tính đúng, sai của các đẳng thức sau:
+	\choiceTF
+	{\True $\left(\sin^{2}\alpha+\cos^{2}\alpha\right)^{2}=1$}
+	{\True $1+2\sin\alpha\cdot\sin\alpha=(\sin\alpha+\cos\alpha)^{2}$}
+	{\True $1-2\sin\alpha\cdot\sin\alpha=(\sin\alpha-\cos\alpha)^{2}$}
+	{\True $1-2\sin^{2}\alpha\cdot\sin^{2}\alpha=\sin\alpha^{4}+\cos^{4}\alpha$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\left(\sin^{2}\alpha+\cos^{2}\alpha\right)^{2}=1$. Mệnh đề đúng.
+			\item $1+2\sin\alpha\cdot\cos\alpha=\sin^{2}\alpha+\cos^{2}\alpha+2\sin\alpha\cdot\cos\alpha=(\sin\alpha+\cos\alpha)^{2}$. Mệnh đề đúng.
+			\item $1-2\sin\alpha\cdot\cos\alpha=\sin^{2}\alpha+\cos^{2}\alpha-2\sin\alpha\cdot\cos\alpha=(\sin\alpha-\cos\alpha)^{2}$. Mệnh đề đúng.
+			\item Ta có: $\sin^{4}\alpha+\cos^{4}\alpha+2\sin^{2}\alpha\cdot\cos^{2}\alpha=\left(\sin^{2}\alpha+\cos^{2}\alpha\right)^{2}=1$.\\
+				Do đó: $1-2\sin^{2}\alpha\cos^{2}\alpha=\sin^{4}\alpha+\cos^{4}\alpha$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W038-DS
+	Cho $\sin\alpha=\dfrac{1}{3}$ với $90^\circ<\alpha<180^\circ$. Khi đó:
+	\choiceTF
+	{$\cos\alpha>0$}
+	{\True $\cos\alpha=-\dfrac{2\sqrt{2}}{3}\cdot$}
+	{\True $\tan\alpha=-\dfrac{1}{2\sqrt{2}}$}
+	{$\cot\alpha=2\sqrt{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $90^\circ<\alpha<180^\circ$ nên $\cos\alpha<0$. Mệnh đề sai.
+			\item Ta có: $\sin^{2}\alpha+\cos^{2}\alpha=1\Rightarrow\cos^{2}\alpha=1-\sin^{2}\alpha=1-\left(\dfrac{1}{3}\right)^{2}=\dfrac{8}{9}\Rightarrow\cos\alpha=-\dfrac{2\sqrt{2}}{3}\cdot$. Mệnh đề đúng.
+			\item Đó: $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{\dfrac{1}{3}}{-\dfrac{2\sqrt{2}}{3}}=-\dfrac{1}{2\sqrt{2}}$. Mệnh đề đúng.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W039-DS
+	Cho $\tan\alpha=-\dfrac{5}{12}$. Khi đó:
+	\choiceTF
+	{\True $\alpha\in\left(90^\circ;180^\circ\right)$}
+	{$\cos\alpha=\dfrac{12}{13}$}
+	{$\cot\alpha=\dfrac{12}{5}$}
+	{\True $\sin\alpha=\dfrac{5}{13}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\tan\alpha=-\dfrac{5}{12}<0\Rightarrow\alpha\in\left(90^\circ;180^\circ\right)\Rightarrow\cos\alpha<0$. Mệnh đề đúng.
+			\item Mặt khác: $\dfrac{1}{\cos^{2}\alpha}=1+\tan^{2}\alpha=1+\dfrac{25}{144}=\dfrac{169}{144}\Rightarrow\cos^{2}\alpha=\dfrac{144}{169}\Rightarrow\cos\alpha=-\dfrac{12}{13}$. Mệnh đề sai.
+			\item Mệnh đề sai.
+			\item $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\Rightarrow\sin\alpha=\tan\alpha\cdot\cos\alpha=-\dfrac{5}{12}\cdot\left(-\dfrac{12}{13}\right)=\dfrac{5}{13};\cot\alpha=\dfrac{1}{\tan\alpha}=-\dfrac{12}{5}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W040-DS
+	Cho $\cos\alpha=-\dfrac{2}{3}$ và $\alpha\in\left(90^\circ;180^\circ\right)$. Khi đó:
+	\choiceTF
+	{\True $\sin\alpha>0$}
+	{$\sin\alpha=-\dfrac{\sqrt{5}}{3}$}
+	{\True $\cot\alpha=-\dfrac{2}{\sqrt{5}}$}
+	{$\tan\alpha=\dfrac{\sqrt{5}}{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\alpha\in\left(90^\circ;180^\circ\right)$ nên $\sin\alpha>0$. Mệnh đề đúng.
+			\item Ta có: $\sin^{2}\alpha+\cos^{2}\alpha=1\Rightarrow\sin^{2}\alpha=1-\cos^{2}\alpha=1-\dfrac{4}{9}=\dfrac{5}{9}$ mà $\sin\alpha>0$, nên $\sin\alpha=\dfrac{\sqrt{5}}{3}$; Mệnh đề sai.
+			\item $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{-\dfrac{2}{3}}{\dfrac{\sqrt{5}}{3}}=-\dfrac{2}{\sqrt{5}}$. Mệnh đề đúng.
+			\item $\tan\alpha=-\dfrac{\sqrt{5}}{2}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W041-DS
+	Cho $\cot\alpha=-\sqrt{2},\left(0^\circ<\alpha<180^\circ\right)$. Khi đó:
+	\choiceTF
+	{\True $\sin\alpha>0$}
+	{$\tan\alpha=\dfrac{1}{\sqrt{2}}$}
+	{$\sin\alpha=\pm\dfrac{1}{\sqrt{3}}$}
+	{$\cos\alpha=-\dfrac{\sqrt{6}}{3}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $0^\circ<\alpha<180^\circ$ nên $\sin\alpha>0$. Mệnh đề đúng.
+			\item $\cot\alpha=-\sqrt{2}\Rightarrow\tan\alpha=\dfrac{-1}{\sqrt{2}}$. Mệnh đề sai.
+			\item $\sin^{2}\alpha=\dfrac{1}{1+\cot^{2}\alpha}=\dfrac{1}{1+2}=\dfrac{1}{3}\Leftrightarrow\sin\alpha=\pm\dfrac{1}{\sqrt{3}}$. Nhưng do $\sin\alpha>0$ $\Rightarrow\sin\alpha=\dfrac{1}{\sqrt{3}}$. Mệnh đề sai.
+			\item Mà $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}\Rightarrow\cos\alpha=\cot\alpha\cdot\sin\alpha=-\sqrt{2}\cdot\dfrac{1}{\sqrt{3}}=-\dfrac{\sqrt{6}}{3}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W042-DS
+	\nguon{GK 1- PHAN CHÂU TRINH -NĂM 25-26}
+	Cho $\sin\alpha=\dfrac{2}{3}$ và $90^\circ<\alpha<180^\circ$.
+	\choiceTF
+	{\True $\cos\alpha<0$}
+	{\True $\cos\alpha=-\dfrac{\sqrt{5}}{3}$}
+	{\True $\sin(180^\circ-\alpha)\cdot\cot(180^\circ-\alpha)=\dfrac{\sqrt{5}}{3}$}
+	{$\dfrac{\tan\alpha\cdot\cot\alpha}{\tan\alpha+\cot\alpha}=\dfrac{2\sqrt{5}}{9}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì $90^\circ<\alpha<180^\circ$ nên góc $\alpha$ thuộc góc phần tư thứ II trên đường tròn lượng giác. Do đó, hoành độ của điểm biểu diễn góc $\alpha$ âm, suy ra $\cos\alpha<0$. Mệnh đề đúng.
+			\item Ta có công thức lượng giác cơ bản:
+				\[\sin^{2}\alpha+\cos^{2}\alpha=1\Rightarrow\cos^{2}\alpha=1-\sin^{2}\alpha.\]
+				Thay $\sin\alpha=\dfrac{2}{3}$ vào ta được:
+				\[\cos^{2}\alpha=1-\left(\dfrac{2}{3}\right)^{2}=1-\dfrac{4}{9}=\dfrac{5}{9}.\]
+				Vì $\cos\alpha<0$ (theo chứng minh ở ý a), ta suy ra:
+				\[\cos\alpha=-\sqrt{\dfrac{5}{9}}=-\dfrac{\sqrt{5}}{3}.\]
+				Mệnh đề đúng.
+			\item Ta sử dụng công thức của hai góc bù nhau:\\
+				$\sin(180^\circ-\alpha)=\sin\alpha$ và $\cot(180^\circ-\alpha)=-\cot\alpha$.\\
+				Khi đó, vế trái của biểu thức c) trở thành:
+				\[\sin(180^\circ-\alpha)\cdot\cot(180^\circ-\alpha)=\sin\alpha\cdot(-\cot\alpha)=\sin\alpha\cdot\left(-\dfrac{\cos\alpha}{\sin\alpha}\right)=-\cos\alpha.\]
+				Thay $\cos\alpha=-\dfrac{\sqrt{5}}{3}$ vào ta được:
+				\[-\cos\alpha=-\left(-\dfrac{\sqrt{5}}{3}\right)=\dfrac{\sqrt{5}}{3}.\]
+				Mệnh đề đúng.
+			\item Ta có:
+				\begin{itemize}
+					\item Tử số: $\tan\alpha\cdot\cot\alpha=1$ (với điều kiện các giá trị lượng giác này xác định, điều này thỏa mãn vì $\sin\alpha\ne0$ và $\cos\alpha\ne0$).
+					\item Mẫu số: $\tan\alpha+\cot\alpha=\dfrac{\sin\alpha}{\cos\alpha}+\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{\sin^{2}\alpha+\cos^{2}\alpha}{\sin\alpha\cdot\cos\alpha}=\dfrac{1}{\sin\alpha\cdot\cos\alpha}$.
+				\end{itemize}
+				Do đó, biểu thức ở vế trái được rút gọn thành:
+				\[\dfrac{\tan\alpha\cdot\cot\alpha}{\tan\alpha+\cot\alpha}=\dfrac{1}{\dfrac{1}{\sin\alpha\cdot\cos\alpha}}=\sin\alpha\cdot\cos\alpha.\]
+				Thay $\sin\alpha=\dfrac{2}{3}$ và $\cos\alpha=-\dfrac{\sqrt{5}}{3}$ vào ta được:
+				\[\sin\alpha\cdot\cos\alpha=\dfrac{2}{3}\cdot\left(-\dfrac{\sqrt{5}}{3}\right)=-\dfrac{2\sqrt{5}}{9}.\]
+				Vì $-\dfrac{2\sqrt{5}}{9}\ne\dfrac{2\sqrt{5}}{9}$ nên. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W043-DS
+	Cho $\cos\alpha=-\dfrac{3}{4}\left(0^\circ<\alpha<90^\circ\right)$. Khi đó:
+	\choiceTF
+	{\True $\sin^{2}\alpha=\dfrac{7}{16}$}
+	{$\sin\alpha<0$}
+	{$\sin\alpha=-\dfrac{\sqrt{7}}{4}$}
+	{\True $\cot\alpha=-\dfrac{3\sqrt{7}}{7}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\sin^{2}\alpha+\cos^{2}\alpha=1\Rightarrow\sin^{2}\alpha=1-\cos^{2}\alpha=1-\left(-\dfrac{3}{4}\right)^{2}=\dfrac{7}{16}$. Mệnh đề đúng.
+			\item Mà $0^\circ<\alpha<90^\circ$ nên $\sin\alpha>0$. Mệnh đề sai.
+			\item $\sin\alpha=\sqrt{\dfrac{7}{16}}=\dfrac{\sqrt{7}}{4}$. Mệnh đề sai.
+			\item $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{\dfrac{\sqrt{7}}{4}}{-\dfrac{3}{4}}=-\dfrac{\sqrt{7}}{3};\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=-\dfrac{3\sqrt{7}}{7}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W044-DS
+	Cho góc $\alpha$ thoả mãn $\sin\alpha=\dfrac{3}{5}$. Khi đó:
+	\choiceTF
+	{\True $\sin^{2}\alpha=\dfrac{9}{25}$}
+	{\True $\cos^{2}\alpha=\dfrac{16}{25}$}
+	{\True $\dfrac{\cot\alpha+\tan\alpha}{\cot\alpha-\tan\alpha}=\dfrac{1}{\cos^{2}\alpha-\sin^{2}\alpha}$}
+	{$\dfrac{1}{\cos^{2}\alpha-\sin^{2}\alpha}=\dfrac{7}{25}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\sin^{2}\alpha=\left(\dfrac{3}{5}\right)^{2}=\dfrac{9}{25}$. Mệnh đề đúng.
+			\item $\cos^{2}\alpha=1-\sin^{2}\alpha=\dfrac{16}{25}$. Mệnh đề đúng.
+			\item Ta có: $H=\dfrac{\cot\alpha+\tan\alpha}{\cot\alpha-\tan\alpha}=\dfrac{\dfrac{\cos\alpha}{\sin\alpha}+\dfrac{\sin\alpha}{\cos\alpha}}{\dfrac{\cos\alpha}{\sin\alpha}-\dfrac{\sin\alpha}{\cos\alpha}}=\dfrac{\dfrac{\cos^{2}\alpha+\sin^{2}\alpha}{\sin\alpha\cdot\cos\alpha}}{\dfrac{\cos^{2}\alpha-\sin^{2}\alpha}{\sin\alpha\cdot\cos\alpha}}=\dfrac{1}{\cos^{2}\alpha-\sin^{2}\alpha}$. Mệnh đề đúng.
+			\item Đó: $H=\dfrac{1}{\cos^{2}\alpha-\sin^{2}\alpha}=\dfrac{1}{\dfrac{16}{25}-\dfrac{9}{25}}=\dfrac{25}{7}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W045-DS
+	Cho $\sin\alpha=\dfrac{1}{3}$. Khi đó:
+	\choiceTF
+	{\True $\cos^{2}\alpha=\dfrac{8}{9}$}
+	{$A=\sin^{2}\alpha+3\cos^{2}\alpha=\dfrac{35}{9}$}
+	{\True $B=5\sin^{2}\alpha-\cos^{2}\alpha=-\dfrac{1}{3}$}
+	{\True $C=\sqrt{\sin^{2}\alpha+3\cos^{2}\alpha}+\sqrt{\cos^{2}\alpha-7\sin^{2}\alpha}=2$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\sin\alpha=\dfrac{1}{3}\Rightarrow\sin^{2}\alpha=\dfrac{1}{9}$. Vì $\sin^{2}\alpha+\cos^{2}\alpha=1$ nên $\cos^{2}\alpha=1-\sin^{2}\alpha=1-\dfrac{1}{9}=\dfrac{8}{9}$. Mệnh đề đúng.
+			\item $A=\dfrac{1}{9}+3\cdot\dfrac{8}{9}=\dfrac{25}{9}$. Mệnh đề sai.
+			\item $B=5\cdot\dfrac{1}{9}-\dfrac{8}{9}=-\dfrac{1}{3}$. Mệnh đề đúng.
+			\item $C=\sqrt{\dfrac{1}{9}+3\cdot\dfrac{8}{9}}+\sqrt{\dfrac{8}{9}-7\cdot\dfrac{1}{9}}=\dfrac{5}{3}+\dfrac{1}{3}=2$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W046-DS
+	Cho $\tan\alpha+\cot\alpha=m$ và biểu thức $P=\tan^{2}\alpha+\cot^{2}\alpha$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Với mọi góc $\alpha$ ta luôn có $\tan\alpha\cdot\cot\alpha=1$}
+	{Với mọi góc $\alpha$ ta luôn có $\tan^{2}\alpha+\cot^{2}\alpha=\tan^{2}\alpha\cdot\cot^{2}\alpha$}
+	{\True Biểu thức $P$ được đưa về dạng $P=(\tan\alpha+\cot\alpha)^{2}-2$}
+	{\True Biểu thức $P=7$ khi và chỉ khi $m=\pm3$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có $\tan\alpha\cdot\cot\alpha=\dfrac{\sin\alpha}{\cos\alpha}\cdot\dfrac{\cos\alpha}{\sin\alpha}=1$. Mệnh đề đúng.
+			\item Với mọi góc $\alpha$ ta luôn có $\tan^{2}\alpha+\cot^{2}\alpha\ne\tan^{2}\alpha\cot^{2}\alpha$. Mệnh đề sai.
+			\item $P=\tan^{2}\alpha+2\tan\alpha\cot\alpha+\cot^{2}\alpha-2=(\tan\alpha+\cot\alpha)^{2}-2$. Mệnh đề đúng.
+			\item Khi $P=7\Rightarrow(\tan\alpha+\cot\alpha)^{2}-2=7\Rightarrow m^{2}=9\Leftrightarrow m=\pm3$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C3B5-W047-DS
+	Cho $\sin x+\cos x=m$ và biểu thức $M=\sin x\cdot\cos x$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Với mọi $\alpha$ ta luôn có $\sin^{2}\alpha+\cos^{2}\alpha=1$}
+	{\True $2M=(\sin x+\cos x)^{2}-1$}
+	{Biểu thức $\sin x+\cos x=m$ được đưa về dạng $1-2\sin\alpha\cos\alpha=m^{2}$}
+	{Khi $M=\dfrac{1}{4}$ thì $m=\dfrac{3}{4}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Với mọi $\alpha$ ta luôn có $\sin^{2}\alpha+\cos^{2}\alpha=1$. Mệnh đề đúng.
+			\item Ta có $2M=2\sin x\cdot\cos x\Leftrightarrow2M=1+2\sin\alpha\cos\alpha-1=(\sin\alpha+\cos\alpha)^{2}-1$. Mệnh đề đúng.
+			\item Từ $\sin x+\cos x=m\Rightarrow(\sin\alpha+\cos\alpha)^{2}=m^{2}\Leftrightarrow1+2\sin\alpha\cos\alpha=m^{2}$. Mệnh đề sai.
+			\item Ta có $(\sin\alpha+\cos\alpha)^{2}=m^{2}\Leftrightarrow1+2\sin\alpha\cos\alpha=m^{2}\Rightarrow m^{2}=1+\dfrac{1}{2}=\dfrac{3}{2}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C3B5-W048-TLN
+	Cho các góc $\alpha,\beta$ thoả mãn $0^\circ<\alpha,\beta<180^\circ$ và $\alpha+\beta=90^\circ$. Tính giá trị của biểu thức $T=\sin^{6}\alpha+\sin^{6}\beta+3\sin^{2}\alpha\sin^{2}\beta$.
+	\shortans[oly]{1}
+	\loigiai{
+		Ta có: $\alpha+\beta=90^\circ\Rightarrow\sin\beta=\cos\alpha$. Mà $\sin^{2}\alpha+\cos^{2}\alpha=1$ nên $\begin{array}{cc}T & =\sin^{6}\alpha+\cos^{6}\alpha+3\sin^{2}\alpha\cos^{2}\alpha\\& =\left(\sin^{2}\alpha\right)^{3}+\left(\cos^{2}\alpha\right)^{3}+3\sin^{2}\alpha\cos^{2}\alpha\left(\sin^{2}\alpha+\cos^{2}\alpha\right)\\& =\left(\sin^{2}\alpha+\cos^{2}\alpha\right)^{3}=1.\end{array}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W049-TLN
+	Cho $\cot\alpha=-3$. Tính giá trị biểu thức $P=\dfrac{\sin^{3}\alpha+\cos^{3}\alpha}{\sin\alpha-\cos\alpha}$. (làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{-0{,}7}
+	\loigiai{
+		Vì $\cot\alpha=-3$ nên $\sin\alpha\ne0$. Chia cả tử và mẫu của $P$ cho $\sin^{3}\alpha$, ta có:
+		\[
+		\begin{aligned}
+			P&=\dfrac{1+\cot^{3}\alpha}{\dfrac{1}{\sin^{2}\alpha}(1-\cot\alpha)}=\dfrac{1+\cot^{3}\alpha}{\left(1+\cot^{2}\alpha\right)(1-\cot\alpha)}\\
+			&=\dfrac{1+(-3)^{3}}{\left[1+(-3)^{2}\right][1-(-3)]}=-\dfrac{13}{20}
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W050-TLN
+	\nguon{TRƯỜNG THPT KIẾN AN-HẢI PHÒNG NĂM 25-26}
+	Cho $\tan\alpha=3$ và $P=\dfrac{3\sin\alpha-2\cos\alpha}{5\sin\alpha+3\cos\alpha}$. Biết $P=\dfrac{m}{n}$ ($m\in\mathbb{Z},n\in\mathbb{N}^{*}$ và $\dfrac{m}{n}$ là phân số tối giản). Tính giá trị biểu thức $A=2m^{2}+n^{2}$.
+	\shortans[oly]{422}
+	\loigiai{
+		Vì $\tan\alpha=3$ nên $\cos\alpha\ne0$.\\
+		Chia cả tử và mẫu của biểu thức $P$ cho $\cos\alpha$, ta được:
+		\[P=\dfrac{\dfrac{3\sin\alpha-2\cos\alpha}{\cos\alpha}}{\dfrac{5\sin\alpha+3\cos\alpha}{\cos\alpha}}=\dfrac{3\dfrac{\sin\alpha}{\cos\alpha}-2}{5\dfrac{\sin\alpha}{\cos\alpha}+3}=\dfrac{3\tan\alpha-2}{5\tan\alpha+3}.\]
+		Thay $\tan\alpha=3$ vào biểu thức trên, ta được:
+		\[P=\dfrac{3\cdot3-2}{5\cdot3+3}=\dfrac{9-2}{15+3}=\dfrac{7}{18}.\]
+		Theo giả thiết, $P=\dfrac{m}{n}$ với $m\in\mathbb{Z},n\in\mathbb{N}^{*}$ và $\dfrac{m}{n}$ là phân số tối giản.\\
+		Do $\dfrac{7}{18}$ là phân số tối giản, đồng thời $7\in\mathbb{Z}$ và $18\in\mathbb{N}^{*}$, nên ta xác định được:\\
+		$m=7$ và $n=18$.\\
+		Thay giá trị của $m$ và $n$ vào biểu thức $A$, ta được: $A=2\cdot7^{2}+18^{2}=2\cdot49+324=98+324=422$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W051-TLN
+	Cho $\tan\alpha=\dfrac{1}{3}$. Tính giá trị của biểu thức $A=\dfrac{3\sin\alpha+4\cos\alpha}{2\sin\alpha-5\cos\alpha}$?(làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{-1{,}2}
+	\loigiai{
+		Vì $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{1}{3}$ nên $\cos\alpha\ne0$.\\
+		Chia cả tử và mẫu của $P$ cho $\cos\alpha$, ta được: $A=\dfrac{3\dfrac{\sin\alpha}{\cos\alpha}+4}{2\dfrac{\sin\alpha}{\cos\alpha}-5}=\dfrac{3\tan\alpha+4}{2\tan\alpha-5}=\dfrac{3\cdot\dfrac{1}{3}+4}{2\cdot\dfrac{1}{3}-5}=-\dfrac{15}{13}\approx-1{,}2$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W052-TLN
+	Biết $\sin a+\cos a=\sqrt{2}$. Tính giá trị của $\sin^{4}a+\cos^{4}a$?
+	\shortans[oly]{0{,}5}
+	\loigiai{
+		Ta có: $\sin a+\cos a=\sqrt{2}$ $\Rightarrow2=(\sin a+\cos a)^{2}=\sin^{2}a+2\sin a\cos a+\cos^{2}a=1+2\sin a\cos a$ $\Rightarrow\sin a\cdot\cos a=\dfrac{1}{2}$.\\
+		Khi đó: $\sin^{4}a+\cos^{4}a=\left(\sin^{2}a+\cos^{2}a\right)-2\sin^{2}a\cos^{2}a=1-2\left(\dfrac{1}{2}\right)^{2}=\dfrac{1}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W053-TLN
+	Cho $\tan\alpha+\cot\alpha=m$. Tìm $m$ dương để $\tan^{2}\alpha+\cot^{2}\alpha=7$?
+	\shortans[oly]{3}
+	\loigiai{
+		Ta có: $7=\tan^{2}\alpha+\cot^{2}\alpha=(\tan\alpha+\cot\alpha)^{2}-2=m^{2}-2$ $\Rightarrow m^{2}=9\Rightarrow m=\pm3$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W054-TLN
+	Cho $\tan\alpha=1$. Tính $B=\dfrac{\sin^{2}\alpha+1}{2\cos^{2}\alpha-\sin^{2}\alpha}$.
+	\shortans[oly]{3}
+	\loigiai{
+		Vì $\tan\alpha=1\Rightarrow\cos\alpha\ne0$. Chia cả tử và mẫu cho $\cos^{2}\alpha$ ta được:
+		\[
+		\begin{aligned}
+			B&=\dfrac{\left(\sin^{2}\alpha+1\right)\dfrac{1}{\cos^{2}\alpha}}{\left(2\cos^{2}\alpha-\sin^{2}\alpha\right)\dfrac{1}{\cos^{2}\alpha}}=\dfrac{\tan^{2}\alpha+\dfrac{1}{\cos^{2}\alpha}}{2-\tan^{2}\alpha}\\
+			&=\dfrac{\tan^{2}\alpha+\tan^{2}\alpha+1}{2-\tan^{2}\alpha}=3
+		\end{aligned}
+		\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W055-TLN
+	Cho cot $\alpha=2$. Tính $B=\dfrac{\sin\alpha+2\cos\alpha}{\sin^{3}\alpha-\cos^{3}\alpha}$. (làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{-3{,}6}
+	\loigiai{
+		Vì $\cot\alpha=2\Rightarrow\sin\alpha\ne0$. Chia cả tử và mẫu cho $\sin^{3}\alpha$ ta được:
+		\[B=\dfrac{(\sin\alpha+2\cos\alpha)\dfrac{1}{\sin^{3}\alpha}}{\left(\sin^{3}\alpha-\cos^{3}\alpha\right)\dfrac{1}{\sin^{3}\alpha}}=\dfrac{\dfrac{1}{\sin^{2}\alpha}+2\cot\alpha\cdot\dfrac{1}{\sin^{2}\alpha}}{1-\cot^{3}\alpha}\]
+		\[=\dfrac{1+\cot^{2}\alpha+2\cot\alpha\left(1+\cot^{2}\alpha\right)}{1-\cot^{3}\alpha}=\dfrac{2\cot^{3}\alpha+\cot^{2}\alpha+2\cot\alpha+1}{1-\cot^{3}\alpha}=-\dfrac{25}{7}\approx-3{,}6\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W056-TLN
+	Cho $\cos x=\dfrac{1}{2}$. Tính giá trị biểu thức $P=3\sin^{2}x+4\cos^{2}x$.
+	\shortans[oly]{3{,}25}
+	\loigiai{
+		\[P=3\sin^{2}x+4\cos^{2}x=3\left(1-\cos^{2}x\right)+4\cos^{2}x=3+\cos^{2}x=3+\left(\dfrac{1}{2}\right)^{2}=\dfrac{13}{4}\simeq3{,}25.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W057-TLN
+	Cho $\tan x=-1$. Tính giá trị của biểu thức $P=\dfrac{\sin x+2\cos x}{\cos x+2\sin x}$.
+	\shortans[oly]{-1}
+	\loigiai{
+		\[P=\dfrac{\sin x+2\cos x}{\cos x+2\sin x}=\dfrac{\dfrac{\sin x}{\cos x}+2}{1+2\dfrac{\sin x}{\cos x}}=\dfrac{\tan x+2}{1+2\tan x}=\dfrac{-1+2}{1+2\cdot(-1)}=-1.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W058-TLN
+	Tính giá trị của biểu thức $P=\dfrac{2\sin\alpha-\sqrt{2}\cos\alpha}{4\sin\alpha+3\sqrt{2}\cos\alpha}$ biết $\cot\alpha=-\sqrt{2}$.
+	\shortans[oly]{-2}
+	\loigiai{
+		Vì $\cot\alpha=-\sqrt{2}\Rightarrow\sin\alpha\ne0$. Chia cả tử và mẫu của biểu thức $P$ cho $\sin\alpha$ ta được:
+		\[P=\dfrac{\dfrac{2\sin\alpha-\sqrt{2}\cos\alpha}{\sin\alpha}}{\dfrac{4\sin\alpha+3\sqrt{2}\cos\alpha}{\sin\alpha}}=\dfrac{2-\sqrt{2}\cot\alpha}{4+3\sqrt{2}\cot\alpha}=\dfrac{2-\sqrt{2}(-\sqrt{2})}{4+3\sqrt{2}(-\sqrt{2})}=-2\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W059-TLN
+	Cho góc $\alpha$ thỏa mãn $\cos\alpha=\dfrac{\sqrt{2}}{4}$. Tính giá trị của biểu thức $A=\dfrac{\tan\alpha-3\cot\alpha}{\tan\alpha+\cot\alpha}$.
+	\shortans[oly]{0{,}5}
+	\loigiai{
+		\[A=\dfrac{\tan\alpha-3\cot\alpha}{\tan\alpha+\cot\alpha}=\dfrac{\dfrac{\sin\alpha}{\cos\alpha}-3\dfrac{\cos\alpha}{\sin\alpha}}{\dfrac{\sin\alpha}{\cos\alpha}+\dfrac{\cos\alpha}{\sin\alpha}}=\sin^{2}\alpha-3\cos^{2}\alpha=1-4\cos^{2}\alpha=\dfrac{1}{2}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W060-TLN
+	Cho tam giác $ABC$. Hãy tính $\sin A\cdot\cos(B+C)+\cos A\cdot\sin(B+C)$
+	\shortans[oly]{0}
+	\loigiai{
+		$\sin A\cdot\cos(B+C)+\cos A\cdot\sin(B+C)=\sin A\cdot\cos\left(180^\circ-A\right)+\cos A\cdot\sin\left(180^\circ-A\right)$. $=-\sin A\cdot\cos A+\cos A\cdot\sin A=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W061-TLN
+	Cho $\sin x+\cos x=\dfrac{1}{5}$. Tính $P=|\sin x-\cos x|$.
+	\shortans[oly]{1{,}4}
+	\loigiai{
+		\[P^{2}=(\sin x-\cos x)^{2}=1-2\sin x\cdot\cos x,P\ge0.\]
+		\[\dfrac{1}{5}=\sin x+\cos x\Rightarrow\dfrac{1}{25}=(\sin x+\cos x)^{2}\Rightarrow\dfrac{1}{25}=1+2\sin x\cdot\cos x\Rightarrow2\sin x\cdot\cos x=-\dfrac{24}{25}\cdot\]
+		Do đó: $P^{2}=1+\dfrac{24}{25}=\dfrac{49}{25}\Rightarrow P=\dfrac{7}{5}$ (Vì $\left.P\ge0\right)$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W062-TLN
+	Cho hai góc $\alpha$ và $\beta$ với $\alpha+\beta=180^\circ$. Tính giá trị của biểu thức
+	\[P=\cos\alpha\cos\beta-\sin\beta\sin\alpha\cdot\]
+	\shortans[oly]{-1}
+	\loigiai{
+		$\alpha+\beta=180^\circ$. Hai góc $\alpha$ và $\beta$ bù nhau nên $\sin\alpha=\sin\beta;\cos\alpha=-\cos\beta$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W063-TLN
+	Tính giá trị biểu thức sau: $B=\tan1^\circ\tan2^\circ\tan3^\circ\ldots\tan89^\circ$;
+	\shortans[oly]{1}
+	\loigiai{
+		\[B=\tan1^\circ\tan2^\circ\tan3^\circ\ldots\tan89^\circ\]
+		\[=\left(\tan1^\circ\tan89^\circ\right)\cdot\left(\tan2^\circ\tan88^\circ\right)\ldots\ldots\left(\tan44^\circ\tan46^\circ\right)\cdot\tan45^\circ\]
+		\[=\left(\tan1^\circ\cdot\cot1^\circ\right)\cdot\left(\tan2^\circ\cot2^\circ\right)\ldots\ldots\left(\tan44^\circ\cot44^\circ\right)\cdot\tan45^\circ=1\cdot1\ldots\ldots1=1.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W064-TLN
+	Tính giá trị biểu thức sau: $D=\cos1^\circ+\cos2^\circ+\cos3^\circ+\ldots+\cos180^\circ$.
+	\shortans[oly]{-1}
+	\loigiai{
+		\[D=\left(\cos1^\circ+\cos179^\circ\right)+\left(\cos2^\circ+\cos178^\circ\right)+\]
+		\[\begin{aligned}&\ldots+\left(\cos89^\circ+\cos91^\circ\right)+\cos90^\circ+\cos180^\circ\\&=\left[\cos1^\circ+\cos\left(180^\circ-1^\circ\right)\right]+\left[\cos2^\circ+\cos\left(180^\circ-2^\circ\right)\right]+\ldots+\left[\cos89^\circ+\cos\left(180^\circ-89^\circ\right)\right]+0-1\\&=\left(\cos1^\circ-\cos1^\circ\right)+\left(\cos2^\circ-\cos2^\circ\right)+\ldots+\left(\cos89^\circ-\cos89^\circ\right)-1\\&=0+0+\ldots+0+0-1=-1.\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W065-TLN
+	Tính giá trị biểu thức $A=\sin^{2}10^\circ+\sin^{2}20^\circ+\ldots+\sin^{2}180^\circ$.
+	\shortans[oly]{9}
+	\loigiai{
+		\[A=2\left(\sin^{2}10^\circ+\sin^{2}20^\circ+\ldots+\sin^{2}80^\circ\right)+1\]
+		\[\begin{aligned}&=2\left[\left(\sin^{2}10^\circ+\sin^{2}80^\circ\right)+\left(\sin^{2}20^\circ+\sin^{2}70^\circ\right)+\left(\sin^{2}30^\circ+\sin^{2}60^\circ\right)+\left(\sin^{2}40^\circ+\sin^{2}50^\circ\right)\right]+1\\&=2\left[\left(\sin^{2}10^\circ+\cos^{2}10^\circ\right)+\left(\sin^{2}20^\circ+\cos^{2}20^\circ\right)+\left(\sin^{2}30^\circ+\cos^{2}30^\circ\right)+\left(\sin^{2}40^\circ+\cos^{2}40^\circ\right)\right]+1\\&=2\cdot4+1=9\end{aligned}\]
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C3B5-W066-TL
+	Cho $\alpha$ là góc tù và $\sin\alpha=\dfrac{5}{13}$. Tính giá trị biểu thức $3\sin\alpha+2\cos\alpha$.
+	\loigiai{
+		\[\cos^{2}\alpha=1-\sin^{2}\alpha=\dfrac{144}{169}\Rightarrow\cos\alpha=\pm\dfrac{12}{13}\]
+		Do $\alpha$ là góc tù nên $\cos\alpha<0$, từ đó $\cos\alpha=-\dfrac{12}{13}$\\
+		Như vậy $3\sin\alpha+2\cos\alpha=3\cdot\dfrac{5}{13}+2\left(-\dfrac{12}{13}\right)=-\dfrac{9}{13}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W067-TL
+	Cho biết $\tan\alpha=-3$. Tính giá trị của $P=\dfrac{6\sin\alpha-7\cos\alpha}{6\cos\alpha+7\sin\alpha}$
+	\loigiai{
+		Ta có $P=\dfrac{6\sin\alpha-7\cos\alpha}{6\cos\alpha+7\sin\alpha}=\dfrac{6\dfrac{\sin\alpha}{\cos\alpha}-7}{6+7\dfrac{\sin\alpha}{\cos\alpha}}=\dfrac{6\tan\alpha-7}{6+7\tan\alpha}=\dfrac{5}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W068-TL
+	Cho biết $\cos\alpha=-\dfrac{2}{3}$. Tính giá trị của $P=\dfrac{\cot\alpha+3\tan\alpha}{2\cot\alpha+\tan\alpha}$ bằng bao nhiêu?
+	\loigiai{
+		Ta có biểu thức $\sin^{2}\alpha+\cos^{2}\alpha=1\Leftrightarrow\sin^{2}\alpha=1-\cos^{2}\alpha=\dfrac{5}{9}$.\\
+		Ta có $P=\dfrac{\cot\alpha+3\tan\alpha}{2\cot\alpha+\tan\alpha}=\dfrac{\dfrac{\cos\alpha}{\sin\alpha}+3\dfrac{\sin\alpha}{\cos\alpha}}{2\dfrac{\cos\alpha}{\sin\alpha}+\dfrac{\sin\alpha}{\cos\alpha}}=\dfrac{\cos^{2}\alpha+3\sin^{2}\alpha}{2\cos^{2}\alpha+\sin^{2}\alpha}=\dfrac{\left(-\dfrac{2}{3}\right)^{2}+3\cdot\dfrac{5}{9}}{2\cdot\left(-\dfrac{2}{3}\right)^{2}+\dfrac{5}{9}}=\dfrac{19}{13}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W069-TL
+	Cho biết $\cot\alpha=5$. Tính giá trị của $P=2\cos^{2}\alpha+5\sin\alpha\cos\alpha+1$
+	\loigiai{
+		Ta có $P=2\cos^{2}\alpha+5\sin\alpha\cos\alpha+1=\sin^{2}\alpha\left(2\dfrac{\cos^{2}\alpha}{\sin^{2}\alpha}+5\dfrac{\cos\alpha}{\sin\alpha}+\dfrac{1}{\sin^{2}\alpha}\right)$
+		\[=\dfrac{1}{1+\cot^{2}\alpha}\left(2\cot^{2}\alpha+5\cot\alpha+1+\cot^{2}\alpha\right)=\dfrac{3\cot^{2}\alpha+5\cot\alpha+1}{\cot^{2}\alpha+1}=\dfrac{101}{26}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W070-TL
+	Cho biết $3\cos\alpha-\sin\alpha=1$, $0^\circ<\alpha<90^\circ$. Tính giá trị của $\tan\alpha$
+	\loigiai{
+		Ta có $3\cos\alpha-\sin\alpha=1\Leftrightarrow3\cos\alpha=\sin\alpha+1\to9\cos^{2}\alpha=(\sin\alpha+1)^{2}$
+		\[\Leftrightarrow9\cos^{2}\alpha=\sin^{2}\alpha+2\sin\alpha+1\Leftrightarrow9\left(1-\sin^{2}\alpha\right)=\sin^{2}\alpha+2\sin\alpha+1\]
+		\[\Leftrightarrow10\sin^{2}\alpha+2\sin\alpha-8=0\Leftrightarrow\left[\begin{aligned}&\sin\alpha=-1\\&\sin\alpha=\dfrac{4}{5}\end{aligned}\right..\]
+		$\bullet$ $\sin\alpha=-1$: không thỏa mãn vì $0^\circ<\alpha<90^\circ$.\\
+		$\bullet$ $\sin\alpha=\dfrac{4}{5}\Rightarrow\cos\alpha=\dfrac{3}{5}\Rightarrow\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{4}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W071-TL
+	Cho biết $2\cos\alpha+\sqrt{2}\sin\alpha=2$, $0^\circ<\alpha<90^\circ$. Tính giá trị của $\cot\alpha$.
+	\loigiai{
+		Ta có $2\cos\alpha+\sqrt{2}\sin\alpha=2\Leftrightarrow\sqrt{2}\sin\alpha=2-2\cos\alpha\to2\sin^{2}\alpha=(2-2\cos\alpha)^{2}$
+		\[\begin{array}{l}\Leftrightarrow2\sin^{2}\alpha=4-8\cos\alpha+4\cos^{2}\alpha\Leftrightarrow2\left(1-\cos^{2}\alpha\right)=4-8\cos\alpha+4\cos^{2}\alpha\\\Leftrightarrow6\cos^{2}\alpha-8\cos\alpha+2=0\Leftrightarrow\left[\begin{aligned}&\cos\alpha=1\\&\cos\alpha=\dfrac{1}{3}\end{aligned}\right..\end{array}\]
+		$\bullet$ $\cos\alpha=1$: không thỏa mãn vì $0^\circ<\alpha<90^\circ$.\\
+		$\bullet$ $\cos\alpha=\dfrac{1}{3}\Rightarrow\sin\alpha=\dfrac{2\sqrt{2}}{3}\Rightarrow\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\dfrac{\sqrt{2}}{4}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W072-TL
+	Cho biết $\cos\alpha+\sin\alpha=\dfrac{1}{3}$. Tính giá trị của $P=\sqrt{\tan^{2}\alpha+\cot^{2}\alpha}$
+	\loigiai{
+		Ta có $\cos\alpha+\sin\alpha=\dfrac{1}{3}\to(\cos\alpha+\sin\alpha)^{2}=\dfrac{1}{9}$
+		\[\Leftrightarrow1+2\sin\alpha\cos\alpha=\dfrac{1}{9}\Leftrightarrow\sin\alpha\cos\alpha=-\dfrac{4}{9}.\]
+		Ta có $P=\sqrt{\tan^{2}\alpha+\cot^{2}\alpha}=\sqrt{(\tan\alpha+\cot\alpha)^{2}-2\tan\alpha\cot\alpha}=\sqrt{\left(\dfrac{\sin\alpha}{\cos\alpha}+\dfrac{\cos\alpha}{\sin\alpha}\right)^{2}-2}$
+		\[=\sqrt{\left(\dfrac{\sin^{2}\alpha+\cos^{2}\alpha}{\sin\alpha\cos\alpha}\right)^{2}-2}=\sqrt{\left(\dfrac{1}{\sin\alpha\cos\alpha}\right)^{2}-2}=\sqrt{\left(-\dfrac{9}{4}\right)^{2}-2}=\dfrac{7}{4}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W073-TL
+	Cho biết $\sin\alpha-\cos\alpha=\dfrac{1}{\sqrt{5}}$. Tính giá trị của $P=\sqrt{\sin^{4}\alpha+\cos^{4}\alpha}$
+	\loigiai{
+		Ta có $\sin\alpha-\cos\alpha=\dfrac{1}{\sqrt{5}}\to(\sin\alpha-\cos\alpha)^{2}=\dfrac{1}{5}$
+		\[\Leftrightarrow1-2\sin\alpha\cos\alpha=\dfrac{1}{5}\Leftrightarrow\sin\alpha\cos\alpha=\dfrac{2}{5}.\]
+		Ta có $P=\sqrt{\sin^{4}\alpha+\cos^{4}\alpha}=\sqrt{\left(\sin^{2}\alpha+\cos^{2}\alpha\right)^{2}-2\sin^{2}\alpha\cos^{2}\alpha}$
+		\[=\sqrt{1-2(\sin\alpha\cos\alpha)^{2}}=\dfrac{\sqrt{17}}{5}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W074-TL
+	Đơn giản các biểu thức sau(giả sử các biểu thức sau đều có nghĩa)
+	\begin{enumerate}[a)]
+		\item $A=\sin(90^\circ-x)+\cos(180^\circ-x)+\sin^{2}x(1+\tan^{2}x)-\tan^{2}x$
+		\item $B=\dfrac{1}{\sin x}\cdot\sqrt{\dfrac{1}{1+\cos x}+\dfrac{1}{1-\cos x}}-\sqrt{2}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\cos x-\cos x+\sin^{2}x\cdot\dfrac{1}{\cos^{2}x}-\tan^{2}x=0$
+			\item $B=\dfrac{1}{\sin x}\cdot\sqrt{\dfrac{1-\cos x+1+\cos x}{(1-\cos x)(1+\cos x)}}-\sqrt{2}$
+				\[\begin{aligned}&=\dfrac{1}{\sin x}\cdot\sqrt{\dfrac{2}{1-\cos^{2}x}}-\sqrt{2}=\dfrac{1}{\sin x}\cdot\sqrt{\dfrac{2}{\sin^{2}x}}-\sqrt{2}\\&=\sqrt{2}\left(\dfrac{1}{\sin^{2}x}-1\right)=\sqrt{2}\cot^{2}x\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C3B5-W075-TL
+	Chứng minh biểu thức sau không phụ thuộc vào $x$.
+	\[P=\sqrt{\sin^{4}x+6\cos^{2}x+3\cos^{4}x}+\sqrt{\cos^{4}x+6\sin^{2}x+3\sin^{4}x}\]
+	\loigiai{
+		$P=\sqrt{\left(1-\cos^{2}x\right)^{2}+6\cos^{2}x+3\cos^{4}x}+\sqrt{\left(1-\sin^{2}x\right)^{2}+6\sin^{2}x+3\sin^{4}x}$
+		\[\begin{aligned}&=\sqrt{4\cos^{4}x+4\cos^{2}x+1}+\sqrt{4\sin^{4}x+4\sin^{2}x+1}=\sqrt{\left(2\cos^{2}x+1\right)^{2}}+\sqrt{\left(2\sin^{2}x+1\right)^{2}}\\&=2\cos^{2}x+1+2\sin^{2}x+1=3\end{aligned}\]
+		Vậy P không phụ thuộc vào $x$.
+	}
+\end{bt}

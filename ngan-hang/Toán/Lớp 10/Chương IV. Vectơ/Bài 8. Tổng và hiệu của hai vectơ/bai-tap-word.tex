@@ -1,0 +1,1392 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 8. Tổng và hiệu của hai vectơ
+% Số câu: 79
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Dạng 1. Xác định độ dài tổng, hiệu của các vectơ}
+
+\begin{bt}
+	% ID: T10C4B8-W001-TL
+	Cho tam giác $ABC$ vuông tại $A$ có $\widehat{ABC}=30^\circ$ và $BC=a\sqrt{5}$.\\
+	Tính độ dài của các vectơ $\overrightarrow{AB}+\overrightarrow{BC}$, $\overrightarrow{AC}-\overrightarrow{BC}$ và $\overrightarrow{AB}+\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.4cm]{images/C4B8_image35_v.png}
+		\end{center}
+		Theo quy tắc ba điểm ta có\\
+		$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ Mà $\sin\widehat{ABC}=\dfrac{AC}{BC}$
+		\[\Rightarrow AC=BC\cdot\sin\widehat{ABC}=a\sqrt{5}\cdot\sin30^\circ=\dfrac{a\sqrt{5}}{2}\]
+		Do đó $\left|\overrightarrow{AB}+\overrightarrow{BC}\right|=\left|\overrightarrow{AC}\right|=AC=\dfrac{a\sqrt{5}}{2}$\\
+		$\overrightarrow{AC}-\overrightarrow{BC}=\overrightarrow{AC}+\overrightarrow{CB}=\overrightarrow{AB}$\\
+		Ta có $AC^{2}+AB^{2}=BC^{2}\Rightarrow AB=\sqrt{BC^{2}-AC^{2}}=\sqrt{5a^{2}-\dfrac{5a^{2}}{4}}=\dfrac{a\sqrt{15}}{2}$\\
+		Vì vậy $\left|\overrightarrow{AC}-\overrightarrow{BC}\right|=\left|\overrightarrow{AB}\right|=AB=\dfrac{a\sqrt{15}}{2}$\\
+		Gọi $D$ là điểm sao cho tứ giác $ABDC$ là hình bình hành.\\
+		Khi đó theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$\\
+		Vì tam giác $ABC$ vuông ở $A$ nên tứ giác $ABDC$ là hình chữ nhật suy ra $AD=BC=a\sqrt{5}$\\
+		Vậy $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|\overrightarrow{AD}\right|=AD=a\sqrt{5}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W002-TL
+	Cho hình vuông $ABCD$ có tâm là $O$ và cạnh $a$. $M$ là một điểm bất kỳ.
+	\begin{enumerate}[a)]
+		\item Tính $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|,\left|\overrightarrow{OA}-\overrightarrow{CB}\right|,\left|\overrightarrow{CD}-\overrightarrow{DA}\right|$
+		\item Chứng minh rằng $\overrightarrow{u}=\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}-\overrightarrow{MD}$ không phụ thuộc vị trí điểm $M$. Tính độ dài vectơ $\overrightarrow{u}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.0cm]{images/C4B8_image60_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$\\
+				Suy ra $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=\left|\overrightarrow{AC}\right|=AC$.\\
+				Áp dụng định lí Pitago ta có $AC^{2}=AB^{2}+BC^{2}=2a^{2}\Rightarrow AC=\sqrt{2}a$\\
+				Vậy $\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=a\sqrt{2}$\\
+				Vì O là tâm của hình vuông nên $\overrightarrow{OA}=\overrightarrow{CO}$ suy ra $\overrightarrow{OA}-\overrightarrow{CB}=\overrightarrow{CO}-\overrightarrow{CB}=\overrightarrow{BC}$\\
+				Vậy $\left|\overrightarrow{OA}-\overrightarrow{CB}\right|=\overrightarrow{|BC|}=a$\\
+				Do $ABCD$ là hình vuông nên $\overrightarrow{CD}=\overrightarrow{BA}$ suy ra $\overrightarrow{CD}-\overrightarrow{DA}=\overrightarrow{BA}+\overrightarrow{AD}=\overrightarrow{BD}$\\
+				Mà $\left|\overrightarrow{BD}\right|=BD=\sqrt{AB^{2}+AD^{2}}=a\sqrt{2}$ suy ra $\left|\overrightarrow{CD}-\overrightarrow{DA}\right|=a\sqrt{2}$
+			\item Theo quy tắc phép trừ ta có
+				\[\overrightarrow{u}=\left(\overrightarrow{MA}-\overrightarrow{MC}\right)+\left(\overrightarrow{MB}-\overrightarrow{MD}\right)=\overrightarrow{CA}+\overrightarrow{DB}\]
+				Suy ra $\overrightarrow{u}$ không phụ thuộc vị trí điểm $M$.\\
+				Qua $A$ kẻ đường thẳng song song với $DB$ cắt $BC$ tại $C'$.\\
+				Khi đó tứ giác $ADBC'$ là hình bình hành (vì có cặp cạnh đối song song) suy ra $\overrightarrow{DB}=\overrightarrow{AC'}$\\
+				Do đó $\overrightarrow{u}=\overrightarrow{CA}+\overrightarrow{AC'}=\overrightarrow{CC'}$\\
+				Vì vậy $\left|\overrightarrow{u}\right|=\left|\overrightarrow{CC'}\right|=BC+BC'=a+a=2a$
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Chứng minh đẳng thức vectơ}
+
+\begin{bt}
+	% ID: T10C4B8-W003-TL
+	Cho năm điểm $A,B,C,D,E$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AB}+\overrightarrow{CD}+\overrightarrow{EA}=\overrightarrow{CB}+\overrightarrow{ED}$
+		\item $\overrightarrow{AC}+\overrightarrow{CD}-\overrightarrow{EC}=\overrightarrow{AE}-\overrightarrow{DB}+\overrightarrow{CB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Biến đổi vế trái ta có
+				\[\begin{aligned}&VT=\left(\overrightarrow{AC}+\overrightarrow{CB}\right)+\overrightarrow{CD}+\left(\overrightarrow{ED}+\overrightarrow{DA}\right)\\&=\left(\overrightarrow{CB}+\overrightarrow{ED}\right)+\left(\overrightarrow{AC}+\overrightarrow{CD}\right)+\overrightarrow{DA}\\&=\left(\overrightarrow{CB}+\overrightarrow{ED}\right)+\overrightarrow{AD}+\overrightarrow{DA}\end{aligned}\]
+				$=\overrightarrow{CB}+\overrightarrow{ED}=VP$ ĐPCM
+			\item Đẳng thức tương đương với
+				\[\begin{aligned}&\left(\overrightarrow{AC}-\overrightarrow{AE}\right)+\left(\overrightarrow{CD}-\overrightarrow{CB}\right)-\overrightarrow{EC}+\overrightarrow{DB}=\overrightarrow{0}\\&\Leftrightarrow\overrightarrow{EC}+\overrightarrow{BD}-\overrightarrow{EC}+\overrightarrow{DB}=\overrightarrow{0}\end{aligned}\]
+				$\overrightarrow{BD}+\overrightarrow{DB}=\overrightarrow{0}$ (đúng) ĐPCM.
+				\begin{center}
+				\includegraphics[width=5.6cm]{images/C4B8_image92_v.png}
+				\end{center}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W004-TL
+	Cho hình bình hành $ABCD$ tâm $O$. M là một điểm bất kì trong mặt phẳng. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=\overrightarrow{0}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$
+		\item $\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{MD}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=-\overrightarrow{AB}-\overrightarrow{AD}+\overrightarrow{AC}$
+				\[=-\left(\overrightarrow{AB}+\overrightarrow{AD}\right)+\overrightarrow{AC}\]
+				Theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$ suy ra
+				\[\overrightarrow{BA}+\overrightarrow{DA}+\overrightarrow{AC}=-\overrightarrow{AC}+\overrightarrow{AC}=\overrightarrow{0}\]
+			\item Vì ABCD là hình bình hành nên ta có: $\overrightarrow{OA}=\overrightarrow{CO}\Rightarrow\overrightarrow{OA}+\overrightarrow{OC}=\overrightarrow{OA}+\overrightarrow{AO}=\overrightarrow{0}$\\
+				Tương tự: $\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}\Rightarrow\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$.
+			\item Cách 1: Vì ABCD là hình bình hành nên $\overrightarrow{AB}=\overrightarrow{DC}\Rightarrow\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{BA}+\overrightarrow{AB}=\overrightarrow{0}$
+				\[\begin{aligned}&\Rightarrow\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MB}+\overrightarrow{BA}+\overrightarrow{MD}+\overrightarrow{DC}\\&=\overrightarrow{MB}+\overrightarrow{MD}+\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{MB}+\overrightarrow{MD}\end{aligned}\]
+				Cách 2: Đẳng thức tương đương với\\
+				$\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{MD}-\overrightarrow{MC}\Leftrightarrow\overrightarrow{BA}=\overrightarrow{CD}$ (đúng do $ABCD$ là hình bình hành)
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W005-TL
+	Cho tam giác $ABC$. Gọi M, N, P lần lượt là trung điểm của $BC,CA,AB$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$
+		\item $\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{0}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$ với $O$ là điểm bất kì.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.4cm]{images/C4B8_image115_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Vì $PN,MN$ là đường trung bình của tam giác $ABC$ nên\\
+				$PN//BM,MN//BP$ suy ra tứ giác $BMNP$ là hình bình hành
+				\[\Rightarrow\overrightarrow{BM}=\overrightarrow{PN}\]
+				$N$ là trung điểm của $AC\Rightarrow\overrightarrow{CN}=\overrightarrow{NA}$\\
+				Do đó theo quy tắc ba điểm ta có
+				\[\begin{aligned}&\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\left(\overrightarrow{PN}+\overrightarrow{NA}\right)+\overrightarrow{AP}\\&=\overrightarrow{PA}+\overrightarrow{AP}=\overrightarrow{0}\end{aligned}\]
+			\item Vì tứ giác $APMN$ là hình bình hành nên theo quy tắc hình bình hành ta có $\overrightarrow{AP}+\overrightarrow{AN}=\overrightarrow{AM}$, kết hợp với quy tắc trừ
+				\[\Rightarrow\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{AM}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{CM}+\overrightarrow{BM}\]
+				Mà $\overrightarrow{CM}+\overrightarrow{BM}=\overrightarrow{0}$ do $M$ là trung điểm của $BC$.\\
+				Vậy $\overrightarrow{AP}+\overrightarrow{AN}-\overrightarrow{AC}+\overrightarrow{BM}=\overrightarrow{0}$.
+			\item Theo quy tắc ba điểm ta có
+				\[\begin{aligned}&\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\left(\overrightarrow{OP}+\overrightarrow{PA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MB}\right)+\left(\overrightarrow{ON}+\overrightarrow{NC}\right)\\&=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)+\overrightarrow{PA}+\overrightarrow{MB}+\overrightarrow{NC}\\&=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)-\left(\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}\right)\end{aligned}\]
+				Theo câu a) ta có $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$ suy ra $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 3. Toán thực tế}
+
+\begin{bt}
+	% ID: T10C4B8-W006-TL
+	Trên Hình biểu diên ba lực $\overrightarrow{F}_{1}$, $\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ cùng tác động vào một vật ở vị trí cân bằng 0. Cho biết cường độ của $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ đều bằng $100\ \mathrm{N}$ và góc tạo bởi $\overrightarrow{F_{1}}$ và $\overrightarrow{F_{2}}$ bằng $120^\circ$.
+	\begin{center}
+	\includegraphics[width=6.6cm]{images/C4B8_image142.png}
+	\end{center}
+	Tính cường độ của lực $\overrightarrow{F_{3}}$.
+	\loigiai{
+		Ta sử dụng các vectơ $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$ và $\overrightarrow{OD}$ lần lượt biểu diễn cho các lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ và hợp lực $\overrightarrow{F}$ của $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$.
+		\begin{center}
+		\includegraphics[width=7.5cm]{images/C4B8_image149.png}
+		\end{center}
+		Khi đó, do $\overrightarrow{F}=\overrightarrow{F}_{1}+\overrightarrow{F}_{2}$ và $\left|\overrightarrow{F}_{1}\right|=\left|\overrightarrow{F_{2}}\right|=100$, nên tứ giác $AOBD$ là hình thoi. Từ đó, do $\widehat{AOB}=120^\circ$, suy ra $\widehat{OAD}=60^\circ$, do đó tam giác $AOD$ đều. Bởi vậy $|\overrightarrow{F}|=OD=OA=100$.\\
+		Do vật ở vị trí cân bằng nên hai lực $\overrightarrow{F}$ và $\overrightarrow{F_{3}}$ ngược hướng và có cường độ bằng nhau, tức là hai vectơ $\overrightarrow{OD}$ và $\overrightarrow{OC}$ là hai vectơ đối nhau. Suy ra cường độ của lực $\overrightarrow{F_{3}}$ bằng
+		\[\left|\overrightarrow{F_{3}}\right|=|\overrightarrow{F}|=100\ (\mathrm{N})\cdot\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W007-TL
+	Trên Hình biểu diễn ba lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ cùng tác động vào một vật ở vị trí cân bằng $A$. Cho biết $\left|\overrightarrow{F}_{1}\right|=30\ \mathrm{N},\left|\overrightarrow{F_{2}}\right|=40\ \mathrm{N}$. Tính cường độ của lực $\overrightarrow{F_{3}}$.
+	\begin{center}
+	\includegraphics[width=4.4cm]{images/C4B8_image167.png}
+	\end{center}
+	\loigiai{
+		Ta sử dụng các vectơ $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ lần lượt biều thị cho các lực $\overrightarrow{F}_{1},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ và vectơ $\overrightarrow{AE}$ biểu thi cho hợp lực $\overrightarrow{F}$ của $\overrightarrow{F}_{1},\overrightarrow{F}_{2}$.
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B8_image173.png}
+		\end{center}
+		Khi đó, do $\widehat{BAC}=90^\circ$, nên tứ giác $ABEC$ là hình chữ nhật. Từ đó, do $AB=30\ (\mathrm{N})$, $AC=40\ (\mathrm{N})$, suy ra
+		\[|\overrightarrow{F}|=AE=\sqrt{30^{2}+40^{2}}=50\ (\mathrm{N}).\]
+		Do vật ở vị trí cân bằng, nên hai lực $\overrightarrow{F}$ và $\overrightarrow{F_{3}}$ có cùng cường độ và ngược hướng, tức là các vectơ $\overrightarrow{AE}$ và $\overrightarrow{AD}$ là các vectơ có cùng độ dài và ngược hướng. Bởi vậy, cường độ của lực $\overrightarrow{F_{3}}$ bằng $\left|\overrightarrow{F_{3}}\right|=|\overrightarrow{F}|=AE=50\ (\mathrm{N})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W008-TL
+	Trên mặt phẳng, chất điểm $A$ chịu tác dụng của ba lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ và ở trạng thái cân bằng. Góc giữa hai vectơ $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ bằng $60^\circ$. Tính độ lớn của $\overrightarrow{F_{3}}$, biết $\left|\overrightarrow{F}_{1}\right|=\left|\overrightarrow{F}_{1}\right|=2\sqrt{3}\ \mathrm{N}$
+	\loigiai{
+		Ta sử dụng các vectơ $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ lần lượt biểu thị cho các lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ và vectơ $\overrightarrow{AE}$ để biểu thị cho hợp lực $\overrightarrow{F}$ của hai lực $\overrightarrow{F}_{1},\overrightarrow{F}_{2}$. Khi đó, tứ giác $BACE$ là một hình bình hành. Từ đó, do $AB=AC=2\sqrt{3}$ và $\widehat{BAC}=60^\circ$ nên $BACE$ là một hình thoi và tam giác $ABC$ là một tam giác đều.
+		\begin{center}
+		\includegraphics[width=15.0cm]{images/C4B8_image202.png}
+		\end{center}
+		Do đó $AE=2\cdot\dfrac{AB\sqrt{3}}{2}=6$\\
+		Do $A$ ở vị trí cân bằng nên hai lực $\overrightarrow{F}$ và $\overrightarrow{F_{3}}$ có củng cường độ và ngược hướng, tức là các vectơ $\overrightarrow{AD}$ và $\overrightarrow{AE}$ đối nhau. Bởi vậy, cường độ của lực $\overrightarrow{F_{3}}$ bẳng $\left|\overrightarrow{F_{3}}\right|=|\overrightarrow{F}|=AE=6\ (\mathrm{N})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W009-TL
+	Cho ba lực $\overrightarrow{F_{1}}=\overrightarrow{OA},\overrightarrow{F_{2}}=\overrightarrow{OB}$ và $\overrightarrow{F_{3}}=\overrightarrow{OC}$ cùng tác động vào một vật tại điểm $O$ và vật đứng yên. Cho biết cường độ của $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ đều là $120\ \mathrm{N}$ và $\widehat{AOB}=120^\circ$. Xác định cường độ và hướng của lực $\overrightarrow{F}_{3}$.
+	\loigiai{
+		Dựng hình bình hành $OADB$ (Hình 40 ), ta có: $\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OD}$. Vì vật đứng yên nên $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}+\overrightarrow{F_{3}}=\overrightarrow{0}$, tức là $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{0}$.
+		\begin{center}
+		\includegraphics[width=4.0cm]{images/C4B8_image222.png}
+		\end{center}
+		Suy ra $\overrightarrow{OD}+\overrightarrow{OC}=\overrightarrow{0}$ hay $O$ là trung điểm của $CD$. Như vậy $\overrightarrow{OD}$ ngược hướng với $\overrightarrow{OC}$ hay hướng của lực $\overrightarrow{F_{3}}$ ngược hướng với tổng hợp hai lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$.\\
+		Hình bình hành $OADB$ có $OA=OB$ nên là hình thoi.\\
+		Suy ra $\widehat{AOD}=\dfrac{1}{2}\widehat{AOB}=60^\circ$ nên tam giác $OAD$ là tam giác đều, do đó $OD=OA$.\\
+		Vậy ta có $OC=OA$ và cường độ của lực $\overrightarrow{F_{3}}$ bằng cường độ của lực $\overrightarrow{F}_{1}$ và bằng $120\ \mathrm{N}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W010-TL
+	Một dòng sông chảy từ phía bắc xuống phía nam với vận tốc là $10\ \mathrm{km/h}$. Một chiếc ca nô chuyển động từ phía đông sang phía tây với vận tốc $40\ \mathrm{km/h}$ so với mặt nước. Tìm vận tốc của ca nô so với bờ sông.
+	\loigiai{
+		Giả sử ca nô chuyển động từ phía đông sang phía tây, từ vị trí $A$ bên phải con sông sang vị trí $B$ bên trái con sông (Hình 41).
+		\begin{center}
+		\includegraphics[width=2.5cm]{images/C4B8_image243.png}
+		\end{center}
+		Gọi $\overrightarrow{v}_{0}$ là vận tốc của dòng nước so với bờ sông, $\left|\overrightarrow{v}_{0}\right|=10\ (\mathrm{km/h})$, $\overrightarrow{v}_{1}$ là vận tốc của ca nô so với mặt nước, $\left|\overrightarrow{v}_{1}\right|=40\ (\mathrm{km/h})$, $\overrightarrow{v}_{2}$ là vận tốc của ca nô so với bờ sông.\\
+		Vì phương của hai vectơ $\overrightarrow{v}_{0},\overrightarrow{v}_{1}$ vuông góc với nhau nên theo định lí Pythagore, ta có: $\left|\overrightarrow{v}_{0}\right|^{2}+\left|\overrightarrow{v}_{1}\right|^{2}=\left|\overrightarrow{v}_{2}\right|^{2}\Rightarrow\left|\overrightarrow{v}_{2}\right|=\sqrt{\left|\overrightarrow{v}_{0}\right|^{2}+\left|\overrightarrow{v}_{1}\right|^{2}}=\sqrt{10^{2}+40^{2}}=10\sqrt{17}\ (\mathrm{km/h})$.\\
+		Vậy vận tốc của ca nô so với bờ sông theo hướng từ $A$ đến $C$ có độ lớn là $10\sqrt{17}\ \mathrm{km/h}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W011-TL
+	Một máy bay có vectơ vận tốc chỉ theo hướng bắc, vận tốc gió là một vectơ theo hướng đông như Hình 7. Tính độ dài vectơ tổng của hai vectơ nói trên.
+	\begin{center}
+	\includegraphics[width=2.7cm]{images/C4B8_image254.png}
+	\end{center}
+	\loigiai{
+		Gọi $\overrightarrow{AB}$ và $\overrightarrow{BC}$ lần lượt là vecto vận tốc của máy bay và vận tốc của gió. Ta có: $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.\\
+		Suy ra $AC=\sqrt{AB^{2}+BC^{2}}=\sqrt{200^{2}+60^{2}}\approx209\ (\mathrm{km/h})$.\\
+		Vậy độ dài vectơ tổng của hai vectơ nói trên là khoảng $209\ \mathrm{km/h}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W012-TL
+	Khi máy bay nghiêng cánh một góc $\alpha$, lực $\overrightarrow{F}$ của không khí tác động vuông góc với cánh và bằng tổng của lực nâng $\overrightarrow{F}_{1}$ và lực cản $\overrightarrow{F}_{2}$ (Hình 8). Cho biết $\alpha=45^\circ$ và $|\overrightarrow{F}|=a$. Tính $\left|\overrightarrow{F}_{1}\right|$ và $\left|\overrightarrow{F}_{2}\right|$ theo $a$.
+	\begin{center}
+	\includegraphics[width=5.6cm]{images/C4B8_image269.png}
+	\end{center}
+	\loigiai{
+		Ta có $\cos45^\circ=\dfrac{\left|\overrightarrow{F}_{2}\right|}{a}\Rightarrow\left|\overrightarrow{F}_{2}\right|=|\overrightarrow{F}|\cdot\cos45^\circ=\dfrac{a\sqrt{2}}{2}$.
+		\[\sin45^\circ=\dfrac{\left|\overrightarrow{F}_{1}\right|}{a}\Rightarrow\left|\overrightarrow{F_{1}}\right|=|\overrightarrow{F}|\cdot\sin45^\circ=\dfrac{a\sqrt{2}}{2}\]
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C4B8-W013-TL
+	Cho bốn điểm $A,B,C,D$. Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=\overrightarrow{0}$
+		\item $\overrightarrow{AC}-\overrightarrow{AD}=\overrightarrow{BC}-\overrightarrow{BD}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DA}=(\overrightarrow{AB}+\overrightarrow{BC})+(\overrightarrow{CD}+\overrightarrow{DA})=\overrightarrow{AC}+\overrightarrow{CA}=\overrightarrow{AA}=\overrightarrow{0}$
+			\item $\overrightarrow{AC}-\overrightarrow{AD}=\overrightarrow{DC}\text{ và }\overrightarrow{BC}-\overrightarrow{BD}=\overrightarrow{DC}\Rightarrow\overrightarrow{AC}-\overrightarrow{AD}=\overrightarrow{BC}-\overrightarrow{BD}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W014-TL
+	Cho hình bình hành $ABCD$. Hãy tìm điểm $M$ để $\overrightarrow{BM}=\overrightarrow{AB}+\overrightarrow{AD}$. Tìm mối quan hệ giữa hai vectơ $\overrightarrow{CD}$ và $\overrightarrow{CM}$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.9cm]{images/C4B8_image282.png}
+		\end{center}
+		Ta có: $\overrightarrow{AD}=\overrightarrow{BC}$ (do $ABCD$ là hình bình hành)
+		\[\Rightarrow\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\Rightarrow\overrightarrow{BM}=\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}\]
+		$\Rightarrow$ Tứ giác ABMC là hình bình hành.
+		\[\Rightarrow\overrightarrow{AB}=\overrightarrow{CM}\cdot\text{ Mà }\overrightarrow{AB}=\overrightarrow{DC}\Rightarrow\overrightarrow{DC}=\overrightarrow{CM}\]
+		$\Rightarrow C$ là trung điểm DM.\\
+		Nói cách khác: $\overrightarrow{CD}+\overrightarrow{CM}=\overrightarrow{0}$ hay hai vectơ $\overrightarrow{CD}$ và $\overrightarrow{CM}$ đối nhau.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W015-TL
+	Cho tam giác đều $ABC$ có cạnh bằng $a$. Tính độ dài của các vectơ $\overrightarrow{AB}-\overrightarrow{AC},\overrightarrow{AB}+\overrightarrow{AC}$.
+	\loigiai{
+		Dựng hình bình hành $ABDC$ tâm $O$ như hình vẽ.
+		\begin{center}
+		\includegraphics[width=4.7cm]{images/C4B8_image297.png}
+		\end{center}
+		Ta có:
+		\[\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BD}=\overrightarrow{AD}\Rightarrow|\overrightarrow{AB}+\overrightarrow{AC}|=|\overrightarrow{AD}|=AD\]
+		Vị tứ giác $ABDC$ là hình bình hành, lại có $AB=AC=BD=CD=a$ nên $ABDC$ là hình thoi. $\Rightarrow AD=2AO=2\cdot AB\cdot\sin B=2a\cdot\dfrac{\sqrt{3}}{2}=a\sqrt{3}$\\
+		Vậy $|\overrightarrow{AB}-\overrightarrow{AC}|=a$ và $|\overrightarrow{AB}+\overrightarrow{AC}|=a\sqrt{3}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W016-TL
+	Hình $4.19$ biểu diễn hai lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$ cùng tác động lên một vật, cho $\left|\overrightarrow{F_{1}}\right|=3N,\left|\overrightarrow{F_{2}}\right|=2N$. Tính độ lớn của hợp lực $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}$
+	\begin{center}
+	\includegraphics[width=8.8cm]{images/C4B8_image309.png}
+	\end{center}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.9cm]{images/C4B8_image310.png}
+		\end{center}
+		Vectơ $\overrightarrow{OA}$ biểu diễn cho lực $\overrightarrow{F_{1}}$, vectơơ $\overrightarrow{OB}$ biểu diễn cho lực $\overrightarrow{F_{2}}$ và vectơ $\overrightarrow{OC}$ biểu diển cho hợp lực $\overrightarrow{F}$\\
+		Trong tam giác $OAC$ có
+		\[OA=\left|\overrightarrow{F}_{1}\right|=3,AC=OB=\left|\overrightarrow{F}_{2}\right|=2\text{và }\widehat{OAC}=180^\circ-\widehat{AOB}=60^\circ.\]
+		Theo định lí côsin, ta có $|\overrightarrow{F}|=OC=\sqrt{AO^{2}+AC^{2}-2\cdot AO\cdot AC\cdot\cos\widehat{OAC}}=\sqrt{7}(\text{N})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W017-TL
+	Hai con tàu xuất phát cùng lúc từ bờ bên này sang bờ bên kia của dòng sông với vận tốc riêng không đổi và có độ lớn bàng nhau. Hai tàu luôn được giữ lái sao cho chúng tạo với bờ cùng một góc nhọn nhưng một tàu hướng xuống hạ lưu, một tàu hướng lên thượng nguồn (hình bên). Vận tốc dòng nước là đáng kể, các yêu tố bên ngoài khác không ảnh hưởng tới vận tốc của các tàu. Hỏi tàu nào sang bờ bên kia trước.
+	\begin{center}
+	\includegraphics[width=6.6cm]{images/C4B8_image320.png}
+	\end{center}
+	\loigiai{
+		Biểu thị hai bờ sông là hai đường thẳng song song $d_{1}$ và $d_{2}$. Giả sử tàu thứ nhất xuất phát từ $A$ hướng vể hạ lưu và tàu thứ hai xuất phát từ $B$ hướng về thượng nguổn (xem hình vẽ).
+		\begin{center}
+		\includegraphics[width=11.7cm]{images/C4B8_image325.png}
+		\end{center}
+		Ta sử dụng các vectơ $\overrightarrow{v},\overrightarrow{v_{1}},\overrightarrow{v_{2}}$ để biểu diễn cho vận tốc của dòng nước, vận tốc riêng của tàu thứ nhất và tàu thứ hai.\\
+		Lấy các điểm $K,M$ sao cho $\overrightarrow{BK}=\overrightarrow{v_{2}},\overrightarrow{AM}=\overrightarrow{v_{1}}$. Từ giả thiết suy ra tứ giác $ABKM$ là một hình thang cân.\\
+		Lấy các điểm $L,N$ sao cho $\overrightarrow{KL}=\overrightarrow{v}=\overrightarrow{MN}$. Khi đó $K,L,M,N$ cùng nằm trên một đường thẳng song song với $d_{1},d_{2}$ và các vectơ $\overrightarrow{AN}=\overrightarrow{v_{1}}+\overrightarrow{v},\overrightarrow{BL}=\overrightarrow{v_{2}}+\overrightarrow{v}$ tương ứng biểu diễn cho vận tốc thực của tàu thứ nhất và tàu thứ hai.\\
+		Khi đó tàu thứ nhất chuyển động theo hướng $\overrightarrow{AN}$ đến đích là điểm $D$ và tàu thứ hai chuyển động theo hướng $\overrightarrow{BL}$ và đến đích là điểm $C$ bên bờ đối diện.\\
+		Do các đường thẳng $KL,MN,d_{1},d_{2}$ đôi một song song, nên theo định lí Thales $\dfrac{AD}{AN}=\dfrac{BC}{BL}$.\\
+		Suy ra hai tàu cẩn thời gian như nhau để sang được đến bờ bên kia.\\
+		Bởi vậy cả hai tàu sang đến bờ bên kia cùng một lúc.
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C4B8-W018-TN
+	Cho $\overrightarrow{a}$ và $\overrightarrow{b}$ là các vectơ khác $\overrightarrow{0}$ với $\overrightarrow{a}$ là vectơ đối của $\overrightarrow{b}$. Khẳng định nào sau đây sai?
+	\choice
+	{Hai vectơ $\overrightarrow{a},\overrightarrow{b}$ cùng phương}
+	{Hai vectơ $\overrightarrow{a},\overrightarrow{b}$ ngược hướng}
+	{Hai vectơ $\overrightarrow{a},\overrightarrow{b}$ cùng độ dài}
+	{\True Hai vectơ $\overrightarrow{a},\overrightarrow{b}$ chung điểm đầu}
+	\loigiai{
+		Ta có $\overrightarrow{a}=-\overrightarrow{b}$. Do đó, $\overrightarrow{a}$ và $\overrightarrow{b}$ cùng phương, cùng độ dài và ngược hướng nhau.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W019-TN
+	Tính tổng $\overrightarrow{MN}+\overrightarrow{PQ}+\overrightarrow{RN}+\overrightarrow{NP}+\overrightarrow{QR}$.
+	\choice
+	{$\overrightarrow{MR}$}
+	{\True $\overrightarrow{MN}$}
+	{$\overrightarrow{PR}$}
+	{$\overrightarrow{MP}$}
+	\loigiai{
+		Ta có $\overrightarrow{MN}+\overrightarrow{PQ}+\overrightarrow{RN}+\overrightarrow{NP}+\overrightarrow{QR}=\overrightarrow{MN}+\overrightarrow{NP}+\overrightarrow{PQ}+\overrightarrow{QR}+\overrightarrow{RN}=\overrightarrow{MN}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W020-TN
+	Cho hai điểm $A$ và $B$ phân biệt. Điều kiện để $I$ là trung điểm $AB$ là:
+	\choice
+	{$IA=IB$}
+	{$\overrightarrow{IA}=\overrightarrow{IB}$}
+	{\True $\overrightarrow{IA}=-\overrightarrow{IB}$}
+	{$\overrightarrow{AI}=\overrightarrow{BI}$}
+	\loigiai{
+		Đáp án đúng là C.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W021-TN
+	Điều kiện nào là điều kiện cần và đủ để $I$ là trung điểm của đoạn thẳng $AB$?
+	\choice
+	{$IA=IB$}
+	{\True $\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$}
+	{$\overrightarrow{IA}-\overrightarrow{IB}=\overrightarrow{0}$}
+	{$\overrightarrow{IA}=\overrightarrow{IB}$}
+	\loigiai{
+		Điều kiện cần và đủ để $I$ là trung điểm của đoạn thẳng $AB$ là $\overrightarrow{IA}=-\overrightarrow{IB}\Leftrightarrow\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W022-TN
+	Cho tam giác $ABC$ cân ở $A$, đường cao $AH$. Khẳng định nào sau đây sai?
+	\choice
+	{\True $\overrightarrow{AB}=\overrightarrow{AC}$}
+	{$\overrightarrow{HC}=-\overrightarrow{HB}$}
+	{$\left|\overrightarrow{AB}\right|=\left|\overrightarrow{AC}\right|$}
+	{$\overrightarrow{BC}=2\overrightarrow{HC}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C4B8_image383_v.png}
+		\end{center}
+		Tam giác $ABC$ cân ở $A$, đường cao $AH$. Do đó, $H$ là trung điểm $BC$.\\
+		Ta có:
+		\begin{itemize}
+			\item $AB=AC\Rightarrow\left|\overrightarrow{AB}\right|=\left|\overrightarrow{AC}\right|$
+			\item $H$ là trung điểm $BC\Rightarrow\left\{\begin{aligned}&\overrightarrow{HC}=-\overrightarrow{HB}\\&\overrightarrow{BC}=2\overrightarrow{HC}\end{aligned}\right.$.
+		\end{itemize}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W023-TN
+	Cho hình vuông $ABCD$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AB}=\overrightarrow{BC}$}
+	{$\overrightarrow{AB}=\overrightarrow{CD}$}
+	{$\overrightarrow{AC}=\overrightarrow{BD}$}
+	{\True $\left|\overrightarrow{AD}\right|=\left|\overrightarrow{CB}\right|$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.0cm]{images/C4B8_image397_v.png}
+		\end{center}
+		$ABCD$ là hình vuông $\Rightarrow\overrightarrow{AD}=\overrightarrow{BC}=-\overrightarrow{CB}\Rightarrow\left|\overrightarrow{AD}\right|=\left|\overrightarrow{CB}\right|$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W024-TN
+	Cho hình bình hành $ABCD$. Đẳng thức nào sau đây đúng?
+	\choice
+	{\True $\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{DB}$}
+	{$\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{BD}$}
+	{$\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{CA}$}
+	{$\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{AC}$}
+	\loigiai{
+		Do $ABCD$ là hình bình hành nên $\overrightarrow{BC}=\overrightarrow{AD}$.\\
+		Suy ra $\overrightarrow{AB}-\overrightarrow{BC}=\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{DB}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W025-TN
+	Gọi $O$ là tâm hình vuông $ABCD$. Tính $\overrightarrow{OB}-\overrightarrow{OC}$.
+	\choice
+	{$\overrightarrow{OB}-\overrightarrow{OC}=\overrightarrow{BC}$}
+	{\True $\overrightarrow{OB}-\overrightarrow{OC}=\overrightarrow{DA}$}
+	{$\overrightarrow{OB}-\overrightarrow{OC}=\overrightarrow{OD}-\overrightarrow{OA}$}
+	{$\overrightarrow{OB}-\overrightarrow{OC}=\overrightarrow{AB}$}
+	\loigiai{
+		Ta có $\overrightarrow{OB}-\overrightarrow{OC}=\overrightarrow{CB}=\overrightarrow{DA}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W026-TN
+	Gọi $M,N,P$ lần lượt là trung điểm các cạnh $AB,BC,CA$ của tam giác $ABC$. Hỏi vectơ $\overrightarrow{MP}+\overrightarrow{NP}$ bằng vectơ nào trong các vectơ sau?
+	\choice
+	{$\overrightarrow{AP}$}
+	{\True $\overrightarrow{BP}$}
+	{$\overrightarrow{MN}$}
+	{$\overrightarrow{MB}+\overrightarrow{NB}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.3cm]{images/C4B8_image424.png}
+		\end{center}
+		Ta có $\overrightarrow{NP}=\overrightarrow{BM}\ \Rightarrow\ \overrightarrow{MP}+\overrightarrow{NP}=\overrightarrow{MP}+\overrightarrow{BM}=\overrightarrow{BP}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W027-TN
+	Cho hình bình hành $ABCD$ có $O$ là giao điểm của hai đường chéo. Hỏi vectơ $\left(\overrightarrow{AO}-\overrightarrow{DO}\right)$ bằng vectơ nào trong các vectơ sau?
+	\choice
+	{$\overrightarrow{BA}$}
+	{\True $\overrightarrow{BC}$}
+	{$\overrightarrow{DC}$}
+	{$\overrightarrow{AC}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4B8_image433.png}
+		\end{center}
+		Ta có $\overrightarrow{AO}-\overrightarrow{DO}=-\overrightarrow{OA}+\overrightarrow{OD}=\overrightarrow{OD}-\overrightarrow{OA}=\overrightarrow{AD}=\overrightarrow{BC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W028-TN
+	Cho hình bình hành $ABCD$. Gọi $G$ là trọng tâm của tam giác $ABC$. Mệnh đề nào sau đây đúng?
+	\choice
+	{\True $\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{BD}$}
+	{$\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{CD}$}
+	{$\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{0}$}
+	{$\overrightarrow{GA}+\overrightarrow{GD}+\overrightarrow{GC}=\overrightarrow{CD}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B8_image442.png}
+		\end{center}
+		Vì $G$ là trọng tâm của tam giác $ABC$ nên $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$
+		\[\Rightarrow\overrightarrow{GA}+\overrightarrow{GC}=-\overrightarrow{GB}.\]
+		Do đó $\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GD}=-\overrightarrow{GB}+\overrightarrow{GD}=\overrightarrow{GD}-\overrightarrow{GB}=\overrightarrow{BD}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W029-TN
+	Cho tam giác $ABC$ đều cạnh $a$. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$.
+	\choice
+	{\True $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a\sqrt{3}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\dfrac{a\sqrt{3}}{2}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2a$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2a\sqrt{3}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.6cm]{images/C4B8_image383_v.png}
+		\end{center}
+		Gọi $H$ là trung điểm của $BC\Rightarrow AH\perp BC$.\\
+		Suy ra $AH=\dfrac{BC\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{2}$.\\
+		Ta lại có $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|2\overrightarrow{AH}\right|=2\cdot\dfrac{a\sqrt{3}}{2}=a\sqrt{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W030-TN
+	Cho tam giác $ABC$ vuông cân tại $A$ có $AB=a$. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$.
+	\choice
+	{\True $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a\sqrt{2}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\dfrac{a\sqrt{2}}{2}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2a$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.7cm]{images/C4B8_image467.png}
+		\end{center}
+		Gọi $M$ là trung điểm $BC\Rightarrow AM=\dfrac{1}{2}BC$.\\
+		Ta có $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|2\overrightarrow{AM}\right|=2AM=BC=a\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W031-TN
+	Cho tam giác $ABC$ vuông cân tại $C$ và $AB=\sqrt{2}$. Tính độ dài của $\overrightarrow{AB}+\overrightarrow{AC}$.
+	\choice
+	{\True $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\sqrt{5}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2\sqrt{5}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\sqrt{3}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2\sqrt{3}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.0cm]{images/C4B8_image479.png}
+		\end{center}
+		Ta có $AB=\sqrt{2}\Rightarrow AC=CB=1$.\\
+		Gọi $I$ là trung điểm $BC\Rightarrow AI=\sqrt{AC^{2}+CI^{2}}=\dfrac{\sqrt{5}}{2}$.\\
+		Khi đó $\overrightarrow{AC}+\overrightarrow{AB}=2\overrightarrow{AI}\Rightarrow\left|\overrightarrow{AC}+\overrightarrow{AB}\right|=2\left|\overrightarrow{AI}\right|=2\cdot\dfrac{\sqrt{5}}{2}=\sqrt{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W032-TN
+	Cho tam giác $ABC$ vuông tại $A$ và có $AB=3,AC=4$. Tính $\left|\overrightarrow{CA}+\overrightarrow{AB}\right|$.
+	\choice
+	{$\left|\overrightarrow{CA}+\overrightarrow{AB}\right|=2$}
+	{$\left|\overrightarrow{CA}+\overrightarrow{AB}\right|=2\sqrt{13}$}
+	{\True $\left|\overrightarrow{CA}+\overrightarrow{AB}\right|=5$}
+	{$\left|\overrightarrow{CA}+\overrightarrow{AB}\right|=\sqrt{13}$}
+	\loigiai{
+		Ta có $\left|\overrightarrow{CA}+\overrightarrow{AB}\right|=\left|\overrightarrow{CB}\right|=CB=\sqrt{AC^{2}+AB^{2}}=\sqrt{3^{2}+4^{2}}=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W033-TN
+	Tam giác $ABC$ có $AB=AC=a$ và $\widehat{BAC}=120^\circ$. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$.
+	\choice
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a\sqrt{3}$}
+	{\True $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\dfrac{a}{2}$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=2a$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4B8_image501.png}
+		\end{center}
+		Gọi $M$ là trung điểm $BC\Rightarrow AM\perp BC$.\\
+		Trong tam giác vuông $AMB$, ta có $AM=AB\cdot\sin\widehat{ABM}=a\cdot\sin30^\circ=\dfrac{a}{2}$.\\
+		Ta có $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|2\overrightarrow{AM}\right|=2AM=a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W034-TN
+	Cho tam giác $ABC$ đều cạnh $a$, $H$ là trung điểm của $BC$. Tính $\left|\overrightarrow{CA}-\overrightarrow{HC}\right|$.
+	\choice
+	{$\left|\overrightarrow{CA}-\overrightarrow{HC}\right|=\dfrac{a}{2}$}
+	{$\left|\overrightarrow{CA}-\overrightarrow{HC}\right|=\dfrac{3a}{2}$}
+	{$\left|\overrightarrow{CA}-\overrightarrow{HC}\right|=\dfrac{2\sqrt{3}a}{3}$}
+	{\True $\left|\overrightarrow{CA}-\overrightarrow{HC}\right|=\dfrac{a\sqrt{7}}{2}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C4B8_image516.png}
+		\end{center}
+		Gọi $D$ là điểm thỏa mãn tứ giác $ACHD$ là hình bình hành\\
+		$\Rightarrow AHBD$ là hình chữ nhật.
+		\[\left|\overrightarrow{CA}-\overrightarrow{HC}\right|=\left|\overrightarrow{CA}+\overrightarrow{CH}\right|=\left|\overrightarrow{CD}\right|=CD.\]
+		Ta có $CD=\sqrt{BD^{2}+BC^{2}}=\sqrt{AH^{2}+BC^{2}}=\sqrt{\dfrac{3a^{2}}{4}+a^{2}}=\dfrac{a\sqrt{7}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W035-TN
+	Gọi $G$ là trọng tâm tam giác vuông $ABC$ với cạnh huyền $BC=12$. Tính độ dài của vectơ $\overrightarrow{v}=\overrightarrow{GB}+\overrightarrow{GC}$.
+	\choice
+	{$\left|\overrightarrow{v}\right|=2$}
+	{$\left|\overrightarrow{v}\right|=2\sqrt{3}$}
+	{$\left|\overrightarrow{v}\right|=8$}
+	{\True $\left|\overrightarrow{v}\right|=4$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.1cm]{images/C4B8_image530.png}
+		\end{center}
+		Gọi $M$ là trung điểm của $BC$.\\
+		Ta có $\left|\overrightarrow{GB}+\overrightarrow{GC}\right|=\left|2\overrightarrow{GM}\right|=2GM$ $=2\cdot\dfrac{1}{3}AM=\dfrac{2}{3}AM=\dfrac{2}{3}\left(\dfrac{1}{2}BC\right)=\dfrac{BC}{3}=4$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W036-TN
+	Cho hình thoi $ABCD$ có $AC=2a$ và $BD=a$. Tính $\left|\overrightarrow{AC}+\overrightarrow{BD}\right|$.
+	\choice
+	{$\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=3a$}
+	{$\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=a\sqrt{3}$}
+	{\True $\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=a\sqrt{5}$}
+	{$\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=5a$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C4B8_image543.png}
+		\end{center}
+		Gọi $O=AC\cap BD$ và $M$ là trung điểm của $CD$.\\
+		Ta có $\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=2\left|\overrightarrow{OC}+\overrightarrow{OD}\right|=2\left|2\overrightarrow{OM}\right|=4OM$
+		\[=4\cdot\dfrac{1}{2}CD=2\sqrt{OD^{2}+OC^{2}}=2\sqrt{\dfrac{a^{2}}{4}+a^{2}}=a\sqrt{5}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W037-TN
+	Cho hình vuông $ABCD$ cạnh $a$. Tính $\left|\overrightarrow{AB}-\overrightarrow{DA}\right|$.
+	\choice
+	{$\left|\overrightarrow{AB}-\overrightarrow{DA}\right|=0$}
+	{$\left|\overrightarrow{AB}-\overrightarrow{DA}\right|=a$}
+	{\True $\left|\overrightarrow{AB}-\overrightarrow{DA}\right|=a\sqrt{2}$}
+	{$\left|\overrightarrow{AB}-\overrightarrow{DA}\right|=2a$}
+	\loigiai{
+		Ta có $\left|\overrightarrow{AB}-\overrightarrow{DA}\right|=\left|\overrightarrow{AB}+\overrightarrow{AD}\right|=\left|\overrightarrow{AC}\right|=AC=a\sqrt{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W038-TN
+	Cho hình vuông $ABCD$ cạnh $a$, tâm $O$. Tính $\left|\overrightarrow{OB}+\overrightarrow{OC}\right|$.
+	\choice
+	{\True $\left|\overrightarrow{OB}+\overrightarrow{OC}\right|=a$}
+	{$\left|\overrightarrow{OB}+\overrightarrow{OC}\right|=a\sqrt{2}$}
+	{$\left|\overrightarrow{OB}+\overrightarrow{OC}\right|=\dfrac{a}{2}$}
+	{$\left|\overrightarrow{OB}+\overrightarrow{OC}\right|=\dfrac{a\sqrt{2}}{2}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.1cm]{images/C4B8_image565.png}
+		\end{center}
+		Gọi $M$ là trung điểm của $BC$.\\
+		Ta có $\left|\overrightarrow{OB}+\overrightarrow{OC}\right|=2\left|\overrightarrow{OM}\right|=2OM=AB=a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W039-TN
+	Cho tam giác $ABC$ có $M$ thỏa mãn điều kiện $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$. Xác định vị trí điểm $M$.
+	\choice
+	{$M$ là điểm thứ tư của hình bình hành $ACBM$}
+	{$M$ là trung điểm của đoạn thẳng $AB$}
+	{$M$ trùng với $C$}
+	{\True $M$ là trọng tâm tam giác $ABC$}
+	\loigiai{
+		Gọi $G$ là trọng tâm tam giác $ABC$.\\
+		Ta có $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}\Rightarrow M\equiv G$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W040-TN
+	Cho tam giác $ABC$. Tập hợp tất cả các điểm $M$ thỏa mãn đẳng thức $\left|\overrightarrow{MB}-\overrightarrow{MC}\right|=\left|\overrightarrow{BM}-\overrightarrow{BA}\right|$ là
+	\choice
+	{đường thẳng $AB$}
+	{trung trực đoạn $BC$}
+	{\True đường tròn tâm $A$, bán kính $BC$}
+	{đường thẳng qua $A$ và song song với $BC$}
+	\loigiai{
+		Ta có $\left|\overrightarrow{MB}-\overrightarrow{MC}\right|=\left|\overrightarrow{BM}-\overrightarrow{BA}\right|\Leftrightarrow\left|\overrightarrow{CB}\right|=\left|\overrightarrow{AM}\right|\Rightarrow AM=BC$\\
+		Mà $A,B,C$ cố định $\Rightarrow$ Tập hợp điểm $M$ là đường tròn tâm $A$, bán kính $BC$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W041-TN
+	Cho hình bình hành $ABCD$. Tập hợp tất cả các điểm $M$ thỏa mãn đẳng thức $\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{MD}$ là
+	\choice
+	{một đường tròn}
+	{một đường thẳng}
+	{\True tập rỗng}
+	{một đoạn thẳng}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C4B8_image602.png}
+		\end{center}
+		$\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{MD}\Leftrightarrow\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{MD}-\overrightarrow{MA}$ $\Leftrightarrow\overrightarrow{CB}=\overrightarrow{AD}$: vô lí\\
+		$\Rightarrow$ Không có điểm $M$ thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W042-TN
+	Cho tam giác $ABC$ và điểm $M$ thỏa mãn $\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{AB}$. Tìm vị trí điểm $M$.
+	\choice
+	{\True $M$ là trung điểm của $AC$}
+	{$M$ là trung điểm của $AB$}
+	{$M$ là trung điểm của $BC$}
+	{$M$ là điểm thứ tư của hình bình hành $ABCM$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4B8_image619.png}
+		\end{center}
+		Gọi $I$ là trung điểm của $BC\Rightarrow\overrightarrow{MB}+\overrightarrow{MC}=2\overrightarrow{MI}$\\
+		$\Rightarrow\overrightarrow{AB}=2\overrightarrow{MI}$ $\Rightarrow M$ là trung điểm $AC$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W043-TN
+	Cho tam giác $ABC$ và điểm $M$ thỏa mãn điều kiện $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$. Mệnh đề nào sau đây sai?
+	\choice
+	{$MABC$ là hình bình hành}
+	{$\overrightarrow{AM}+\overrightarrow{AB}=\overrightarrow{AC}$}
+	{$\overrightarrow{BA}+\overrightarrow{BC}=\overrightarrow{BM}$}
+	{\True $\overrightarrow{MA}=\overrightarrow{BC}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.1cm]{images/C4B8_image632.png}
+		\end{center}
+		Ta có $\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{BA}+\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MC}=\overrightarrow{AB}$\\
+		$\Rightarrow MABC$ là hình bình hành $\Rightarrow\overrightarrow{MA}=\overrightarrow{CB}$.\\
+		Do đó D sai.
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C4B8-W044-DS
+	Cho hình bình hành $ABCD$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$}
+	{$\overrightarrow{AC}+\overrightarrow{DA}=\overrightarrow{CD}$}
+	{$\overrightarrow{BA}-\overrightarrow{BC}=\overrightarrow{AC}$}
+	{\True $\overrightarrow{BA}-\overrightarrow{BC}+\overrightarrow{AD}=\overrightarrow{CD}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$ (quy tắc hình bình hành). Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AC}+\overrightarrow{DA}=\overrightarrow{DA}+\overrightarrow{AC}=\overrightarrow{DC}$ (quy tắc ba điểm). Mệnh đề sai.
+			\item $\overrightarrow{BA}-\overrightarrow{BC}=\overrightarrow{CA}$. Mệnh đề sai.
+			\item $\overrightarrow{BA}-\overrightarrow{BC}+\overrightarrow{AD}=\overrightarrow{CA}+\overrightarrow{AD}=\overrightarrow{CD}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W045-DS
+	Cho bốn điểm $A,B,C,D$. Khi đó:
+	\choiceTF
+	{$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{CA}$}
+	{\True $\overrightarrow{AD}+\overrightarrow{DA}=\overrightarrow{0}$}
+	{\True $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{AD}+\overrightarrow{CB}$}
+	{\True $\overrightarrow{AB}-\overrightarrow{CD}=\overrightarrow{AC}+\overrightarrow{DB}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. Mệnh đề sai.
+			\item $\overrightarrow{AD}+\overrightarrow{DA}=\overrightarrow{AA}=\overrightarrow{0}$. Mệnh đề đúng.
+			\item Xét $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{AD}+\overrightarrow{CB}$ $\Leftrightarrow\overrightarrow{AB}+\overrightarrow{CD}-\overrightarrow{AD}-\overrightarrow{CB}=\overrightarrow{0}$\\
+				$\Leftrightarrow\overrightarrow{AB}+\overrightarrow{CD}+\overrightarrow{DA}+\overrightarrow{BC}=\overrightarrow{0}$ $\Leftrightarrow(\overrightarrow{AB}+\overrightarrow{BC})+(\overrightarrow{CD}+\overrightarrow{DA})=\overrightarrow{0}$\\
+				$\Leftrightarrow\overrightarrow{AC}+\overrightarrow{CA}=\overrightarrow{0}$ (luôn đúng). Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AB}-\overrightarrow{CD}=\overrightarrow{AC}+\overrightarrow{DB}\Leftrightarrow\overrightarrow{AB}-\overrightarrow{CD}-\overrightarrow{AC}-\overrightarrow{DB}=\overrightarrow{0}$
+				\[\Leftrightarrow\overrightarrow{AB}+\overrightarrow{DC}+\overrightarrow{CA}+\overrightarrow{BD}=\overrightarrow{0}\]
+				$\Leftrightarrow(\overrightarrow{AB}+\overrightarrow{BD})+(\overrightarrow{DC}+\overrightarrow{CA})=\overrightarrow{0}\Leftrightarrow\overrightarrow{AD}+\overrightarrow{DA}=\overrightarrow{0}$ (luôn đúng). Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W046-DS
+	Cho tam giác $ABC$. Bên ngoài của tam giác vẽ các hình bình hành $ABIJ,BCPQ,CARS$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{RJ}=\overrightarrow{RA}+\overrightarrow{AJ}$}
+	{$\overrightarrow{IQ}=\overrightarrow{IB}+\overrightarrow{QB}$}
+	{$\overrightarrow{PS}=\overrightarrow{PC}+\overrightarrow{SC}$}
+	{\True $\overrightarrow{RJ}+\overrightarrow{IQ}+\overrightarrow{PS}=\overrightarrow{0}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=11.1cm]{images/C4B8_image665.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Ta có: $\overrightarrow{RJ}=\overrightarrow{RA}+\overrightarrow{AJ}$. Mệnh đề đúng.
+			\item $\overrightarrow{IQ}=\overrightarrow{IB}+\overrightarrow{BQ}$. Mệnh đề sai.
+			\item $\overrightarrow{PS}=\overrightarrow{PC}+\overrightarrow{CS}$. Mệnh đề sai.
+			\item Khi đó: $\overrightarrow{RJ}+\overrightarrow{IQ}+\overrightarrow{PS}$ $=(\overrightarrow{RA}+\overrightarrow{AJ})+(\overrightarrow{IB}+\overrightarrow{BQ})+(\overrightarrow{PC}+\overrightarrow{CS})$
+				\[\begin{aligned}&=(\overrightarrow{RA}+\overrightarrow{CS})+(\overrightarrow{AJ}+\overrightarrow{IB})+(\overrightarrow{BQ}+\overrightarrow{PC})=(\overrightarrow{SC}+\overrightarrow{CS})+(\overrightarrow{BI}+\overrightarrow{IB})+(\overrightarrow{CP}+\overrightarrow{PC})\\&=\overrightarrow{SS}+\overrightarrow{BB}+\overrightarrow{CC}=\overrightarrow{0}\end{aligned}\]
+				Vậy $\overrightarrow{RJ}+\overrightarrow{IQ}+\overrightarrow{PS}=\overrightarrow{0}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W047-DS
+	Cho hình vuông $ABCD$ có cạnh bằng $a$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{AD}+\overrightarrow{AB}=\overrightarrow{AC}$}
+	{Gọi $E$ là điểm đối xứng với $B$ qua $C$. Khi đó $ADEC$ là hình thang}
+	{\True $|\overrightarrow{AD}+\overrightarrow{AB}|=a\sqrt{2}$}
+	{$|\overrightarrow{AD}+\overrightarrow{AC}|=a\sqrt{3}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.2cm]{images/C4B8_image682.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Theo quy tắc hình bình hành ta có $\overrightarrow{AD}+\overrightarrow{AB}=\overrightarrow{AC}$. Mệnh đề đúng.
+			\item $CE=AD=a,CE//AD$ nên $ADEC$ là hình bình hành. Mệnh đề sai.
+			\item Theo định lí Pytago: $AC^{2}=AB^{2}+BC^{2}$ $=a^{2}+a^{2}=2a^{2}\Rightarrow AC=a\sqrt{2}$\\
+				Vậy $|\overrightarrow{AD}+\overrightarrow{AB}|=|\overrightarrow{AC}|=AC=a\sqrt{2}$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AD}+\overrightarrow{AC}=\overrightarrow{AE}$. Áp dụng định lí Pytago cho tam giác $ABE$:
+				\[AE^{2}=AB^{2}+BE^{2}=a^{2}+(2a)^{2}=5a^{2}\Rightarrow AE=a\sqrt{5}\]
+				Vậy $|\overrightarrow{AD}+\overrightarrow{AC}|=AE=a\sqrt{5}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W048-DS
+	Cho tam giác $ABC$ đều cạnh $a$, có trọng tâm $G$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$}
+	{$|\overrightarrow{AB}-\overrightarrow{CB}|=2a$}
+	{\True $|\overrightarrow{AB}+\overrightarrow{AC}|=a\sqrt{3}$}
+	{$|\overrightarrow{BG}-\overrightarrow{BC}|=\dfrac{a\sqrt{3}}{2}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.1cm]{images/C4B8_image698.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AB}-\overrightarrow{CB}=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\Rightarrow|\overrightarrow{AB}-\overrightarrow{CB}|=|\overrightarrow{AC}|=AC=a$. Mệnh đề sai.
+			\item Vẽ hình bình hành $ABDC$, gọi $H$ là giao điểm $AD$ và $BC$\\
+				Suy ra $H$ là trung điểm của cả $AD$ và $BC$.\\
+				Theo quy tắc hình bình hành: $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$. Ta có $AH$ là đường cao của tam giác $ABC$ nên $AH=\sqrt{AB^{2}-BH^{2}}=\sqrt{a^{2}-\left(\dfrac{a}{2}\right)^{2}}=\dfrac{a\sqrt{3}}{2}$\\
+				Suy ra: $AD=2AH=a\sqrt{3}$.\\
+				Vậy $|\overrightarrow{AB}+\overrightarrow{AC}|=|\overrightarrow{AD}|=AD=a\sqrt{3}\cdot$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{BG}-\overrightarrow{BC}=\overrightarrow{CG}$.\\
+				Dễ thấy $CG=AG=\dfrac{2}{3}AH=\dfrac{2}{3}\cdot\dfrac{a\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{3}$.\\
+				Vậy $|\overrightarrow{BG}-\overrightarrow{BC}|=|\overrightarrow{CG}|=CG=\dfrac{a\sqrt{3}}{3}\cdot$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W049-DS
+	Cho hình bình hành $ABCD$. Hai điểm $M$ và $N$ lần lượt là trung điểm của $BC$ và $AD$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{MC}=\overrightarrow{AN}$}
+	{$\overrightarrow{NC}+\overrightarrow{MC}=\overrightarrow{AN}$}
+	{\True $\overrightarrow{AM}+\overrightarrow{CD}=\overrightarrow{BM}$}
+	{$\overrightarrow{AM}+\overrightarrow{AN}=\overrightarrow{AB}+\overrightarrow{AD}$}
+	\loigiai{
+		Dễ thấy tứ giác $ABCD,AMCN$ là hình bình hành
+		\begin{center}
+		\includegraphics[width=7.8cm]{images/C4B8_image726.png}
+		\end{center}
+		Vì $\overrightarrow{MC}=\overrightarrow{AN}$ nên ta có: $\overrightarrow{NC}+\overrightarrow{MC}=\overrightarrow{NC}+\overrightarrow{AN}=\overrightarrow{AN}+\overrightarrow{NC}=\overrightarrow{AC}$\\
+		$+$ Vì $\overrightarrow{CD}=\overrightarrow{BA}$ nên ta có: $\overrightarrow{AM}+\overrightarrow{CD}=\overrightarrow{AM}+\overrightarrow{BA}=\overrightarrow{BA}+\overrightarrow{AM}=\overrightarrow{BM}$\\
+		Vì $\overrightarrow{NC}=\overrightarrow{AM}$ nên ta có: $\overrightarrow{AD}+\overrightarrow{NC}=\overrightarrow{AD}+\overrightarrow{AM}=\overrightarrow{AE}$, $E$ là đỉnh của hình bình hành AMED.\\
+		Vậy $\overrightarrow{AM}+\overrightarrow{AN}=\overrightarrow{AB}+\overrightarrow{AD}$
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W050-DS
+	Cho hình vuông $ABCD$ cạnh $a$, có $O$ là giao điểm hai đường chéo. Khi đó:
+	\choiceTF
+	{\True $O$ là trung điểm của $AC,BD$}
+	{$|\overrightarrow{OA}-\overrightarrow{CB}|=a\sqrt{2}$}
+	{$|\overrightarrow{AB}+\overrightarrow{DC}|=a$}
+	{$|\overrightarrow{CD}-\overrightarrow{DA}|=\dfrac{a\sqrt{2}}{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $O$ là giao điểm hai đường chéo nên $O$ là trung điểm của $AC,BD$. Mệnh đề đúng.
+			\item $|\overrightarrow{OA}-\overrightarrow{CB}|=|\overrightarrow{CO}-\overrightarrow{CB}|=|\overrightarrow{BO}|=BO=\dfrac{a\sqrt{2}}{2}$. Mệnh đề sai.
+			\item $|\overrightarrow{AB}+\overrightarrow{DC}|=|\overrightarrow{AB}+\overrightarrow{AB}|=2|\overrightarrow{AB}|=2a$. Mệnh đề sai.
+			\item $|\overrightarrow{CD}-\overrightarrow{DA}|=|\overrightarrow{CD}-\overrightarrow{CB}|=|\overrightarrow{BD}|=BD=a\sqrt{2}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W051-DS
+	Cho hình thoi $ABCD$ cạnh $a$, có $\widehat{BAD}=60^\circ$. Gọi $O$ là giao điểm hai đường chéo. Khi đó:
+	\choiceTF
+	{\True $\Delta BAD,\Delta BCD$ đều cạnh $a$}
+	{$|\overrightarrow{AB}+\overrightarrow{AD}|=a\sqrt{2}$}
+	{\True $|\overrightarrow{BA}-\overrightarrow{BC}|=a\sqrt{3}$}
+	{\True $|\overrightarrow{OB}-\overrightarrow{DC}|=\dfrac{a\sqrt{3}}{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Giả thiết cho ta $\Delta BAD,\Delta BCD$ đều cạnh $a$. Mệnh đề đúng.
+			\item $|\overrightarrow{AB}+\overrightarrow{AD}|=|\overrightarrow{AC}|=AC=2AO$ $=2\sqrt{AB^{2}-BO^{2}}=a\sqrt{3}$. Mệnh đề sai.
+			\item $|\overrightarrow{BA}-\overrightarrow{BC}|=|\overrightarrow{CA}|=CA=a\sqrt{3}$. Mệnh đề đúng.
+			\item $|\overrightarrow{OB}-\overrightarrow{DC}|=|\overrightarrow{DO}-\overrightarrow{DC}|=|\overrightarrow{CO}|=CO=AO=\dfrac{a\sqrt{3}}{2}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W052-DS
+	Cho hình bình hành $ABCD$ với $M$ và $N$ lần lượt là trung điểm của $BC$ và $AD$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{DA}+\overrightarrow{DC}=\overrightarrow{DB}$}
+	{$\overrightarrow{CM}+\overrightarrow{CN}+\overrightarrow{AB}=\overrightarrow{CD}$}
+	{$\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{0}$}
+	{\True $\overrightarrow{AM}+\overrightarrow{CD}=\overrightarrow{BM}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C4B8_image768.png}
+		\end{center}
+		Theo qui tắc hình bình hành ta có: $\overrightarrow{DA}+\overrightarrow{DC}=\overrightarrow{DB}$\\
+		Do $AMCN$ là hình bình hành, ta có: $\overrightarrow{CM}+\overrightarrow{CN}=\overrightarrow{CA}$\\
+		Suy ra $\overrightarrow{CM}+\overrightarrow{CN}+\overrightarrow{AB}=\overrightarrow{CA}+\overrightarrow{AB}=\overrightarrow{CB}$\\
+		Do $AMCN$ là hình bình hành, ta có:
+		\[\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MN}\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MC}+\overrightarrow{ND}+\overrightarrow{DM}=\overrightarrow{MN}+\overrightarrow{NM}=\overrightarrow{0}\]
+		Do $ABCD$ là hình bình hành, ta có $\overrightarrow{CD}=\overrightarrow{BA}$, suy ra $\overrightarrow{AM}+\overrightarrow{CD}=\overrightarrow{AM}+\overrightarrow{BA}=\overrightarrow{BM}$
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W053-DS
+	Cho $ABCD$ là hình vuông tâm $O$ có cạnh $a$. $M$ là một điểm bất kì trong mặt phẳng. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{OC}=\overrightarrow{AO}$}
+	{\True $|\overrightarrow{AB}+\overrightarrow{OD}|=AO$}
+	{\True $|\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}|=0$}
+	{Độ dài vectơ $\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}$ bằng $DC$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.2cm]{images/C4B8_image786.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Ta có $\overrightarrow{OD}=\overrightarrow{BO}\Rightarrow\overrightarrow{AB}+\overrightarrow{OD}=\overrightarrow{AB}+\overrightarrow{BO}=\overrightarrow{AO}$
+				\[|\overrightarrow{AB}+\overrightarrow{OD}|=AO\]
+				Mệnh đề đúng.
+			\item Ta có $\overrightarrow{OC}=\overrightarrow{AO}$ suy ra $\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{AB}-\overrightarrow{AO}+\overrightarrow{OD}=\overrightarrow{OB}+\overrightarrow{OD}=\overrightarrow{0}\Rightarrow|\overrightarrow{AB}-\overrightarrow{OC}+\overrightarrow{OD}|=0$. Mệnh đề đúng.
+			\item Áp dụng quy tắc trừ ta có
+				\[\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}=\overrightarrow{BA}-\overrightarrow{DC}\]
+				Lấy $B'$ là điểm đối xứng của $B$ qua $A$\\
+				Khi đó $-\overrightarrow{DC}=\overrightarrow{AB'}\Rightarrow\overrightarrow{BA}-\overrightarrow{DC}=\overrightarrow{BA}+\overrightarrow{AB'}=\overrightarrow{BB'}$\\
+				Suy ra $|\overrightarrow{MA}-\overrightarrow{MB}-\overrightarrow{MC}+\overrightarrow{MD}|=\left|\overrightarrow{BB'}\right|=BB'$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B8-W054-DS
+	Cho tam giác $ABC$ đều có cạnh bằng $3a$. Khi đó:
+	\choiceTF
+	{\True $AO=3a\dfrac{\sqrt{3}}{2}$}
+	{$\left|\overrightarrow{AB}-\overrightarrow{AC}\right|=2a$}
+	{\True $\left|\overrightarrow{AB}-\overrightarrow{CB}-\overrightarrow{AC}\right|=0$}
+	{$\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=a\sqrt{3}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.9cm]{images/C4B8_image802.png}
+		\end{center}
+		Ta có: $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}\Rightarrow|\overrightarrow{AB}-\overrightarrow{AC}|=|\overrightarrow{CB}|=CB=3a$
+		\[\overrightarrow{AB}-\overrightarrow{CB}-\overrightarrow{AC}=\overrightarrow{AB}-\overrightarrow{AC}-\overrightarrow{CB}=\overrightarrow{CB}-\overrightarrow{CB}=\overrightarrow{0}\]
+		\[\Rightarrow|\overrightarrow{AB}-\overrightarrow{CB}-\overrightarrow{AC}|=0\]
+		Dựng hình bình hành $ABDC$, Theo qui tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$ Gọi $O$ là giao điểm của $AD$ và $BC$, Ta có $AO=3a\dfrac{\sqrt{3}}{2}$ $\Rightarrow|\overrightarrow{AB}+\overrightarrow{AC}|=|\overrightarrow{AD}|=AD=2AO=3a\sqrt{3}$
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+			\item Mệnh đề đúng.
+			\item Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C4B8-W055-TLN
+	Cho hình thang $ABCD$ có hai đáy $AB=1,CD=2$. Gọi $M,N$ lần lượt là trung điểm $AD$ và $BC$. Tính $|\overrightarrow{DM}-\overrightarrow{BA}-\overrightarrow{CN}|$ (làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{1{,}5}
+	\loigiai{
+		Ta có: $|\overrightarrow{DM}-\overrightarrow{BA}-\overrightarrow{CN}|=|\overrightarrow{MA}+\overrightarrow{AB}+\overrightarrow{NC}|=$ $|\overrightarrow{MA}+\overrightarrow{AB}+\overrightarrow{BN}|=|\overrightarrow{MN}|=MN=\dfrac{AB+CD}{2}=\dfrac{3}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W056-TLN
+	Cho hình vuông $ABCD$ có tâm là $O$ và cạnh $1$. Tính $|\overrightarrow{CD}-\overrightarrow{DA}|$ (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{1{,}41}
+	\loigiai{
+		Do $ABCD$ là hình vuông nên $\overrightarrow{CD}=\overrightarrow{BA}$ suy ra $\overrightarrow{CD}-\overrightarrow{DA}=\overrightarrow{BA}+\overrightarrow{AD}=\overrightarrow{BD}$\\
+		Mà $|\overrightarrow{BD}|=BD=\sqrt{AB^{2}+AD^{2}}=\sqrt{2}$ suy ra $|\overrightarrow{CD}-\overrightarrow{DA}|=\sqrt{2}\approx1{,}41$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W057-TLN
+	Cho hình vuông $ABCD$ cạnh $2,M$ là trung điểm $BC$. Tính $|\overrightarrow{AB}+\overrightarrow{BM}|$
+	\shortans[oly]{2{,}23}
+	\loigiai{
+		Ta có: $|\overrightarrow{AB}+\overrightarrow{BM}|=|\overrightarrow{AM}|=AM$.\\
+		Theo định lí Py-ta-go: $AM^{2}=AB^{2}+BM^{2}=(2)^{2}+1^{2}=5\Rightarrow AM=\sqrt{5}$\\
+		Vậy $\left|\overrightarrow{AB}+\overrightarrow{BM}\right|=AM=\sqrt{5}\approx2{,}23$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W058-TLN
+	Cho hình vuông $ABCD$ cạnh $2,M$ là trung điểm $BC$. Tính $|\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}|$.
+	\shortans[oly]{5{,}66}
+	\loigiai{
+		Ta có: $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}$ $=(\overrightarrow{AB}+\overrightarrow{AD})+\overrightarrow{AC}=\overrightarrow{AC}+\overrightarrow{AC}$\\
+		Gọi $E$ đối xứng với $A$ qua $C$, suy ra $\overrightarrow{AC}=\overrightarrow{CE}$.\\
+		Khi đó: $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=\overrightarrow{AC}+\overrightarrow{AC}=\overrightarrow{AC}+\overrightarrow{CE}=\overrightarrow{AE}$.\\
+		Ta có: $AE=2AC=2\cdot2\sqrt{2}=4\sqrt{2}$ (do $AC$ là đường chéo của hình vuông cạnh $2a$ ). Vậy $|\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}|=AE=4\sqrt{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W059-TLN
+	Cho hai tam giác vuông $ABC$ và $DBC$ có chung cạnh huyền $BC$. Gọi $I$ là trung điểm $BC$. Biết rằng $BC=\sqrt{2}$ và $\widehat{AID}=120^\circ$. Tính $|\overrightarrow{IA}+\overrightarrow{ID}|$.
+	\shortans[oly]{0{,}71}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.0cm]{images/C4B8_image862.png}
+		\end{center}
+		Ta có $:|\overrightarrow{AB}-\overrightarrow{AC}|=|\overrightarrow{CB}|=BC=\sqrt{2}$.\\
+		Ta có $IA,ID$ lần lượt là đường trung tuyến của các tam giác vuông $ABC$, $DBC$, nên: $IA=ID=\dfrac{BC}{2}=\dfrac{\sqrt{2}}{2}$.\\
+		Vẽ hình bình hành $IAED$, mà $IA=ID$ nên IAED là hình thoi; đồng thời $\widehat{AID}=120^\circ$, nên $\widehat{IAE}=60^\circ$. Do đó $\Delta IAE$ đều.\\
+		Vậy $|\overrightarrow{IA}+\overrightarrow{ID}|=|\overrightarrow{IE}|=IE=IA=\dfrac{\sqrt{2}}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W060-TLN
+	Cho tam giác vuông $ABC$ có các cạnh góc vuông là $AB=1,AC=2$. Điểm $M$ thỏa mãn $\overrightarrow{AC}-\overrightarrow{AB}=\overrightarrow{AM}$. Tính độ dài vectơ $\overrightarrow{AM}$?
+	\shortans[oly]{2{,}24}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=10.2cm]{images/C4B8_image879.png}
+		\end{center}
+		Ta có: $\overrightarrow{AC}-\overrightarrow{AB}=\overrightarrow{AM}\Leftrightarrow\overrightarrow{BC}=\overrightarrow{AM}$.\\
+		Vẽ hình bình hành $ABCM$, ta có điểm $M$ thỏa mãn.\\
+		Ta có: $|\overrightarrow{AM}|=AM=BC=\sqrt{1^{2}+2^{2}}=\sqrt{5}\approx2{,}24$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W061-TLN
+	Cho tam giác vuông $ABC$ có các cạnh góc vuông là $AB=1,AC=2$. Điểm $N$ thỏa mãn $\overrightarrow{CN}=\overrightarrow{CA}+\overrightarrow{CB}+\overrightarrow{CI}$ với $I$ là trung điểm $AB$. Tính độ dài vectơ $\overrightarrow{CN}$?
+	\shortans[oly]{6{,}18}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=10.2cm]{images/C4B8_image879.png}
+		\end{center}
+		Vẽ hình bình hành $ACBD$, ta có: $\overrightarrow{CA}+\overrightarrow{CB}=\overrightarrow{CD}$.\\
+		Khi đó: $\overrightarrow{CN}=\overrightarrow{CA}+\overrightarrow{CB}+\overrightarrow{CI}\Leftrightarrow\overrightarrow{CN}=\overrightarrow{CD}+\overrightarrow{CI}$.\\
+		Lấy điểm $N$ đối xứng với $I$ qua $D$, ta có $\overrightarrow{CI}=\overrightarrow{DN}$.\\
+		Do đó: $\overrightarrow{CN}=\overrightarrow{CD}+\overrightarrow{CI}\Leftrightarrow\overrightarrow{CN}=\overrightarrow{CD}+\overrightarrow{DN}\Leftrightarrow\overrightarrow{CN}=\overrightarrow{CN}$ (thỏa mãn).\\
+		Ta có $:|\overrightarrow{CN}|=CN=3CI$ với $CI=\sqrt{AC^{2}+AI^{2}}=\sqrt{2^{2}+\left(\dfrac{1}{2}\right)^{2}}=\dfrac{\sqrt{17}}{2}$.\\
+		Vậy $|\overrightarrow{CN}|=\dfrac{3\sqrt{17}}{2}\approx6{,}18$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W062-TLN
+	Cho hai lực $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ có điểm đặt $A$ tạo với nhau góc $45^\circ$, biết rằng cường độ của hai lực $\overrightarrow{F}_{1}$ và $\overrightarrow{F}_{2}$ lần lượt bằng $60\ \mathrm{N},90\ \mathrm{N}$. Tính cường độ tổng hợp của hai lực trên?
+	\shortans[oly]{139}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C4B8_image908.png}
+		\end{center}
+		Đặt $\overrightarrow{F}_{1}=\overrightarrow{AB},\overrightarrow{F_{2}}=\overrightarrow{AD}$.\\
+		Vẽ hình bình hành $ABCD$.\\
+		Ta có: $\overrightarrow{F}_{1}+\overrightarrow{F_{2}}=\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.\\
+		Vì $\widehat{BAD}=45^\circ\Rightarrow\widehat{ABC}=135^\circ$; $AD=90=BC$\\
+		Theo định lí cosin ta có:
+		\[\begin{array}{cc}AC^{2} & =AB^{2}+BC^{2}-2AB\cdot BC\cdot\cos135^\circ\\& =60^{2}+90^{2}-2\cdot60\cdot90\cdot\dfrac{-\sqrt{2}}{2}\approx19\,336{,}75\Rightarrow AC\approx139.\end{array}\]
+		Vậy vectơ hợp lực của $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ có độ lớn là: $\left|\overrightarrow{F_{1}}+\overrightarrow{F_{2}}\right|\approx139N$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W063-TLN
+	Cho hai lực $\overrightarrow{F_{1}}=\overrightarrow{MA},\overrightarrow{F_{2}}=\overrightarrow{MB}$ cùng tác động vào một vật tại điểm $M$. Cường độ hai lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}}$ lần lượt là 300N và 400N, $\widehat{AMB}=90^\circ$. Tìm cường độ của lực tác động lên vật?
+	\begin{center}
+	\includegraphics[width=3.1cm]{images/C4B8_image921.png}
+	\end{center}
+	\shortans[oly]{500}
+	\loigiai{
+		\begin{itemize}
+			\item Ta có tổng lực tác dụng lên vật: $\overrightarrow{F}_{1}+\overrightarrow{F}_{2}=\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{MC}$ (Với $C$ là điểm sao cho $AMBC$ là hình bình)
+			\item Khi đó cường độ lực tác dụng lên vật: $\left|\overrightarrow{F}_{1}+\overrightarrow{F}_{2}\right|=|\overrightarrow{MC}|=MC$
+			\item Ta có: $MA=|\overrightarrow{MA}|=\left|\overrightarrow{F}_{1}\right|=400\ \mathrm{N}$, $MB=|\overrightarrow{MB}|=\left|\overrightarrow{F}_{2}\right|=300\ \mathrm{N}$
+			\item Mặt khác, do $\widehat{AMB}=90^\circ$ nên $AMBC$ là hình chữ nhật.
+		\end{itemize}
+		Khi đó: $MC=\sqrt{MA^{2}+MB^{2}}=\sqrt{400^{2}+300^{2}}=500\ (\mathrm{N})$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W064-TLN
+	Cho tam giác $ABC$ vuông tại $A$ có $\widehat{ABC}=30^\circ$ và $BC=\sqrt{5}$. Tính độ dài của vectơ $\overrightarrow{AB}+\overrightarrow{AC}$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{2{,}24}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.2cm]{images/C4B8_image938.png}
+		\end{center}
+		Gọi $D$ là điểm sao cho tứ giác $ABDC$ là hình bình hành.\\
+		Khi đó theo quy tắc hình bình hành ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}$\\
+		Vì tam giác $ABC$ vuông ở $A$ nên tứ giác $ABDC$ là hình chữ nhật suy ra $AD=BC=a\sqrt{5}$\\
+		Vậy $|\overrightarrow{AB}+\overrightarrow{AC}|=|\overrightarrow{AD}|=AD=a\sqrt{5}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W065-TLN
+	Cho tam giác $ABC(AB<AC),AD$ là phân giác trong của góc $A$. Qua trung điểm $M$ của cạnh $BC$, ta kẻ đường thẳng song song với $AD$, cắt cạnh $AC$ tại $E$ và cắt tia $BA$ tại $F$. Biết rằng $AB=6$ và $4BD=3BM$. Tính $|\overrightarrow{CM}-\overrightarrow{EM}|$?
+	\shortans[oly]{8}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.5cm]{images/C4B8_image959.png}
+		\end{center}
+		Ta có: $\overrightarrow{CM}-\overrightarrow{EM}=\overrightarrow{CM}+\overrightarrow{ME}=\overrightarrow{CE}$\\
+		Ta có: $ME\parallel AD\Rightarrow\dfrac{CE}{CA}=\dfrac{CM}{CD}(1)$; $AD\parallel MF\Rightarrow\dfrac{BA}{BF}=\dfrac{BD}{BM}(2)$\\
+		Nhân theo vế (1), (2) với $BM=CM$, ta được: $\dfrac{CE}{BF}\cdot\dfrac{AB}{AC}=\dfrac{BD}{CD}(3)$.\\
+		Theo giả thiết, $AD$ là phân giác của góc $A$ nên $\dfrac{BD}{CD}=\dfrac{AB}{AC}$ (4).\\
+		Từ (3) và (4) suy ra $\dfrac{CE}{BF}=1\Rightarrow CE=BF$ (5).\\
+		Từ (2): $\dfrac{BA}{BF}=\dfrac{BD}{BM}=\dfrac{3}{4}\Rightarrow BF=\dfrac{4}{3}BA=\dfrac{4}{3}\cdot6=8$ (6).\\
+		Từ (5) và (6) suy ra $CE=BF=8$.\\
+		Vậy $|\overrightarrow{CM}-\overrightarrow{EM}|=|\overrightarrow{CE}|=CE=8$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W066-TLN
+	Một dòng sông chảy từ phía Bắc xuống phía Nam với vận tốc $10\ \mathrm{km/h}$, có một chiếc ca nô chuyển động từ phía Đông sang phía Tây với vận tốc $35\ \mathrm{km/h}$ so với dòng nước. Tìm vận tốc của ca nô so với bờ? (làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{36{,}4}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C4B8_image975.png}
+		\end{center}
+		Gọi $\overrightarrow{v_{1}},\overrightarrow{v_{2}}$ lần lượt là vectơ vận tốc của dòng nước đối với bờ và ca nô đối với dòng nước. Khi đó vận tốc của ca nô đối với bờ chính là tổng $\overrightarrow{v_{1}}+\overrightarrow{v_{2}}$. Đặt $\overrightarrow{v_{1}}=\overrightarrow{AD},\overrightarrow{v_{2}}=\overrightarrow{AB}$ với $A$ là vị trí của ca nô.\\
+		Vẽ hình bình hành $ABCD$, ta có: $\overrightarrow{v_{1}}+\overrightarrow{v_{2}}=\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}\cdot$\\
+		Theo định lí Py-ta-go: $AC=\sqrt{10^{2}+35^{2}}=5\sqrt{53}\approx36{,}4\ \mathrm{km/h}\cdot$\\
+		Vậy vận tốc của ca nô đối với bờ là xấp xỉ $36{,}4\ \mathrm{km/h}$.
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C4B8-W067-TL
+	Cho hình vuông $ABCD$ có cạnh bằng $a$ với tâm là $O$. Tính:
+	\begin{enumerate}[a)]
+		\item Độ dài vectơ $\overrightarrow{OA}-\overrightarrow{CB}$
+		\item Tính $\left|\overrightarrow{AB}+\overrightarrow{DC}\right|$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.3cm]{images/C4B8_image989.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{OA}-\overrightarrow{CB}=\overrightarrow{CO}-\overrightarrow{CB}=\overrightarrow{BO}$.\\
+				Mặt khác $BO=\dfrac{1}{2}BD=\dfrac{1}{2}\sqrt{a^{2}+a^{2}}=\dfrac{a\sqrt{2}}{2}$ nên $\left|\overrightarrow{OA}-\overrightarrow{CB}\right|=\dfrac{a\sqrt{2}}{2}$.
+			\item Gọi $A'$ là điểm đối xứng với $A$ qua $B$.\\
+				Ta có $\overrightarrow{AB}+\overrightarrow{DC}=\overrightarrow{AB}+\overrightarrow{BA'}=\overrightarrow{AA'}$ nên $\left|\overrightarrow{AB}+\overrightarrow{DC}\right|=\left|\overrightarrow{AA'}\right|=2a$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W068-TL
+	Có hai lực $\overrightarrow{F_{1}}$, $\overrightarrow{F_{2}}$ cùng tác động vào một vật đứng tại điểm $O$, biết hai lực $\overrightarrow{F_{1}}$, $\overrightarrow{F_{2}}$ đều có cường độ là $30\ (\text{N})$ và chúng hợp với nhau một góc $60^\circ$. Hỏi vật đó phải chịu một lực tổng hợp có cường độ bằng bao nhiêu?
+	\begin{center}
+	\includegraphics[width=8.4cm]{images/C4B8_image1005.png}
+	\end{center}
+	\loigiai{
+		Giả sử $\overrightarrow{F_{1}}=\overrightarrow{OA}$, $\overrightarrow{F_{2}}=\overrightarrow{OB}$.\\
+		Theo quy tắc hình bình hành, suy ra $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}=\overrightarrow{OC}$ như hình vẽ.\\
+		Ta có $\widehat{AOB}=60^\circ$, $OA=OB=50$ nên tam giác $OAB$ đều suy ra $OC=30\sqrt{3}$.\\
+		Vậy $\left|\overrightarrow{F_{1}}+\overrightarrow{F_{2}}\right|=\left|\overrightarrow{OC}\right|=30\sqrt{3}\ (\text{N})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W069-TL
+	Cho tam giác $ABC$. Các điểm $M$, $N$ và $P$ lần lượt là trung điểm các cạnh $AB$, $AC$ và $BC$.
+	\begin{enumerate}[a)]
+		\item Tìm các hiệu sau $\overrightarrow{AM}-\overrightarrow{AN}$; $\overrightarrow{MN}-\overrightarrow{NC}$ và $\overrightarrow{MN}-\overrightarrow{PN}$
+		\item Phân tích vectơ $\overrightarrow{AM}$ theo hai vectơ $\overrightarrow{MN}$ và $\overrightarrow{MP}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C4B8_image1027.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo quy tắc ba điểm, thì $\overrightarrow{AM}-\overrightarrow{AN}=\overrightarrow{NM}$.\\
+				Vì $MP$ là đường trung bình của tam giác $ABC$ và $\overrightarrow{MP}$ cùng hướng với $\overrightarrow{NC}$ nên ta có $\overrightarrow{NC}=\overrightarrow{MP}$\\
+				Do vậy: $\overrightarrow{MN}-\overrightarrow{NC}=\overrightarrow{MN}-\overrightarrow{MP}=\overrightarrow{PN}$. Vì $-\overrightarrow{PN}=\overrightarrow{NP}$ nên $\overrightarrow{MN}-\overrightarrow{PN}=\overrightarrow{MN}+\overrightarrow{NP}=\overrightarrow{MP}$.
+			\item Ta có $\overrightarrow{AM}=\overrightarrow{NP}$ nên có phân tích sau $\overrightarrow{AM}=\overrightarrow{NP}=\overrightarrow{MP}-\overrightarrow{MN}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W070-TL
+	Cho tam giác $ABC$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $BC$, $CA$, $AB$. Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$, với $O$ là điểm bất kì.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.9cm]{images/C4B8_image1048.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Vì $PN$, $MN$ là đường trung bình của tam giác $ABC$ nên $PN\ //\ BM$, $MN\ //\ BP$ suy ra tứ giác $BMNP$ là hình bình hành $\Rightarrow\overrightarrow{BM}=\overrightarrow{PN}$ và $N$ là trung điểm của $AC\Rightarrow\overrightarrow{CN}=\overrightarrow{NA}$.\\
+				Do đó theo quy tắc ba điểm ta có: $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\left(\overrightarrow{PN}+\overrightarrow{NA}\right)+\overrightarrow{AP}$ $=\overrightarrow{PA}+\overrightarrow{AP}=\overrightarrow{0}$.
+			\item Theo quy tắc ba điểm ta có:\\
+				$\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\left(\overrightarrow{OP}+\overrightarrow{PA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MB}\right)+\left(\overrightarrow{ON}+\overrightarrow{NC}\right)$ $=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)+\overrightarrow{PA}+\overrightarrow{MB}+\overrightarrow{NC}$ $=\left(\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}\right)-\left(\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}\right)$\\
+				Theo câu a) $\overrightarrow{BM}+\overrightarrow{CN}+\overrightarrow{AP}=\overrightarrow{0}$ ta suy ra $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}+\overrightarrow{OP}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W071-TL
+	Cho tam giác $ABC$ đều, cạnh $a$. Gọi $M$ là trung điểm của $BC$ và $G$ là trọng tâm của tam giác $ABC$. Tính $\left|\overrightarrow{BG}+\overrightarrow{AB}\right|$ và $\left|\overrightarrow{BA}-\overrightarrow{AC}\right|$ theo $a$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.2cm]{images/C4B8_image1074.png}
+		\end{center}
+		Tính $\left|\overrightarrow{BG}+\overrightarrow{AB}\right|$ ta có: $\overrightarrow{BG}+\overrightarrow{AB}=\overrightarrow{BG}-\overrightarrow{BA}=\overrightarrow{AG}$
+		\[\Rightarrow\left|\overrightarrow{BG}+\overrightarrow{AB}\right|=\left|\overrightarrow{AG}\right|=\dfrac{2}{3}AM=\dfrac{2}{3}\dfrac{a\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{3}.\]
+		Tính $\left|\overrightarrow{BA}-\overrightarrow{AC}\right|$ ta vẽ hình bình hành $BAEF$.\\
+		$\overrightarrow{BA}-\overrightarrow{AC}=\overrightarrow{BA}+\overrightarrow{CA}=\overrightarrow{BA}+\overrightarrow{BF}=\overrightarrow{BE}$ $\Rightarrow\left|\overrightarrow{BA}-\overrightarrow{AC}\right|=\left|\overrightarrow{BE}\right|=BE=2AM=2\cdot\dfrac{a\sqrt{3}}{2}=a\sqrt{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W072-TL
+	Cho tam giác $ABC$ đều cạnh $a$ có $AH$ là đường cao. Tính $\left|\overrightarrow{AC}+\overrightarrow{AH}\right|$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B8_image1086.png}
+		\end{center}
+		Tam giác $\Delta ABC$ đều cạnh $a$ có $AH$ là trung tuyến $\Rightarrow HB=HC=\dfrac{a}{2}$\\
+		Đường cao: $AH=\sqrt{AB^{2}-HB^{2}}=\dfrac{a\sqrt{3}}{2}$.\\
+		Gọi $D$ là điểm sao cho $ACDH$ là hình bình hành ta có: $\overrightarrow{AC}+\overrightarrow{AH}=\overrightarrow{AD}$\\
+		$\Rightarrow\left|\overrightarrow{AC}+\overrightarrow{AH}\right|=\left|\overrightarrow{AD}\right|=AD$. Gọi $E=AD\cap CH$ thì $AD=2AE$.\\
+		Xét tam giác $AHE$ vuông tại $H$ có: $AE=\sqrt{AH^{2}+EH^{2}}=\dfrac{a\sqrt{13}}{4}$ nên $AD=2AE=\dfrac{a\sqrt{13}}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W073-TL
+	Cho tam giác $ABC$, biết $AB=a,AC=2a$ và $\widehat{BAC}=120^\circ$. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.5cm]{images/C4B8_image1106.png}
+		\end{center}
+		Xét tam giác $ABC$ ta có: $BC^{2}=AB^{2}+AC^{2}-2AB\cdot AC\cos A=7a^{2}$.\\
+		Gọi $M$ là trung điểm cạnh $BC$, ta có: $AM^{2}=\dfrac{2\left(AB^{2}+AC^{2}\right)-BC^{2}}{4}=\dfrac{3a^{2}}{4}\Rightarrow AM=\dfrac{a\sqrt{3}}{2}$.\\
+		Mặt khác, gọi $D$ là điểm sao cho tứ giác $ABDC$ là hình bình hành.\\
+		Ta có $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}\Rightarrow\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|\overrightarrow{AD}\right|=AD=2AM=a\sqrt{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W074-TL
+	Cho hình vuông $ABCD$ tâm $O$ cạnh $3a$. Gọi $M$ là trung điểm của $AB$, $N$ là điểm đối xứng với $C$ qua $D$. Tính $\left|\overrightarrow{DC}+\overrightarrow{DM}\right|$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.7cm]{images/C4B8_image1124.png}
+		\end{center}
+		Ta thấy: $\overrightarrow{DC}+\overrightarrow{DM}=\overrightarrow{ND}+\overrightarrow{DM}=\overrightarrow{NM}$\\
+		Qua $N$ kẻ đường thẳng song song với $AD$ cắt $AB$ tại $P$.\\
+		Khi đó tứ giác $ADNP$ là hình vuông và $PM=PA+AM=3a+\dfrac{3a}{2}=\dfrac{9a}{2}$\\
+		Áp dụng định lý Pytago trong tam giác vuông $NPM$ ta có:\\
+		$MN^{2}=NP^{2}+PM^{2}=(3a)^{2}+\left(\dfrac{9a}{2}\right)^{2}=\dfrac{117a^{2}}{4}\Rightarrow MN=\dfrac{3a\sqrt{13}}{2}$ suy ra $\left|\overrightarrow{NM}\right|=MN=\dfrac{3a\sqrt{13}}{2}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W075-TL
+	Cho hình thoi $ABCD$ cạnh $a$ có $\widehat{BAD}=60^\circ$. Gọi $O$ là giao điểm hai đường chéo. Biểu diễn các lực $\overrightarrow{F_{1}}=\overrightarrow{AB,}\overrightarrow{F_{2}}=\overrightarrow{AD,}\overrightarrow{F_{3}}$ cùng tác động vào một vật đặt tại điểm $A$ và ở trạng thái cân bằng biết $\left|\overrightarrow{F_{1}}\right|=\left|\overrightarrow{F_{2}}\right|=2\sqrt{3}N$. Tính độ lớn của lực $\overrightarrow{F_{3}}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=11.4cm]{images/C4B8_image1143.png}
+		\end{center}
+		Ta có tam giác $ABD$ đều $AC=2AO=2\cdot\dfrac{AB\sqrt{3}}{2}=6$\\
+		Do $A$ ở vị trí cân bằng nên hai lực $\overrightarrow{F}$ và $\overrightarrow{F_{3}}$ có cùng cường độ và ngược hướng tức là các vectơ $\overrightarrow{AC}$ và $\overrightarrow{AD}$ đối nhau. Vậy cường độ lực $\overrightarrow{F_{3}}$ bằng $\left|\overrightarrow{F_{3}}\right|=\left|\overrightarrow{F}\right|=AE=6N$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W076-TL
+	Một khúc sông rộng $200\ \mathrm{m}$. Một chiếc thuyền chèo qua sông với vận tốc chèo $15\ \mathrm{km/h}$ theo phương vuông góc với bờ sông. Biết rằng vận tốc nước chảy là $3\ \mathrm{km/h}$. Một lần khác thuyền muốn đến bờ bên kia tại điểm cách điểm đến theo phương vuông góc một khoảng bằng $50\ \mathrm{m}$. Tính vận tốc chèo của thuyền (biết rằng vận tốc dòng nước không đổi)
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.8cm]{images/C4B8_image1156.png}
+		\end{center}
+		Gọi $C$ là điểm đến của thuyền theo phương vuông góc và $D$ là điểm đến của thuyền.\\
+		Ta có: $\tan\widehat{DAB}=\dfrac{DB}{AB}=\dfrac{200}{50}=4$.\\
+		Vectơ vận tốc dòng nước cùng hướng $\overrightarrow{AB}$ và vectơ vận tốc thuyền cùng hướng $\overrightarrow{AC}$.\\
+		Suy ra vận tốc chèo của thuyền là $v=3\cdot\tan\widehat{DAB}=3\cdot4=12\ (\text{km/h})$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W077-TL
+	Cho tam giác vuông cân $ABC$ với $AB=AC=a$. Tính độ dài vectơ $\overrightarrow{v}=\dfrac{11}{4}\overrightarrow{AB}-\dfrac{3}{7}\overrightarrow{AC}$.
+	\loigiai{
+		Dựng các vectơ $\left\{\begin{aligned}&\overrightarrow{AD}=\dfrac{11}{4}\overrightarrow{AB}\\&\overrightarrow{AE}=\dfrac{3}{7}\overrightarrow{AC}\end{aligned}\right.\Rightarrow\left\{\begin{aligned}&AD=\dfrac{11}{4}a\\&AE=\dfrac{3}{7}a\end{aligned}\right.$.\\
+		Ta có $\left|\overrightarrow{v}\right|=\left|\dfrac{11}{4}\overrightarrow{AB}-\dfrac{3}{7}\overrightarrow{AC}\right|=\left|\overrightarrow{AD}-\overrightarrow{AE}\right|=\left|\overrightarrow{ED}\right|=ED$.\\
+		Tam giác vuông tại $A$, theo định lý Pytago ta có:
+		\[ED=\sqrt{AD^{2}+AE^{2}}=\sqrt{\dfrac{121}{16}a^{2}+\dfrac{9}{49}a^{2}}=\dfrac{\sqrt{6073}}{28}a.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W078-TL
+	\nguon{TRƯỜNG THPT AN PHƯỚC-HK 1-NĂM 26-26 SỞ KHÀNH HÒA}
+	Cho ba lưc $\overrightarrow{F}_{1}=\overrightarrow{OA},\overrightarrow{F}_{2}=\overrightarrow{OB}$ và $\overrightarrow{F}_{3}=\overrightarrow{OC}$ cùng tác động vào một vật tại điểm $O$ và vật đứng yên. Cho biết cường độ của $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$ đều là $120N$ và góc $\widehat{AOB}=120^\circ$. Xác định cường độ và hướng của lực $\overrightarrow{F}_{3}$.
+	\begin{center}
+	\includegraphics[width=7.5cm]{images/C4B8_image1177.png}
+	\end{center}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.3cm]{images/C4B8_image1178.png}
+		\end{center}
+		Dựng hình bình hành $OADB$ (hình 40), ta có $\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OD}$.\\
+		Vì vật đứng yên nên $\overrightarrow{F}_{1}+\overrightarrow{F}_{2}+\overrightarrow{F_{3}}=\overrightarrow{0}\Rightarrow\overrightarrow{F}_{3}=-\left(\overrightarrow{F}_{1}+\overrightarrow{F_{2}}\right)$.\\
+		hướng của lực $\overrightarrow{F}_{3}$ ngược hướng với tổng hợp hai lực $\overrightarrow{F}_{1},\overrightarrow{F_{2}}$.\\
+		Xét Hình bình hành $OADB$ có $OA=OB$ nên là hình thoi.\\
+		Suy ra $\widehat{AOD}=\dfrac{1}{2}\widehat{AOB}=60^\circ$ nên tam giác $AOD$ là tam giác đều, do đó $OD=OA$.\\
+		Vì $\overrightarrow{F}_{3}=-\left(\overrightarrow{F}_{1}+\overrightarrow{F_{2}}\right)\Leftrightarrow\left|\overrightarrow{OC}\right|=\left|-\left(\overrightarrow{OA}+\overrightarrow{OB}\right)\right|=\left|\overrightarrow{OD}\right|=\left|\overrightarrow{OA}\right|=\left|\overrightarrow{OA}\right|=\left|\overrightarrow{F_{1}}\right|$\\
+		Vậy cường độ của lực $\overrightarrow{F}_{3}$ bằng cường độ của lực $\overrightarrow{F_{1}}$ và bằng $120N$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B8-W079-TL
+	\nguon{TRƯỜNG THPT AN PHƯỚC-HK 1-NĂM 26-26 SỞ KHÀNH HÒA}
+	Một chất điểm $A$ chịu tác dụng của ba lực $\overrightarrow{F}_{1};\overrightarrow{F}_{2};\overrightarrow{F}_{3}$ như hình vẽ. Biết chất điểm $A$ đang ở trạng thái cân bằng (như hình vẽ dưới); lực $\overrightarrow{F}_{1}$ có độ lớn $12N$.\\
+	Độ lớn của các lực $\overrightarrow{F}_{3}$ bằng bao nhiêu Niutơn (kết quả làm tròn đến hàng phần mười)?
+	\begin{center}
+	\includegraphics[width=5.1cm]{images/C4B8_image1196.png}
+	\end{center}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.8cm]{images/C4B8_image1197.png}
+		\end{center}
+		Đặt $\overrightarrow{F}_{1}=\overrightarrow{AB},\overrightarrow{F_{2}}=\overrightarrow{AD},\overrightarrow{F_{3}}=\overrightarrow{AE}$. Vẽ hình chữ nhật $ABCD$. Từ giả thiết:\\
+		$\overrightarrow{F}_{1}+\overrightarrow{F_{2}}+\overrightarrow{F_{3}}=\overrightarrow{0}$ (vật ở trạng tháng cân bằng)
+		\[\Leftrightarrow\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}=\overrightarrow{0}\Leftrightarrow\overrightarrow{AC}=-\overrightarrow{AE}\cdot\Leftrightarrow\left|\overrightarrow{AC}\right|=\left|-\overrightarrow{AE}\right|=\left|\overrightarrow{F_{3}}\right|\]
+		Ta có $AB=12,\widehat{CAD}=180^\circ-120^\circ=60^\circ$ $\Rightarrow\widehat{BAC\ }=30^\circ$.\\
+		Tam giác $ABC$ vuông tại $B$ nên:
+		\[\cos\widehat{BAC\ }=\dfrac{AB}{AC}\Rightarrow AC=\dfrac{AB}{\cos\widehat{BAC\ }}=\dfrac{12}{\cos30^\circ}=8\sqrt{3}.\]
+		Do vậy $\left|\overrightarrow{F_{3}}\right|=|\overrightarrow{AE}|=AC=8\sqrt{3}\approx13{,}9\ \mathrm{N}$.
+	}
+\end{bt}

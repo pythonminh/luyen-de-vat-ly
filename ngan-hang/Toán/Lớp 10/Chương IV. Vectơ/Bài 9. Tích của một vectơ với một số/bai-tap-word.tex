@@ -1,0 +1,1601 @@
+% Môn: Toán
+% Lớp: 10
+% Chương: Chương IV. Vectơ
+% Bài: Bài 9. Tích của một vectơ với một số
+% Số câu: 85
+% Nguồn: bộ bài tập Word Toán 10 (đã chuẩn hóa)
+
+\dangbt{Dạng 1. Dựng và tính độ dài vectơ chứa tích một vectơ với một số}
+
+\begin{bt}
+	% ID: T10C4B9-W001-TL
+	Cho đoạn thẳng $AB$ và điểm $M$ nằm trên đoạn thẳng $AB$ sao cho $AM=\dfrac{1}{5}AB$. Tìm $k$ trong các đẳng thức sau:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AM}=k\overrightarrow{AB}$
+		\item $\overrightarrow{MA}=k\overrightarrow{MB}$
+		\item $\overrightarrow{MA}=k\overrightarrow{AB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=10.6cm]{images/C4B9_image56.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item $\overrightarrow{AM}=k\overrightarrow{AB}$\\
+				Vì $\overrightarrow{AM}$ và $\overrightarrow{AB}$ cùng hướng và $AM=\dfrac{1}{5}AB$ nên $\overrightarrow{AM}=\dfrac{1}{5}\overrightarrow{AB}\Rightarrow k=\dfrac{1}{5}$.
+			\item $\overrightarrow{MA}=k\overrightarrow{MB}$\\
+				Vì $\overrightarrow{MA}$ và $\overrightarrow{MB}$ ngược hướng và $MA=\dfrac{1}{4}MB$ nên $\overrightarrow{MA}=-\dfrac{1}{4}\overrightarrow{MB}\Rightarrow k=-\dfrac{1}{4}$.
+			\item $\overrightarrow{MA}=k\overrightarrow{AB}$\\
+				Vì $\overrightarrow{MA}$ và $\overrightarrow{AB}$ ngược hướng và $MA=\dfrac{1}{5}AB$ nên $\overrightarrow{MA}=-\dfrac{1}{5}\overrightarrow{AB}\Rightarrow k=-\dfrac{1}{5}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W002-TL
+	Cho tam giác $ABC$.
+	\begin{enumerate}[a)]
+		\item Tìm điểm $K$ sao cho $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{CB}$
+		\item Tìm điểm $M$ sao cho $\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.5cm]{images/C4B9_image77.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Tìm điểm $K$ sao cho $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{CB}$\\
+				Ta có: $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{CB}\Leftrightarrow\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{KB}-\overrightarrow{KC}\Leftrightarrow\overrightarrow{KA}+\overrightarrow{KB}+\overrightarrow{KC}=\overrightarrow{0}$\\
+				$\Rightarrow K$ là trọng tâm của tam giác $ABC$.
+			\item Tìm điểm $M$ sao cho $\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}$\\
+				Gọi $I$ là trung điểm của $AB$.\\
+				Ta có: $\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow2\overrightarrow{MI}+2\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MI}+\overrightarrow{MC}=\overrightarrow{0}$\\
+				$\Rightarrow M$ là trung điểm của $IC$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W003-TL
+	Cho tam giác đều $ABC$ cạnh $a$. điểm $M$ là trung điểm $BC$. Dựng các vectơ sau và tính độ dài của chúng.
+	\begin{enumerate}[a)]
+		\item $\dfrac{1}{2}\overrightarrow{CB}+\overrightarrow{MA}$
+		\item $\overrightarrow{BA}-\dfrac{1}{2}\overrightarrow{BC}$
+		\item $\dfrac{1}{2}\overrightarrow{AB}+2\overrightarrow{AC}$
+		\item $\dfrac{3}{4}\overrightarrow{MA}-2{,}5\overrightarrow{MB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.7cm]{images/C4B9_image98_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Do $\dfrac{1}{2}\overrightarrow{CB}=\overrightarrow{CM}$ suy ra theo quy tắc ba điểm ta có
+				\[\dfrac{1}{2}\overrightarrow{CB}+\overrightarrow{MA}=\overrightarrow{CM}+\overrightarrow{MA}=\overrightarrow{CA}\]
+				Vậy $\left|\dfrac{1}{2}\overrightarrow{CB}+\overrightarrow{MA}\right|=CA=a$
+			\item Vì $\dfrac{1}{2}\overrightarrow{BC}=\overrightarrow{BM}$ nên theo quy tắc trừ ta có $\overrightarrow{BA}-\dfrac{1}{2}\overrightarrow{BC}=\overrightarrow{BA}-\overrightarrow{BM}=\overrightarrow{MA}$\\
+				Theo định lí Pitago ta có
+				\[MA=\sqrt{AB^{2}-BM^{2}}=\sqrt{a^{2}-\left(\dfrac{a}{2}\right)^{2}}=\dfrac{a\sqrt{3}}{2}\]
+				Vậy $\left|\overrightarrow{BA}-\dfrac{1}{2}\overrightarrow{BC}\right|=MA=\dfrac{a\sqrt{3}}{2}$
+			\item Gọi $N$ là trung điểm $AB$, $Q$ là điểm đối xứng của $A$ qua $C$ và $P$ là đỉnh của hình bình hành $AQPN$.\\
+				Khi đó ta có $\dfrac{1}{2}\overrightarrow{AB}=\overrightarrow{AN},2\overrightarrow{AC}=\overrightarrow{AQ}$ suy ra theo quy tắc hình bình hành ta có $\dfrac{1}{2}\overrightarrow{AB}+2\overrightarrow{AC}=\overrightarrow{AN}+\overrightarrow{AQ}=\overrightarrow{AP}$\\
+				Gọi $L$ là hình chiếu của $A$ lên $PN$\\
+				Vì $MN//AC\Rightarrow\widehat{ANL}=\widehat{MNB}=\widehat{CAB}=60^\circ$\\
+				Xét tam giác vuông $ANL$ ta có $\sin\widehat{ANL}=\dfrac{AL}{AN}\Rightarrow AL=AN\cdot\sin\widehat{ANL}=\dfrac{a}{2}\sin60^\circ=\dfrac{a\sqrt{3}}{4}$
+				\[\cos\widehat{ANL}=\dfrac{NL}{AN}\Rightarrow NL=AN\cdot\cos\widehat{ANL}=\dfrac{a}{2}\cos60^\circ=\dfrac{a}{4}\]
+				Ta lại có $AQ=PN\Rightarrow PL=PN+NL=AQ+NL=2a+\dfrac{a}{4}=\dfrac{9a}{4}$\\
+				Áp dụng định lí Pitago trong tam giác $ALP$ ta có
+				\[AP^{2}=AL^{2}+PL^{2}=\dfrac{3a^{2}}{16}+\dfrac{81a^{2}}{16}=\dfrac{21a^{2}}{4}\Rightarrow AP=\dfrac{a\sqrt{21}}{2}\]
+				Vậy $\left|\dfrac{1}{2}\overrightarrow{AB}+2\overrightarrow{AC}\right|=AP=\dfrac{a\sqrt{21}}{2}$
+			\item Gọi $K$ là điểm nằm trên đoạn $AM$ sao cho $MK=\dfrac{3}{4}MA$, $H$ thuộc tia $MB$ sao cho $MH=2{,}5MB$.\\
+				Khi đó $\dfrac{3}{4}\overrightarrow{MA}=\overrightarrow{MK},2,5\overrightarrow{MB}=\overrightarrow{MH}$\\
+				Do đó $\dfrac{3}{4}\overrightarrow{MA}-2{,}5\overrightarrow{MB}=\overrightarrow{MK}-\overrightarrow{MH}=\overrightarrow{HK}$\\
+				Ta có $MK=\dfrac{3}{4}AM=\dfrac{3}{4}\cdot\dfrac{a\sqrt{3}}{2}=\dfrac{3\sqrt{3}a}{8}$, $MH=2{,}5MB=2{,}5\cdot\dfrac{a}{2}=\dfrac{5a}{4}$\\
+				Áp dụng định lí Pitago cho tam tam giác vuông $KMH$ ta có
+				\[KH=\sqrt{MH^{2}+MK^{2}}=\sqrt{\dfrac{25a^{2}}{16}+\dfrac{27a^{2}}{64}}=\dfrac{a\sqrt{127}}{8}\]
+				Vậy $\left|\dfrac{3}{4}\overrightarrow{MA}-2{,}5\overrightarrow{MB}\right|=KH=\dfrac{a\sqrt{127}}{8}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W004-TL
+	Cho hình vuông $ABCD$ cạnh $a$.
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng $\overrightarrow{u}=4\overrightarrow{MA}-3\overrightarrow{MB}+\overrightarrow{MC}-2\overrightarrow{MD}$ không phụ thuộc vào vị trí điểm M.
+		\item Tính độ dài vectơ $\overrightarrow{u}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Gọi $O$ là tâm hình vuông.
+				\begin{center}
+				\includegraphics[width=4.2cm]{images/C4B9_image145_v.png}
+				\end{center}
+				Theo quy tắc ba điểm ta có
+				\[\begin{aligned}&\overrightarrow{u}=4\left(\overrightarrow{MO}+\overrightarrow{OA}\right)-3\left(\overrightarrow{MO}+\overrightarrow{OB}\right)+\left(\overrightarrow{MO}+\overrightarrow{OC}\right)-2\left(\overrightarrow{MO}+\overrightarrow{OD}\right)\\&=4\overrightarrow{OA}-3\overrightarrow{OB}+\overrightarrow{OC}-2\overrightarrow{OD}\end{aligned}\]
+				Mà $\overrightarrow{OD}=-\overrightarrow{OB},\overrightarrow{OC}=-\overrightarrow{OA}$ nên $\overrightarrow{u}=3\overrightarrow{OA}-\overrightarrow{OB}$\\
+				Suy ra $\overrightarrow{u}$ không phụ thuộc vào vị trí điểm M
+			\item Lấy điểm $A'$ trên tia $OA$ sao cho $OA'=3OA$ khi đó\\
+				$\overrightarrow{OA'}=3\overrightarrow{OA}$ do đó $\overrightarrow{u}=\overrightarrow{OA'}-\overrightarrow{OB}=\overrightarrow{BA'}$\\
+				Mặt khác $BA'=\sqrt{OB^{2}+OA'^{2}}=\sqrt{OB^{2}+9OA^{2}}=a\sqrt{5}$\\
+				Suy ra $\left|\overrightarrow{u}\right|=a\sqrt{5}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 2. Chứng minh đẳng thức vectơ}
+
+\begin{bt}
+	% ID: T10C4B9-W005-TL
+	Cho tam giác $ABC$. Gọi $M$ là một điểm trên cạnh $BC$ sao cho $MB=2MC$. Chứng minh rằng: $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.4cm]{images/C4B9_image175.png}
+		\end{center}
+		Ta có: $\overrightarrow{AM}=\overrightarrow{AC}+\overrightarrow{CM}=\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{BC}=\overrightarrow{AC}-\dfrac{1}{3}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$ (đpcm).
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W006-TL
+	Cho tứ giác $ABCD$. Gọi I, J lần lượt là trung điểm của AB và CD, O là trung điểm của IJ .Chứng minh rằng:
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{AC}+\overrightarrow{BD}=2\overrightarrow{IJ}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$
+		\item $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MO}$ với M là điểm bất kì
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B9_image181_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo quy tắc ba điểm ta có
+				\[\overrightarrow{AC}=\overrightarrow{AI}+\overrightarrow{IJ}=\overrightarrow{AI}+\overrightarrow{IJ}+\overrightarrow{JC}\]
+				Tương tự $\overrightarrow{BD}=\overrightarrow{BI}+\overrightarrow{IJ}+\overrightarrow{JD}$\\
+				Mà I, J lần lượt là trung điểm của AB và CD nên $\overrightarrow{AI}+\overrightarrow{BI}=\overrightarrow{0},\overrightarrow{JC}+\overrightarrow{JD}=\overrightarrow{0}$\\
+				Vậy $\overrightarrow{AC}+\overrightarrow{BD}=\left(\overrightarrow{AI}+\overrightarrow{BI}\right)+\left(\overrightarrow{JC}+\overrightarrow{JD}\right)+2\overrightarrow{IJ}=2\overrightarrow{IJ}$ đpcm
+			\item Theo hệ thức trung điểm ta có $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{OI},\overrightarrow{OC}+\overrightarrow{OD}=2\overrightarrow{OJ}$\\
+				Mặt khác O là trung điểm IJ nên $\overrightarrow{OI}+\overrightarrow{OJ}=\overrightarrow{0}$\\
+				Suy ra $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=2\left(\overrightarrow{OI}+\overrightarrow{OJ}\right)=\overrightarrow{0}$ đpcm
+			\item Theo câu b ta có $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$ do đó với mọi điểm M thì
+				\[\begin{aligned}&\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}\\&\Leftrightarrow\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)+\left(\overrightarrow{OM}+\overrightarrow{MA}\right)=\overrightarrow{0}\end{aligned}\]
+				$\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MO}$ đpcm
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W007-TL
+	Cho tam giác $ABC$ có trực tâm H, trọng tâm G và tâm đường tròn ngoại tiếp O. Chứng minh rằng
+	\begin{center}
+	\includegraphics[width=5.6cm]{images/C4B9_image194_v.png}
+	\end{center}
+	\begin{enumerate}[a)]
+		\item $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$
+		\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$
+		\item $\overrightarrow{GH}+2\overrightarrow{GO}=\overrightarrow{0}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Dễ thấy $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$ nếu tam giác $ABC$ vuông\\
+				Nếu tam giác $ABC$ không vuông gọi D là điểm đối xứng của A qua O khi đó\\
+				$BH//DC$ (vì cùng vuông góc với AC)\\
+				$BD//CH$ (vì cùng vuông góc với AB)\\
+				Suy ra $BDCH$ là hình bình hành, do đó theo quy tắc hình bình hành thì $\overrightarrow{HB}+\overrightarrow{HC}=\overrightarrow{HD}$ (1)\\
+				Mặt khác vì O là trung điểm của AD nên $\overrightarrow{HA}+\overrightarrow{HD}=2\overrightarrow{HO}$ (2)\\
+				Từ (1) và (2) suy ra $\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}$
+			\item Theo câu a) ta có
+				\[\begin{aligned}&\overrightarrow{HA}+\overrightarrow{HB}+\overrightarrow{HC}=2\overrightarrow{HO}\\&\Leftrightarrow\left(\overrightarrow{HO}+\overrightarrow{OA}\right)+\left(\overrightarrow{HO}+\overrightarrow{OB}\right)+\left(\overrightarrow{HO}+\overrightarrow{OC}\right)=2\overrightarrow{HO}\end{aligned}\]
+				$\Leftrightarrow\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$ đpcm
+			\item Vì G là trọng tâm tam giác $ABC$ nên $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=3\overrightarrow{OG}$\\
+				Mặt khác theo câu b) ta có $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OH}$\\
+				Suy ra $\overrightarrow{OH}=3\overrightarrow{OG}\Leftrightarrow\left(\overrightarrow{OG}+\overrightarrow{GH}\right)-3\overrightarrow{OG}=\overrightarrow{0}\Leftrightarrow\overrightarrow{GH}+2\overrightarrow{GO}=\overrightarrow{0}$
+		\end{enumerate}
+	}
+\end{bt}
+
+\dangbt{Dạng 3. Phân tích một vectơ theo hai vectơ không cùng phương}
+
+\begin{bt}
+	% ID: T10C4B9-W008-TL
+	Cho tam giác $ABC$. Đặt $\overrightarrow{a}=\overrightarrow{AB},\overrightarrow{b}=\overrightarrow{AC}$.
+	\begin{enumerate}[a)]
+		\item Hãy dựng các điểm M, N thỏa mãn: $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB},\overrightarrow{CN}=2\overrightarrow{BC}$
+		\item Hãy phân tích $\overrightarrow{CM},\overrightarrow{AN},\overrightarrow{MN}$ qua các véc tơ $\overrightarrow{a}$ và $\overrightarrow{b}$.
+		\item Gọi I là điểm thỏa: $\overrightarrow{MI}=\overrightarrow{CM}$. Chứng minh $I,A,N$ thẳng hàng
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.2cm]{images/C4B9_image241_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Vì $\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}$ suy ra M thuộc cạnh AB và $AM=\dfrac{1}{3}AB$; $\overrightarrow{CN}=2\overrightarrow{BC}$, suy ra N thuộc tia BC và $CN=2BC$.
+			\item Ta có: $\overrightarrow{CM}=\overrightarrow{CA}+\overrightarrow{AM}=-\overrightarrow{AC}+\dfrac{1}{3}\overrightarrow{AB}=\dfrac{1}{3}\overrightarrow{a}-\overrightarrow{b}$
+				\[\overrightarrow{AN}=\overrightarrow{AB}+\overrightarrow{BN}=\overrightarrow{AB}+3\overrightarrow{BC}=\overrightarrow{AB}+3(\overrightarrow{AC}-\overrightarrow{AB})=-2\overrightarrow{a}+3\overrightarrow{b}\]
+				\[\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AN}=-\dfrac{1}{3}\overrightarrow{a}-2\overrightarrow{a}+3\overrightarrow{b}=-\dfrac{7}{3}\overrightarrow{a}+3\overrightarrow{b}.\]
+			\item Ta có: $\overrightarrow{AI}=\overrightarrow{AM}+\overrightarrow{MI}=\dfrac{1}{3}\overrightarrow{AB}+\overrightarrow{CM}=\dfrac{1}{3}\overrightarrow{a}+\dfrac{1}{3}\overrightarrow{a}-\overrightarrow{b}=-\dfrac{1}{3}(-2\overrightarrow{a}+3\overrightarrow{b})$\\
+				$\Rightarrow\overrightarrow{AI}=-\dfrac{1}{3}\overrightarrow{AN}\Rightarrow$ A, I, N thẳng hàng.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W009-TL
+	Cho tam giác $ABC$, trên cạnh BC lấy M sao cho $BM=3CM$, trên đoạn AM lấy N sao cho $2AN=5MN$. G là trọng tâm tam giác $ABC$.
+	\begin{enumerate}[a)]
+		\item Phân tích các vectơ $\overrightarrow{AM},\overrightarrow{BN}$ qua các véc tơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$
+		\item Phân tích các vectơ $\overrightarrow{GC},\overrightarrow{MN}$ qua các véc tơ $\overrightarrow{GA}$ và $\overrightarrow{GB}$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B9_image262_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Theo giả thiết ta có: $\overrightarrow{BM}=\dfrac{3}{4}\overrightarrow{BC}$ và $\overrightarrow{AN}=\dfrac{5}{7}\overrightarrow{AM}$ suy ra $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{BC}$
+				\[=\overrightarrow{AB}+\dfrac{3}{4}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\]
+				\[\overrightarrow{BN}=\overrightarrow{BA}+\overrightarrow{AN}=-\overrightarrow{AB}+\dfrac{5}{7}\overrightarrow{AM}\]
+				\[=-\overrightarrow{AB}+\dfrac{5}{7}\left(\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\right)=-\dfrac{23}{28}\overrightarrow{AB}+\dfrac{15}{28}\overrightarrow{AC}\]
+			\item Vì G là trọng tâm tam giác $ABC$ nên $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$ suy ra $\overrightarrow{GC}=-\overrightarrow{GA}-\overrightarrow{GB}$\\
+				Ta có $\overrightarrow{MN}=-\dfrac{2}{7}\overrightarrow{AM}=-\dfrac{2}{7}\left(\dfrac{1}{4}\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\right)$
+				\[=-\dfrac{1}{14}\left(\overrightarrow{GB}-\overrightarrow{GA}\right)-\dfrac{3}{14}\left(\overrightarrow{GC}-\overrightarrow{GA}\right)\]
+				\[\begin{aligned}&=-\dfrac{1}{14}\left(\overrightarrow{GB}-\overrightarrow{GA}\right)-\dfrac{3}{14}\left(-\overrightarrow{GA}-\overrightarrow{GB}-\overrightarrow{GA}\right)\\&=\dfrac{1}{2}\overrightarrow{GA}+\dfrac{1}{7}\overrightarrow{GB}\end{aligned}\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W010-TL
+	Cho hình bình hành $ABCD$. Gọi M, N lần lượt là hai điểm nằm trên hai cạnh AB và CD sao cho $AB=3AM,CD=2CN$ và G là trọng tâm tam giác $MNB$. Phân tích các vectơ $\overrightarrow{AN},\overrightarrow{MN},\overrightarrow{AG}$ qua các véc tơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B9_image282_v.png}
+		\end{center}
+		Ta có: $\overrightarrow{AN}=\overrightarrow{AC}+\overrightarrow{CN}=\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}$
+		\[\begin{aligned}&\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AN}=-\dfrac{1}{3}\overrightarrow{AB}+\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}\\&=-\dfrac{5}{6}\overrightarrow{AB}+\overrightarrow{AC}\end{aligned}\]
+		Vì G là trọng tâm tam giác $MNB$ nên
+		\[3\overrightarrow{AG}=\overrightarrow{AM}+\overrightarrow{AN}+\overrightarrow{AB}=\dfrac{1}{3}\overrightarrow{AB}+\left(\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}\right)+\overrightarrow{AB}=\dfrac{5}{6}\overrightarrow{AB}+\overrightarrow{AC}\]
+		Suy ra $\overrightarrow{AG}=\dfrac{5}{18}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$
+	}
+\end{bt}
+
+\dangbt{Dạng 4. Tìm tập hợp điểm thỏa mãn điều kiện vectơ cho trước}
+
+\begin{bt}
+	% ID: T10C4B9-W011-TL
+	Cho tam giác $ABC$
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng tồn tại duy nhất điểm I thỏa mãn: $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\overrightarrow{0}$.
+		\item Tìm quỹ tích điểm M thỏa mãn: $\left|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}\right|=\left|\overrightarrow{MB}-\overrightarrow{MA}\right|$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có: $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow2\overrightarrow{IA}+3(\overrightarrow{IA}+\overrightarrow{AB})+4(\overrightarrow{IA}+\overrightarrow{AC})=\overrightarrow{0}$\\
+				$\Leftrightarrow9\overrightarrow{IA}=-3\overrightarrow{AB}-4\overrightarrow{AC}\Leftrightarrow\overrightarrow{IA}=-\dfrac{3\overrightarrow{AB}+4\overrightarrow{AC}}{9}\Rightarrow$ I tồn tại và duy nhất.
+			\item Với I là điểm được xác định ở câu a, ta có:\\
+				$2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}=9\overrightarrow{MI}+(2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC})=9\overrightarrow{MI}$ và $\overrightarrow{MB}-\overrightarrow{MA}=\overrightarrow{AB}$ nên
+				\[|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}|=|\overrightarrow{MB}-\overrightarrow{MA}|\Leftrightarrow|9\overrightarrow{MI}|=|\overrightarrow{AB}|\Leftrightarrow MI=\dfrac{AB}{9}\]
+				Vậy quỹ tích của M là đường tròn tâm I bán kính $\dfrac{AB}{9}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W012-TL
+	Cho tam giác $ABC$. Tìm tập hợp các điểm M thoả mãn điều kiện sau:
+	\begin{enumerate}[a)]
+		\item $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+\overrightarrow{MC}\right|$
+		\item $\overrightarrow{MA}+\overrightarrow{MB}=k\left(\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}\right)$ với k là số thực thay đổi
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=4.6cm]{images/C4B9_image311_v.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Gọi E, F lần lượt là trung điểm của AB, AC suy ra\\
+				$\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{ME}$ và $\overrightarrow{MA}+\overrightarrow{MC}=2\overrightarrow{MF}$\\
+				Khi đó $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+\overrightarrow{MC}\right|$
+				\[\Leftrightarrow\left|2\overrightarrow{ME}\right|=\left|2\overrightarrow{MF}\right|\Leftrightarrow ME=MF\]
+				Vậy tập hợp các điểm M là đường trung trực của EF
+			\item Ta có $\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}=\overrightarrow{MA}+2\left(\overrightarrow{MA}+\overrightarrow{AB}\right)-3\left(\overrightarrow{MA}+\overrightarrow{AC}\right)$
+				\[=2\overrightarrow{AB}-3\overrightarrow{AC}=2\overrightarrow{AB}-2\overrightarrow{AH}=2\overrightarrow{HB}\]
+				Với H là điểm thỏa mãn $\overrightarrow{AH}=\dfrac{3}{2}\overrightarrow{AC}$\\
+				Suy ra $\overrightarrow{MA}+\overrightarrow{MB}=k\left(\overrightarrow{MA}+2\overrightarrow{MB}-3\overrightarrow{MC}\right)$
+				\[\Leftrightarrow2\overrightarrow{ME}=2k\overrightarrow{HB}\Leftrightarrow\overrightarrow{ME}=k\overrightarrow{HB}\]
+				Vậy tập hợp điểm M là đường thẳng đi qua E và song song với HB
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W013-TL
+	Cho tứ giác $ABCD$. Với số k tùy ý, lấy các điểm M và N sao cho $\overrightarrow{AM}=k\overrightarrow{AB},\overrightarrow{DN}=k\overrightarrow{DC}$. Tìm tập hợp các trung điểm I của đoạn thẳng MN khi k thay đổi.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C4B9_image324_v.png}
+		\end{center}
+		Gọi O, O' lần lượt là trung điểm của AD và BC, ta có\\
+		$\overrightarrow{AB}=\overrightarrow{AO}+\overrightarrow{OO'}+\overrightarrow{O'B}$ và $\overrightarrow{DC}=\overrightarrow{DO}+\overrightarrow{OO'}+\overrightarrow{O'C}$\\
+		Suy ra $\overrightarrow{AB}+\overrightarrow{DC}=2\overrightarrow{OO'}$\\
+		Tương tự vì O, I lần lượt là trung điểm của AD và MN nên
+		\[\overrightarrow{AM}+\overrightarrow{DN}=2\overrightarrow{OI}\]
+		Do đó $\overrightarrow{OI}=\dfrac{1}{2}\left(k\overrightarrow{AB}+k\overrightarrow{DC}\right)=k\overrightarrow{OO'}$\\
+		Vậy khi k thay đổi, tập hợp điểm I là đường thẳng OO'
+	}
+\end{bt}
+
+\dangbt{Dạng 5. Toán thực tế}
+
+\begin{bt}
+	% ID: T10C4B9-W014-TL
+	Máy bay $A$ bay với vận tốc $\overrightarrow{a}$, máy bay $B$ bay cùng hướng và có tốc độ chỉ bằng một nửa máy $A$. Biểu diễn vectơ vận tốc $\overrightarrow{b}$ của máy bay $B$ theo vectơ vận tốc $\overrightarrow{a}$ của máy bay $A$.
+	\loigiai{
+		Vectơ vận tốc của máy bay $B$ là: $\overrightarrow{b}=\dfrac{1}{2}\overrightarrow{a}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W015-TL
+	Một vật đồng chất được thả vào một cốc chất lỏng. Ở trạng thái cân bằng, vật chìm một nửa thể tích trong chất lỏng. Tìm mối liên hệ giữa trọng lực $\overrightarrow{P}$ của vật và lực đẩy Archimedes $\overrightarrow{F}$ mà chất lỏng tác động lên vật. Tính tỉ số giữa trọng lượng riêng của vật và của chất lỏng.
+	\loigiai{
+		Lực đẩy Archimedes $\overrightarrow{F_{A}}$ và trọng lực $\overrightarrow{P}$ đều tác động lên vật theo phương thẳng đứng, hai lực này ngược hướng. Do ở trạng thái cân bằng vật nổi (chìm một nửa), nên hai lực này có cường đọ bằng nhau.\\
+		Gọi $d$, d' tương ứng là trọng lượng riêng của vật và trọng lượng riêng của chất lỏng: gọi $V$ là thể tích của vật. Khi đó trọng lượng của vật bằng $P=|\overrightarrow{P}|=dV$. (1)\\
+		Lực đẩy Archimedes tác động lên vật có cường độ bằng $F_{A}=\left|\overrightarrow{F_{a}}\right|=d'\cdot\dfrac{V}{2}$. (2)\\
+		Từ (1) và $(2)$, để ý rằng $P=F_{A}$, suy ra $\dfrac{d}{d'}=2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W016-TL
+	\nguon{THPT CHUYÊN SƠN LA-HK 1- NĂM 25-26}
+	Một người đi xe máy từ Tây sang hướng Đông với vận tốc $40\ \mathrm{km/h}$ được biểu thị bởi vectơ $\overrightarrow{v_{1}}$ và một người khác đi xe máy từ hướng Đông sang hướng Tây với vận tốc $60\ \mathrm{km/h}$ được biểu thị bởi vectơ $\overrightarrow{v_{2}}$. Biết rằng $\overrightarrow{v_{2}}=-\dfrac{a}{b}\overrightarrow{v_{1}}\ \left(a,b\in\mathbb{N}^{*}\right),\dfrac{a}{b}$ là phân số tối giản. Tính giá trị biểu thức $2a+3b$.
+	\begin{center}
+	\includegraphics[width=7.5cm]{images/C4B9_image356.jpg}
+	\end{center}
+	\begin{center}
+	\includegraphics[width=13.8cm]{images/C4B9_image357.jpg}
+	\end{center}
+	\loigiai{
+		Ta có: $\overrightarrow{v_{2}}$ ngược hướng với $\overrightarrow{v_{1}}$ và có độ lớn bằng $\dfrac{60}{40}=\dfrac{3}{2}$ lần độ lớn vectơ $\overrightarrow{v_{1}}$.\\
+		Vì vậy $\overrightarrow{v_{2}}=-\dfrac{3}{2}\overrightarrow{v_{1}}\Rightarrow\left\{\begin{aligned}&a=3\\&b=2\end{aligned}\right.\Rightarrow2a+3b=12$.
+	}
+\end{bt}
+
+\dangbt{Bài tập sách giáo khoa}
+
+\begin{bt}
+	% ID: T10C4B9-W017-TL
+	Cho hình bình hành $ABCD$. Gọi $M$ là trung điểm của cạnh $BC$. Hãy biểu thị $\overrightarrow{AM}$ theo hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AD}$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C4B9_image369.png}
+		\end{center}
+		Từ $M$ kẻ đường thẳng song song với $AB$, cắt $AD$ tại $E$.\\
+		Khi đó tứ giác ABME là hình bình hành.\\
+		Do đó: $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{AE}$.
+		\begin{center}
+		\includegraphics[width=8.1cm]{images/C4B9_image375.png}
+		\end{center}
+		Dễ thấy: $AE=BM=\dfrac{1}{2}BC=\dfrac{1}{2}AD$
+		\[\begin{aligned}&\Rightarrow\overrightarrow{AE}=\dfrac{1}{2}\overrightarrow{AD}\Rightarrow\overrightarrow{AM}=\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}\\&\text{Vậy }\overrightarrow{AM}=\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}\end{aligned}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W018-TL
+	Cho tứ giác $ABCD$. Gọi $M,N$ tương ứng là trung điểm của các cạnh $AB,CD$. Chứng $\mathrm{minh}\overrightarrow{BC}+\overrightarrow{AD}=2\overrightarrow{MN}=\overrightarrow{AC}+\overrightarrow{BD}$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.3cm]{images/C4B9_image382.png}
+		\end{center}
+		Ta có:
+		\[\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AD}+\overrightarrow{DN}\]
+		Mặt khác: $\overrightarrow{MN}=\overrightarrow{MB}+\overrightarrow{BC}+\overrightarrow{CN}$
+		\[\Rightarrow2\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AD}+\overrightarrow{DN}+\overrightarrow{MB}+\overrightarrow{BC}+\overrightarrow{CN}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=(\overrightarrow{MA}+\overrightarrow{MB})+(\overrightarrow{DN}+\overrightarrow{CN})+\overrightarrow{BC}+\overrightarrow{AD}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=\overrightarrow{0}+\overrightarrow{0}+\overrightarrow{BC}+\overrightarrow{AD}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=\overrightarrow{BC}+\overrightarrow{AD}\]
+		Tương tự ta cũng có
+		\[\left\{\begin{aligned}&\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AC}+\overrightarrow{CN}\\&\overrightarrow{MN}=\overrightarrow{MB}+\overrightarrow{BD}+\overrightarrow{DN}\end{aligned}\right.\]
+		\[\Rightarrow2\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AC}+\overrightarrow{CN}+\overrightarrow{MB}+\overrightarrow{BD}+\overrightarrow{DN}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=(\overrightarrow{MA}+\overrightarrow{MB})+(\overrightarrow{CN}+\overrightarrow{DN})+\overrightarrow{AC}+\overrightarrow{BD}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=\overrightarrow{0}+\overrightarrow{0}+\overrightarrow{AC}+\overrightarrow{BD}\]
+		\[\Leftrightarrow2\overrightarrow{MN}=\overrightarrow{AC}+\overrightarrow{BD}\]
+		Vậy $\overrightarrow{BC}+\overrightarrow{AD}=2\overrightarrow{MN}=\overrightarrow{AC}+\overrightarrow{BD}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W019-TL
+	Cho hai điểm phân biệt $A$ và $B$.
+	\begin{enumerate}[a)]
+		\item Hãy xác định điểm $K$ sao cho $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{0}$.
+		\item Chứng minh rằng với mọi điểm $O$, ta có $\overrightarrow{OK}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Cách 1:\\
+				Ta có: $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{0}$
+				\[\Leftrightarrow\overrightarrow{KA}=-2\overrightarrow{KB}\]
+				Suy ra vecto $\overrightarrow{KA}$ và vecto $\overrightarrow{KB}$ cùng phương, ngược chiều và $KA=2\cdot KB$ $\Rightarrow K,A,B$ thẳng hàng, $K$ nằm giữa $A$ và $B$ thỏa mãn: $KA=2\cdot KB$\\
+				Cách 2:\\
+				Ta có: $\overrightarrow{KA}+2\overrightarrow{KB}=\overrightarrow{0}$
+				\[\Leftrightarrow(\overrightarrow{KB}+\overrightarrow{BA})+2\overrightarrow{KB}=\overrightarrow{0}\]
+				\[\Leftrightarrow3\cdot\overrightarrow{KB}+\overrightarrow{BA}=\overrightarrow{0}\]
+				\[\Leftrightarrow3\cdot\overrightarrow{KB}=\overrightarrow{AB}\]
+				\[\Leftrightarrow\overrightarrow{KB}=\dfrac{1}{3}\overrightarrow{AB}\]
+				Vậy K thuộc đoạn $AB$ sao cho $KB=\dfrac{1}{3}AB$.
+			\item $\begin{aligned}&\text{Để }\overrightarrow{OK}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}\Rightarrow\overrightarrow{OK}=\dfrac{1}{3}(\overrightarrow{OK}+\overrightarrow{KA})+\dfrac{2}{3}(\overrightarrow{OK}+\overrightarrow{KB})\\&\Leftrightarrow\overrightarrow{OK}=\left(\dfrac{1}{3}\overrightarrow{OK}+\dfrac{2}{3}\overrightarrow{OK}\right)+\left(\dfrac{1}{3}\overrightarrow{KA}+\dfrac{2}{3}\overrightarrow{KB}\right)\\&\Leftrightarrow\overrightarrow{OK}=\overrightarrow{OK}+\dfrac{1}{3}(\overrightarrow{KA}+2\overrightarrow{KB})\\&\Leftrightarrow\overrightarrow{OK}=\overrightarrow{OK}+\dfrac{1}{3}\cdot\overrightarrow{0}\\&\Leftrightarrow\overrightarrow{OK}=\overrightarrow{OK}\end{aligned}$\\
+				Hiển nhiên đúng với mọi điểm $O$.\\
+				Vậy với mọi điểm $O$, ta có $\overrightarrow{OK}=\dfrac{1}{3}\overrightarrow{OA}+\dfrac{2}{3}\overrightarrow{OB}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W020-TL
+	Cho tam giác $ABC$
+	\begin{enumerate}[a)]
+		\item Hãy xác định điểm $M$ để $\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}$
+		\item Chứng minh rằng với mọi điểm $O$, ta có $\overrightarrow{OA}+\overrightarrow{OB}+2\overrightarrow{OC}=4\overrightarrow{OM}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có:\\
+				$\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MA}+(\overrightarrow{MA}+\overrightarrow{AB})+2(\overrightarrow{MA}+\overrightarrow{AC})$ $=\overrightarrow{0}$
+				\[\Leftrightarrow\overrightarrow{MA}+(\overrightarrow{MA}+\overrightarrow{AB})+2(\overrightarrow{MA}+\overrightarrow{AC})=\overrightarrow{0}\]
+				\[\Leftrightarrow4\overrightarrow{MA}+\overrightarrow{AB}+2\overrightarrow{AC}=\overrightarrow{0}\]
+				\[\Leftrightarrow4\overrightarrow{AM}=\overrightarrow{AB}+2\overrightarrow{AC}\]
+				\[\Leftrightarrow\overrightarrow{AM}=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}\]
+				Trên cạnh $AB,AC$ lấy điểm $D,E$ sao cho $AD=\dfrac{1}{4}AB;AE=\dfrac{1}{2}AC$
+				\begin{center}
+				\includegraphics[width=9.9cm]{images/C4B9_image437.png}
+				\end{center}
+				Khi đó $\overrightarrow{AM}=\overrightarrow{AD}+\overrightarrow{AE}$ hay $M$ là đỉnh thứ tư của hình bình hành AEMD.\\
+				Ta có:
+				\[\begin{aligned}&\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC}=\overrightarrow{0}\\&\Leftrightarrow(\overrightarrow{MC}+\overrightarrow{CA})+(\overrightarrow{MC}+\overrightarrow{CB})+2\overrightarrow{MC}=\overrightarrow{0}\\&\Leftrightarrow4\overrightarrow{MC}+\overrightarrow{CA}+\overrightarrow{CB}=\overrightarrow{0}\\&\Leftrightarrow4\cdot\overrightarrow{CM}=\overrightarrow{CA}+\overrightarrow{CB}\end{aligned}\]
+				Gọi $D$ là đỉnh thứ tư của hình bình hành $ACBD$.
+				\[\begin{aligned}&\text{ Khi đó: }\overrightarrow{CD}=\overrightarrow{CA}+\overrightarrow{CB}\Rightarrow4\cdot\overrightarrow{CM}=\overrightarrow{CD}\\&\Leftrightarrow\overrightarrow{CM}=\dfrac{1}{4}\overrightarrow{CD}\Leftrightarrow\overrightarrow{CM}=\dfrac{1}{2}\overrightarrow{CO}\end{aligned}\]
+				Với $O$ là tâm hình bình hành $ACBD$, cũng là trung điểm đoạn $AB$.
+				\begin{center}
+				\includegraphics[width=11.4cm]{images/C4B9_image447.png}
+				\end{center}
+				Vậy $M$ là trung điểm của trung tuyến kẻ từ $C$ của tam giác $ABC$.
+			\item Chứng minh rằng với mọi điểm 0, ta có $\overrightarrow{OA}+\overrightarrow{OB}+2\overrightarrow{OC}=4\overrightarrow{OM}$\\
+				Với mọi điểm $O$, ta có: $\left\{\begin{aligned}&\overrightarrow{OA}=\overrightarrow{OM}+\overrightarrow{MA}\\&\overrightarrow{OB}=\overrightarrow{OM}+\overrightarrow{MB}\\&\overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{MC}\end{aligned}\right.$
+				\[\Rightarrow\overrightarrow{OA}+\overrightarrow{OB}+2\overrightarrow{OC}=(\overrightarrow{OM}+\overrightarrow{MA})+(\overrightarrow{OM}+\overrightarrow{MB})\]
+				\[+2(\overrightarrow{OM}+\overrightarrow{MC})\]
+				\[=4\overrightarrow{OM}+(\overrightarrow{MA}+\overrightarrow{MB}+2\overrightarrow{MC})=4\overrightarrow{OM}+\overrightarrow{0}=4\overrightarrow{OM}\]
+				Vậy với mọi điểm $O$, ta có $\overrightarrow{OA}+\overrightarrow{OB}+2\overrightarrow{OC}=4\overrightarrow{OM}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W021-TL
+	Chất điểm $A$ chịu tác động của ba lực $\overrightarrow{F_{1}},\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ như hình và ở trạng thái cân bằng (tức là $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}+\overrightarrow{F_{3}}=\overrightarrow{0}$ ). Tính độ lớn của các lực $\overrightarrow{F_{2}},\overrightarrow{F_{3}}$ biết $\overrightarrow{F_{1}}$ có độ lớn là $20\ \mathrm{N}$.
+	\begin{center}
+	\includegraphics[width=4.4cm]{images/C4B9_image465.png}
+	\end{center}
+	\loigiai{
+		Bước 1: Đặt $\overrightarrow{u}=\overrightarrow{F_{1}}+\overrightarrow{F_{2}}$. Ta xác định các điểm như hình dưới.
+		\begin{center}
+		\includegraphics[width=4.4cm]{images/C4B9_image467.png}
+		\end{center}
+		Dễ dàng xác định điểm $C$, là điểm thứ tư của hình bình hành $ABCD$. Do đó vecto $\overrightarrow{u}$ chính là vecto $\overrightarrow{AC}$\\
+		Vì chất điểm A ở trang thái cân bằng nên $\overrightarrow{F_{1}}+\overrightarrow{F_{2}}+\overrightarrow{F_{3}}=\overrightarrow{0}$ hay\\
+		$\overrightarrow{u}+\overrightarrow{F_{3}}=\overrightarrow{0}\Leftrightarrow\overrightarrow{u}\text{ và }\overrightarrow{F_{3}}$ là hai vecto đối nhau.\\
+		$\Leftrightarrow A$ là trung điểm của $EC$.\\
+		Bước 2:\\
+		Ta có: $\left|\overrightarrow{F_{1}}\right|=AD=20,\left|\overrightarrow{F_{2}}\right|=AB,\left|\overrightarrow{F_{3}}\right|=AC$\\
+		Do $A,C,E$ thẳng hàng nên $\widehat{CAB}=180^\circ-\widehat{EAB}=60^\circ$
+		\[\Rightarrow\widehat{CAD}=90^\circ-60^\circ=30^\circ\Rightarrow\left\{\begin{aligned}&AC=\dfrac{AD}{\cos30^\circ}=\dfrac{40\sqrt{3}}{3}\\&AB=DC=AC\cdot\sin30^\circ=\dfrac{20\sqrt{3}}{3}\end{aligned}\right.\]
+		Vậy $\left|\overrightarrow{F_{2}}\right|=\dfrac{20\sqrt{3}}{3},\left|\overrightarrow{F_{3}}\right|=\dfrac{40\sqrt{3}}{3}$.
+	}
+\end{bt}
+
+\dangbt{Trắc nghiệm tổng hợp}
+
+\begin{ex}
+	% ID: T10C4B9-W022-TN
+	Cho tam giác $OAB$ vuông cân tại $O$, cạnh $OA=a$. Tính $\left|2\overrightarrow{OA}-\overrightarrow{OB}\right|$.
+	\choice
+	{$a$}
+	{$\left(1+\sqrt{2}\right)a$}
+	{\True $a\sqrt{5}$}
+	{$2a\sqrt{2}$}
+	\loigiai{
+		Gọi $C$ là điểm đối xứng của $O$ qua $A$ $\Rightarrow OC=2a$. Tam giác $OBC$ vuông tại $O$, có $BC=\sqrt{OB^{2}+OC^{2}}=a\sqrt{5}$.\\
+		Ta có $2\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{OC}-\overrightarrow{OB}=\overrightarrow{BC}$, suy ra $\left|2\overrightarrow{OA}-\overrightarrow{OB}\right|=\left|\overrightarrow{BC}\right|=a\sqrt{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W023-TN
+	Cho tam giác $OAB$ vuông cân tại $O$, cạnh $OA=a$. Khẳng định nào sau đây sai?
+	\choice
+	{$\left|3\ \overrightarrow{OA}+4\ \overrightarrow{OB}\right|=5a$}
+	{$\left|2\ \overrightarrow{OA}\right|+\left|3\ \overrightarrow{OB}\right|=5a$}
+	{\True $\left|7\ \overrightarrow{OA}-2\ \overrightarrow{OB}\right|=5a$}
+	{$\left|11\ \overrightarrow{OA}\right|-\left|6\ \overrightarrow{OB}\right|=5a$}
+	\loigiai{
+		Dựa vào các đáp án, ta có nhận xét sau:\\
+		A đúng, gọi $C$ nằm trên tia đối của tia $AO$ sao cho $OC=3\ OA$ $\Rightarrow3\ \overrightarrow{OA}=\overrightarrow{OC}$. Và $D$ nằm trên tia đối của tia $BO$ sao cho $OD=4\ OB$ $\Rightarrow4\ \overrightarrow{OB}=\overrightarrow{OD}$. Dựng hình chữ nhật $OCED$ suy ra $\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{OE}$ (quy tắc hình bình hành).\\
+		Ta có $\left|3\overrightarrow{OA}+4\overrightarrow{OB}\right|=\left|\overrightarrow{OC}+\overrightarrow{OD}\right|=\left|\overrightarrow{OE}\right|=OE=CD=\sqrt{OC^{2}+OD^{2}}=5a$.\\
+		B đúng, vì $\left|2\ \overrightarrow{OA}\right|+\left|3\ \overrightarrow{OB}\right|=2\left|\overrightarrow{OA}\right|+3\left|\overrightarrow{OB}\right|=2a+3a=5a$.\\
+		C sai, xử lý tương tự như ý đáp án A\\
+		D đúng, vì $\left|11\ \overrightarrow{OA}\right|-\left|6\ \overrightarrow{OB}\right|=11\left|\overrightarrow{OA}\right|-6\left|\overrightarrow{OB}\right|=11a-6a=5a$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W024-TN
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC,I$ là trung điểm của $AM$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{IB}+2\overrightarrow{IC}+\overrightarrow{IA}=\overrightarrow{0}$}
+	{\True $\overrightarrow{IB}+\overrightarrow{IC}+2\overrightarrow{IA}=\overrightarrow{0}$}
+	{$2\overrightarrow{IB}+\overrightarrow{IC}+\overrightarrow{IA}=\overrightarrow{0}$}
+	{$\overrightarrow{IB}+\overrightarrow{IC}+\overrightarrow{IA}=\overrightarrow{0}$}
+	\loigiai{
+		Vì $M$ là trung điểm $BC$ nên $\overrightarrow{IB}+\overrightarrow{IC}=2\overrightarrow{IM}$. Mặt khác $I$ là trung điểm $AM$ nên $\overrightarrow{IA}+\overrightarrow{IM}=\overrightarrow{0}$. Suy ra $\overrightarrow{IB}+\overrightarrow{IC}+2\overrightarrow{IA}=2\overrightarrow{IM}+2\overrightarrow{IA}=2\left(\overrightarrow{IM}+\overrightarrow{IA}\right)=\overrightarrow{0}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W025-TN
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC,I$ là trung điểm của $AM$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $\overrightarrow{AI}=\dfrac{1}{4}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$}
+	{$\overrightarrow{AI}=\dfrac{1}{4}\left(\overrightarrow{AB}-\overrightarrow{AC}\right)$}
+	{$\overrightarrow{AI}=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}$}
+	{$\overrightarrow{AI}=\dfrac{1}{4}\overrightarrow{AB}-\dfrac{1}{2}\overrightarrow{AC}$}
+	\loigiai{
+		Vì $M$ là trung điểm $BC$ nên $\overrightarrow{AB}+\overrightarrow{AC}=2\ \overrightarrow{AM}$. $(1)$ Mặt khác $I$ là trung điểm $AM$ nên $2\ \overrightarrow{AI}=\overrightarrow{AM}$. $(2)$\\
+		Từ $(1),(2)$ suy ra $\overrightarrow{AB}+\overrightarrow{AC}=4\ \overrightarrow{AI}\Leftrightarrow\overrightarrow{AI}=\dfrac{1}{4}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W026-TN
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC,G$ là trọng tâm của tam giác $ABC$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AG}=\dfrac{2}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$}
+	{\True $\overrightarrow{AG}=\dfrac{1}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$}
+	{$\overrightarrow{AG}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{2}\overrightarrow{AC}$}
+	{$\overrightarrow{AI}=\dfrac{2}{3}\overrightarrow{AB}+3\overrightarrow{AC}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.1cm]{images/C4B9_image559.png}
+		\end{center}
+		Vì $G$ là trọng tâm của tam giác $ABC$ nên $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}$. Vì $M$ là trung điểm của $BC$ nên $\overrightarrow{AB}+\overrightarrow{AC}=2\ \overrightarrow{AM}$ $\Leftrightarrow\overrightarrow{AM}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$. Do đó $\overrightarrow{AG}=\dfrac{2}{3}\cdot\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)=\dfrac{1}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W027-TN
+	Cho hình thang $ABCD$ có đáy là $AB$ và $CD$. Gọi $M$ và $N$ lần lượt là trung điểm của $AD$ và $BC$. Khẳng định nào sau đây sai?
+	\choice
+	{$\overrightarrow{MN}=\overrightarrow{MD}+\overrightarrow{CN}+\overrightarrow{DC}$}
+	{$\overrightarrow{MN}=\overrightarrow{AB}-\overrightarrow{MD}+\overrightarrow{BN}$}
+	{$\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{DC}\right)$}
+	{\True $\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AD}+\overrightarrow{BC}\right)$}
+	\loigiai{
+		Vì $M,N$ lần lượt là trung điểm của $AD,BC$ $\Rightarrow$ $\left\{\begin{aligned}&\overrightarrow{MA}+\overrightarrow{MD}=\overrightarrow{0}\\&\overrightarrow{BN}+\overrightarrow{CN}=\overrightarrow{0}\end{aligned}\right.$. Dựa vào đáp án, ta có nhận xét sau:\\
+		$\bullet$ A đúng, vì $\overrightarrow{MD}+\overrightarrow{CN}+\overrightarrow{DC}=\overrightarrow{MN}=\left(\overrightarrow{MD}+\overrightarrow{DC}\right)+\overrightarrow{CN}=\overrightarrow{MC}+\overrightarrow{CN}=\overrightarrow{MN}$.\\
+		$\bullet$ B đúng, vì $\overrightarrow{AB}-\overrightarrow{MD}+\overrightarrow{BN}=\left(\overrightarrow{AB}+\overrightarrow{BN}\right)-\overrightarrow{MD}=\overrightarrow{AN}-\overrightarrow{AM}=\overrightarrow{MN}$.\\
+		$\bullet$ C đúng, vì $\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AB}+\overrightarrow{BN}$ và $\overrightarrow{MN}=\overrightarrow{MD}+\overrightarrow{DC}+\overrightarrow{CN}$.\\
+		Suy ra $2\overrightarrow{MN}=\left(\overrightarrow{MA}+\overrightarrow{MD}\right)+\overrightarrow{AB}+\overrightarrow{DC}+\left(\overrightarrow{BN}+\overrightarrow{CN}\right)=\overrightarrow{0}+\overrightarrow{AB}+\overrightarrow{DC}+\overrightarrow{0}=\overrightarrow{AB}+\overrightarrow{DC}$ $\Rightarrow\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{AD}+\overrightarrow{BC}\right)$.\\
+		$\bullet$ D sai, vì theo phân tích ở đáp án $C$
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W028-TN
+	Cho hình bình hành $ABCD$ có $M$ là trung điểm của $AB$. Khẳng định nào sau đây đúng?
+	\choice
+	{$\overrightarrow{DM}=\dfrac{1}{2}\overrightarrow{CD}+\overrightarrow{BC}$}
+	{$\overrightarrow{DM}=\dfrac{1}{2}\overrightarrow{CD}-\overrightarrow{BC}$}
+	{\True $\overrightarrow{DM}=\dfrac{1}{2}\overrightarrow{DC}-\overrightarrow{BC}$}
+	{$\overrightarrow{DM}=\dfrac{1}{2}\overrightarrow{DC}+\overrightarrow{BC}$}
+	\loigiai{
+		Xét các đáp án ta thấy bài toán yêu cần phân tích vectơ $\overrightarrow{DM}$ theo hai vectơ $\overrightarrow{DC}$ và $\overrightarrow{BC}$.\\
+		Vì $ABCD$ là hình bình hành nên $\overrightarrow{DB}=\overrightarrow{DA}+\overrightarrow{DC}$. Vì $M$ là trung điểm $AB$ nên $2\ \overrightarrow{DM}=\overrightarrow{DA}+\overrightarrow{DB}$ $\Leftrightarrow2\ \overrightarrow{DM}=2\ \overrightarrow{DA}+\overrightarrow{DC}$ $\Leftrightarrow2\ \overrightarrow{DM}=-2\ \overrightarrow{BC}+\overrightarrow{DC}$ suy ra $\overrightarrow{DM}=\dfrac{1}{2}\overrightarrow{DC}-\overrightarrow{BC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W029-TN
+	Cho tam giác $ABC$, điểm $M$ thuộc cạnh $AB$ sao cho $3\ AM=AB$ và $N$ là trung điểm của $AC$. Tính $\overrightarrow{MN}$ theo $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+	\choice
+	{$\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AC}+\dfrac{1}{3}\overrightarrow{AB}$}
+	{\True $\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{AB}$}
+	{$\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$}
+	{$\overrightarrow{MN}=-\dfrac{1}{2}\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{AB}$}
+	\loigiai{
+		Vì $N$ là trung điểm $AC$ nên $2\ \overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{MC}=\overrightarrow{MA}+\overrightarrow{MA}+\overrightarrow{AC}$.$\Leftrightarrow2\overrightarrow{MN}=2\ \overrightarrow{MA}+\overrightarrow{AC}$ $=-\dfrac{2}{3}\overrightarrow{AB}+\overrightarrow{AC}$.\\
+		Suy ra $\overrightarrow{MN}=-\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W030-TN
+	Cho tam giác $ABC$. Hai điểm $M,N$ chia cạnh $BC$ theo ba phần bằng nhau $BM=MN=NC$. Tính $\overrightarrow{AM}$ theo $\overrightarrow{AB}$ và $\overrightarrow{AC}$.
+	\choice
+	{\True $\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$}
+	{$\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$}
+	{$\overrightarrow{AM}=\dfrac{2}{3}\overrightarrow{AB}-\dfrac{1}{3}\overrightarrow{AC}$}
+	{$\overrightarrow{AM}=\dfrac{1}{3}\overrightarrow{AB}-\dfrac{2}{3}\overrightarrow{AC}$}
+	\loigiai{
+		Ta có $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{BC}=\overrightarrow{AB}+\dfrac{1}{3}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{2}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W031-TN
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC$. Tính $\overrightarrow{AB}$ theo $\overrightarrow{AM}$ và $\overrightarrow{BC}$.
+	\choice
+	{$\overrightarrow{AB}=\overrightarrow{AM}+\dfrac{1}{2}\overrightarrow{BC}$}
+	{$\overrightarrow{AB}=\overrightarrow{BC}+\dfrac{1}{2}\overrightarrow{AM}$}
+	{\True $\overrightarrow{AB}=\overrightarrow{AM}-\dfrac{1}{2}\overrightarrow{BC}$}
+	{$\overrightarrow{AB}=\overrightarrow{BC}-\dfrac{1}{2}\overrightarrow{AM}$}
+	\loigiai{
+		Ta có $\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}=\overrightarrow{AM}-\dfrac{1}{2}\overrightarrow{BC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W032-TN
+	Cho tam giác $ABC$, gọi $M$ là trung điểm $AB$ và $N$ là một điểm trên cạnh $AC$ sao cho $NC=2NA$. Gọi $K$ là trung điểm của $MN$. Khi đó
+	\choice
+	{$\overrightarrow{AK}=\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AC}$}
+	{$\overrightarrow{AK}=\dfrac{1}{4}\overrightarrow{AB}-\dfrac{1}{6}\overrightarrow{AC}$}
+	{\True $\overrightarrow{AK}=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{1}{6}\overrightarrow{AC}$}
+	{$\overrightarrow{AK}=\dfrac{1}{6}\overrightarrow{AB}-\dfrac{1}{4}\overrightarrow{AC}$}
+	\loigiai{
+		Ta có $\overrightarrow{AK}=\dfrac{1}{2}\left(\overrightarrow{AM}+\overrightarrow{AN}\right)=\dfrac{1}{2}\left(\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}\right)=\dfrac{1}{4}\overrightarrow{AB}+\dfrac{1}{6}\overrightarrow{AC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W033-TN
+	Cho hình bình hành $ABCD$. Tính $\overrightarrow{AB}$ theo $\overrightarrow{AC}$ và $\overrightarrow{BD}$.
+	\choice
+	{$\overrightarrow{AB}=\dfrac{1}{2}\overrightarrow{AC}+\dfrac{1}{2}\overrightarrow{BD}$}
+	{\True $\overrightarrow{AB}=\dfrac{1}{2}\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{BD}$}
+	{$\overrightarrow{AB}=\overrightarrow{AM}-\dfrac{1}{2}\overrightarrow{BC}$}
+	{$\overrightarrow{AB}=\dfrac{1}{2}\overrightarrow{AC}-\overrightarrow{BD}$}
+	\loigiai{
+		Vì $ABCD$ là hình bình hành nên $\overrightarrow{CB}+\overrightarrow{AD}=\overrightarrow{0}$. Ta có $\left\{\begin{aligned}&\overrightarrow{AB}=\overrightarrow{AC}+\overrightarrow{CB}\\&\overrightarrow{AB}=\overrightarrow{AD}+\overrightarrow{DB}\end{aligned}\right.$\\
+		$\Rightarrow2\overrightarrow{AB}=\overrightarrow{AC}+\overrightarrow{DB}+\left(\overrightarrow{CB}+\overrightarrow{AD}\right)=\overrightarrow{AC}+\overrightarrow{DB}$ $\Rightarrow\overrightarrow{AB}=\dfrac{1}{2}\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{BD}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W034-TN
+	Cho tam giác $ABC$ có $G$ là trọng tâm và $I$ là trung điểm của $BC$. Đẳng thức nào sau đây đúng?
+	\choice
+	{$\overrightarrow{GA}=2\ \overrightarrow{GI}$}
+	{$\overrightarrow{IG}=-\dfrac{1}{3}\overrightarrow{IA}$}
+	{\True $\overrightarrow{GB}+\overrightarrow{GC}=2\ \overrightarrow{GI}$}
+	{$\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GA}$}
+	\loigiai{
+		Vì $I$ là trung điểm của $BC$ suy ra $\overrightarrow{IB}+\overrightarrow{IC}=\overrightarrow{0}$.\\
+		Ta có $\left\{\begin{aligned}&\overrightarrow{GB}=\overrightarrow{GI}+\overrightarrow{IB}\\&\overrightarrow{GC}=\overrightarrow{GI}+\overrightarrow{IC}\end{aligned}\right.\Rightarrow\overrightarrow{GB}+\overrightarrow{GC}=\underbrace{\overrightarrow{IB}+\overrightarrow{IC}}_{\overrightarrow{0}}+2\ \overrightarrow{GI}=2\ \overrightarrow{GI}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W035-TN
+	Cho tam giác $ABC$ có $G$ là trọng tâm và $M$ là trung điểm $BC$. Khẳng định nào sau đây sai?
+	\choice
+	{$\overrightarrow{GA}=-\dfrac{2}{3}\overrightarrow{AM}$}
+	{$\overrightarrow{AB}+\overrightarrow{AC}=3\overrightarrow{AG}$}
+	{$\overrightarrow{GA}=\overrightarrow{BG}+\overrightarrow{CG}$}
+	{\True $\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GM}$}
+	\loigiai{
+		Vì $M$ là trung điểm của $BC$ suy ra $\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$. Ta có $\left\{\begin{aligned}&\overrightarrow{GB}=\overrightarrow{GM}+\overrightarrow{MB}\\&\overrightarrow{GC}=\overrightarrow{GM}+\overrightarrow{MC}\end{aligned}\right.$
+		\[\Rightarrow\overrightarrow{GB}+\overrightarrow{GC}=\underbrace{\overrightarrow{MB}+\overrightarrow{MC}}_{\overrightarrow{0}}+2\ \overrightarrow{GM}=2\ \overrightarrow{GM}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W036-TN
+	Cho tam giác $ABC$. Gọi $M$ và $N$ lần lượt là trung điểm của $AB$ và $AC$. Khẳng định nào sau đây sai?
+	\choice
+	{$\overrightarrow{AB}=2\overrightarrow{AM}$}
+	{$\overrightarrow{AC}=2\overrightarrow{NC}$}
+	{\True $\overrightarrow{BC}=-2\overrightarrow{MN}$}
+	{$\overrightarrow{CN}=-\dfrac{1}{2}\overrightarrow{AC}$}
+	\loigiai{
+		Vì $M,N$ lần lượt là trung điểm của $AB,AC$. Suy ra $MN$ là đường trung bình của tam giác\\
+		$ABC$ $\Rightarrow MN=\dfrac{1}{2}BC$. Mà $\overrightarrow{BC},\overrightarrow{MN}$ là hai vectơ cùng hướng nên $\overrightarrow{BC}=2\ \overrightarrow{MN}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W037-TN
+	Cho tam giác $ABC$ có $G$ là trọng tâm. Mệnh đề nào sau đây đúng?
+	\choice
+	{$\overrightarrow{AB}+\overrightarrow{AC}=\dfrac{2}{3}\overrightarrow{AG}$}
+	{\True $\overrightarrow{BA}+\overrightarrow{BC}=3\overrightarrow{BG}$}
+	{$\overrightarrow{CA}+\overrightarrow{CB}=\overrightarrow{CG}$}
+	{$\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{BC}=\overrightarrow{0}$}
+	\loigiai{
+		Gọi $E$ là trung điểm của $AC$ $\Rightarrow\overrightarrow{BA}+\overrightarrow{BC}=2\ \overrightarrow{BE}$. $(1)$ Mà $G$ là trọng tâm của tam giác $ABC$ $\Rightarrow\overrightarrow{BE}=\dfrac{3}{2}\overrightarrow{BG}$. $(2)$\\
+		Từ $(1),(2)$ suy ra $\overrightarrow{BA}+\overrightarrow{BC}=2\cdot\dfrac{3}{2}\overrightarrow{BG}=3\ \overrightarrow{BG}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W038-TN
+	Cho tam giác đều $ABC$ và điểm $I$ thỏa mãn $\overrightarrow{IA}=2\overrightarrow{IB}$. Mệnh đề nào sau đây đúng?
+	\choice
+	{$\overrightarrow{CI}=\dfrac{\overrightarrow{CA}-2\ \overrightarrow{CB}}{3}$}
+	{$\overrightarrow{CI}=\dfrac{\overrightarrow{CA}+2\ \overrightarrow{CB}}{3}$}
+	{\True $\overrightarrow{CI}=-\overrightarrow{CA}+2\ \overrightarrow{CB}$}
+	{$\overrightarrow{CI}=\dfrac{\overrightarrow{CA}+2\ \overrightarrow{CB}}{-3}$}
+	\loigiai{
+		Từ giả thiết $\overrightarrow{IA}=2\overrightarrow{IB}\Rightarrow B$ là trung điểm của $IA$ $\Rightarrow\overrightarrow{BI}=\overrightarrow{AB};\overrightarrow{AI}=2\overrightarrow{AB}$.\\
+		Lại có $\left\{\begin{aligned}&\overrightarrow{CI}=\overrightarrow{CB}+\overrightarrow{BI}\\&\overrightarrow{CI}=\overrightarrow{CA}+\overrightarrow{AI}\end{aligned}\right.\Rightarrow2\overrightarrow{CI}=\overrightarrow{CB}+\overrightarrow{CA}+\overrightarrow{BI}+\overrightarrow{AI}=\overrightarrow{CA}+\overrightarrow{CB}+\overrightarrow{AB}+2\overrightarrow{AB}$.\\
+		$=\overrightarrow{CA}+\overrightarrow{CB}+3\overrightarrow{AB}$ $\Leftrightarrow2\overrightarrow{CI}=\overrightarrow{CA}+\overrightarrow{CB}+3\left(\overrightarrow{CB}-\overrightarrow{CA}\right)=-2\ \overrightarrow{CA}+4\overrightarrow{CB}\Leftrightarrow\overrightarrow{CI}=-\overrightarrow{CA}+2\ \overrightarrow{CB}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W039-TN
+	Cho hình bình hành $ABCD$. Đẳng thức nào sau đây đúng?
+	\choice
+	{\True $\overrightarrow{AC}+\overrightarrow{BD}=2\overrightarrow{BC}$}
+	{$\overrightarrow{AC}+\overrightarrow{BC}=\overrightarrow{AB}$}
+	{$\overrightarrow{AC}-\overrightarrow{BD}=2\ \overrightarrow{CD}$}
+	{$\overrightarrow{AC}-\overrightarrow{AD}=\overrightarrow{CD}$}
+	\loigiai{
+		Ta có $\left\{\begin{aligned}&\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}\\&\overrightarrow{BD}=\overrightarrow{BC}+\overrightarrow{CD}\end{aligned}\right.\Rightarrow\overrightarrow{AC}+\overrightarrow{BD}=2\overrightarrow{BC}+\underbrace{\overrightarrow{AB}+\overrightarrow{CD}}_{\overrightarrow{0}}=2\overrightarrow{BC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W040-TN
+	Cho tam giác $ABC$ và điểm $M$ thỏa mãn $2\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{CA}$. Khẳng định nào sau đây là đúng?
+	\choice
+	{$M$ trùng $A$}
+	{$M$ trùng $B$}
+	{$M$ trùng $C$}
+	{\True $M$ là trọng tâm của tam giác $ABC$}
+	\loigiai{
+		Ta có $2\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{CA}\Leftrightarrow2\overrightarrow{MA}+\overrightarrow{MB}=\overrightarrow{CM}+\overrightarrow{MA}$.\\
+		$\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MB}=-\overrightarrow{MC}\Leftrightarrow\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}.$ $(*)$\\
+		Đẳng thức $(*)$ suy ra $M$ là trọng tâm của tam giác $ABC$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W041-TN
+	Cho hình chữ nhật $ABCD$ và số thực $k>0$. Tập hợp các điểm $M$ thỏa mãn đẳng thức $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right|=k$ là
+	\choice
+	{một đoạn thẳng}
+	{một đường thẳng}
+	{\True một đường tròn}
+	{một điểm}
+	\loigiai{
+		Gọi $I$ là tâm của hình chữ nhật $ABCD$, ta có $\left\{\begin{aligned}&2\overrightarrow{MI}=\overrightarrow{MA}+\overrightarrow{MC}\\&2\overrightarrow{MI}=\overrightarrow{MB}+\overrightarrow{MD}\end{aligned}\right.,\forall M$.\\
+		Do đó $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}\right|=k\Leftrightarrow\left|2\overrightarrow{MI}+2\overrightarrow{MI}\right|=k\Leftrightarrow4\left|\overrightarrow{MI}\right|=k\Leftrightarrow\left|\overrightarrow{MI}\right|=\dfrac{k}{4}$. $(*)$\\
+		Vì $I$ là điểm cố định nên tập hợp các điểm $M$ thỏa mãn đẳng thức $(*)$ là đường tròn tâm $I$, bán kính $R=\dfrac{k}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W042-TN
+	Cho hình chữ nhật $ABCD$ và $I$ là giao điểm của hai đường chéo. Tập hợp các điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MC}+\overrightarrow{MD}\right|$ là
+	\choice
+	{trung trực của đoạn thẳng $AB$}
+	{\True trung trực của đoạn thẳng $AD$}
+	{đường tròn tâm $I$, bán kính $\dfrac{AC}{2}$}
+	{đường tròn tâm $I$, bán kính $\dfrac{AB+BC}{2}$}
+	\loigiai{
+		Gọi $E,F$ lần lượt là trung điểm của $AB,CD$. Khi đó $\left\{\begin{aligned}&\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{ME}\\&\overrightarrow{MC}+\overrightarrow{MD}=2\overrightarrow{MF}\end{aligned}\right.,\forall M$.\\
+		Do đó $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MC}+\overrightarrow{MD}\right|\Leftrightarrow2\left|\overrightarrow{ME}\right|=2\left|\overrightarrow{MF}\right|\Leftrightarrow\left|\overrightarrow{ME}\right|=\left|\overrightarrow{MF}\right|$. $(*)$\\
+		Vì $E,F$ là hai điểm cố định nên từ đẳng thức $(*)$ suy ra tập hợp các điểm $M$ là trung trực của đoạn thẳng $EF$ hay chính là trung trực của đoạn thẳng $AD$.
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W043-TN
+	Cho tam giác $ABC$. Có bao nhiêu điểm $M$ thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=3$?
+	\choice
+	{$1$}
+	{$2$}
+	{$3$}
+	{\True Vô số}
+	\loigiai{
+		Gọi $G$ là trọng tâm của tam giác $ABC$ nên $G$ cố định duy nhất và $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$.\\
+		Ta có $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=3\Leftrightarrow\ \left|\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}-3\overrightarrow{GM}\right|=3\Leftrightarrow\ 3\ \left|\overrightarrow{GM}\right|=3\Leftrightarrow\ GM=1$.\\
+		Vậy tập hợp các điểm $M$ là đường tròn tâm $G$ bán kính bằng $1$.
+	}
+\end{ex}
+
+\dangbt{Đúng sai tổng hợp}
+
+\begin{ex}
+	% ID: T10C4B9-W044-DS
+	Cho hình bình hành $ABCD$ tâm $O$. Gọi $M,N$ lần lượt là trung điểm của các cạnh $AB,CD$.
+	\choiceTF
+	{\True $\overrightarrow{DA}+\overrightarrow{DB}=2\overrightarrow{DM}$}
+	{$\overrightarrow{DA}+\overrightarrow{DB}+\overrightarrow{DC}=2\overrightarrow{DO}$}
+	{$\overrightarrow{OM}+\overrightarrow{ON}=\overrightarrow{AD}$}
+	{$\overrightarrow{DO}=2\overrightarrow{DB}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=14.7cm]{images/C4B9_image829.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $M$ lần lượt là trung điểm của các cạnh $AB$. Mệnh đề đúng.
+			\item $\overrightarrow{DA}+\overrightarrow{DB}+\overrightarrow{DC}=\overrightarrow{DB}+\overrightarrow{DB}=2\overrightarrow{DB}=4\overrightarrow{DO}$. Mệnh đề sai.
+			\item $\overrightarrow{OM}+\overrightarrow{ON}=\overrightarrow{0}$. Mệnh đề sai.
+			\item $\overrightarrow{DO}=\dfrac{1}{2}\overrightarrow{DB}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W045-DS
+	\nguon{THPT CHUYÊN SƠN LA-HK 1- NĂM 25-26}
+	Cho hình vuông $ABCD$ cạnh bằng $a$, có $O$ là giao điểm hai đường chéo.
+	\choiceTF
+	{$\left|\overrightarrow{AB}+\overrightarrow{OD}\right|=\dfrac{a}{2}$}
+	{$\overrightarrow{OA}-\overrightarrow{OC}=\overrightarrow{AC}$}
+	{Gọi $N$ là điểm trên đoạn $AC$ sao cho $AN=\dfrac{1}{4}AC$. Khi đó $\left|\overrightarrow{BN}\right|=\dfrac{a\sqrt{6}}{4}$}
+	{\True $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Vì $O$ là giao điểm hai đường chéo của hình vuông $ABCD$ nên $O$ là trung điểm của $BD$, suy ra $\overrightarrow{OD}=\overrightarrow{BO}$.\\
+				Khi đó, ta có: $\overrightarrow{AB}+\overrightarrow{OD}=\overrightarrow{AB}+\overrightarrow{BO}=\overrightarrow{AO}$.\\
+				Độ dài của vectơ này là: $\left|\overrightarrow{AB}+\overrightarrow{OD}\right|=\left|\overrightarrow{AO}\right|=AO$.\\
+				Vì $ABCD$ là hình vuông cạnh $a$ nên đường chéo $AC=a\sqrt{2}$.\\
+				Do đó, $AO=\dfrac{1}{2}AC=\dfrac{a\sqrt{2}}{2}$.\\
+				Mệnh đề phát biểu $\left|\overrightarrow{AB}+\overrightarrow{OD}\right|=\dfrac{a}{2}$ là SAI. Mệnh đề sai.
+			\item Theo quy tắc hiệu hai vectơ chung gốc, ta có: $\overrightarrow{OA}-\overrightarrow{OC}=\overrightarrow{CA}$.\\
+				Mệnh đề phát biểu $\overrightarrow{OA}-\overrightarrow{OC}=\overrightarrow{AC}$ là SAI (vì hai vectơ $\overrightarrow{CA}$ và $\overrightarrow{AC}$ là hai vectơ đối nhau). Mệnh đề sai.
+			\item Xét tam giác $ABN$ có:
+				\begin{itemize}
+					\item $AB=a$.
+					\item $AN=\dfrac{1}{4}AC=\dfrac{1}{4}\cdot a\sqrt{2}=\dfrac{a\sqrt{2}}{4}$.
+					\item Góc $\widehat{BAN}=\widehat{BAC}=45^\circ$ (do $AC$ là đường phân giác của góc $\widehat{BAD}$ trong hình vuông).
+				\end{itemize}
+				Áp dụng định lý cosin trong tam giác $ABN$, ta có:
+				\[BN^{2}=AB^{2}+AN^{2}-2\cdot AB\cdot AN\cdot\cos\widehat{BAN}\]
+				\[BN^{2}=a^{2}+\left(\dfrac{a\sqrt{2}}{4}\right)^{2}-2\cdot a\cdot\dfrac{a\sqrt{2}}{4}\cdot\cos45^\circ\]
+				\[BN^{2}=a^{2}+\dfrac{2a^{2}}{16}-2\cdot a\cdot\dfrac{a\sqrt{2}}{4}\cdot\dfrac{\sqrt{2}}{2}\]
+				\[BN^{2}=a^{2}+\dfrac{a^{2}}{8}-\dfrac{a^{2}}{2}=\dfrac{5a^{2}}{8}.\]
+				Suy ra $BN=\sqrt{\dfrac{5a^{2}}{8}}=\dfrac{a\sqrt{10}}{4}$.\\
+				Do đó, $\left|\overrightarrow{BN}\right|=\dfrac{a\sqrt{10}}{4}$. Mệnh đề phát biểu $\left|\overrightarrow{BN}\right|=\dfrac{a\sqrt{6}}{4}$ là SAI. Mệnh đề sai.
+			\item Theo quy tắc ba điểm, ta luôn có: $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W046-DS
+	Trên đoạn thẳng AB lấy điểm I sao cho $AB=4AI$, $M$ là trung điểm $AB$. Xét tính đúng sai các mệnh đề sau.
+	\choiceTF
+	{\True $\overrightarrow{IB}=-3\overrightarrow{IA}$}
+	{$\overrightarrow{MI}=\dfrac{1}{2}\overrightarrow{MB}$}
+	{\True $\overrightarrow{IA}+\overrightarrow{IM}=\overrightarrow{0}$}
+	{$3\overrightarrow{BI}+4\overrightarrow{AB}=\overrightarrow{0}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.7cm]{images/C4B9_image883.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Ta có $\overrightarrow{IB}$ và $\overrightarrow{IA}$ ngược hướng nhau, $IB=3IA$. Vậy $\overrightarrow{IB}=-3\overrightarrow{IA}$. Mệnh đề đúng.
+			\item Ta có $\overrightarrow{MI}$ và $\overrightarrow{MB}$ ngược hướng nhau, $MI=\dfrac{1}{2}MB$. Vậy $\overrightarrow{MI}=-\dfrac{1}{2}\overrightarrow{MB}$. Mệnh đề sai.
+			\item Dễ thấy $I$ là trung điểm $AM$. Do đó $\overrightarrow{IA}+\overrightarrow{IM}=\overrightarrow{0}$. Mệnh đề đúng.
+			\item Ta có $\overrightarrow{BI}$ và $\overrightarrow{AB}$ ngược hướng nhau, $BI=\dfrac{3}{4}AB$. Do đó $\overrightarrow{BI}=-\dfrac{3}{4}\overrightarrow{AB}\Leftrightarrow4\overrightarrow{BI}+3\overrightarrow{AB}=\overrightarrow{0}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W047-DS
+	\nguon{THPT LA BẢO-HK 1- NĂM 25-26}
+	Cho tam giác $ABC$ có trọng tâm $G$, $M$ là trung điểm của $BC$.
+	\choiceTF
+	{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$}
+	{\True $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}$}
+	{\True Nếu tam giác $ABC$ vuông tại $A$ có $BC=15$ thì độ dài của vectơ $\overrightarrow{GB}+\overrightarrow{GC}$ bằng $5$}
+	{$\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{AC}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Theo tính chất trọng tâm của tam giác $ABC$, ta luôn có hệ thức vectơ cơ bản: $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$. Mệnh đề đúng.
+			\item Vì $G$ là trọng tâm của tam giác $ABC$ và $AM$ là đường trung tuyến nên điểm $G$ thuộc đoạn thẳng $AM$ và thỏa mãn $AG=\dfrac{2}{3}AM$. Do hai vectơ $\overrightarrow{AG}$ và $\overrightarrow{AM}$ cùng hướng, ta suy ra $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}$. Mệnh đề đúng.
+			\item Vì $M$ là trung điểm của $BC$ nên ta có $\overrightarrow{GB}+\overrightarrow{GC}=2\overrightarrow{GM}$.\\
+				Suy ra độ dài của vectơ là $\left|\overrightarrow{GB}+\overrightarrow{GC}\right|=\left|2\overrightarrow{GM}\right|=2GM$.\\
+				Mặt khác, vì $G$ là trọng tâm tam giác $ABC$ nên $GM=\dfrac{1}{3}AM$, do đó $2GM=\dfrac{2}{3}AM$.\\
+				Trong tam giác $ABC$ vuông tại $A$, đường trung tuyến $AM$ ứng với cạnh huyền $BC$ có độ dài bằng một nửa cạnh huyền: $AM=\dfrac{1}{2}BC=\dfrac{1}{2}\cdot15=7{,}5$.\\
+				Suy ra $\left|\overrightarrow{GB}+\overrightarrow{GC}\right|=\dfrac{2}{3}\cdot7{,}5=5$. Mệnh đề đúng.
+			\item Vì $M$ là trung điểm của $BC$ nên theo quy tắc trung điểm ta có $\overrightarrow{AB}+\overrightarrow{AC}=2\overrightarrow{AM}\Leftrightarrow\overrightarrow{AM}=\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AC})$. Do đó, mệnh đề $\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{AC}$ là SAI. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W048-DS
+	Cho tam giác $ABC$ có trọng tâm $G$. Các khẳng định sau đúng hay sai
+	\choiceTF
+	{\True $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$}
+	{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$}
+	{$\overrightarrow{AB}+\overrightarrow{AC}=\dfrac{3}{2}\overrightarrow{AG}$}
+	{\True Với điểm $O$ tùy ý thì $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}-m\overrightarrow{OG}=\overrightarrow{0}$ khi và chỉ khi $m=3$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.5cm]{images/C4B9_image947.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Mệnh đề đúng.
+			\item Mệnh đề đúng.
+			\item Gọi $M$ là trung điểm $BC$. Suy ra $\overrightarrow{AB}+\overrightarrow{AC}=2\overrightarrow{AM}=2\cdot\dfrac{3}{2}\overrightarrow{AG}=3\overrightarrow{AG}$. Mệnh đề sai.
+			\item Với điểm $O$ tùy ý và $G$ là trọng tâm tam giác $ABC$ thì $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=3\overrightarrow{OG}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W049-DS
+	Cho hình vuông $ABCD$ có tâm $O$. Các khẳng định sau đúng hay sai
+	\choiceTF
+	{\True $\overrightarrow{AB}=-\overrightarrow{CD}$}
+	{$\overrightarrow{AB}+\overrightarrow{AD}=2\overrightarrow{AC}$}
+	{$\overrightarrow{OA}+\overrightarrow{OB}=\dfrac{1}{2}\overrightarrow{DA}$}
+	{\True $\overrightarrow{OA}+m\overrightarrow{OB}+\overrightarrow{OC}$ là véctơ đối của $\overrightarrow{BD}$ khi $m=2$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.5cm]{images/C4B9_image960.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $\overrightarrow{AB}=\overrightarrow{DC}=-\overrightarrow{CD}$. Mệnh đề đúng.
+			\item Theo quy tắc hình bình hành, ta có $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$. Mệnh đề sai.
+			\item Gọi $M$ là trung điểm $AB$. Khi đó $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{OM}=\overrightarrow{DA}$. Mệnh đề sai.
+			\item Khi $m=2$ ta có $\overrightarrow{OA}+m\overrightarrow{OB}+\overrightarrow{OC}=\overrightarrow{OA}+2\overrightarrow{OB}+\overrightarrow{OC}=2\overrightarrow{OB}=\overrightarrow{DB}$ là véctơ đối của $\overrightarrow{BD}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W050-DS
+	Cho tam giác $ABC$ có $G$ là trọng tâm. Gọi $I$ là điểm đối xứng của $B$ qua $G$ và $M$ là trung điểm của $BC$. Xét tính đúng sai của các mệnh đề sau:
+	\choiceTF
+	{$\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$}
+	{\True $\overrightarrow{AI}=\dfrac{-1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$}
+	{$\overrightarrow{CI}=\dfrac{-1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}$}
+	{\True $\overrightarrow{AB}=2\overrightarrow{AG}-\overrightarrow{AI}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.4cm]{images/C4B9_image976.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $M$ là trung điểm của $BC$ nên $\overrightarrow{AM}=\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.\\
+				Vì $G$ là trọng tâm của tam giác $ABC$ nên $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}$. Do đó
+				\[\overrightarrow{AG}=\dfrac{2}{3}\cdot\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)=\dfrac{1}{3}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)=\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}\]
+				Mệnh đề sai.
+			\item $I$ là điểm đối xứng của $B$ qua $G$ nên $\overrightarrow{BI}=2\overrightarrow{BG}$.\\
+				Gọi $E$ là trung điểm của $AC$. Ta có $\overrightarrow{BE}=\dfrac{1}{2}\left(\overrightarrow{BA}+\overrightarrow{BC}\right)$\\
+				Ta có
+				\[\begin{aligned}&\overrightarrow{AI}=\overrightarrow{AB}+\overrightarrow{BI}\\&=\overrightarrow{AB}+2\overrightarrow{BG}\\&=\overrightarrow{AB}+2\cdot\dfrac{2}{3}\overrightarrow{BE}\\&=\overrightarrow{AB}+\dfrac{4}{3}\cdot\dfrac{1}{2}\left(\overrightarrow{BA}+\overrightarrow{BC}\right)\\&=\overrightarrow{AB}+\dfrac{2}{3}\left(\overrightarrow{BA}+\overrightarrow{BA}+\overrightarrow{AC}\right)\\&=\overrightarrow{AB}+\dfrac{2}{3}\left(-2\overrightarrow{AB}+\overrightarrow{AC}\right)\\&=\overrightarrow{AB}-\dfrac{4}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}=-\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}\end{aligned}\]
+				Mệnh đề đúng.
+			\item Với $\overrightarrow{AI}=-\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}$, ta có:
+				\[\begin{aligned}&\overrightarrow{CI}=\overrightarrow{CA}+\overrightarrow{AI}\\&=-\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}\\&=\dfrac{-1}{3}\overrightarrow{AC}-\dfrac{1}{3}\overrightarrow{AB}\end{aligned}\]
+				Mệnh đề sai.
+			\item Ta có
+				\[\begin{aligned}&2\overrightarrow{AG}-\overrightarrow{AI}=2\left(\dfrac{1}{3}\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AC}\right)-\left(-\dfrac{1}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}\right)\\&=\dfrac{2}{3}\overrightarrow{AB}+\dfrac{2}{3}\overrightarrow{AC}+\dfrac{1}{3}\overrightarrow{AB}-\dfrac{2}{3}\overrightarrow{AC}\\&=\overrightarrow{AB}\end{aligned}\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W051-DS
+	Cho đoạn thẳng $AB=10$. Điểm $M$ thỏa mãn: $2\overrightarrow{MA}+3\overrightarrow{MB}=\overrightarrow{0}$.
+	\choiceTF
+	{\True Các điểm $M,A,B$ thẳng hàng}
+	{$\overrightarrow{MA},\overrightarrow{MB}$ cùng hướng}
+	{$MA=4$}
+	{\True $2\overrightarrow{IA}+3\overrightarrow{IB}=5\overrightarrow{IM}$ với điểm $M$ bất kỳ}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $2\overrightarrow{MA}+3\overrightarrow{MB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MA}=-\dfrac{3}{2}\overrightarrow{MB}\Rightarrow\overrightarrow{MA},\overrightarrow{MB}$ ngược hướng $\Rightarrow$ Các điểm $M,A,B$ thẳng hàng. Nên a) Đúng. Mệnh đề đúng.
+			\item $2\overrightarrow{MA}+3\overrightarrow{MB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MA}=-\dfrac{3}{2}\overrightarrow{MB}\Rightarrow\overrightarrow{MA},\overrightarrow{MB}$ ngược hướng. Nên b) Sai. Mệnh đề sai.
+			\item $2\overrightarrow{MA}+3\overrightarrow{MB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MA}=-\dfrac{3}{2}\overrightarrow{MB}\Rightarrow\overrightarrow{MA},\overrightarrow{MB}$ ngược hướng và $\dfrac{MA}{MB}=\dfrac{3}{2}$\\
+				$\Rightarrow MA+MB=AB$ và $A,B,M$ thẳng hàng $\dfrac{MA}{AB}=\dfrac{3}{5}\Rightarrow MA=\dfrac{3}{5}AB=6$. Nên c) Sai. Mệnh đề sai.
+			\item $VT=2\overrightarrow{IA}+3\overrightarrow{IB}=2\left(\overrightarrow{IM}+\overrightarrow{MA}\right)+3\left(\overrightarrow{IM}+\overrightarrow{MB}\right)=5\overrightarrow{IM}+2\overrightarrow{MA}+3\overrightarrow{MB}=5\overrightarrow{IM}$ với điểm $M$ bất kỳ. Nên d) Đúng. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W052-DS
+	Cho hình bình hành $ABCD$. Gọi $M$ là trung điểm $CD$, $N$ thuộc cạnh $AD$ sao cho $AN=\dfrac{1}{3}AD$. Gọi $G$ là trọng tâm $\Delta BMN$. Xét tính đúng sai của các mệnh đề sau:
+	\choiceTF
+	{$\overrightarrow{AN}=\dfrac{1}{3}\overrightarrow{CB}$}
+	{\True $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=2\overrightarrow{AC}$}
+	{\True $\overrightarrow{NG}=\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{9}\overrightarrow{AD}$}
+	{Đường thẳng $AG$ cắt $BC$ tại $K$. Khi đó: $\dfrac{BK}{BC}=\dfrac{5}{6}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4B9_image1020.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $\overrightarrow{AN}=-\dfrac{1}{3}\overrightarrow{CB}$. Mệnh đề sai.
+			\item Ta có: $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AC}=\overrightarrow{AC}+\overrightarrow{AC}=2\overrightarrow{AC}$. Mệnh đề đúng.
+			\item Gọi $E$ là trung điểm của $MN$.\\
+				Ta có: $\overrightarrow{NG}=\overrightarrow{AG}-\overrightarrow{AN}=\dfrac{1}{3}\left(\overrightarrow{AN}+\overrightarrow{AM}+\overrightarrow{AB}\right)-\overrightarrow{AN}$
+				\[\overrightarrow{AG}=\dfrac{1}{3}\left(\overrightarrow{AN}+\overrightarrow{AM}+\overrightarrow{AB}\right)=\dfrac{1}{3}\left[\dfrac{1}{3}\overrightarrow{AD}+\dfrac{1}{2}\left(\overrightarrow{AD}+\overrightarrow{AC}\right)+\overrightarrow{AB}\right]\]
+				\[=\dfrac{1}{3}\left[\dfrac{1}{3}\overrightarrow{AD}+\dfrac{1}{2}\left(\overrightarrow{AD}+\overrightarrow{AD}+\overrightarrow{AB}\right)+\overrightarrow{AB}\right]\]
+				\[=\dfrac{1}{3}\left(\dfrac{4}{3}\overrightarrow{AD}+\dfrac{3}{2}\overrightarrow{AB}\right)=\dfrac{4}{9}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{AB}\]
+				Vậy $\overrightarrow{NG}=\dfrac{4}{9}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{AB}-\dfrac{1}{3}\overrightarrow{AD}=\dfrac{1}{9}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{AB}$. Mệnh đề đúng.
+			\item Ta có: $\overrightarrow{AG}=\dfrac{4}{9}\overrightarrow{AD}+\dfrac{1}{2}\overrightarrow{AB}$\\
+				Đặt $\overrightarrow{BK}=x\overrightarrow{BC}$\\
+				Ta có $\overrightarrow{AK}=\overrightarrow{AB}+\overrightarrow{BK}=\overrightarrow{AB}+x\overrightarrow{BC}=\overrightarrow{AB}+x\overrightarrow{AD}$\\
+				Do $A,G,K$ thẳng hàng nên $\overrightarrow{AK}=k\overrightarrow{AG}$\\
+				$\Leftrightarrow\overrightarrow{AB}+x\overrightarrow{AD}=\dfrac{4k}{9}\overrightarrow{AD}+\dfrac{k}{2}\overrightarrow{AB}$ $\Leftrightarrow\left\{\begin{aligned}&k=2\\&x=\dfrac{8}{9}\end{aligned}\right.$ $\Rightarrow\dfrac{BK}{BC}=\dfrac{8}{9}$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W053-DS
+	Cho hình bình hành $ABCD$ có tâm $O,M$ là một điểm bất kỳ. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$}
+	{$\overrightarrow{AC}=2\overrightarrow{OA}$}
+	{\True $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}=4\overrightarrow{MO}$}
+	{\True Nếu $\overrightarrow{MA}+\overrightarrow{MC}+\overrightarrow{MD}=6\overrightarrow{MO}$ thì $M$ là trọng tâm $\Delta ABC$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B9_image1046_v.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Theo quy tắc hình bình hành ta có: $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$. Mệnh đề đúng.
+			\item Do $ABCD$ hình bình hành tâm $O$ nên $O$ là trung điểm của $AC\Rightarrow$ $\overrightarrow{AC}=2\overrightarrow{AO}$. Mệnh đề sai.
+			\item Ta có: $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}$
+				\[=\overrightarrow{MO}+\overrightarrow{OA}+\overrightarrow{MO}+\overrightarrow{OB}+\overrightarrow{MO}+\overrightarrow{OC}+\overrightarrow{MO}+\overrightarrow{OD}=4\overrightarrow{MO}+\left(\underbrace{\overrightarrow{OA}+\overrightarrow{OC}}_{0}\right)+\left(\underbrace{\overrightarrow{OB}+\overrightarrow{OD}}_{\overrightarrow{0}}\right)=4\overrightarrow{MO}.\]
+				Mệnh đề đúng.
+			\item $\overrightarrow{MA}+\overrightarrow{MC}+\overrightarrow{MD}=6\overrightarrow{MO}\Rightarrow4\overrightarrow{MO}-\overrightarrow{MB}=6\overrightarrow{MO}\Rightarrow-\overrightarrow{MB}=2\overrightarrow{MO}\Rightarrow\overrightarrow{MB}=-2\overrightarrow{MO}$\\
+				Mặt khác $BO$ là trung tuyến của $\Delta ABC$ nên suy ra $M$ là trọng tâm $\Delta ABC$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W054-DS
+	Cho tam giác $ABC$ với trung tuyến $AM$ và trọng tâm $G$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Tổng $\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$}
+	{Biểu diễn $\overrightarrow{GA}=\dfrac{2}{3}\overrightarrow{AM}$}
+	{\True Với mọi điểm $N$ thì $\overrightarrow{NA}+\overrightarrow{NB}+\overrightarrow{NC}=3\overrightarrow{NG}$}
+	{\True Phân tích $\overrightarrow{AG}$ theo hai vectơ $\overrightarrow{AB},\overrightarrow{AC}$ ta được $\overrightarrow{AG}=\dfrac{\overrightarrow{AB}+\overrightarrow{AC}}{3}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.9cm]{images/C4B9_image1070_v.png}
+		\end{center}
+		\begin{itemchoice}
+			\item $M$ là trung điểm của $BC$ nên $\overrightarrow{MB}+\overrightarrow{MC}=\overrightarrow{0}$. Mệnh đề đúng.
+			\item Ta có $GA=\dfrac{2}{3}AM$ Mặt khác $\overrightarrow{GA}$ và $\overrightarrow{AM}$ ngược hướng $\overrightarrow{GA}=-\dfrac{2}{3}\overrightarrow{AM}$. Mệnh đề sai.
+			\item $G$ là trọng tâm tam giác $ABC$ nên
+				\[\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}\Rightarrow\overrightarrow{NA}-\overrightarrow{NG}+\overrightarrow{NB}-\overrightarrow{NG}+\overrightarrow{NC}-\overrightarrow{NG}=\overrightarrow{0}\Rightarrow\overrightarrow{NA}+\overrightarrow{NB}+\overrightarrow{NC}=3\overrightarrow{NG}\]
+				Mệnh đề đúng.
+			\item Ta có $\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AM}=\dfrac{2}{3}\cdot\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)\Rightarrow\overrightarrow{AG}=\dfrac{\overrightarrow{AB}+\overrightarrow{AC}}{3}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W055-DS
+	Cho lục giác đều $ABCDEF$. Đặt $\overrightarrow{u}=\overrightarrow{AB},\overrightarrow{v}=\overrightarrow{AE}$. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{AD}=\overrightarrow{u}+\overrightarrow{v}$}
+	{$\overrightarrow{AC}=\dfrac{1}{2}\overrightarrow{u}+\dfrac{1}{2}\overrightarrow{v}$}
+	{$\overrightarrow{AF}=-\dfrac{1}{2}\overrightarrow{u}-\dfrac{1}{2}\overrightarrow{v}$}
+	{$\overrightarrow{EF}=-\dfrac{1}{2}\overrightarrow{u}+\dfrac{1}{2}\overrightarrow{v}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Gọi $O$ là tâm lục giác đều $ABCDEF$\\
+				Tứ giác $ABDE1$ hình chữ nhật $\Rightarrow\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{AE}=\overrightarrow{u}+\overrightarrow{v}$. Mệnh đề đúng.
+			\item Tứ giác $ABCO$ là hình thoi
+				\[\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AO}=\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}=\overrightarrow{AB}+\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AE})=\dfrac{3}{2}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AE}=\dfrac{3}{2}\overrightarrow{u}+\dfrac{1}{2}\overrightarrow{v}\]
+				Mệnh đề sai.
+			\item $\overrightarrow{AF}=\overrightarrow{AO}+\overrightarrow{OF}=\dfrac{1}{2}\overrightarrow{AD}+\overrightarrow{BA}$ (tứ giác $ABOF$ là hình thoi nên $\overrightarrow{OF}=\overrightarrow{BA}$) $=\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AE})-\overrightarrow{AB}=-\dfrac{1}{2}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AE}=-\dfrac{1}{2}\overrightarrow{u}+\dfrac{1}{2}\overrightarrow{v}$. Mệnh đề sai.
+			\item Tứ giác AOEF là hình thoi nên
+				\[\overrightarrow{EF}=\overrightarrow{OA}=-\overrightarrow{AO}=-\dfrac{1}{2}\overrightarrow{AD}=-\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AE})=-\dfrac{1}{2}\overrightarrow{AB}-\dfrac{1}{2}\overrightarrow{AE}=-\dfrac{1}{2}\overrightarrow{u}-\dfrac{1}{2}\overrightarrow{v}.\]
+				Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W056-DS
+	Cho tứ giác $ABCD$. Gọi $E,F$ lần lượt là trung điểm của $AB$ và $CD$. Gọi $G$ là trung điểm $EF$. Gọi $O$ là điểm bất kì. Khi đó:
+	\choiceTF
+	{\True $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{0}$}
+	{$\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=3\overrightarrow{AG}$}
+	{$\overrightarrow{EF}=\dfrac{1}{3}(\overrightarrow{AD}+\overrightarrow{BC})$}
+	{\True $\overrightarrow{OG}=\dfrac{1}{4}(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD})$}
+	\loigiai{
+		\begin{itemchoice}
+			\item $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=2\overrightarrow{GE}+2\overrightarrow{GF}=2(\overrightarrow{GE}+\overrightarrow{GF})=\overrightarrow{0}$. Mệnh đề đúng.
+			\item $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=2\overrightarrow{AE}+2\overrightarrow{AF}=2(\overrightarrow{AE}+\overrightarrow{AF})=\overrightarrow{4AG}$. Mệnh đề sai.
+			\item $\dfrac{1}{2}(\overrightarrow{AD}+\overrightarrow{BC})=\dfrac{1}{2}(\overrightarrow{AE}+\overrightarrow{EF}+\overrightarrow{FD}+\overrightarrow{BE}+\overrightarrow{EF}+\overrightarrow{FC})$ $=\dfrac{1}{2}(2\overrightarrow{EF}+\overrightarrow{AE}+\overrightarrow{BE}+\overrightarrow{FD}+\overrightarrow{FC})=\overrightarrow{EF}$. Mệnh đề sai.
+			\item $\dfrac{1}{4}(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD})=\dfrac{1}{4}(2\overrightarrow{OE}+2\overrightarrow{OF})=\dfrac{1}{2}(\overrightarrow{OE}+\overrightarrow{OF})=\dfrac{1}{2}\cdot2\overrightarrow{OG}=\overrightarrow{OG}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W057-DS
+	Cho tam giác $ABC$ có trọng tâm $G$. Khi đó:
+	\choiceTF
+	{$|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}|=|\overrightarrow{AM}-\overrightarrow{AB}|$ khi và chỉ khi tập hợp điểm $M$ là đường tròn tâm $B$, bán kính $R=CG$}
+	{\True $2|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=3|\overrightarrow{MB}+\overrightarrow{MC}|$ khi và chỉ khi tập hợp điểm $M$ là đường trung trực của đoạn thẳng $GI$ (với $I$ là trung điểm của $BC$)}
+	{$|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=2028$ khi và chỉ khi tập hợp điểm $M$ là đường tròn tâm $G$, bán kính $R=626$}
+	{\True $|3\overrightarrow{AM}-3\overrightarrow{AC}|=|\overrightarrow{MA}+2\overrightarrow{MB}|$ khi và chỉ khi tập hợp điểm $M$ là đường trung trực của đoạn thẳng $IC$ với $\overrightarrow{AI}=\dfrac{2}{3}\overrightarrow{AB}$}
+	\loigiai{
+		\begin{itemchoice}
+			\item Ta có: $|\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}|=|\overrightarrow{AM}-\overrightarrow{AB}|\Leftrightarrow|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}-3\overrightarrow{MC}|=|\overrightarrow{BM}|$ $\Leftrightarrow|3\overrightarrow{MG}-3\overrightarrow{MC}|=BM\Leftrightarrow|3(\overrightarrow{MG}-\overrightarrow{MC})|=BM\Leftrightarrow3|\overrightarrow{CG}|=BM\Leftrightarrow BM=3CG$.\\
+				Nhận xét: Ba điểm $B,C,G$ cố định. Vậy tập hợp điểm $M$ là đường tròn tâm $B$, bán kính $R=3CG$. Mệnh đề sai.
+			\item Ta có: $2|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=3|\overrightarrow{MB}+\overrightarrow{MC}|\Leftrightarrow2|3\overrightarrow{MG}|=3|2\overrightarrow{MI}|$\\
+				(với $I$ là trung điểm của $BC$ ).
+				\[\Leftrightarrow6MG=6MI\Leftrightarrow MG=MI\cdot\]
+				Nhận xét: Hai điểm $G,I$ cố định. Vậy tập hợp điểm $M$ là đường trung trực của đoạn thẳng $GI$. Mệnh đề đúng.
+			\item Gọi $G$ là trọng tâm tam giác $ABC$ nên $G$ cố định.\\
+				Ta có: $|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=2028\Leftrightarrow|3\overrightarrow{MG}|=2028\Leftrightarrow3MG=2028\Leftrightarrow MG=676$.\\
+				Vậy tập hợp điểm $M$ là đường tròn tâm $G$, bán kính $R=676$. Mệnh đề sai.
+			\item Ta có: $3\overrightarrow{AM}-3\overrightarrow{AC}=3(\overrightarrow{AM}-\overrightarrow{AC})=3\overrightarrow{CM}$ (1).\\
+				Gọi $I$ thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{IA}+2\overrightarrow{IA}+2\overrightarrow{AB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{AI}=\dfrac{2}{3}\overrightarrow{AB}$.\\
+				Suy ra $I$ là điểm cố định. Khi đó:
+				\[\overrightarrow{MA}+2\overrightarrow{MB}=\overrightarrow{MI}+\overrightarrow{IA}+2(\overrightarrow{MI}+\overrightarrow{IB})=3\overrightarrow{MI}+(\overrightarrow{IA}+2\overrightarrow{IB})=3\overrightarrow{MI}+\overrightarrow{0}=3\overrightarrow{MI}\ (2)\cdot\]
+				Thay (1) và (2) vào hệ thức $|3\overrightarrow{AM}-3\overrightarrow{AC}|=|\overrightarrow{MA}+2\overrightarrow{MB}|$, ta được:
+				\[|3\overrightarrow{CM}|=|3\overrightarrow{MI}|\Leftrightarrow3CM=3MI\Leftrightarrow MC=MI.\]
+				Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	% ID: T10C4B9-W058-DS
+	\nguon{THPT HỒ THỊ BI -HCM – HK 1-NĂM 25-26}
+	Cho hình vuông $ABCD$ tâm $O$, có cạnh bằng $a$. Gọi $M$ là trung điểm của $OD$.
+	\choiceTF
+	{$\overrightarrow{OA}=\overrightarrow{OB}$}
+	{\True $\overrightarrow{OM}=m\overrightarrow{DA}+n\overrightarrow{AB}$ với $m,n\in\mathbb{R}$, giá trị $m+n=-\dfrac{1}{2}$}
+	{\True $\left|\overrightarrow{CB}+\overrightarrow{CD}\right|=a\sqrt{2}$}
+	{\True $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}$}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.0cm]{images/C4B9_image1164.png}
+		\end{center}
+		\begin{itemchoice}
+			\item Mệnh đề sai.
+			\item $\overrightarrow{OM}=\dfrac{1}{4}\overrightarrow{B\text{D}}=\dfrac{1}{4}\left(\overrightarrow{BA}+\overrightarrow{A\text{D}}\right)=\dfrac{-1}{4}\overrightarrow{DA}+\dfrac{-1}{4}\overrightarrow{AB}\Rightarrow m=\dfrac{-1}{4},n=\dfrac{-1}{4}\Rightarrow m+n=\dfrac{-1}{2}$. Mệnh đề đúng.
+			\item $\left|\overrightarrow{CB}+\overrightarrow{CD}\right|=\left|\overrightarrow{CA}\right|=a\sqrt{2}$. Mệnh đề đúng.
+			\item $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\overrightarrow{0}\Leftrightarrow\left(\overrightarrow{OA}+\overrightarrow{OC}\right)+\left(\overrightarrow{OB}+\overrightarrow{OD}\right)=\overrightarrow{0}\Leftrightarrow\overrightarrow{0}=\overrightarrow{0}$ (đúng). Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\dangbt{Trả lời ngắn tổng hợp}
+
+\begin{bt}
+	% ID: T10C4B9-W059-TLN
+	Cho $\Delta ABC$ vuông tại $B$ có $\hat{A}=30^\circ,AB=1$. Gọi $I$ là trung điểm của $AC$. Hãy tính: $|\overrightarrow{BA}+\overrightarrow{BC}|$ (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{1{,}15}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.8cm]{images/C4B9_image1175.png}
+		\end{center}
+		Xét $\Delta ABC$ vuông tại $B:\tan A=\dfrac{BC}{AB}\Rightarrow BC=AB\tan A=1\cdot\tan30^\circ=\dfrac{\sqrt{3}}{3}$,
+		\[AC=\sqrt{AB^{2}+BC^{2}}=\sqrt{1^{2}+\left(\dfrac{\sqrt{3}}{3}\right)^{2}}=\dfrac{2\sqrt{3}}{3}\]
+		Ta có: $|\overrightarrow{BA}+\overrightarrow{BC}|=|2\overrightarrow{BI}|=2|\overrightarrow{BI}|=2BI=2\cdot\dfrac{AC}{2}=AC=\dfrac{2\sqrt{3}}{3}\approx1{,}15$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W060-TLN
+	Cho $\Delta ABC$ vuông tại $B$ có $\hat{A}=30^\circ,AB=1$. Gọi $I$ là trung điểm của $AC$. Hãy tính:\\
+	$|\overrightarrow{AB}+\overrightarrow{AC}|$. (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{2{,}08}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.8cm]{images/C4B9_image1175.png}
+		\end{center}
+		Xét $\Delta ABC$ vuông tại $B:\tan A=\dfrac{BC}{AB}\Rightarrow BC=AB\cdot\tan A=1\cdot\tan30^\circ=\dfrac{\sqrt{3}}{3}$,
+		\[AC=\sqrt{AB^{2}+BC^{2}}=\sqrt{a^{2}+\left(\dfrac{a\sqrt{3}}{3}\right)^{2}}=\dfrac{2\sqrt{3}}{3}\]
+		Gọi $M$ là trung điểm của $BC$, ta có:
+		\[|\overrightarrow{AB}+\overrightarrow{AC}|=|2\overrightarrow{AM}|=2|\overrightarrow{AM}|=2AM=2\sqrt{AB^{2}+BM^{2}}\]
+		\[=2\sqrt{1^{2}+\left(\dfrac{\sqrt{3}}{6}\right)^{2}}=\dfrac{\sqrt{39}}{3}\approx2{,}08\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W061-TLN
+	Cho tứ giác $ABCD$. Gọi $I,J$ lần lượt là trung điểm của $AC$ và $BD$. Biết $\overrightarrow{AB}+\overrightarrow{CD}=k\overrightarrow{IJ}$, khi đó $k=$?
+	\shortans[oly]{2}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.4cm]{images/C4B9_image1196.png}
+		\end{center}
+		Ta có $\left\{\begin{aligned}&\overrightarrow{IJ}=\overrightarrow{IA}+\overrightarrow{AB}+\overrightarrow{BJ}(1)\\&\overrightarrow{IJ}=\overrightarrow{IC}+\overrightarrow{CD}+\overrightarrow{DJ}(2)\end{aligned}\right.$\\
+		Cộng theo vế (1) và (2), ta được:
+		\[\begin{aligned}&2\overrightarrow{IJ}=(\overrightarrow{IA}+\overrightarrow{IC})+(\overrightarrow{AB}+\overrightarrow{CD})+(\overrightarrow{BJ}+\overrightarrow{DJ})\\&\Leftrightarrow2\overrightarrow{IJ}=\overrightarrow{0}+\overrightarrow{AB}+\overrightarrow{CD}+\overrightarrow{0}=\overrightarrow{AB}+\overrightarrow{CD}\end{aligned}\]
+		Suy ra $k=2$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W062-TLN
+	Cho hình bình hành $ABCD$. Gọi $E$ và $F$ là 2 điểm thỏa $\overrightarrow{BE}=\dfrac{1}{3}\overrightarrow{BC}$, $\overrightarrow{BF}=\dfrac{1}{4}\overrightarrow{BD}$. Khi đó $\overrightarrow{AE}=k\overrightarrow{AF}$. Vậy $k=$? (làm tròn kết quả đến chữ số thập phân thứ hai)
+	\shortans[oly]{1{,}33}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.0cm]{images/C4B9_image1207.png}
+		\end{center}
+		Ta phân tích $\overrightarrow{AE}$ và $\overrightarrow{AF}$ theo 2 vectơ $\overrightarrow{AB}$ và $\overrightarrow{AD}$.
+		\[\overrightarrow{AE}=\overrightarrow{AB}+\overrightarrow{BE}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{BC}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AD}\]
+		\[\overrightarrow{AF}=\overrightarrow{AB}+\overrightarrow{BF}=\overrightarrow{AB}+\dfrac{1}{4}(\overrightarrow{AD}-\overrightarrow{AB})=\dfrac{3}{4}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AD}.\]
+		Xét hệ: $\left\{\begin{aligned}&\overrightarrow{AE}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AD}\\&\overrightarrow{AF}=\dfrac{3}{4}\overrightarrow{AB}+\dfrac{1}{4}\overrightarrow{AD}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&\overrightarrow{AE}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AD}\\&\dfrac{4}{3}\overrightarrow{AF}=\overrightarrow{AB}+\dfrac{1}{3}\overrightarrow{AD}\end{aligned}\right.\Rightarrow\overrightarrow{AE}=\dfrac{4}{3}\overrightarrow{AF}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W063-TLN
+	Cho hình bình hành $ABCD$ tâm $O$. Lấy các điểm $I$, $J$ sao cho $3\overrightarrow{IA}+2\overrightarrow{IC}-2\overrightarrow{ID}=\overrightarrow{0};\overrightarrow{JA}-2\overrightarrow{JB}+2\overrightarrow{JC}=\overrightarrow{0}$. Khi đó $\overrightarrow{IJ}=k\overrightarrow{IO}$, vậy $k=$?
+	\shortans[oly]{4}
+	\loigiai{
+		\[\begin{aligned}&3\overrightarrow{IA}+2\overrightarrow{IC}-2\overrightarrow{ID}=\overrightarrow{0}\Leftrightarrow3\overrightarrow{IA}+2(\overrightarrow{IC}-\overrightarrow{ID})=\overrightarrow{0}\\&\Leftrightarrow3\overrightarrow{IA}+2\overrightarrow{DC}=\overrightarrow{0}\Leftrightarrow3\overrightarrow{AI}+2\overrightarrow{AB}=\overrightarrow{0}\Leftrightarrow\overrightarrow{AI}=\dfrac{2}{3}\overrightarrow{AB}\\&\overrightarrow{JA}-2\overrightarrow{JB}+2\overrightarrow{JC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{AJ}+2(\overrightarrow{JC}-\overrightarrow{JB})=\overrightarrow{0}\Leftrightarrow\overrightarrow{AJ}=2\overrightarrow{BC}\Leftrightarrow\overrightarrow{AJ}=2\overrightarrow{AD}\\&\overrightarrow{IO}=\overrightarrow{AO}-\overrightarrow{AI}=\dfrac{1}{2}\overrightarrow{AC}-\dfrac{2}{3}\overrightarrow{AB}=\dfrac{1}{2}(\overrightarrow{AB}+\overrightarrow{AD})-\dfrac{2}{3}\overrightarrow{AB}=-\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}\end{aligned}\]
+		\[\overrightarrow{IJ}=\overrightarrow{AJ}-\overrightarrow{AI}=2\overrightarrow{AD}-\dfrac{2}{3}\overrightarrow{AB}=-\dfrac{2}{3}\overrightarrow{AB}+2\overrightarrow{AD}\]
+		Ta có: $\left\{\begin{aligned}&\overrightarrow{IO}=-\dfrac{1}{6}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AD}\\&\overrightarrow{IJ}=-\dfrac{2}{3}\overrightarrow{AB}+2\overrightarrow{AD}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&6\overrightarrow{IO}=-\overrightarrow{AB}+3\overrightarrow{AD}\\&\dfrac{3}{2}\overrightarrow{IJ}=-\overrightarrow{AB}+3\overrightarrow{AD}\end{aligned}\right.\Rightarrow6\overrightarrow{IO}=\dfrac{3}{2}\overrightarrow{IJ}\Leftrightarrow\overrightarrow{IJ}=4\overrightarrow{IO}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W064-TLN
+	Cho $\Delta ABC$. Gọi I, J là 2 điêm thỏa $\overrightarrow{IA}+3\overrightarrow{IC}=\overrightarrow{0},\overrightarrow{JA}+2\overrightarrow{JB}+3\overrightarrow{JC}=\overrightarrow{0}$. Khi đó $\overrightarrow{BI}=k\overrightarrow{BJ}$. Vậy $k=$?
+	\shortans[oly]{1{,}5}
+	\loigiai{
+		\[\begin{aligned}&\overrightarrow{IA}+3\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow-\overrightarrow{AI}+3(\overrightarrow{AC}-\overrightarrow{AI})=\overrightarrow{0}\Leftrightarrow4\overrightarrow{AI}=3\overrightarrow{AC}\Leftrightarrow\overrightarrow{AI}=\dfrac{3}{4}\overrightarrow{AC}.\\&\overrightarrow{BI}=\overrightarrow{AI}-\overrightarrow{AB}=\dfrac{3}{4}\overrightarrow{AC}-\overrightarrow{AB}=-\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}.\\&\overrightarrow{JA}+2\overrightarrow{JB}+3\overrightarrow{JC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{BA}-\overrightarrow{BJ}-2\overrightarrow{BJ}+3(\overrightarrow{BC}-\overrightarrow{BJ})=\overrightarrow{0}\\&\Leftrightarrow\overrightarrow{BA}-\overrightarrow{BJ}-2\overrightarrow{BJ}+3\overrightarrow{BC}-3\overrightarrow{BJ}=\overrightarrow{0}\Leftrightarrow6\overrightarrow{BJ}=\overrightarrow{BA}+3\overrightarrow{BC}\\&\Leftrightarrow6\overrightarrow{BJ}=-\overrightarrow{AB}+3(\overrightarrow{AC}-\overrightarrow{AB})\Leftrightarrow6\overrightarrow{BJ}=-4\overrightarrow{AB}+3\overrightarrow{AC}\Leftrightarrow\overrightarrow{BJ}=-\dfrac{2}{3}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}\end{aligned}\]
+		Ta có: $\left\{\begin{aligned}&\overrightarrow{BI}=-\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\\&\overrightarrow{BJ}=-\dfrac{2}{3}\overrightarrow{AB}+\dfrac{1}{2}\overrightarrow{AC}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&\overrightarrow{BI}=-\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\\&\dfrac{3}{2}\overrightarrow{BJ}=-\overrightarrow{AB}+\dfrac{3}{4}\overrightarrow{AC}\end{aligned}\right.\Rightarrow\overrightarrow{BI}=\dfrac{3}{2}\overrightarrow{BJ}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W065-TLN
+	Cho $\Delta ABC$ có điểm $D$, I thỏa $3\overrightarrow{DB}=2\overrightarrow{DC},\overrightarrow{IA}+3\overrightarrow{IB}-2\overrightarrow{IC}=\overrightarrow{0}$. Khi đó $\overrightarrow{AD}=k\overrightarrow{AI}$. Vậy $k=$?
+	\shortans[oly]{2}
+	\loigiai{
+		\[\overrightarrow{IA}+3\overrightarrow{IB}-2\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow-\overrightarrow{AI}+3(\overrightarrow{AB}-\overrightarrow{AI})-2(\overrightarrow{AC}-\overrightarrow{AI})=\overrightarrow{0}\]
+		\[\Leftrightarrow-\overrightarrow{AI}+3\overrightarrow{AB}-3\overrightarrow{AI})-2\overrightarrow{AC}+2\overrightarrow{AI}=\overrightarrow{0}\Leftrightarrow2\overrightarrow{AI}=3\overrightarrow{AB}-2\overrightarrow{AC}\Leftrightarrow\overrightarrow{AI}=\dfrac{3}{2}\overrightarrow{AB}-\overrightarrow{AC}\]
+		\[3\overrightarrow{DB}=2\overrightarrow{DC}\Leftrightarrow3(\overrightarrow{AB}-\overrightarrow{AD})=2(\overrightarrow{AC}-\overrightarrow{AD})\Leftrightarrow3\overrightarrow{AB}-3\overrightarrow{AD}=2\overrightarrow{AC}-2\overrightarrow{AD}\]
+		$\Leftrightarrow\overrightarrow{AD}=3\overrightarrow{AB}-2\overrightarrow{AC}$. Ta có: $\left\{\begin{aligned}&\overrightarrow{AI}=\dfrac{3}{2}\overrightarrow{AB}-\overrightarrow{AC}\\&\overrightarrow{AD}=3\overrightarrow{AB}-2\overrightarrow{AC}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&2\overrightarrow{AI}=3\overrightarrow{AB}-2\overrightarrow{AC}\\&\overrightarrow{AD}=3\overrightarrow{AB}-2\overrightarrow{AC}\end{aligned}\right.\Leftrightarrow\overrightarrow{AD}=2\overrightarrow{AI}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W066-TLN
+	Cho hình bình hành $ABCD$. Trên các đoạn thẳng $DC,AB$ theo thứ tự lấy các điểm $M,N$ sao cho $DM=BN$. Gọi $P$ là giao điểm của $AM,DB$ và $Q$ là giao điểm của $CN,DB$. Khi đó $\overrightarrow{DB}=k\overrightarrow{QB}$. Vậy $k=$?
+	\shortans[oly]{1}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.4cm]{images/C4B9_image1252.png}
+		\end{center}
+		Ta có $DM=BN\Rightarrow AN=MC$, mặt khác $AN$ song song với $MC$ do đó tứ giác $ANCM$ là hình bình hành\\
+		Suy ra $\overrightarrow{AM}=\overrightarrow{NC}$.\\
+		Xét tam giác $\Delta DMP$ và $\Delta BNQ$ ta có $DM=NB$ (giả thiết), $\widehat{PDM}=\widehat{QBN}$ (so le trong) Mặt khác $\widehat{DMP}=\widehat{APB}$ (đối đỉnh) và $\widehat{APQ}=\widehat{NQB}$ (hai góc đồng vị) suy ra $\widehat{DMP}=\widehat{BNQ}$.\\
+		Do đó $\Delta DMP=\Delta BNQ$ (c.g.c) suy ra $DB=QB$.\\
+		Dễ thấy $\overrightarrow{DB},\overrightarrow{QB}$ cùng hướng vì vậy $\overrightarrow{DB}=\overrightarrow{QB}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W067-TLN
+	Cho tam giác $ABC$. Trên cạnh $AB$ lấy điểm $M$ sao cho $2BA=5BM$. Gọi $G$ là trọng tâm tam giác $ABC$. Gọi $N$ là điểm trên $AC$ sao cho $AN=xAC$. Tìm $x$, biết ba điểm $M,N,G$ thẳng hàng.
+	\shortans[oly]{0{,}75}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=7.8cm]{images/C4B9_image1281.png}
+		\end{center}
+		Ta có
+		\[\begin{aligned}&+\overrightarrow{MG}=\overrightarrow{AG}-\overrightarrow{AM}=\dfrac{1}{3}(\overrightarrow{AB}+\overrightarrow{AC})-\dfrac{3}{5}\overrightarrow{AB}=\dfrac{1}{3}\overrightarrow{AC}-\dfrac{4}{15}\overrightarrow{AB}\\&+\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}=x\overrightarrow{AC}-\dfrac{3}{5}\overrightarrow{AB}\end{aligned}\]
+		Do $M,N,G$ thẳng hàng nên
+		\[\overrightarrow{MN}=k\overrightarrow{MG}\Rightarrow\dfrac{x}{\dfrac{1}{3}}=\dfrac{-\dfrac{3}{5}}{-\dfrac{4}{15}}\Rightarrow3x=\dfrac{9}{4}\Rightarrow x=\dfrac{3}{4}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W068-TLN
+	Cho ba điểm $A,B,C$ không thẳng hàng và điểm $M$ thỏa mãn đẳng thức vectơ $\overrightarrow{MA}=x\ \overrightarrow{MB}+y\ \overrightarrow{MC}$. Tính giá trị biểu thức $P=x+y$.
+	\shortans[oly]{2}
+	\loigiai{
+		Do $\overrightarrow{AB}$ và $\overrightarrow{AC}$ không cùng phương nên tồn tại các số thực $x,y$ sao cho\\
+		$\overrightarrow{AM}=x\overrightarrow{AB}+y\overrightarrow{AC},\forall M$ $\Leftrightarrow\overrightarrow{AM}=x\left(\overrightarrow{AM}+\overrightarrow{MB}\right)+y\left(\overrightarrow{AM}+\overrightarrow{MC}\right)$
+		\[\Leftrightarrow(1-x-y)\overrightarrow{AM}=x\overrightarrow{MB}+y\overrightarrow{MC}\Leftrightarrow(x+y-1)\overrightarrow{MA}=x\overrightarrow{MB}+y\overrightarrow{MC}.\]
+		Theo bài ra, ta có $\overrightarrow{MA}=x\overrightarrow{MB}+y\overrightarrow{MC}$ suy ra $x+y-1=1\Leftrightarrow x+y=2$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W069-TLN
+	Cho tam giác $ABC$, $M$ là điểm thỏa mãn $3\overrightarrow{MA}+2\overrightarrow{MB}=\overrightarrow{0}$. Trên các cạnh $AC,BC$ lấy các điểm $P,Q$ sao cho $CPMQ$ là hình bình hành. Lấy điểm $N$ trên $AQ$ sao cho $a\overrightarrow{NA}+b\overrightarrow{NQ}=\overrightarrow{0}$. Khi ba điểm $B,N,P$ thẳng hàng hãy tính $a+b$.
+	\shortans[oly]{19}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C4B9_image1309_v.png}
+		\end{center}
+		Vì $MP\ //\ BC,MQ\ //\ AC\Rightarrow\dfrac{AP}{AC}=\dfrac{CQ}{CB}=\dfrac{AM}{AB}=\dfrac{2}{5}$.\\
+		Ta có: $\overrightarrow{AQ}=\overrightarrow{AB}+\overrightarrow{BQ}=\overrightarrow{AB}+\dfrac{3}{5}\overrightarrow{BC}=\overrightarrow{AB}+\dfrac{3}{5}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\dfrac{2}{5}\overrightarrow{AB}+\dfrac{3}{5}\overrightarrow{AC}=\dfrac{2}{5}\overrightarrow{AB}+\dfrac{3}{2}\overrightarrow{AP}$.\\
+		Đặt $\overrightarrow{AN}=x\cdot\overrightarrow{AQ}$. Suy ra: $\overrightarrow{AN}=\dfrac{2}{5}x\cdot\overrightarrow{AB}+\dfrac{3}{2}x\cdot\overrightarrow{AP}$.\\
+		Do $B,N,P$ thẳng hàng nên $\dfrac{2}{5}x+\dfrac{3}{2}x=1\Leftrightarrow x=\dfrac{10}{19}\Rightarrow\overrightarrow{AN}=\dfrac{10}{19}\overrightarrow{AQ}$\\
+		Hay $\overrightarrow{AN}=\dfrac{10}{9}\overrightarrow{NQ}\Leftrightarrow9\overrightarrow{NA}+10\overrightarrow{NQ}=\overrightarrow{0}$.\\
+		Vậy $a+b=10+9=19$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W070-TLN
+	Cho tam giác đều $ABC$ và các điểm $M,N,P$ thỏa mãn $\overrightarrow{BM}=k\ \overrightarrow{BC}$, $\overrightarrow{CN}=\dfrac{2}{3}\overrightarrow{CA}$, $\overrightarrow{AP}=\dfrac{4}{15}\overrightarrow{AB}$. Tìm $k$ để $AM$ vuông góc với $PN$. (làm tròn kết quả đến chữ số thập phân thứ nhất)
+	\shortans[oly]{0{,}3}
+	\loigiai{
+		Ta có: $\overrightarrow{BM}=k\ \overrightarrow{BC}\Rightarrow\overrightarrow{AM}-\overrightarrow{AB}=k\ \left(\overrightarrow{AC}-\overrightarrow{AB}\right)$
+		\[\Rightarrow\overrightarrow{AM}=k\overrightarrow{AC}+(1-k)\overrightarrow{AB}\]
+		\[\overrightarrow{PN}=\overrightarrow{AN}-\overrightarrow{AP}=\dfrac{1}{3}\overrightarrow{AC}-\dfrac{4}{15}\overrightarrow{AB}\]
+		$AM\perp PN\Leftrightarrow\overrightarrow{AM}\cdot\overrightarrow{PN}=0\Leftrightarrow\left[k\overrightarrow{AC}+(1-k)\overrightarrow{AB}\right]\cdot\left(\dfrac{1}{3}\overrightarrow{AC}-\dfrac{4}{15}\overrightarrow{AB}\right)=0$
+		\[\Leftrightarrow\dfrac{k}{3}\cdot AC^{2}-\dfrac{4(1-k)}{15}AB^{2}+\left(\dfrac{1-k}{3}-\dfrac{4k}{15}\right)\cdot\overrightarrow{AB}\cdot\overrightarrow{AC}=0\]
+		\[\Leftrightarrow\dfrac{k}{3}\cdot AC^{2}-\dfrac{4(1-k)}{15}AB^{2}+\left(\dfrac{1}{3}-\dfrac{3k}{5}\right)\cdot AB\cdot AC\cdot\cos60^\circ=0\]
+		\[\Leftrightarrow\dfrac{k}{3}-\dfrac{4(1-k)}{15}+\left(\dfrac{1}{3}-\dfrac{3k}{5}\right)\cdot\dfrac{1}{2}=0\]
+		\[\Leftrightarrow k=\dfrac{1}{3}.\]
+		Vậy $k=\dfrac{1}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W071-TLN
+	Cho tam giác $ABC$ vuông tại $A$ có $BC=20$, $M$ là điểm tùy ý trong mặt phẳng tam giác. Tìm giá trị nhỏ nhất của biểu thức $\left|2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|+\left|\overrightarrow{MB}+\overrightarrow{MC}\right|$?
+	\shortans[oly]{10}
+	\loigiai{
+		Gọi $P$ là trung điểm đoạn $BC$ và là $Q$ trung điểm đoạn $AP$.\\
+		Khi đó:
+		\[AP=\dfrac{1}{2}BC=10\]
+		\[\left|2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|+\left|\overrightarrow{MB}+\overrightarrow{MC}\right|=\left|2\overrightarrow{MA}+2\overrightarrow{MP}\right|+2\left|\overrightarrow{MP}\right|=4\left|\overrightarrow{MQ}\right|+2\left|\overrightarrow{MP}\right|=4MQ+2MP.\]
+		Ta có $2MQ+2MP\ge2PQ$ và $2MQ\ge0$\\
+		. Suy ra $2MQ+2MQ+2MP\ge2PQ=AP$\\
+		. Vậy giá trị nhỏ nhất của biểu thức $\left|2\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|+\left|\overrightarrow{MB}+\overrightarrow{MC}\right|$ là $AP=10$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W072-TLN
+	Cho đoạn $AB=4$. Với điểm $M$ tùy ý, tìm giá trị nhỏ nhất của tổng $3MA^{2}+MB^{2}$
+	\shortans[oly]{12}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C4B9_image1353_v.png}
+		\end{center}
+		Gọi $I$ là điểm thuộc đoạn $AB$ sao cho $3\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$.\\
+		Ta có: $p=3MA^{2}+MB^{2}=3\overrightarrow{MA}^{2}+\overrightarrow{MB}^{2}=3\left(\overrightarrow{MI}+\overrightarrow{IA}\right)^{2}+\left(\overrightarrow{MI}+\overrightarrow{IB}\right)^{2}$
+		\[=4MI^{2}+2\overrightarrow{MI}\left(3\overrightarrow{IA}+\overrightarrow{IB}\right)+3IA^{2}+IB^{2}=4MI^{2}+3IA^{2}+IB^{2}.\]
+		Vì $I,A,B$ cố định nên: $p\ge3IA^{2}+IB^{2}$, dấu bằng xảy ra $\Leftrightarrow MI=0\Leftrightarrow M\equiv I$\\
+		Suy ra $\min p=3IA^{2}+IB^{2}=12$ đạt được khi $M\equiv I$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W073-TLN
+	Cho $ABC$ đều có độ dài cạnh bằng $5\sqrt{3}$. Gọi $d$ là đường thẳng qua $A$ và song song $BC$, điểm $M$ di động trên $d$. Tính giá trị nhỏ nhất của $\left|\overrightarrow{MA}+2\overrightarrow{MB}-\overrightarrow{MC}\right|$.
+	\shortans[oly]{15}
+	\loigiai{
+		Giả sử I là điểm thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}-\overrightarrow{IC}=\overrightarrow{0}$\\
+		Ta có $\overrightarrow{IA}+2\overrightarrow{IB}-\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow2\overrightarrow{IB}+\overrightarrow{CA}=\overrightarrow{0}\Leftrightarrow\overrightarrow{IB}=\dfrac{1}{2}\overrightarrow{AC}$\\
+		Gọi N là trung điểm của AC suy ra $\overrightarrow{IB}=\overrightarrow{NC}$ suy ra I là đỉnh thứ tư của hình bình hành BCNI
+		\begin{center}
+		\includegraphics[width=8.9cm]{images/C4B9_image1375_v.png}
+		\end{center}
+		Ta có $T=\left|\overrightarrow{MA}+2\overrightarrow{MB}-\overrightarrow{MC}\right|=\left|\overrightarrow{MI}+\overrightarrow{IA}+2\left(\overrightarrow{MI}+\overrightarrow{IB}\right)-\left(\overrightarrow{MI}+\overrightarrow{IC}\right)\right|=|2MI|=2MI$\\
+		Gọi H là hình chiếu vuông góc của I trên d, khi đó với mọi điểm M thuộc d ta luôn có $MI\ge HI$ nên T nhỏ nhất khi $MI=HI$ hay $M\equiv H$\\
+		Suy ra $T_{\min}=2HI=AK=2\cdot\dfrac{5\cdot\sqrt{3}\cdot\sqrt{3}}{2}=15$ với K là hình chiếu vuông góc của A trên BC
+	}
+\end{bt}
+
+\dangbt{Tự luận tổng hợp}
+
+\begin{bt}
+	% ID: T10C4B9-W074-TL
+	Cho hình chữ nhật $ABCD$ tâm $O$ có $AB=4,AD=3$. Tính $\left|\overrightarrow{AC}+\overrightarrow{BD}\right|$
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.8cm]{images/C4B9_image1385.png}
+		\end{center}
+		Gọi $I$ là trung điểm của $DC$ thì ta có $\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=\left|2\overrightarrow{OC}+2\overrightarrow{OD}\right|=\left|2\left(\overrightarrow{OC}+\overrightarrow{OD}\right)\right|=2\left|\overrightarrow{OC}+\overrightarrow{OD}\right|$
+		\[\Rightarrow\left|\overrightarrow{AC}+\overrightarrow{BD}\right|=2\left|2\overrightarrow{OI}\right|=4OI=2BC=2\cdot3=6.\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W075-TL
+	Cho $\Delta ABC$ vuông tại $B$ có $\widehat{A}=30^\circ$, $AB=a$. Gọi $I$ là trung điểm của $AC$. Hãy tính:
+	\begin{enumerate}[a)]
+		\item $\left|\overrightarrow{BA}+\overrightarrow{BC}\right|$
+		\item $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=3.6cm]{images/C4B9_image1398.png}
+		\end{center}
+		Ta có: $BC=AB\tan A=a\tan30^\circ=\dfrac{a\sqrt{3}}{3}$, $AC=\dfrac{AB}{\cos A}=\dfrac{a}{\cos30^\circ}=\dfrac{2a\sqrt{3}}{3}$
+		\begin{enumerate}[a)]
+			\item $\left|\overrightarrow{BA}+\overrightarrow{BC}\right|=\left|2\overrightarrow{BI}\right|=2\left|\overrightarrow{BI}\right|=2BI=2\cdot\dfrac{AC}{2}=AC=\dfrac{2a\sqrt{3}}{3}$.
+			\item $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|=\left|2\overrightarrow{AM}\right|=2\left|\overrightarrow{AM}\right|=2AM=2\sqrt{AB^{2}+BM^{2}}=2\sqrt{a^{2}+\left(\dfrac{a\sqrt{3}}{6}\right)^{2}}=\dfrac{a\sqrt{39}}{3}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W076-TL
+	Cho tứ giác $ABCD$, $O$ là giao điểm của hai đường chéo $AC$ và $BD$. Gọi $G$, $G'$ theo thứ tự là trọng tâm của tam giác $OAB$ và $OCD$. Chứng minh rằng $\overrightarrow{AC}+\overrightarrow{BD}=3\overrightarrow{GG'}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=8.4cm]{images/C4B9_image1412.png}
+		\end{center}
+		Vì $G'$ là trọng tâm của tam giác $OCD$ nên ta có: $\overrightarrow{GG'}=\dfrac{1}{3}\left(\overrightarrow{GO}+\overrightarrow{GC}+\overrightarrow{GD}\right)$ $(1)$\\
+		Vì $G$ là trọng tâm của tam giác $OAB$ nên ta có $\overrightarrow{GO}+\overrightarrow{GA}+\overrightarrow{GB}=\overrightarrow{0}$ $\Rightarrow\overrightarrow{GO}=-\left(\overrightarrow{GA}+\overrightarrow{GB}\right)$ $(2)$\\
+		Từ $(1)$ và $(2)$ $\Rightarrow\overrightarrow{GG'}=\dfrac{1}{3}\left(\overrightarrow{GC}-\overrightarrow{GA}+\overrightarrow{GD}-\overrightarrow{GB}\right)$ $=\dfrac{1}{3}\left(\overrightarrow{AC}+\overrightarrow{BD}\right)$ $\Rightarrow\overrightarrow{AC}+\overrightarrow{BD}=3\overrightarrow{GG'}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W077-TL
+	Cho tam giác $ABC$ có trung tuyến $AM$. Gọi $I$ là trung điểm $AM$ và $K$ là trung điểm $AC$ sao $AK=\dfrac{1}{3}AC$. Chứng minh ba điểm $B,I,K$ thẳng hàng.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.1cm]{images/C4B9_image1435.png}
+		\end{center}
+		Ta có $2\overrightarrow{BI}=\overrightarrow{BA}+\overrightarrow{BM}=\overrightarrow{BA}+\dfrac{1}{2}\overrightarrow{BC}$ $\Rightarrow4\overrightarrow{BI}=2\overrightarrow{BA}+\overrightarrow{BC}\ (1)$\\
+		Ta có $\overrightarrow{BK}=\overrightarrow{BA}+\overrightarrow{AK}=\overrightarrow{BA}+\dfrac{1}{3}\overrightarrow{AC}$ $=\overrightarrow{BA}+\dfrac{1}{3}(\overrightarrow{BC}-\overrightarrow{BA})=\dfrac{2}{3}\overrightarrow{BA}+\dfrac{1}{3}\overrightarrow{BC}$
+		\[\Rightarrow3\overrightarrow{BK}=2\overrightarrow{BA}+\overrightarrow{BC}\ (2)\]
+		Từ $(1)$ và $(2)$ $\Rightarrow$ $3\overrightarrow{BK}=4\overrightarrow{BI}\Rightarrow\overrightarrow{BK}=\dfrac{4}{3}\overrightarrow{BI}$ $\Rightarrow B,I,K$ thẳng hàng.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W078-TL
+	Cho tam giác $ABC$. Hai điểm $M,N$ được xác định bởi hệ thức:\\
+	$\overrightarrow{BC}+\overrightarrow{MA}=\overrightarrow{0}$, $\overrightarrow{AB}-\overrightarrow{NA}-3\overrightarrow{AC}=\overrightarrow{0}$. Chứng minh $MN//AC$.
+	\loigiai{
+		Ta có $\overrightarrow{BC}+\overrightarrow{MA}+\overrightarrow{AB}-\overrightarrow{NA}-3\overrightarrow{AC}=\overrightarrow{0}$ hay $\overrightarrow{AC}+\overrightarrow{MN}-3\overrightarrow{AC}=\overrightarrow{0}\Leftrightarrow\overrightarrow{MN}=2\overrightarrow{AC}$.\\
+		Vậy $\overrightarrow{MN},\overrightarrow{AC}$ cùng phương.\\
+		Theo giả thiết $\overrightarrow{BC}=\overrightarrow{AM}$. Mà $A,B,C$ không thẳng hàng nên bốn điểm $A,B,C,M$ là bốn đỉnh của hình bình hành $\Rightarrow$ $M$ không thuộc $AC$.\\
+		Vậy $MN//AC$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W079-TL
+	Cho $\Delta ABC$ có trọng tâm $G$. Cho các điểm $D,E,F$ lần lượt là trung điểm của các cạnh $BC,CA,AB$ và $I$ là giao điểm của $AD$ và $EF$. Đặt $\overrightarrow{u}=\overrightarrow{AE},\overrightarrow{v}=\overrightarrow{AF}$. Hãy phân tích các vectơ $\overrightarrow{AI}$, $\overrightarrow{AG}$, $\overrightarrow{DE}$, $\overrightarrow{DC}$ theo hai vectơ $\overrightarrow{u}$ và $\overrightarrow{v}$.
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=6.5cm]{images/C4B9_image1472.png}
+		\end{center}
+		Ta có: $AEDF$ là hình bình hành $\Rightarrow$ $\overrightarrow{AD}=\overrightarrow{AE}+\overrightarrow{AF}$\\
+		Ta có $\overrightarrow{AI}=\dfrac{1}{2}\overrightarrow{AD}=\dfrac{1}{2}(\overrightarrow{AE}+\overrightarrow{AF})=\dfrac{1}{2}(\overrightarrow{u}+\overrightarrow{v})$
+		\[\overrightarrow{AG}=\dfrac{2}{3}\overrightarrow{AD}=\dfrac{2}{3}(\overrightarrow{AE}+\overrightarrow{AF})=\dfrac{2}{3}(\overrightarrow{u}+\overrightarrow{v})\]
+		\[\overrightarrow{DE}=\overrightarrow{FA}=-\overrightarrow{AF}=0\cdot\overrightarrow{u}+(-1)\overrightarrow{v}\]
+		\[\overrightarrow{DC}=\overrightarrow{FE}=\overrightarrow{AE}-\overrightarrow{AF}=\overrightarrow{u}-\overrightarrow{v}\]
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W080-TL
+	Cho hai tam giác $ABC$ và $A_{1}B_{1}C_{1}$ có cùng trọng tâm G. Gọi $G_{1},G_{2},G_{3}$ lần lượt là trọng tâm tam giác $BCA_{1},ABC_{1},ACB_{1}$. Chứng minh rằng $\overrightarrow{GG_{1}}+\overrightarrow{GG_{2}}+\overrightarrow{GG_{3}}=\overrightarrow{0}$
+	\loigiai{
+		Vì $G_{1}$ là trọng tâm tam giác $BCA_{1}$ nên $3\overrightarrow{GG_{1}}=\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GA_{1}}$\\
+		Tương tự $G_{2},G_{3}$ lần lượt là trọng tâm tam giác $ABC_{1},ACB_{1}$ suy ra\\
+		$3\overrightarrow{GG_{2}}=\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC_{1}}$ và $3\overrightarrow{GG_{3}}=\overrightarrow{GA}+\overrightarrow{GC}+\overrightarrow{GB_{1}}$\\
+		Công theo vế với vế các đẳng thức trên ta có
+		\[\overrightarrow{GG_{1}}+\overrightarrow{GG_{2}}+\overrightarrow{GG_{3}}=2\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\right)+\left(\overrightarrow{GA_{1}}+\overrightarrow{GB_{1}}+\overrightarrow{GC_{1}}\right)\]
+		Mặt khác hai tam giác $ABC$ và $A_{1}B_{1}C_{1}$ có cùng trọng tâm G nên\\
+		$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{0}$ và $\overrightarrow{GA_{1}}+\overrightarrow{GB_{1}}+\overrightarrow{GC_{1}}$\\
+		Suy ra $\overrightarrow{GG_{1}}+\overrightarrow{GG_{2}}+\overrightarrow{GG_{3}}=\overrightarrow{0}$
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W081-TL
+	Cho hai điểm $A,B$ phân biệt và cố định, với $I$ là trung điểm của $AB$. Tìm tập hợp các điểm $M$ thỏa mãn đẳng thức $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$
+	\loigiai{
+		Chọn điểm $E$ thuộc đoạn $AB$ sao cho $EB=2EA$ $\Rightarrow2\overrightarrow{EA}+\overrightarrow{EB}=\overrightarrow{0}$.\\
+		Chọn điểm $F$ thuộc đoạn $AB$ sao cho $FA=2FB$ $\Rightarrow2\overrightarrow{FB}+\overrightarrow{FA}=\overrightarrow{0}$.\\
+		Ta có $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|\Leftrightarrow\left|2\overrightarrow{ME}+2\overrightarrow{EA}+\overrightarrow{ME}+\overrightarrow{EB}\right|=\left|2\overrightarrow{MF}+2\overrightarrow{FB}+\overrightarrow{MF}+\overrightarrow{FA}\right|$\\
+		$\Leftrightarrow\left|3\ \overrightarrow{ME}+\underbrace{2\ \overrightarrow{EA}+\overrightarrow{EB}}_{\overrightarrow{0}}\right|=\left|3\ \overrightarrow{MF}+\underbrace{2\ \overrightarrow{FA}+\overrightarrow{FB}}_{\overrightarrow{0}}\right|\Leftrightarrow\left|3\ \overrightarrow{ME}\right|=\left|3\ \overrightarrow{MF}\right|\Leftrightarrow ME=MF$. $(*)$\\
+		Vì $E,F$ là hai điểm cố định nên từ đẳng thức $(*)$ suy ra tập hợp các điểm $M$ là trung trực của đoạn thẳng $EF$. Gọi $I$ là trung điểm của $AB$ suy ra $I$ cũng là trung điểm của $EF$.\\
+		Vậy tập hợp các điểm $M$ thỏa mãn $\left|2\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}+2\overrightarrow{MB}\right|$ là đường trung trực của đoạn thẳng $AB$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W082-TL
+	Cho tam giác đều $ABC$ cạnh $a$. Biết rằng tập hợp các điểm $M$ thỏa mãn đẳng thức $\left|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}\right|=\left|\overrightarrow{MB}-\overrightarrow{MA}\right|$ là đường tròn cố định có bán kính $R$. Tính bán kính $R$ theo $a$.\\
+	Gọi $G$ là trọng tâm của tam giác $ABC$. Ta có
+	\[2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}=2\left(\overrightarrow{MI}+\overrightarrow{IA}\right)+3\left(\overrightarrow{MI}+\overrightarrow{IB}\right)+4\left(\overrightarrow{MI}+\overrightarrow{IC}\right).\]
+	Chọn điểm $I$ sao cho $2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}=\overrightarrow{0}$ $\Leftrightarrow3\left(\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}\right)+\overrightarrow{IC}-\overrightarrow{IA}=\overrightarrow{0}$.\\
+	Vì $G$ là trọng tâm của tam giác $ABC$ nên $\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}=3\ \overrightarrow{IG}$.\\
+	Khi đó $9\ \overrightarrow{IG}+\overrightarrow{IC}-\overrightarrow{IA}=\overrightarrow{0}\Leftrightarrow9\ \overrightarrow{IG}+\overrightarrow{AI}+\overrightarrow{IC}=\overrightarrow{0}\Leftrightarrow9\ \overrightarrow{IG}=\overrightarrow{CA}$. $(*)$\\
+	Do đó $\left|2\overrightarrow{MA}+3\overrightarrow{MB}+4\overrightarrow{MC}\right|=\left|\overrightarrow{MB}-\overrightarrow{MA}\right|\Leftrightarrow\left|9\overrightarrow{MI}+2\overrightarrow{IA}+3\overrightarrow{IB}+4\overrightarrow{IC}\right|=\left|\overrightarrow{AB}\right|\Leftrightarrow9MI=AB$.\\
+	Vì $I$ là điểm cố định thỏa mãn $(*)$ nên tập hợp các điểm $M$ cần tìm là đường tròn tâm $I$, bán kính $R=\dfrac{AB}{9}=\dfrac{a}{9}$.
+
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W083-TL
+	Cho $\Delta ABC$ với $I,J,K$ lần lượt được xác định bởi $\overrightarrow{IB}=2\overrightarrow{IC};\overrightarrow{JC}=-\dfrac{1}{2}\overrightarrow{JA};\overrightarrow{KA}=-\overrightarrow{KB}$.
+	\begin{enumerate}[a)]
+		\item Tính $\overrightarrow{IJ};\overrightarrow{IK}$ theo $\overrightarrow{AB};\overrightarrow{AC}$.
+		\item Chứng minh ba điểm $I,J,K$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=5.7cm]{images/C4B9_image1552.png}
+		\end{center}
+		\begin{enumerate}[a)]
+			\item Tính $\overrightarrow{IJ};\overrightarrow{IK}$ theo $\overrightarrow{AB};\overrightarrow{AC}$.\\
+				Ta có: $\overrightarrow{IJ}=\overrightarrow{IC}+\overrightarrow{CJ}$
+				\[\Leftrightarrow\overrightarrow{IJ}=-\overrightarrow{BC}-\dfrac{1}{3}\overrightarrow{AC}=-\left(\overrightarrow{BA}+\overrightarrow{AC}\right)-\dfrac{1}{3}\overrightarrow{AC}=\overrightarrow{AB}-\dfrac{4}{3}\overrightarrow{AC}.\]
+				$\overrightarrow{IK}=\overrightarrow{IB}+\overrightarrow{BK}$
+				\[\Leftrightarrow\overrightarrow{IK}=-2\overrightarrow{BC}-\dfrac{1}{2}\overrightarrow{AB}=-2\left(\overrightarrow{BA}+\overrightarrow{AC}\right)-\dfrac{1}{2}\overrightarrow{AB}=\dfrac{3}{2}\overrightarrow{AB}-2\overrightarrow{AC}.\]
+			\item Chứng minh ba điểm $I,J,K$ thẳng hàng.
+				\begin{itemize}
+					\item Theo câu a): $\left\{\begin{aligned}&\overrightarrow{IJ}=\overrightarrow{AB}-\dfrac{4}{3}\overrightarrow{AC}\\&\overrightarrow{IK}=\dfrac{3}{2}\overrightarrow{AB}-2\overrightarrow{AC}\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&\overrightarrow{IJ}=\overrightarrow{AB}-\dfrac{4}{3}\overrightarrow{AC}\\&\overrightarrow{IK}=\dfrac{3}{2}\left(\overrightarrow{AB}-\dfrac{2}{4}\overrightarrow{AC}\right)\end{aligned}\right.\Rightarrow\overrightarrow{IK}=\dfrac{3}{2}\overrightarrow{IJ}$
+					\item Vậy $I,J,K$ thẳng hàng.
+				\end{itemize}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W084-TL
+	\nguon{SỞ BẮC NINH- HK1 0 NĂM 25-26}
+	Cho hình bình hành $ABCD$ có $DA=4,DC=5,\widehat{ADC}=60^\circ$.
+	\begin{enumerate}[a)]
+		\item Chứng minh $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{BC}=2\overrightarrow{AC}$.
+		\item Tính độ dài vectơ $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{BC}$.
+		\item Điểm $M$ thuộc đường chéo $AC$, $M$ không trùng với các đỉnh $A,C$. Trên các cạnh $AB$ và $BC$ lần lượt lấy các điểm $P,Q$ sao cho $MP$ song song với $BC$, $MQ$ song song với $AB$. Gọi $N$ là giao điểm của $AQ$ và $CP$. Giả sử $\overrightarrow{DN}=m\overrightarrow{DA}+n\overrightarrow{DC}$. Tìm giá trị lớn nhất của $m+n$.
+	\end{enumerate}
+	\loigiai{
+		\begin{center}
+		\includegraphics[width=11.3cm]{images/C4B9_image1578.png}
+		\end{center}
+		Ta có $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{BC}=\left(\overrightarrow{AB}+\overrightarrow{BC}\right)+\overrightarrow{AC}=\overrightarrow{AC}+\overrightarrow{AC}=2\overrightarrow{AC}$.\\
+		Xét tam giác $ADC$ có:
+		\[AC^{2}=DA^{2}+DC^{2}-2\cdot DA\cdot DC\cdot\cos\widehat{ADC};\]
+		\[AC^{2}=4^{2}+5^{2}-2\cdot4\cdot5\cdot\cos60^\circ=21.\]
+		Suy ra $AC=\sqrt{21}$.\\
+		Vậy $\left|\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{BC}\right|=\left|2\overrightarrow{AC}\right|=2AC=2\sqrt{21}$.\\
+		Đặt $\overrightarrow{AM}=k\overrightarrow{AC}$, suy ra $\overrightarrow{BQ}=k\overrightarrow{BC},\overrightarrow{AP}=k\overrightarrow{AB},\overrightarrow{BP}=(1-k)\overrightarrow{BA},k\in(0;1)$.\\
+		Giả sử $\overrightarrow{AN}=x\overrightarrow{AQ},\overrightarrow{CN}=y\overrightarrow{CP}$. Ta có
+		\[\begin{aligned}&\overrightarrow{DN}=\overrightarrow{DA}+\overrightarrow{AN}=\overrightarrow{DA}+x\overrightarrow{AQ}=\overrightarrow{DA}+x\left(\overrightarrow{AB}+\overrightarrow{BQ}\right)\\&\overrightarrow{DN}=\overrightarrow{DA}+x\left(\overrightarrow{DC}+k\overrightarrow{BC}\right)=\overrightarrow{DA}+x\left(\overrightarrow{DC}-k\overrightarrow{DA}\right)=(1-xk)\overrightarrow{DA}+x\overrightarrow{DC},\end{aligned}\]
+		\[\begin{aligned}&\overrightarrow{DN}=\overrightarrow{DC}+\overrightarrow{CN}=\overrightarrow{DC}+y\overrightarrow{CP}=\overrightarrow{DC}+y\left(\overrightarrow{CB}+\overrightarrow{BP}\right)\\&\overrightarrow{DN}=\overrightarrow{DC}+y\left(\overrightarrow{DA}+(1-k)\overrightarrow{BA}\right)=\overrightarrow{DC}+y\overrightarrow{DA}-y(1-k)\overrightarrow{DC}\\&\overrightarrow{DN}=y\overrightarrow{DA}+(1-y+yk)\overrightarrow{DC}.\end{aligned}\]
+		Suy ra $\left\{\begin{aligned}&1-xk=y\\&x=1-y+yk\end{aligned}\right.$, hay $\left\{\begin{aligned}&x=\dfrac{k}{k^{2}-k+1}\\&y=\dfrac{1-k}{k^{2}-k+1}\end{aligned}\right.$.\\
+		Khi đó $\overrightarrow{DN}=\dfrac{1-k}{k^{2}-k+1}\overrightarrow{DA}+\dfrac{k}{k^{2}-k+1}\overrightarrow{DC}$,
+		\[m+n=\dfrac{1-k}{k^{2}-k+1}+\dfrac{k}{k^{2}-k+1}=\dfrac{1}{k^{2}-k+1}=\dfrac{1}{\left(k-\dfrac{1}{2}\right)^{2}+\dfrac{3}{4}}\le\dfrac{4}{3},\forall k\in(0;1).\]
+		Vậy giá trị lớn nhất của $m+n$ bằng $\dfrac{4}{3}$, đạt được khi $k=\dfrac{1}{2}$, tức là $M$ là trung điểm của $AC$.
+	}
+\end{bt}
+
+\begin{bt}
+	% ID: T10C4B9-W085-TL
+	\nguon{TRƯỜNG THPT XUÂN HÒA- HK 1-NĂM 25-26}
+	\begin{enumerate}[a)]
+		\item Cho 4 điểm $A,B,C,D$. Chứng minh $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{AD}+\overrightarrow{CB}$.
+		\item Cho tam giác $ABC$, có trọng tâm $G$, $I$ là trung điểm của $BC$. Biết điểm $M$ thỏa mãn $2|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=3|\overrightarrow{MB}+\overrightarrow{MC}|$. Tìm tập hợp điểm $M$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Ta có $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{AD}+\overrightarrow{DB}+\overrightarrow{CB}+\overrightarrow{BD}$ $\overrightarrow{AB}+\overrightarrow{CD}=\overrightarrow{AD}+\overrightarrow{DB}+\overrightarrow{CB}+\overrightarrow{BD}$\\
+				$=\overrightarrow{AD}+\overrightarrow{CB}+\overrightarrow{0}=\overrightarrow{AD}+\overrightarrow{CB}$ Điều phải chứng minh.
+			\item Ta có\\
+				$2|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}|=3|\overrightarrow{MB}+\overrightarrow{MC}|$ $\Leftrightarrow2\left|3\overrightarrow{MG}\right|=3\left|2\overrightarrow{MI}\right|$\\
+				Hay MG = MI suy ra tập hợp điểm M là đường trung trực đoạn GI.
+		\end{enumerate}
+	}
+\end{bt}
